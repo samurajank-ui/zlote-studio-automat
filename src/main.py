@@ -1,0 +1,168 @@
+"""Złote Studio – automat.
+
+python src/main.py generate   -> tworzy dzisiejszy post w docs/media/<data>/ i podgląd docs/index.html
+python src/main.py publish    -> publikuje dzisiejszy post na Instagramie i Pintereście
+python src/main.py refresh    -> wypisuje odświeżony token Instagrama (używa tego workflow)
+"""
+import datetime as dt
+import html
+import json
+import os
+import shutil
+import sys
+import time
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content  # noqa: E402
+import publish  # noqa: E402
+import render  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+STATE = os.path.join(ROOT, "data/state.json")
+# poniedziałek ... niedziela
+WEEK = ["carousel", "reel", "post", "reel", "offer", "carousel", "reel"]
+KEEP_DAYS = 21
+
+
+def today():
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
+
+
+def load(path, default):
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else default
+
+
+def save(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def utm(url, source, campaign):
+    return f"{url}?utm_source={source}&utm_medium=social&utm_campaign={campaign}"
+
+
+def generate(day):
+    brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+    state = load(STATE, {"tip_index": {}, "history": []})
+    ebook = brand["ebooks"][day.toordinal() % len(brand["ebooks"])]
+    fmt = os.environ.get("FORMAT") or WEEK[day.weekday()]
+    i = state["tip_index"].get(ebook["id"], 0)
+    tip = ebook["tips"][i % len(ebook["tips"])]
+    state["tip_index"][ebook["id"]] = i + 1
+
+    text = content.make(brand, ebook, tip, fmt)
+    rel = f"media/{day.isoformat()}"
+    out = os.path.join(DOCS, rel)
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    files = render.render(ebook, fmt, text, out)
+
+    def r(p):
+        return f"{rel}/{os.path.basename(p)}"
+
+    meta = {
+        "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"],
+        "caption": text["full_caption"], "pin_title": text["pin_title"], "pin_description": text["pin_description"],
+        "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
+        "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
+        "published": {},
+    }
+    save(os.path.join(out, "meta.json"), meta)
+    state["history"] = (state["history"] + [{"date": meta["date"], "format": fmt, "ebook": ebook["id"], "hook": text["hook"]}])[-60:]
+    save(STATE, state)
+    prune(day)
+    build_index()
+    print(f"Gotowe: {meta['date']} · {fmt} · {ebook['title']} · „{text['hook']}”")
+
+
+def prune(day):
+    base = os.path.join(DOCS, "media")
+    for name in sorted(os.listdir(base)) if os.path.exists(base) else []:
+        try:
+            if (day - dt.date.fromisoformat(name)).days > KEEP_DAYS:
+                shutil.rmtree(os.path.join(base, name))
+        except ValueError:
+            pass
+
+
+def build_index():
+    base = os.path.join(DOCS, "media")
+    cards = []
+    for name in sorted(os.listdir(base), reverse=True):
+        m = load(os.path.join(base, name, "meta.json"), None)
+        if not m:
+            continue
+        f = m["files"]
+        media = "".join(f'<img src="{x}" loading="lazy">' for x in f.get("images", []))
+        if "video" in f:
+            media = f'<video src="{f["video"]}" controls playsinline preload="none" poster="{f["thumb"]}"></video>'
+        media += f'<img src="{f["pin"]}" loading="lazy" class="pin">'
+        status = "✅ opublikowano" if m.get("published") else "📝 szkic"
+        cards.append(f'<section><h2>{m["date"]} · {m["format"]} · {html.escape(m["title"])} <small>{status}</small></h2>'
+                     f'<div class="media">{media}</div><pre>{html.escape(m["caption"])}</pre></section>')
+    page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Złote Studio – podgląd postów</title>
+<style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px;background:#f6f3ec;color:#1d1d1d}}
+section{{background:#fff;border-radius:12px;padding:16px;margin:16px 0}}h2{{font-size:17px}}small{{color:#666;font-weight:400}}
+.media{{display:flex;gap:8px;overflow-x:auto}}.media img,.media video{{height:340px;border-radius:8px}}
+pre{{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#faf8f3;padding:12px;border-radius:8px}}</style></head>
+<body><h1>Złote Studio – podgląd postów</h1>{''.join(cards)}</body></html>"""
+    with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    open(os.path.join(DOCS, ".nojekyll"), "w").close()
+
+
+def wait_online(url):
+    for _ in range(30):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+                if r.status == 200:
+                    return
+        except Exception:
+            pass
+        time.sleep(10)
+    raise RuntimeError(f"Plik nie jest dostępny publicznie: {url}")
+
+
+def do_publish(day):
+    path = os.path.join(DOCS, f"media/{day.isoformat()}/meta.json")
+    m = load(path, None)
+    if not m:
+        sys.exit("Brak dzisiejszego posta – najpierw generate")
+    base = os.environ["PAGES_URL"].rstrip("/")
+    urls = {k: ([f"{base}/{x}" for x in v] if isinstance(v, list) else f"{base}/{v}") for k, v in m["files"].items()}
+    for u in [urls["pin"]] + urls.get("images", []) + [urls.get("video")]:
+        if u:
+            wait_online(u)
+    errors = []
+    if os.environ.get("IG_ACCESS_TOKEN") and not m["published"].get("instagram"):
+        try:
+            m["published"]["instagram"] = publish.instagram("reel" if m["format"] == "reel" else ("carousel" if m["format"] == "carousel" else "post"), urls, m["caption"])
+        except Exception as e:
+            errors.append(f"Instagram: {e}")
+    if not m["published"].get("pinterest"):
+        try:
+            pid = publish.pinterest(m["ebook"], urls["pin"], m["pin_title"], m["pin_description"], m["pin_link"])
+            if pid:
+                m["published"]["pinterest"] = pid
+        except Exception as e:
+            errors.append(f"Pinterest: {e}")
+    save(path, m)
+    build_index()
+    if errors:
+        sys.exit("Błędy publikacji:\n" + "\n".join(errors))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "generate"
+    day = dt.date.fromisoformat(os.environ["DAY"]) if os.environ.get("DAY") else today()
+    if cmd == "generate":
+        generate(day)
+    elif cmd == "publish":
+        do_publish(day)
+    elif cmd == "refresh":
+        print(publish.refresh_instagram_token())
+    else:
+        sys.exit(__doc__)

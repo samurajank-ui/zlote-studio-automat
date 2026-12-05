@@ -1,0 +1,73 @@
+name: Codzienny post
+
+on:
+  schedule:
+    - cron: "13 17 * * *"   # codziennie ok. 18:13 zimą / 19:13 latem (czas polski)
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Wymuś format (puste = wg dnia tygodnia): post, carousel, reel, offer"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+env:
+  PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ env.PAGES_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow
+
+      - name: Tworzenie posta (tekst AI + grafika/wideo)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORMAT: ${{ github.event.inputs.format }}
+        run: python src/main.py generate
+
+      - name: Zapis do repozytorium
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs data/state.json
+          git commit -m "Post na $(date +%F)" || echo "brak zmian"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Publikacja plików (GitHub Pages)
+        uses: actions/deploy-pages@v4
+
+      - name: Publikacja na Instagramie i Pintereście
+        if: ${{ vars.AUTO_PUBLISH == 'true' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+          PINTEREST_BOARDS: ${{ vars.PINTEREST_BOARDS }}
+        run: python src/main.py publish
+
+      - name: Zapis statusu publikacji
+        if: ${{ always() && vars.AUTO_PUBLISH == 'true' }}
+        run: |
+          git add -A docs
+          git commit -m "Opublikowano $(date +%F)" || echo "brak zmian"
+          git pull --rebase -q && git push
