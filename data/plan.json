@@ -3,13 +3,13 @@
   "rated_posts": 0,
   "days": {
     "2026-12-06": {
-      "format": "reel",
+      "format": "carousel",
       "ebook": "budzet",
       "hour": 10,
       "note": ""
     },
     "2026-12-07": {
-      "format": "carousel",
+      "format": "reel",
       "ebook": "nauka",
       "hour": 11,
       "note": ""
