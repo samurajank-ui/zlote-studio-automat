@@ -11,6 +11,9 @@ import html
 import json
 import os
 import re
+import time
+import urllib.parse
+import urllib.request
 
 import content
 import render
@@ -32,11 +35,12 @@ SCHEMA = {
             "heading": {"type": "STRING"}, "body": {"type": "STRING"}}, "required": ["heading", "body"]}},
         "faq": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "question": {"type": "STRING"}, "answer": {"type": "STRING"}}, "required": ["question", "answer"]}},
+        "key_points": {"type": "ARRAY", "items": {"type": "STRING"}},
         "cta": {"type": "STRING"},
         "pin_title": {"type": "STRING"},
         "pin_description": {"type": "STRING"},
     },
-    "required": ["title", "meta_description", "intro", "sections", "faq", "cta", "pin_title", "pin_description"],
+    "required": ["title", "meta_description", "intro", "key_points", "sections", "faq", "cta", "pin_title", "pin_description"],
 }
 
 
@@ -54,25 +58,72 @@ def _stems(text):
     return {w[:5] for w in re.findall(r"[a-ząćęłńóśźż]{4,}", text.lower())}
 
 
+def suggest(seed):
+    """Podpowiedzi wyszukiwarki Google dla frazy (to, co ludzie naprawdę wpisują). Bez internetu: pusta lista."""
+    out = []
+    for suffix in ("", " dla", " bez", " czy", " ile", " jak"):
+        q = urllib.parse.quote(seed + suffix)
+        try:
+            req = urllib.request.Request(f"https://suggestqueries.google.com/complete/search?client=firefox&hl=pl&gl=pl&q={q}",
+                                         headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                out += json.loads(r.read().decode("utf-8", "replace"))[1]
+        except Exception as e:
+            print("Podpowiedzi Google niedostępne:", e)
+            break
+        time.sleep(0.5)
+    return list(dict.fromkeys(o.strip() for o in out if o.strip()))
+
+
+def _similar(a, b):
+    sa, sb = _stems(a), _stems(b)
+    return bool(sa and sb) and len(sa & sb) / len(sa | sb) >= 0.7
+
+
 def choose(brand, posts):
-    """Ebook z najmniejszą liczbą artykułów, nieużyta fraza i fragment ebooka najlepiej do niej pasujący."""
+    """Ebook z najmniejszą liczbą artykułów; fraza z długiego ogona, którą treść ebooka naprawdę pokrywa; najlepszy fragment."""
     kw = load(KEYWORDS, {})
     count = {e["id"]: sum(p["ebook"] == e["id"] for p in posts) for e in brand["ebooks"]}
     last = {p["ebook"]: p["date"] for p in posts}
     ebook = min(brand["ebooks"], key=lambda e: (count[e["id"]], last.get(e["id"], ""), e["id"]))
-    used = [p["keyword"] for p in posts if p["ebook"] == ebook["id"]]
-    # najważniejsze frazy są na początku listy – wybieramy spośród 4 pierwszych nieużytych
-    options = ([k for k in kw.get(ebook["id"], []) if k not in used] or kw.get(ebook["id"], []))[:4]
-    chunks = content.book_chunks(ebook["id"])
-    best = (options[0] if options else ebook["title"], None, -1)
-    for k in options:
-        ks = _stems(k)
+    used = [p["keyword"] for p in posts]
+    used_seeds = [p.get("seed", p["keyword"]) for p in posts if p["ebook"] == ebook["id"]]
+    seeds = ([k for k in kw.get(ebook["id"], []) if k not in used_seeds] or kw.get(ebook["id"], []))[:3]
+    chunks = content.book_chunks(ebook["id"]) or [ebook["contents"]]
+
+    def coverage(phrase):
+        ps = _stems(phrase)
+        best_ch, best = None, -1.0
         for ch in chunks:
-            sc = len(ks & _stems(ch))
-            if sc > best[2]:
-                best = (k, ch, sc)
-    keyword, chunk, _ = best
-    return ebook, keyword, chunk, [p["title"] for p in posts if p["ebook"] == ebook["id"]]
+            c = len(ps & _stems(ch)) / max(1, len(ps))
+            if c > best:
+                best_ch, best = ch, c
+        return best, best_ch
+
+    cands = []
+    for si, seed in enumerate(seeds):
+        cands.append((seed, seed, si * 3))
+        for pi, phrase in enumerate(suggest(seed)[:30]):
+            words = len(phrase.split())
+            if words < 3 or words > 8 or re.search(r"\b(19|20)\d\d\b|pdf|chomikuj|allegro|olx", phrase.lower()):
+                continue
+            cands.append((phrase, seed, si * 3 + pi * 0.1))
+    best = None
+    for phrase, seed, rank in cands:
+        if any(_similar(phrase, u) for u in used):
+            continue
+        cov, ch = coverage(phrase)
+        if cov < 0.6:  # ebook musi naprawdę mieć treść na ten temat
+            continue
+        longtail = 1.0 if 3 <= len(phrase.split()) <= 6 and phrase != seed else 0.0
+        score = cov * 2 + longtail - rank * 0.05
+        if not best or score > best[0]:
+            best = (score, phrase, seed, ch)
+    if not best:
+        seed = seeds[0] if seeds else ebook["title"]
+        best = (0, seed, seed, coverage(seed)[1])
+    _, keyword, seed, chunk = best
+    return ebook, keyword, seed, chunk, [p["title"] for p in posts if p["ebook"] == ebook["id"]]
 
 
 def prompt(brand, ebook, keyword, chunk, avoid):
@@ -90,8 +141,10 @@ Zasady:
 - naturalna polszczyzna, zwracasz się na "Ty", konkretnie, bez lania wody,
 - title: max 65 znaków, zawiera frazę "{keyword}" (może być odmieniona), bez nazwy marki,
 - meta_description: 130-155 znaków, zawiera frazę, zachęca do kliknięcia,
-- intro: 2-3 zdania, fraza w pierwszym zdaniu,
-- sections: 4-6 sekcji; heading to pytanie lub konkretna wskazówka; body 120-220 słów, akapity oddzielone \\n\\n, listy jako linie zaczynające się od "- ",
+- intro: 2-3 zdania, fraza w pierwszym zdaniu; od razu daj czytelnikowi konkret, bez ogólników typu "w dzisiejszych czasach",
+- key_points: 3-4 najważniejsze wnioski z artykułu, każdy max 110 znaków (ramka "W skrócie" na górze),
+- odpowiedz na pytanie z frazy już w pierwszej sekcji, dalej rozwijaj; każda sekcja ma praktyczny krok, przykład lub checklistę,
+- sections: 4-6 sekcji; heading to pytanie lub konkretna wskazówka (różne warianty frazy); body 120-220 słów, akapity oddzielone \\n\\n, listy jako linie zaczynające się od "- ",
 - łącznie 800-1200 słów; wpleć naturalnie 3-5 pokrewnych fraz wyszukiwania,
 - fakty, liczby i metody bierz z fragmentu; ogólnie znane, bezpieczne wskazówki są dozwolone, ale BEZ wymyślonych statystyk, badań, cytatów, nazw firm, kwot i obietnic efektów,
 - nie przepisuj fragmentu dosłownie i nie zdradzaj całej metody – daj realną wartość, a pełny plan zostaw w ebooku,
@@ -102,6 +155,34 @@ Zasady:
 Tytuł musi być wyraźnie inny niż wcześniejsze artykuły:
 {avoid_txt}
 """
+
+
+REVIEW = {
+    "type": "OBJECT",
+    "properties": {"problems": {"type": "ARRAY", "items": {"type": "STRING"}}, "score": {"type": "INTEGER"}},
+    "required": ["problems", "score"],
+}
+
+
+def review(a, keyword, chunk):
+    """Drugi agent – redaktor: sprawdza fakty względem ebooka i jakość pod Google."""
+    text = json.dumps({k: a[k] for k in ("title", "intro", "key_points", "sections", "faq")}, ensure_ascii=False)
+    r = content.from_gemini(f"""Jesteś surowym redaktorem i weryfikatorem faktów. Oceń artykuł na frazę "{keyword}".
+Źródło (fragment ebooka):
+<<<
+{chunk or "(brak – oceniaj tylko ogólną poprawność)"}
+>>>
+Artykuł (JSON):
+{text}
+
+Wypisz w "problems" każdy konkretny problem (max 8), np.:
+- liczba, statystyka, badanie, nazwa firmy, kwota lub obietnica efektu, której nie ma w źródle,
+- porada nieprawdziwa, ryzykowna lub sprzeczna ze źródłem,
+- artykuł nie odpowiada wprost na pytanie z frazy,
+- powtórzenia, lanie wody, błędy językowe, sztuczne upychanie frazy.
+"score" 1-10: jak dobrze artykuł odpowiada na wyszukiwanie i czy można go opublikować. Jeśli wszystko w porządku: problems = [].""",
+        schema=REVIEW, check=lambda r: isinstance(r.get("problems"), list), temperature=0.2)
+    return r or {"problems": [], "score": 0}
 
 
 def _ok(a):
@@ -134,6 +215,10 @@ h1{font-size:34px;line-height:1.2}h2{font-size:24px;margin-top:36px;line-height:
 .cta img{width:120px;border-radius:8px}.cta a.btn{display:inline-block;background:#113d34;color:#f7f1e2;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
 .faq h3{font-size:19px;margin-bottom:4px}.related a{color:#113d34}.list a{color:#1d1d1d;text-decoration:none}
 .list article{background:#fff;border-radius:14px;padding:16px 18px;margin:14px 0}.list h2{margin:0 0 6px;font-size:21px}
+.hero{float:right;width:220px;height:auto;margin:6px 0 16px 22px;border-radius:12px}
+h2{clear:both}@media(max-width:560px){.hero{float:none;display:block;width:60%;margin:10px auto}}
+.box{background:#fff;border-left:5px solid #c9a24a;border-radius:10px;padding:14px 18px;margin:20px 0;font-family:system-ui,sans-serif}
+.box li,.toc li{font-size:17px;line-height:1.5}.toc{font-family:system-ui,sans-serif;margin:20px 0}.toc a{color:#113d34}
 @media(max-width:560px){.cta{flex-direction:column;text-align:center}h1{font-size:28px}}"""
 
 
@@ -154,17 +239,23 @@ def write_article(base, entry, a, ebook, related):
     buy = f"{ebook['url']}?utm_source=blog&utm_medium=article&utm_campaign={ebook['id']}"
     cover = f"{base}/blog/covers/{ebook['id']}.png"
     mid = len(a["sections"]) // 2
-    secs_parts = [f"<h2>{html.escape(s['heading'])}</h2>{_md(s['body'])}" for s in a["sections"]]
+    secs_parts = [f'<h2 id="s{i}">{html.escape(s["heading"])}</h2>{_md(s["body"])}' for i, s in enumerate(a["sections"], 1)]
+    words = len(" ".join([a["intro"]] + [s["body"] for s in a["sections"]]).split())
+    toc = "".join(f'<li><a href="#s{i}">{html.escape(s["heading"])}</a></li>' for i, s in enumerate(a["sections"], 1))
+    box = "".join(f"<li>{html.escape(k)}</li>" for k in a.get("key_points", []))
     cta = (f'<div class="cta"><img src="{cover}" alt="{html.escape(ebook["title"])}"><div><strong>{html.escape(ebook["title"])}</strong>'
            f'<p style="font-size:16px;margin:6px 0">{html.escape(a["cta"])}</p><a class="btn" href="{buy}">Zobacz poradnik – {html.escape(ebook["price"])}</a></div></div>')
     secs = "".join(secs_parts[:mid]) + cta + "".join(secs_parts[mid:])
     faq = "".join(f"<h3>{html.escape(f['question'])}</h3><p>{html.escape(f['answer'])}</p>" for f in a["faq"])
     rel = "".join(f'<li><a href="{base}/blog/{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in related)
-    body = (f'<p class="meta">{entry["date"]} · Złote Studio</p><h1>{html.escape(a["title"])}</h1>'
-            f'<p class="lead">{html.escape(a["intro"])}</p>{secs}<section class="faq"><h2>Najczęstsze pytania</h2>{faq}</section>{cta}'
+    body = (f'<p class="meta">{entry["date"]} · Złote Studio · {max(1, round(words / 200))} min czytania</p><h1>{html.escape(a["title"])}</h1>'
+            f'<img class="hero" src="{img}" alt="{html.escape(a["pin_title"])}" width="1000" height="1500">'
+            f'<p class="lead">{html.escape(a["intro"])}</p>'
+            + (f'<div class="box"><strong>W skrócie</strong><ul>{box}</ul></div>' if box else "")
+            + f'<nav class="toc"><strong>Spis treści</strong><ol>{toc}</ol></nav>{secs}<section class="faq"><h2>Najczęstsze pytania</h2>{faq}</section>{cta}'
             + (f'<section class="related"><h2>Przeczytaj też</h2><ul>{rel}</ul></section>' if rel else ""))
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["meta_description"],
-           "image": img, "datePublished": entry["date"], "inLanguage": "pl", "mainEntityOfPage": url,
+           "image": img, "datePublished": entry["date"], "dateModified": entry["date"], "wordCount": words, "inLanguage": "pl", "mainEntityOfPage": url,
            "author": {"@type": "Organization", "name": "Złote Studio"}, "publisher": {"@type": "Organization", "name": "Złote Studio"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": f["question"], "acceptedAnswer": {"@type": "Answer", "text": f["answer"]}} for f in a["faq"]]}]
@@ -208,16 +299,35 @@ def run(day, brand, base, force=False):
             im = Image.open(os.path.join(ROOT, e["cover"])).convert("RGB")
             im.thumbnail((360, 520))
             im.save(dst)
-    if (day.weekday() in BLOG_DAYS or force) and not any(p["date"] == day.isoformat() for p in posts):
-        ebook, keyword, chunk, avoid = choose(brand, posts)
-        a = content.from_gemini(prompt(brand, ebook, keyword, chunk, avoid), schema=SCHEMA, check=_ok, temperature=0.7)
+    last = max((dt.date.fromisoformat(p["date"]) for p in posts), default=dt.date.min)
+    due = day.weekday() in BLOG_DAYS or (day - last).days > 2  # nieudany dzień nadrabiamy następnego
+    if (due or force) and not any(p["date"] == day.isoformat() for p in posts):
+        ebook, keyword, seed, chunk, avoid = choose(brand, posts)
+        base_prompt = prompt(brand, ebook, keyword, chunk, avoid)
+        a = content.from_gemini(base_prompt, schema=SCHEMA, check=_ok, temperature=0.7)
+        if a:
+            r = review(a, keyword, chunk)
+            print(f"Redaktor: ocena {r['score']}/10, uwagi: {len(r['problems'])}")
+            if r["problems"]:
+                fixes = "\n".join(f"- {x}" for x in r["problems"])
+                b = content.from_gemini(base_prompt + f"\nPoprzednia wersja artykułu:\n{json.dumps(a, ensure_ascii=False)}\n"
+                                        f"Redaktor zgłosił problemy – popraw je wszystkie, resztę zachowaj:\n{fixes}",
+                                        schema=SCHEMA, check=_ok, temperature=0.4)
+                if b:
+                    r2 = review(b, keyword, chunk)
+                    print(f"Po poprawkach: ocena {r2['score']}/10, uwagi: {len(r2['problems'])}")
+                    if r2["score"] >= r["score"]:
+                        a, r = b, r2
+            if r["score"] and r["score"] < 6:
+                print("Artykuł odrzucony przez redaktora – spróbujemy przy następnym uruchomieniu")
+                a = None
         if not a:
-            print("Artykuł pominięty (Gemini niedostępne)")
+            print("Artykuł pominięty")
         else:
             slug = slugify(a["title"])
             if any(p["slug"] == slug for p in posts):
                 slug = f"{slug}-{day.isoformat()}"
-            entry = {"date": day.isoformat(), "ebook": ebook["id"], "keyword": keyword, "slug": slug, "title": a["title"],
+            entry = {"date": day.isoformat(), "ebook": ebook["id"], "keyword": keyword, "seed": seed, "slug": slug, "score": r["score"], "title": a["title"],
                      "description": a["meta_description"], "pin_title": a["pin_title"], "pin_description": a["pin_description"],
                      "hashtags": [t if t.startswith("#") else "#" + t for t in ebook.get("hashtags", [])][:4] + [brand["brand_tag"]]}
             related = [p for p in reversed(posts) if p["ebook"] == ebook["id"]][:3]

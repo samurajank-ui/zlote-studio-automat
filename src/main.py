@@ -194,6 +194,18 @@ def do_publish(day):
                 m["published"]["pinterest"] = pid
         except Exception as e:
             errors.append(f"Pinterest: {e}")
+    # dzisiejszy artykuł z bloga -> wpis z linkiem na Facebooku
+    arts = load(blog.STORE, [])
+    art = next((a for a in arts if a["date"] == day.isoformat()), None)
+    if art and not art.get("fb") and os.environ.get("FB_PAGE_ID") and (os.environ.get("META_TOKEN") or os.environ.get("FB_PAGE_TOKEN")):
+        try:
+            link = f"{base}/blog/{art['slug']}/"
+            wait_online(link)
+            msg = f"📝 Nowy poradnik na blogu: {art['title']}\n\n{art['description']}\n\nCzytaj za darmo 👇"
+            art["fb"] = publish.facebook_link(msg, link)
+            save(blog.STORE, arts)
+        except Exception as e:
+            errors.append(f"Facebook (artykuł): {e}")
     save(path, m)
     if m["published"].get("instagram") or m["published"].get("facebook"):
         learn.record(m, dt.datetime.now(learn.TZ).hour)

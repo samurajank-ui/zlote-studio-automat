@@ -126,3 +126,10 @@ def facebook(fmt, urls, caption):
         r = _fb(f"{page}/photos", url=urls["images"][0], message=caption)
     print("Facebook: opublikowano", r.get("post_id") or r.get("id"))
     return r.get("post_id") or r.get("id")
+
+
+def facebook_link(message, link):
+    """Wpis z linkiem (np. do artykułu) na stronie na Facebooku."""
+    r = _fb(f"{os.environ['FB_PAGE_ID']}/feed", message=message, link=link)
+    print("Facebook: udostępniono artykuł", r.get("id"))
+    return r.get("id")
