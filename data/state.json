@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 2
+    "cv": 3
   },
   "history": [
     {
@@ -14,6 +14,12 @@
       "format": "post",
       "ebook": "cv",
       "hook": "Wzór na punkt w CV"
+    },
+    {
+      "date": "2026-12-06",
+      "format": "carousel",
+      "ebook": "cv",
+      "hook": "Jak dopasować CV do oferty w 20 minut?"
     }
   ]
 }
