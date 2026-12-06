@@ -10,8 +10,20 @@
     "instagram": "18458717233134045",
     "facebook": "1492737597254837_122097699741575797",
     "ig": {
+      "reach": 0,
+      "saved": 0,
       "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 0
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 1,
       "comments": 0
-    }
+    },
+    "fetched": "2026-12-06",
+    "final": false
   }
 ]
