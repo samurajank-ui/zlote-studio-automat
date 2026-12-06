@@ -1,6 +1,7 @@
 """Tworzy teksty posta: przez Gemini (darmowy klucz) albo z gotowych porad, gdy klucza brak."""
 import json
 import os
+import subprocess
 import urllib.request
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
@@ -27,12 +28,41 @@ FORMAT_HINT = {
 }
 
 
-def build_prompt(brand, ebook, tip, fmt):
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHUNK_WORDS = 900
+
+
+def book_chunks(ebook_id):
+    """Fragmenty zaszyfrowanego ebooka (data/books/<id>.enc, klucz w sekrecie BOOKS_KEY)."""
+    key = os.environ.get("BOOKS_KEY")
+    path = os.path.join(ROOT, "data/books", ebook_id + ".enc")
+    if not key or not os.path.exists(path):
+        return []
+    try:
+        text = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", path, "-pass", "env:BOOKS_KEY"],
+                              capture_output=True, check=True).stdout.decode("utf-8")
+    except Exception as e:
+        print("Nie udało się odszyfrować ebooka:", e)
+        return []
+    lines = text.splitlines()
+    chunks, cur, n = [], [], 0
+    for line in lines:
+        cur.append(line)
+        n += len(line.split())
+        if n >= CHUNK_WORDS:
+            chunks.append("\n".join(cur))
+            cur, n = cur[-6:], 0  # mała zakładka, żeby nie ciąć myśli
+    if n > 150:
+        chunks.append("\n".join(cur))
+    return chunks[1:] if len(chunks) > 3 else chunks  # pomiń stronę tytułową i spis treści
+
+
+def build_prompt(brand, ebook, tip, fmt, fragment=None, avoid=()):
     return f"""Jesteś copywriterem marki "{brand['brand']}" sprzedającej poradniki PDF po polsku.
 Napisz treść na Instagram ({FORMAT_HINT[fmt]}) promującą ebook "{ebook['title']}" ({ebook['price']}).
 Grupa docelowa: {ebook['audience']}.
 Zawartość ebooka: {ebook['contents']}.
-Temat tego posta (fakty z ebooka, trzymaj się ich): hak "{tip['hook']}", punkty: {'; '.join(tip['points'])}. Wniosek: {tip['insight']}
+{_topic(tip, fragment, avoid)}
 
 Zasady:
 - naturalna polszczyzna, ton życzliwy i konkretny, zwracasz się na "Ty",
@@ -64,6 +94,22 @@ def _models(key):
         if n not in out:
             out.append(n)
     return out
+
+
+def _topic(tip, fragment, avoid):
+    avoid_txt = "\n".join(f"- {a}" for a in list(avoid)[-40:]) or "- (brak)"
+    if fragment:
+        return f"""Fragment ebooka (jedyne źródło faktów):
+<<<
+{fragment}
+>>>
+Wybierz z tego fragmentu JEDEN konkretny, praktyczny temat (porada, krok, błąd, liczba, przykład), który zaciekawi odbiorcę.
+Temat musi być wyraźnie INNY niż te, które już były:
+{avoid_txt}
+Wszystkie informacje bierz tylko z fragmentu. Nie cytuj długich kawałków dosłownie i nie zdradzaj całej metody – zostaw powód, by kupić ebook."""
+    return f"""Temat tego posta (fakty z ebooka, trzymaj się ich): hak "{tip['hook']}", punkty: {'; '.join(tip['points'])}. Wniosek: {tip['insight']}
+Ujmij go inaczej niż wcześniejsze posty:
+{avoid_txt}"""
 
 
 def from_gemini(prompt):
@@ -109,8 +155,10 @@ def fallback(brand, ebook, tip, fmt):
     }
 
 
-def make(brand, ebook, tip, fmt):
-    out = from_gemini(build_prompt(brand, ebook, tip, fmt)) or fallback(brand, ebook, tip, fmt)
+def make(brand, ebook, tip, fmt, fragment=None, avoid=()):
+    out = from_gemini(build_prompt(brand, ebook, tip, fmt, fragment, avoid)) or fallback(brand, ebook, tip, fmt)
+    if out["hook"] in avoid and fragment is None:
+        out["hook"] = tip["hook"]
     tags = []
     for t in out["hashtags"]:
         t = "#" + t.strip().lstrip("#").replace(" ", "")

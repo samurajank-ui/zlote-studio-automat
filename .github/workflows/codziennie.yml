@@ -2,7 +2,10 @@ name: Codzienny post
 
 on:
   schedule:
-    - cron: "13 17 * * *"   # codziennie ok. 18:13 zimą / 19:13 latem (czas polski)
+    # Uruchomienia co godzinę wokół celu; krok "termin" przepuszcza tylko właściwą godzinę czasu polskiego
+    # (sam przechodzi na czas letni). Cel: pn–pt ok. 11:30, sob–ndz ok. 10:30.
+    - cron: "23 9,10 * * 1-5"
+    - cron: "23 8,9 * * 0,6"
   workflow_dispatch:
     inputs:
       format:
@@ -23,7 +26,25 @@ env:
   PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
 
 jobs:
+  termin:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> $GITHUB_OUTPUT; exit 0; fi
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.datetime.now(ZoneInfo("Europe/Warsaw"))
+          target = 11 if now.weekday() < 5 else 10
+          print("run=" + ("true" if now.hour == target else "false"))
+          PY
+
   post:
+    needs: termin
+    if: needs.termin.outputs.run == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -39,6 +60,7 @@ jobs:
       - name: Tworzenie posta (tekst AI + grafika/wideo)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
           FORMAT: ${{ github.event.inputs.format }}
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
           VOICE_ENGINE: ${{ vars.VOICE_ENGINE }}

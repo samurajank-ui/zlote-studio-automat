@@ -26,7 +26,8 @@ KEEP_DAYS = 21
 
 
 def today():
-    return dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo("Europe/Warsaw")).date()
 
 
 def load(path, default):
@@ -47,23 +48,41 @@ def generate(day):
     state = load(STATE, {"tip_index": {}, "history": []})
     ebook = brand["ebooks"][day.toordinal() % len(brand["ebooks"])]
     fmt = os.environ.get("FORMAT") or WEEK[day.weekday()]
-    i = state["tip_index"].get(ebook["id"], 0)
+    eid = ebook["id"]
+    i = state["tip_index"].get(eid, 0)
     tip = ebook["tips"][i % len(ebook["tips"])]
-    state["tip_index"][ebook["id"]] = i + 1
+    state["tip_index"][eid] = i + 1
 
-    text = content.make(brand, ebook, tip, fmt)
+    # kolejny fragment ebooka (jeśli jest klucz) + lista tematów, których nie powtarzamy
+    chunks = content.book_chunks(eid)
+    fragment = None
+    if chunks:
+        ci = state.setdefault("chunk_index", {}).get(eid, 0)
+        fragment = chunks[ci % len(chunks)]
+        state["chunk_index"][eid] = ci + 1
+    hooks = state.setdefault("hooks", {}).setdefault(eid, [])
+    text = content.make(brand, ebook, tip, fmt, fragment, hooks)
+    hooks.append(text["hook"])
+    state["hooks"][eid] = hooks[-80:]
+
+    # wygląd: kombinacja, której ten ebook jeszcze nie miał
+    used = state.setdefault("styles", {}).setdefault(eid, [])
+    st = render.pick_style(day.toordinal() * 7 + len(used), used)
+    used.append(render.style_key(st))
+    state["styles"][eid] = used[-200:]
+
     rel = f"media/{day.isoformat()}"
     out = os.path.join(DOCS, rel)
     previous = load(os.path.join(out, "meta.json"), {}).get("published", {})
     if os.path.exists(out):
         shutil.rmtree(out)
-    files = render.render(ebook, fmt, text, out, day.toordinal())
+    files = render.render(ebook, fmt, text, out, day.toordinal(), st)
 
     def r(p):
         return f"{rel}/{os.path.basename(p)}"
 
     meta = {
-        "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"],
+        "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
         "caption": text["full_caption"], "pin_title": text["pin_title"], "pin_description": text["pin_description"],
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
         "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
@@ -71,7 +90,7 @@ def generate(day):
         "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz
     }
     save(os.path.join(out, "meta.json"), meta)
-    state["history"] = (state["history"] + [{"date": meta["date"], "format": fmt, "ebook": ebook["id"], "hook": text["hook"]}])[-60:]
+    state["history"] = (state["history"] + [{"date": meta["date"], "format": fmt, "ebook": eid, "hook": text["hook"], "style": meta["style"]}])[-120:]
     save(STATE, state)
     prune(day)
     build_index()
