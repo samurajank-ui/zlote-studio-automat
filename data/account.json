@@ -1,4 +1,11 @@
 {
-  "days": {},
-  "notes": []
+  "days": {
+    "2026-12-06": {
+      "ig_followers": 0,
+      "fb_followers": 0
+    }
+  },
+  "notes": [
+    "ig_perm"
+  ]
 }
