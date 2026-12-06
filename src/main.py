@@ -4,6 +4,9 @@ python src/main.py generate   -> tworzy dzisiejszy post w docs/media/<data>/ i p
 python src/main.py publish    -> publikuje dzisiejszy post na Instagramie i Facebooku
 python src/main.py blog       -> artykuł pod Google (pon., śr., pt.), sitemap, piny z artykułów
 python src/main.py learn      -> statystyki, plan na 7 dni i raport docs/raport/
+python src/main.py lead       -> grafiki posta/pina z darmową checklistą (śr., nd.)
+python src/main.py replies    -> niedzielny post z checklistą (od 18:00) + linki w wiadomościach dla komentujących
+python src/main.py uprawnienia -> jakie uprawnienia ma token Meta
 """
 import datetime as dt
 import html
@@ -247,6 +250,26 @@ if __name__ == "__main__":
         seo.indexnow()
     elif cmd == "learn":
         do_learn()
+    elif cmd == "lead":
+        import leadpost
+        brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+        leadpost.make(day, brand)
+        pages.feeds(os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/"), brand)
+    elif cmd == "replies":
+        import leadpost
+        now = dt.datetime.now(learn.TZ)
+        errs = leadpost.publish_post(now.date(), now.hour)
+        if os.environ.get("META_TOKEN"):
+            try:
+                errs += leadpost.replies(now.date())
+            except Exception as e:
+                errs.append(f"Odpowiedzi: {e}")
+        data = leadpost.load(leadpost.STORE, {"posts": [], "replied": {}})
+        data["errors"] = [{"at": now.isoformat(timespec="minutes"), "msg": m[:300]} for m in errs]
+        leadpost.save(data)
+        print("\n".join(errs) or "OK")
+    elif cmd == "uprawnienia":
+        print(publish.permissions())
 
     else:
         sys.exit(__doc__)

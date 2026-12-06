@@ -1,0 +1,50 @@
+name: Checklisty – post i odpowiedzi na komentarze
+
+# Co godzinę (8–23 czasu polskiego): w niedzielę od 18:00 publikuje post z darmową checklistą,
+# a komentującym pod takimi postami na Instagramie wysyła link w wiadomości prywatnej.
+on:
+  schedule:
+    - cron: "47 6-22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odpowiedzi
+  cancel-in-progress: false
+
+env:
+  PAGES_URL: https://zlotestudio.pl
+
+jobs:
+  odpowiedzi:
+    if: ${{ vars.AUTO_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Post z checklistą i odpowiedzi
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+        run: python src/main.py replies
+      - name: Zapis
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/leads.json 2>/dev/null || true
+          git commit -m "Checklisty: odpowiedzi $(date +%F\ %H:%M)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*10)); done
+          exit 1
+
+  uprawnienia:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python src/main.py uprawnienia

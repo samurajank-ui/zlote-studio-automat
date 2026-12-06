@@ -133,3 +133,25 @@ def facebook_link(message, link):
     r = _fb(f"{os.environ['FB_PAGE_ID']}/feed", message=message, link=link)
     print("Facebook: udostępniono artykuł", r.get("id"))
     return r.get("id")
+
+
+# ---------------- Instagram: odpowiedzi na komentarze ----------------
+
+def instagram_private_reply(comment_id, text):
+    """Wiadomość prywatna do autora komentarza (Private Replies – raz na komentarz, do 7 dni po nim)."""
+    r = _call("POST", f"{GRAPH}/{os.environ['FB_PAGE_ID']}/messages",
+              {"recipient": json.dumps({"comment_id": comment_id}), "message": json.dumps({"text": text}, ensure_ascii=False),
+               "access_token": page_token()})
+    return r.get("message_id") or r.get("recipient_id")
+
+
+def instagram_comment_reply(comment_id, text):
+    """Publiczna odpowiedź pod komentarzem."""
+    return _g("POST", f"{comment_id}/replies", message=text).get("id")
+
+
+def permissions():
+    """Uprawnienia tokenu – do sprawdzenia, czy automat może czytać komentarze i wysyłać wiadomości."""
+    t = _token()
+    d = _g("GET", "debug_token", input_token=t).get("data", {})
+    return sorted(d.get("scopes", []))

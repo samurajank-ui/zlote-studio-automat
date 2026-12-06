@@ -98,14 +98,16 @@ def feeds(base, brand):
                 posts.append(dict(b, date=pin["date"], pin_title=pin["title"], pin_description=pin["description"],
                                   link=f"{base}/blog/{b['slug']}/?utm_source=pinterest&utm_content=pin{i}",
                                   img=f"{base}/blog/{b['slug']}/{pin['img']}"))
+    import leadpost  # piny z darmowymi checklistami (zapis na maila)
+    posts += leadpost.pins(base, dt.date.today().isoformat())
     posts.sort(key=lambda m: (m["date"], "link" in m), reverse=True)
 
     def write(name, items, title):
         out = []
         for m in items[:FEED_ITEMS]:
             d = dt.datetime.fromisoformat(m["date"]).replace(hour=11, tzinfo=ZoneInfo("Europe/Warsaw"))
-            link = m.get("link") or f"{base}/p/{m['date']}/"
-            img = m.get("img") or f"{base}/p/{m['date']}/pin.jpg"
+            link = _esc(m.get("link") or f"{base}/p/{m['date']}/")
+            img = _esc(m.get("img") or f"{base}/p/{m['date']}/pin.jpg")
             out.append(f"""<item><title>{_esc(m['pin_title'])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>
 <description>{_esc(m['pin_description'].strip() + ' ' + ' '.join(m['hashtags']))}</description>{''.join(f'<category>{_esc(t.lstrip("#"))}</category>' for t in m['hashtags'])}<pubDate>{format_datetime(d)}</pubDate>
 <enclosure url="{img}" type="image/jpeg" length="0"/><media:content url="{img}" medium="image" type="image/jpeg"/></item>""")

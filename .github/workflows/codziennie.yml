@@ -78,6 +78,10 @@ jobs:
           VOICE_ENGINE: ${{ vars.VOICE_ENGINE }}
         run: python src/main.py generate
 
+      - name: Post i pin z darmową checklistą (śr., nd.)
+        continue-on-error: true
+        run: python src/main.py lead
+
       - name: Artykuł pod Google (pon., śr., pt.)
         continue-on-error: true
         env:
