@@ -146,7 +146,7 @@ def refresh():
     """Blog, artykuły i strony pinów."""
     landing(SITE)
     privacy()
-    files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html")) + [os.path.join(DOCS, "index.html")]
+    files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html")) + [os.path.join(DOCS, "index.html")] + [f for f in glob.glob(os.path.join(DOCS, "*", "index.html")) if os.path.basename(os.path.dirname(f)) not in ("podglad", "raport", "media")]
     for f in files:
         page = open(f, encoding="utf-8").read()
         new = apply(page)

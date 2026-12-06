@@ -56,3 +56,9 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - Uprawnienia tokenu Meta potrzebne do pełnych statystyk: `instagram_manage_insights`, `read_insights` i `pages_read_user_content` (oprócz dotychczasowych). Bez nich plan uczy się tylko z polubień i komentarzy.
   Nowy token: business.facebook.com → Ustawienia firmy → Użytkownicy systemowi → wybierz użytkownika → Wygeneruj nowy token → zaznacz wszystkie dotychczasowe uprawnienia oraz te dwa → wklej jako sekret `META_TOKEN`.
 - Ręczne uruchomienie (Run workflow) nie podmienia posta, który już dziś poszedł (chyba że ustawisz `FORCE`).
+
+## Widoczność w Google, Bing i na Pintereście (src/seo.py)
+- Strony tematyczne: `/praca-i-cv/`, `/budzet-domowy/`, `/skuteczna-nauka/`, `/bieganie-od-zera/`, `/praca-stewardessy/` – zbierają artykuły z tematu (temat bez artykułów ma noindex).
+- Każda strona bloga ma menu tematów, okruszki (BreadcrumbList) i „Przeczytaj też” odświeżane przy każdym nowym artykule.
+- Do każdego artykułu powstają do 4 dodatkowych pinów (pytania z FAQ), które trafiają do kanałów RSS po 3, 8, 14 i 21 dniach.
+- Po każdej publikacji nowe i zmienione adresy z sitemap.xml są zgłaszane do IndexNow (Bing i inne); klucz w `data/indexnow.json` i `docs/<klucz>.txt`.

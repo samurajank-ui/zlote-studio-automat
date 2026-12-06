@@ -222,13 +222,18 @@ h2{clear:both}@media(max-width:560px){.hero{float:none;display:block;width:60%;m
 @media(max-width:560px){.cta{flex-direction:column;text-align:center}h1{font-size:28px}}"""
 
 
+def _nav():
+    import seo
+    return seo.nav()
+
+
 def _page(title, desc, url, body, extra_head=""):
     return f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Złote Studio"><meta property="og:locale" content="pl_PL">
 {extra_head}<style>{CSS}</style></head><body>
-<header><a href="{SITE}/">Złote Studio</a> · <a href="{SITE}/blog/">Poradniki</a></header>
+{_nav()}
 <main>{body}</main>
 <footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a> · <a href="{SITE}/polityka-prywatnosci/">polityka prywatności</a></footer></body></html>"""
 
@@ -273,14 +278,17 @@ def write_index(base, posts, brand):
     items = "".join(f'<a href="{p["slug"]}/"><article><p class="meta">{p["date"]} · {html.escape(titles.get(p["ebook"], ""))}</p>'
                     f'<h2>{html.escape(p["title"])}</h2><p style="font-size:17px;margin:0">{html.escape(p["description"])}</p></article></a>'
                     for p in sorted(posts, key=lambda p: p["date"], reverse=True))
-    body = f'<h1>Poradniki Złote Studio</h1><p class="lead">Praktyczne porady o pracy i CV, pieniądzach, nauce, bieganiu i pracy w lotnictwie.</p><div class="list">{items}</div>'
+    import seo
+    topics = " · ".join(f'<a href="{SITE}/{t["slug"]}/" style="color:#113d34;font-weight:700">{html.escape(t["name"])}</a>' for t in seo.TOPICS.values())
+    body = (f'<h1>Poradniki Złote Studio</h1><p class="lead">Praktyczne porady o pracy i CV, pieniądzach, nauce, bieganiu i pracy w lotnictwie.</p>'
+            f'<p class="meta" style="font-size:16px">Tematy: {topics}</p><div class="list">{items}</div>')
     with open(os.path.join(DOCS, "blog", "index.html"), "w", encoding="utf-8") as f:
         f.write(_page("Poradniki – Złote Studio", "Praktyczne porady: CV i praca, budżet domowy, skuteczna nauka, bieganie od zera i rekrutacja na stewardessę.",
                       f"{base}/blog/", body))
 
 
-def sitemap(base, posts):
-    urls = [(f"{SITE}/", None), (f"{SITE}/checklisty/", None), (f"{base}/blog/", None)]
+def sitemap(base, posts, extra=()):
+    urls = [(f"{SITE}/", None), (f"{SITE}/checklisty/", None), (f"{base}/blog/", None)] + list(extra)
     urls += [(f"{base}/blog/{p['slug']}/", p["date"]) for p in posts]
     pdir = os.path.join(DOCS, "p")
     urls += [(f"{base}/p/{d}/", d) for d in sorted(os.listdir(pdir))] if os.path.isdir(pdir) else []
@@ -335,11 +343,17 @@ def run(day, brand, base, force=False):
             st = render.pick_style(day.toordinal() * 3 + len(posts), [])
             render.cover_card(ebook, a["pin_title"], "Poradnik na blogu · Złote Studio", (1000, 1500),
                               os.path.join(DOCS, "blog", slug, "pin.jpg"), dict(st, layout="bottom"))
+            import seo
+            seo.extra_pins(entry, ebook, a["faq"])
             posts.append(entry)
             with open(STORE, "w", encoding="utf-8") as f:
                 json.dump(posts, f, ensure_ascii=False, indent=2)
             print(f"Artykuł: „{a['title']}” (fraza: {keyword})")
     os.makedirs(os.path.join(DOCS, "blog"), exist_ok=True)
+    import seo
+    posts = seo.backfill_pins(brand)
     write_index(base, posts, brand)
-    sitemap(base, posts)
+    hubs = seo.hubs(brand, posts)
+    print("Strony tematyczne z artykułami:", len(hubs), "· odświeżone linki:", seo.relink(posts))
+    sitemap(base, posts, hubs)
     return posts

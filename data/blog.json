@@ -15,6 +15,26 @@
       "#marszobieg",
       "#złotestudio"
     ],
-    "fb": "1492737597254837_122097977991575797"
+    "fb": "1492737597254837_122097977991575797",
+    "pins": [
+      {
+        "date": "2026-12-09",
+        "title": "Czy na początku muszę kupić specjalistyczny zegarek sportowy?",
+        "description": "Nie, na samym początku nie potrzebujesz drogiego sprzętu z pomiarem tętna ani tempa. Do odliczania czasów biegu i marszu wystarczy zwykły telefon z minutnikiem interwałowym lub prosta aplikacja biegowa. Pełny poradnik krok po kroku: Bieganie dla początkujących plan na skuteczny start.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2026-12-14",
+        "title": "Co zrobić, gdy szybko brakuje mi tchu podczas treningu?",
+        "description": "Brak tchu oznacza, że biegniesz zbyt szybko. Zwolnij do tempa, w którym potrafisz wypowiadać pełne zdania na głos, a jeśli to nie pomaga, przejdź do energicznego marszu. Pełny poradnik krok po kroku: Bieganie dla początkujących plan na skuteczny start.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2026-12-20",
+        "title": "Czy przerwany bieg marszem obniża skuteczność treningu?",
+        "description": "Zdecydowanie nie, marsz pozwala bezpiecznie wydłużyć czas spędzony w ruchu bez przeciążania stawów. Dzięki temu dajesz swoim mięśniom i kościom czas na niezbędną adaptację do nowego wysiłku. Pełny poradnik krok po kroku: Bieganie dla początkujących plan na skuteczny start.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]

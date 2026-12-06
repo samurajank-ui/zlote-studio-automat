@@ -93,6 +93,11 @@ def feeds(base, brand):
     blog = os.path.join(ROOT, "data", "blog.json")
     for b in json.load(open(blog, encoding="utf-8")) if os.path.exists(blog) else []:
         posts.append(dict(b, link=f"{base}/blog/{b['slug']}/", img=f"{base}/blog/{b['slug']}/pin.jpg"))
+        for i, pin in enumerate(b.get("pins", []), 1):  # dodatkowe piny wychodzą stopniowo, w swoim dniu
+            if pin["date"] <= dt.date.today().isoformat():
+                posts.append(dict(b, date=pin["date"], pin_title=pin["title"], pin_description=pin["description"],
+                                  link=f"{base}/blog/{b['slug']}/?utm_source=pinterest&utm_content=pin{i}",
+                                  img=f"{base}/blog/{b['slug']}/{pin['img']}"))
     posts.sort(key=lambda m: (m["date"], "link" in m), reverse=True)
 
     def write(name, items, title):

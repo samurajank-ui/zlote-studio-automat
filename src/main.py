@@ -242,6 +242,9 @@ if __name__ == "__main__":
         do_publish(day)
     elif cmd == "blog":
         do_blog(day)
+    elif cmd == "indexnow":
+        import seo
+        seo.indexnow()
     elif cmd == "learn":
         do_learn()
 

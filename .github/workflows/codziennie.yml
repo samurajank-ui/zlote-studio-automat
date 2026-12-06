@@ -109,6 +109,10 @@ jobs:
         if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
+      - name: Zgłoszenie nowych stron do Binga (IndexNow)
+        continue-on-error: true
+        run: python src/main.py indexnow
+
       - name: Publikacja na Instagramie i Facebooku
         if: ${{ vars.AUTO_PUBLISH == 'true' }}
         env:
