@@ -6,7 +6,8 @@ Codziennie (pn–pt ok. 11:30, sob–ndz ok. 10:30 czasu polskiego) GitHub sam:
 2. pisze hasło, opis i hashtagi przez Gemini (bez klucza używa gotowych porad z `data/ebooks.json`),
 3. robi grafiki, karuzelę albo Reelsa z okładki ebooka oraz pin 1000×1500,
 4. publikuje pliki na GitHub Pages; podgląd wszystkich postów: `https://<użytkownik>.github.io/zlote-studio-automat/`,
-5. jeśli zmienna `AUTO_PUBLISH` = `true`, publikuje na Instagramie i Pintereście.
+5. jeśli zmienna `AUTO_PUBLISH` = `true`, publikuje na Instagramie i Facebooku,
+6. tworzy stałą stronę posta (`docs/p/<data>/`) i kanały RSS, z których Pinterest sam robi piny.
 
 ## Ustawienia (Settings repozytorium)
 
@@ -39,3 +40,9 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 
 - Tematy: AI czyta kolejne fragmenty ebooka (zaszyfrowane w `data/books/*.enc`, klucz w sekrecie `BOOKS_KEY`) i wybiera temat, którego jeszcze nie było (historia w `data/state.json`).
 - Wygląd: 4 układy × 4 schematy kolorów × 4 tła × 4 ujęcia okładki = 256 kombinacji; ten sam ebook nie dostaje powtórki, dopóki nie wykorzysta ~200 z nich.
+
+## Pinterest (RSS)
+
+- Witryna `samurajank-ui.github.io` jest potwierdzona na Pintereście (tag w repozytorium `samurajank-ui.github.io`).
+- Ustawienia Pinteresta → Utwórz piny zbiorczo → Automatyczne publikowanie: kanały `https://samurajank-ui.github.io/zlote-studio-automat/rss-<ebook>.xml` (budzet, cv, nauka, bieganie, stewardessa), każdy na swojej tablicy.
+- Pinterest sprawdza kanały mniej więcej raz dziennie; pin prowadzi do strony posta z przyciskiem „Kup poradnik”.
