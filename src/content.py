@@ -3,7 +3,8 @@ import json
 import os
 import urllib.request
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+API = "https://generativelanguage.googleapis.com/v1beta"
 
 SCHEMA = {
     "type": "OBJECT",
@@ -45,27 +46,51 @@ Zasady:
 """
 
 
+def _models(key):
+    """Kandydaci: wybrany model, alias 'latest', potem aktualne modele flash z listy Google."""
+    names = [MODEL, "gemini-flash-latest"]
+    try:
+        req = urllib.request.Request(f"{API}/models?pageSize=200", headers={"x-goog-api-key": key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            listed = [m["name"].split("/")[-1] for m in json.load(r).get("models", [])
+                      if "generateContent" in m.get("supportedGenerationMethods", [])]
+        flash = sorted([n for n in listed if "flash" in n and "lite" not in n and "image" not in n and "tts" not in n
+                        and "preview" not in n and "exp" not in n], reverse=True)
+        names += flash
+    except Exception as e:
+        print("Nie udało się pobrać listy modeli:", e)
+    out = []
+    for n in names:
+        if n not in out:
+            out.append(n)
+    return out
+
+
 def from_gemini(prompt):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.9},
     }
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.load(r)
-        out = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-        out["points"] = [p.strip() for p in out["points"]][:3]
-        if len(out["points"]) < 3 or len(out["hook"]) > 60:
-            return None
-        return out
-    except Exception as e:  # brak limitu, błąd sieci itp. -> treść zapasowa
-        print("Gemini niedostępne, używam treści zapasowej:", e)
-        return None
+    for model in _models(key):
+        req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.load(r)
+            out = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+            out["points"] = [p.strip() for p in out["points"]][:3]
+            if len(out["points"]) < 3 or len(out["hook"]) > 60:
+                print(f"{model}: odpowiedź nie spełnia zasad, próbuję dalej")
+                continue
+            print(f"Tekst napisał model {model}")
+            return out
+        except Exception as e:
+            print(f"{model} niedostępny: {e}")
+    print("Gemini niedostępne, używam treści zapasowej")
+    return None
 
 
 def fallback(brand, ebook, tip, fmt):
