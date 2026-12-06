@@ -130,12 +130,17 @@ def collect():
         try:
             if p.get("instagram"):
                 p["ig"] = ig_media(p["instagram"], notes)
+        except Exception as e:
+            print("Statystyki Instagram", p["date"], e)
+        try:
             if p.get("facebook") and os.environ.get("FB_PAGE_ID"):
                 p["fb"] = fb_post(p["facebook"])
-            p["fetched"] = now.isoformat()
-            p["final"] = age > REFRESH_DAYS
         except Exception as e:
-            print("Statystyki", p["date"], e)
+            print("Statystyki Facebook", p["date"], e)
+            if "(#10)" in str(e):
+                notes.add("fb_perm")
+        p["fetched"] = now.isoformat()
+        p["final"] = age > REFRESH_DAYS
     save(POSTS, posts)
 
     acc = load(ACCOUNT, {"days": {}})
@@ -364,6 +369,8 @@ def report(brand):
     if "ig_perm" in acc.get("notes", []):
         notes.append("Token Meta nie ma jeszcze uprawnienia <b>instagram_manage_insights</b>, więc brakuje zasięgów, zapisań i udostępnień "
                      "z Instagrama. Plan uczy się wtedy tylko z polubień i komentarzy. Instrukcja dodania uprawnienia jest w README.")
+    if "fb_perm" in acc.get("notes", []):
+        notes.append("Brakuje uprawnienia <b>pages_read_user_content</b> – bez niego nie widać reakcji i komentarzy z Facebooka.")
     if pl["rated_posts"] < 6:
         notes.append(f"Ocenionych postów: {pl['rated_posts']}. Plan zaczyna wyraźnie się zmieniać po ok. 2–3 tygodniach – "
                      "do tego czasu każda opcja jest traktowana prawie jednakowo.")

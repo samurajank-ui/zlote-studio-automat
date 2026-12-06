@@ -53,6 +53,6 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - Wynik posta = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tych samych ~3 tygodni.
 - Plan na 7 dni: każdy ebook co najmniej raz, 2 dodatkowe dni dla najlepszych; każdy format co najmniej raz, oferta raz, 3 dodatkowe dni dla najlepszych formatów; godzina najlepsza z dotychczasowych, raz w tygodniu test innej godziny (9:30, 11:30, 13:30, 15:30; w weekend 9:30, 10:30, 12:30).
 - Historia opublikowanych postów: `data/posts.json`, liczby konta: `data/account.json`.
-- Uprawnienia tokenu Meta potrzebne do pełnych statystyk: `instagram_manage_insights` i `read_insights` (oprócz dotychczasowych). Bez nich plan uczy się tylko z polubień i komentarzy.
+- Uprawnienia tokenu Meta potrzebne do pełnych statystyk: `instagram_manage_insights`, `read_insights` i `pages_read_user_content` (oprócz dotychczasowych). Bez nich plan uczy się tylko z polubień i komentarzy.
   Nowy token: business.facebook.com → Ustawienia firmy → Użytkownicy systemowi → wybierz użytkownika → Wygeneruj nowy token → zaznacz wszystkie dotychczasowe uprawnienia oraz te dwa → wklej jako sekret `META_TOKEN`.
 - Ręczne uruchomienie (Run workflow) nie podmienia posta, który już dziś poszedł (chyba że ustawisz `FORCE`).
