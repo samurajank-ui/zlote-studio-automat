@@ -15,6 +15,8 @@ Codziennie ok. 18:00 (zimą) GitHub sam:
 | Pages → Source | — | **GitHub Actions** |
 | Secrets and variables → Actions → Secrets | `GEMINI_API_KEY` | klucz z aistudio.google.com |
 | Secrets | `IG_ACCESS_TOKEN` | token z aplikacji Meta (Instagram API with Instagram Login) |
+| Secrets | `FB_PAGE_TOKEN` | token strony na Facebooku (Graph API Explorer, uprawnienia pages_manage_posts, pages_read_engagement) |
+| Variables | `FB_PAGE_ID` | ID strony na Facebooku |
 | Secrets | `PINTEREST_TOKEN` | token z developers.pinterest.com (opcjonalnie) |
 | Secrets | `GH_PAT` | token GitHub z uprawnieniem do sekretów, żeby token Instagrama odświeżał się sam (opcjonalnie) |
 | Variables | `AUTO_PUBLISH` | `true`, gdy podgląd Ci się podoba |

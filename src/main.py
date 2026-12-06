@@ -66,6 +66,7 @@ def generate(day):
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"],
         "caption": text["full_caption"], "pin_title": text["pin_title"], "pin_description": text["pin_description"],
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
+        "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
         "published": {},
     }
@@ -142,6 +143,12 @@ def do_publish(day):
             m["published"]["instagram"] = publish.instagram("reel" if m["format"] == "reel" else ("carousel" if m["format"] == "carousel" else "post"), urls, m["caption"])
         except Exception as e:
             errors.append(f"Instagram: {e}")
+    if os.environ.get("FB_PAGE_TOKEN") and os.environ.get("FB_PAGE_ID") and not m["published"].get("facebook"):
+        try:
+            fb_caption = m["caption"].replace("link w bio", "link poniżej") + "\n\n👉 " + m.get("fb_link", "")
+            m["published"]["facebook"] = publish.facebook(m["format"] if m["format"] in ("reel", "carousel") else "post", urls, fb_caption)
+        except Exception as e:
+            errors.append(f"Facebook: {e}")
     if not m["published"].get("pinterest"):
         try:
             pid = publish.pinterest(m["ebook"], urls["pin"], m["pin_title"], m["pin_description"], m["pin_link"])

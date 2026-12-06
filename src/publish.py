@@ -83,3 +83,28 @@ def pinterest(ebook_id, image_url, title, description, link):
               headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     print("Pinterest: opublikowano pin", r.get("id"))
     return r.get("id")
+
+
+# ---------------- Facebook (strona firmowa) ----------------
+FB = "https://graph.facebook.com/v22.0"
+
+
+def _fb(path, **params):
+    params["access_token"] = os.environ["FB_PAGE_TOKEN"]
+    return _call("POST", f"{FB}/{path}", params)
+
+
+def facebook(fmt, urls, caption):
+    page = os.environ["FB_PAGE_ID"]
+    if fmt == "reel":
+        r = _fb(f"{page}/videos", file_url=urls["video"], description=caption)
+    elif fmt == "carousel":
+        ids = [_fb(f"{page}/photos", url=u, published="false")["id"] for u in urls["images"]]
+        params = {"message": caption}
+        for i, pid in enumerate(ids):
+            params[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
+        r = _fb(f"{page}/feed", **params)
+    else:
+        r = _fb(f"{page}/photos", url=urls["images"][0], message=caption)
+    print("Facebook: opublikowano", r.get("post_id") or r.get("id"))
+    return r.get("post_id") or r.get("id")
