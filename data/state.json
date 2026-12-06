@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 1
+    "cv": 2
   },
   "history": [
     {
@@ -8,6 +8,12 @@
       "format": "reel",
       "ebook": "cv",
       "hook": "Wysyłasz CV i cisza?"
+    },
+    {
+      "date": "2026-12-06",
+      "format": "post",
+      "ebook": "cv",
+      "hook": "Wzór na punkt w CV"
     }
   ]
 }
