@@ -57,6 +57,14 @@ jobs:
         with:
           path: docs
       - name: Publikacja plików (GitHub Pages)
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Ponowna próba po 60 s
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - name: Publikacja plików – druga próba
+        if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: Publikacja na Instagramie i Pintereście
