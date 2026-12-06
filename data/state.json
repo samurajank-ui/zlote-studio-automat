@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 4
+    "cv": 5
   },
   "history": [
     {
@@ -26,6 +26,26 @@
       "format": "reel",
       "ebook": "cv",
       "hook": "CV do wszystkiego nie pasuje do niczego"
+    },
+    {
+      "date": "2026-12-06",
+      "format": "carousel",
+      "ebook": "cv",
+      "hook": "Czego lepiej NIE wpisywać do CV?",
+      "style": "quote|cover|dots|straight"
     }
-  ]
+  ],
+  "chunk_index": {
+    "cv": 1
+  },
+  "hooks": {
+    "cv": [
+      "Czego lepiej NIE wpisywać do CV?"
+    ]
+  },
+  "styles": {
+    "cv": [
+      "quote|cover|dots|straight"
+    ]
+  }
 }
