@@ -57,7 +57,7 @@ def generate(day):
     previous = load(os.path.join(out, "meta.json"), {}).get("published", {})
     if os.path.exists(out):
         shutil.rmtree(out)
-    files = render.render(ebook, fmt, text, out)
+    files = render.render(ebook, fmt, text, out, day.toordinal())
 
     def r(p):
         return f"{rel}/{os.path.basename(p)}"

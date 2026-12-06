@@ -34,12 +34,14 @@ jobs:
       - name: Narzędzia
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q pillow
+          pip install -q pillow numpy piper-tts
 
       - name: Tworzenie posta (tekst AI + grafika/wideo)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORMAT: ${{ github.event.inputs.format }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
+          VOICE_ENGINE: ${{ vars.VOICE_ENGINE }}
         run: python src/main.py generate
 
       - name: Zapis do repozytorium

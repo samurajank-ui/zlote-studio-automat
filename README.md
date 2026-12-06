@@ -28,3 +28,9 @@ Actions → **Codzienny post** → **Run workflow** (można wymusić format: `po
 ## Zmiana treści
 
 Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka w `assets/covers/`.
+
+## Reelsy: muzyka i lektor
+
+- Muzyka: pliki z `assets/music/` (rotacja). Można dodać własne MP3, np. z Pixabay Music albo YouTube Audio Library (sprawdź licencję). Obecne utwory wygenerował `tools/make_music.py`.
+- Lektor czyta hak, 3 punkty i zaproszenie do sklepu. Najpierw Gemini TTS (ten sam klucz), a gdy limit się skończy, Piper (głos `pl_PL-gosia-medium`).
+- Zmienne (Variables): `GEMINI_VOICE` (np. `Kore`, `Puck`), `VOICE_ENGINE` = `auto` / `gemini` / `piper` / `off`.
