@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 5
+    "cv": 6
   },
   "history": [
     {
@@ -33,19 +33,28 @@
       "ebook": "cv",
       "hook": "Czego lepiej NIE wpisywać do CV?",
       "style": "quote|cover|dots|straight"
+    },
+    {
+      "date": "2026-12-06",
+      "format": "reel",
+      "ebook": "cv",
+      "hook": "Co wpisać na samej górze CV?",
+      "style": "bottom|accent|circles|tilt"
     }
   ],
   "chunk_index": {
-    "cv": 1
+    "cv": 2
   },
   "hooks": {
     "cv": [
-      "Czego lepiej NIE wpisywać do CV?"
+      "Czego lepiej NIE wpisywać do CV?",
+      "Co wpisać na samej górze CV?"
     ]
   },
   "styles": {
     "cv": [
-      "quote|cover|dots|straight"
+      "quote|cover|dots|straight",
+      "bottom|accent|circles|tilt"
     ]
   }
 }

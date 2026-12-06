@@ -1,26 +1,22 @@
 {
   "date": "2026-12-06",
-  "format": "carousel",
+  "format": "reel",
   "ebook": "cv",
   "title": "CV, które dostaje odpowiedź",
-  "style": "quote|cover|dots|straight",
-  "caption": "Czego lepiej NIE wpisywać do CV? Wiele osób popełnia błąd, wpisując w dokumentach aplikacyjnych zbyt wiele prywatnych szczegółów. Pamiętaj, że Twoje CV nie musi zawierać całej historii życia, a jedynie informacje potrzebne do oceny kwalifikacji. Oto czego warto unikać: ✅ Stan cywilny, liczba dzieci czy stan zdrowia. ✅ Numer PESEL, wyznanie oraz poglądy. ✅ Adres e-mail z zabawnym pseudonimem z czasów szkolnych. Te dane nie pomagają w ocenie Twoich umiejętności, a mogą zbierać niepotrzebną uwagę. Chcesz dowiedzieć się, jak krok po kroku stworzyć skuteczne dokumenty aplikacyjne? W naszym poradniku PDF „CV, które dostaje odpowiedź” znajdziesz konkretne wskazówki, wzory i checklisty. Kup e-book za jedyne 39 zł. Kliknij link w bio i sprawdź naszą ofertę! Zapisz ten post na później, aby pamiętać o tych zasadach.\n\n#złotestudio #pisaniecv #jaknapisaccv #szukampracy #poradnikcv #pierwszapraca #zmianabranzy #rekrutacja",
-  "pin_title": "Czego nie wpisywać do CV? Błędy w pisaniu CV",
-  "pin_description": "Zastanawiasz się, jak napisać profesjonalne CV? Sprawdź, jakich informacji unikać w dokumentach aplikacyjnych. Stan cywilny, numer PESEL czy szkolny e-mail nie pomagają w ocenie kwalifikacji. Dowiedz się więcej o prawidłowej budowie CV z poradnika PDF CV które dostaje odpowiedź od Złote Studio.",
+  "style": "bottom|accent|circles|tilt",
+  "caption": "Co wpisać na samej górze CV?\n\nPodsumowanie zawodowe to element na samej górze CV, który rekruter czyta jako pierwszy. Często wpisujemy tam puste słowa jak „kreatywna”, zamiast podać konkretne fakty.\n\nOto prosty wzór na podsumowanie w 3 zdaniach:\n\n✅ Zdanie 1: Kim jesteś – określ stanowisko i długość doświadczenia.\n\n✅ Zdanie 2: Co robisz najlepiej – wskaż 2-3 obszary lub mocne osiągnięcie.\n\n✅ Zdanie 3: Czego szukasz – nazwij rodzaj stanowiska, do którego zmierzasz.\n\nPisz bez pustych przymiotników, które nic nie wnoszą. Podsumowanie przygotuj na samym końcu!\n\nChcesz napisać bezbłędne CV i zdobyć pracę? Sprawdź nasz poradnik PDF „CV, które dostaje odpowiedź” w cenie 39 zł. Link w bio!\n\nZapisz ten post na później!\n\n#złotestudio #szukampracy #pierwszapraca #zmianabranży #pisaniecv #rekrutacja #poradnikpdf #rynekpracy",
+  "pin_title": "Jak napisać podsumowanie zawodowe w CV wzór i przykłady",
+  "pin_description": "Dowiedz się, jak napisać podsumowanie zawodowe na samej górze CV. Zobacz prosty wzór w 3 zdaniach, który pozwala przedstawić doświadczenie, osiągnięcia i cel zawodowy. Zadbaj o profesjonalne CV przy zmianie branży lub szukaniu pierwszej pracy. Sprawdź poradnik PDF od Złote Studio.",
   "pin_link": "https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz?utm_source=pinterest&utm_medium=social&utm_campaign=cv",
   "fb_link": "https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz?utm_source=facebook&utm_medium=social&utm_campaign=cv",
   "files": {
-    "images": [
-      "media/2026-12-06/slide1.jpg",
-      "media/2026-12-06/slide2.jpg",
-      "media/2026-12-06/slide3.jpg",
-      "media/2026-12-06/slide4.jpg",
-      "media/2026-12-06/slide5.jpg"
-    ],
+    "video": "media/2026-12-06/reel.mp4",
+    "thumb": "media/2026-12-06/reel_cover.jpg",
     "pin": "media/2026-12-06/pin.jpg"
   },
   "published": {
     "instagram": "18458717233134045",
     "facebook": "1492737597254837_122097699741575797"
-  }
+  },
+  "page_url": "https://samurajank-ui.github.io/zlote-studio-automat/p/2026-12-06/"
 }
