@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 6
+    "cv": 7
   },
   "history": [
     {
@@ -40,21 +40,30 @@
       "ebook": "cv",
       "hook": "Co wpisać na samej górze CV?",
       "style": "bottom|accent|circles|tilt"
+    },
+    {
+      "date": "2026-12-06",
+      "format": "reel",
+      "ebook": "cv",
+      "hook": "Czy system rekrutacyjny odczyta Twoje CV?",
+      "style": "bottom|gradient|none|stack"
     }
   ],
   "chunk_index": {
-    "cv": 2
+    "cv": 3
   },
   "hooks": {
     "cv": [
       "Czego lepiej NIE wpisywać do CV?",
-      "Co wpisać na samej górze CV?"
+      "Co wpisać na samej górze CV?",
+      "Czy system rekrutacyjny odczyta Twoje CV?"
     ]
   },
   "styles": {
     "cv": [
       "quote|cover|dots|straight",
-      "bottom|accent|circles|tilt"
+      "bottom|accent|circles|tilt",
+      "bottom|gradient|none|stack"
     ]
   }
 }
