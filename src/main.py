@@ -54,7 +54,7 @@ def generate(day):
     existing = load(os.path.join(DOCS, f"media/{day.isoformat()}/meta.json"), {})
     if existing.get("published") and not os.environ.get("FORCE"):
         # dzisiejszy post już poszedł – nie podmieniamy go, tylko odświeżamy strony i kanały
-        base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
+        base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
         pages.feeds(base, brand)
         build_index()
         print("Dzisiejszy post jest już opublikowany – bez zmian")
@@ -106,7 +106,7 @@ def generate(day):
         "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz
     }
     save(os.path.join(out, "meta.json"), meta)
-    base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
+    base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
     meta["page_url"] = pages.post_page(meta, base, ebook)
     save(os.path.join(out, "meta.json"), meta)
     pages.feeds(base, brand)
@@ -148,8 +148,9 @@ def build_index():
 section{{background:#fff;border-radius:12px;padding:16px;margin:16px 0}}h2{{font-size:17px}}small{{color:#666;font-weight:400}}
 .media{{display:flex;gap:8px;overflow-x:auto}}.media img,.media video{{height:340px;border-radius:8px}}
 pre{{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#faf8f3;padding:12px;border-radius:8px}}</style></head>
-<body><h1>Złote Studio – podgląd postów</h1><p><a href="raport/">📊 Raport i plan na 7 dni</a> · <a href="blog/">📝 Artykuły</a></p>{''.join(cards)}</body></html>"""
-    with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as fh:
+<body><h1>Złote Studio – podgląd postów</h1><p><a href="../raport/">📊 Raport i plan na 7 dni</a> · <a href="../blog/">📝 Artykuły</a></p>{''.join(cards)}</body></html>"""
+    os.makedirs(os.path.join(DOCS, "podglad"), exist_ok=True)
+    with open(os.path.join(DOCS, "podglad", "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
 
@@ -217,7 +218,7 @@ def do_publish(day):
 
 def do_blog(day):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
-    base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
+    base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
     blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
     pages.feeds(base, brand)
     print("Strony z przyciskami „Obserwuj”:", social.refresh())

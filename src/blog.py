@@ -23,7 +23,7 @@ DOCS = os.path.join(ROOT, "docs")
 STORE = os.path.join(ROOT, "data", "blog.json")
 KEYWORDS = os.path.join(ROOT, "data", "keywords.json")
 BLOG_DAYS = (0, 2, 4)  # pon., śr., pt.
-SITE = "https://samurajank-ui.github.io"
+SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 
 SCHEMA = {
     "type": "OBJECT",
@@ -228,9 +228,9 @@ def _page(title, desc, url, body, extra_head=""):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Złote Studio"><meta property="og:locale" content="pl_PL">
 {extra_head}<style>{CSS}</style></head><body>
-<header><a href="{SITE}/">Złote Studio</a> · <a href="{SITE}/zlote-studio-automat/blog/">Poradniki</a></header>
+<header><a href="{SITE}/">Złote Studio</a> · <a href="{SITE}/blog/">Poradniki</a></header>
 <main>{body}</main>
-<footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a></footer></body></html>"""
+<footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a> · <a href="{SITE}/polityka-prywatnosci/">polityka prywatności</a></footer></body></html>"""
 
 
 def write_article(base, entry, a, ebook, related):
@@ -280,7 +280,7 @@ def write_index(base, posts, brand):
 
 
 def sitemap(base, posts):
-    urls = [(f"{SITE}/", None), (f"{base}/blog/", None)]
+    urls = [(f"{SITE}/", None), (f"{SITE}/checklisty/", None), (f"{base}/blog/", None)]
     urls += [(f"{base}/blog/{p['slug']}/", p["date"]) for p in posts]
     pdir = os.path.join(DOCS, "p")
     urls += [(f"{base}/p/{d}/", d) for d in sorted(os.listdir(pdir))] if os.path.isdir(pdir) else []

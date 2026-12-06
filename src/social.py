@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SOCIALS = os.path.join(ROOT, "data", "socials.json")
-SITE = "https://samurajank-ui.github.io"
+SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 LABELS = [("instagram", "Instagram", "#E1306C", "codzienne porady i Reelsy"),
           ("facebook", "Facebook", "#1877F2", "porady i nowe artykuły"),
           ("pinterest", "Pinterest", "#E60023", "checklisty do zapisania")]
@@ -61,7 +61,9 @@ def lead():
             '<h2 style="margin:0 0 6px;font-size:24px;color:#e6c36a">🎁 5 darmowych checklist PDF</h2>'
             '<p style="margin:0 0 8px;font-size:16px">Krótkie, praktyczne listy do odhaczania – wyślemy je na Twój e-mail:</p>'
             f'<ul style="list-style:none;padding:0;margin:0 0 12px;font-size:15px;line-height:1.7">{items}</ul>'
-            f'<div class="ml-embedded" data-form="{ML_FORM}"></div></section><!--/LEAD-->')
+            f'<div class="ml-embedded" data-form="{ML_FORM}"></div>'
+            f'<p style="margin:10px 0 0;font-size:12px;opacity:.85">Zapis jest dobrowolny, z każdego maila możesz się wypisać jednym kliknięciem. '
+            f'Szczegóły: <a href="{SITE}/polityka-prywatnosci/" style="color:#e6c36a">polityka prywatności</a>.</p></section><!--/LEAD-->')
 
 
 def apply(page):
@@ -106,10 +108,45 @@ img.prev{{width:100%;border-radius:14px;box-shadow:0 6px 24px #0002}}</style></h
         f.write(page)
 
 
+def privacy():
+    """Strona polityki prywatności (RODO) – bez formularza."""
+    folder = os.path.join(DOCS, "polityka-prywatnosci")
+    os.makedirs(folder, exist_ok=True)
+    mail = "zlotestudio52@gmail.com"
+    body = f"""<h1>Polityka prywatności</h1>
+<p><small>Ostatnia aktualizacja: 6 grudnia 2026</small></p>
+<h2>1. Kto przetwarza Twoje dane</h2>
+<p>Administratorem danych osobowych zbieranych na stronie {SITE.replace("https://", "")} jest Złote Studio. Kontakt w sprawach danych osobowych: <a href="mailto:{mail}">{mail}</a>.</p>
+<h2>2. Jakie dane i po co</h2>
+<p><b>Zapis na darmowe checklisty i newsletter.</b> Gdy zapisujesz się przez formularz, przetwarzamy Twój adres e-mail (i imię, jeśli je podasz), aby wysłać Ci checklisty PDF oraz kolejne wiadomości z poradami i informacjami o poradnikach Złote Studio. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), potwierdzana kliknięciem w link w mailu (double opt-in).</p>
+<p>Zgodę możesz wycofać w każdej chwili – klikając „wypisz się” w stopce każdego maila albo pisząc na adres powyżej. Wycofanie zgody nie wpływa na zgodność z prawem wysyłek sprzed jej wycofania.</p>
+<p><b>Kontakt mailowy.</b> Jeśli do nas napiszesz, przetwarzamy dane z wiadomości, aby odpowiedzieć (art. 6 ust. 1 lit. f RODO – prawnie uzasadniony interes).</p>
+<h2>3. Komu przekazujemy dane</h2>
+<ul><li><b>MailerLite</b> (UAB MailerLite, Litwa) – system do wysyłki maili i obsługi formularza zapisu.</li>
+<li><b>GitHub</b> (GitHub Inc., USA) – hosting tej strony; serwer może technicznie rejestrować adres IP odwiedzających. Przekazanie odbywa się na podstawie mechanizmów przewidzianych w RODO (m.in. EU-US Data Privacy Framework / standardowe klauzule umowne).</li></ul>
+<p>Nie sprzedajemy i nie udostępniamy Twoich danych innym podmiotom w celach marketingowych.</p>
+<h2>4. Jak długo</h2>
+<p>Adres e-mail przechowujemy do czasu wypisania się z listy lub wycofania zgody. Korespondencję – przez czas potrzebny do jej obsługi.</p>
+<h2>5. Twoje prawa</h2>
+<p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia danych, wniesienia sprzeciwu oraz wycofania zgody. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+<h2>6. Pliki cookies</h2>
+<p>Strona nie używa własnych cookies reklamowych ani analitycznych. Formularz zapisu jest dostarczany przez MailerLite, który może zapisywać w przeglądarce pliki niezbędne do działania formularza. Możesz zarządzać cookies w ustawieniach swojej przeglądarki.</p>
+<h2>7. Zakupy</h2>
+<p>Zakupy poradników odbywają się w sklepie <a href="https://zlote-studio-2.ecomfly.store/">zlote-studio-2.ecomfly.store</a>, który ma własny regulamin i politykę prywatności.</p>"""
+    page = f"""<!DOCTYPE html><html lang="pl" data-noform><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polityka prywatności – Złote Studio</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/polityka-prywatnosci/">
+<style>body{{margin:0;font-family:system-ui,sans-serif;background:#f6f3ec;color:#1d1d1d;line-height:1.6}}main{{max-width:760px;margin:auto;padding:24px 18px 60px}}
+h1{{font-size:30px}}h2{{font-size:19px;margin-top:28px}}a{{color:#113d34}}header{{background:#113d34;padding:14px 18px}}header a{{color:#f7f1e2;font-weight:700;text-decoration:none}}</style></head>
+<body><header><a href="{SITE}/">Złote Studio</a></header><main>{body}</main></body></html>"""
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def refresh():
     """Blog, artykuły i strony pinów."""
-    landing(f"{SITE}/zlote-studio-automat")
-    files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html"))
+    landing(SITE)
+    privacy()
+    files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html")) + [os.path.join(DOCS, "index.html")]
     for f in files:
         page = open(f, encoding="utf-8").read()
         new = apply(page)
