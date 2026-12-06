@@ -72,8 +72,8 @@ Zasady:
 - caption: 500-900 znaków, podzielony na krótkie akapity oddzielone pustą linią (\\n\\n), każdy punkt ✅ w osobnej linii; pierwsze zdanie to hak; potem problem, 3 punkty z emoji ✅, zdanie o ebooku, cena i "link w bio"; {'zachęć do zapisania posta' if fmt in ('carousel','reel') else 'zadaj pytanie do komentarzy'},
 - bez wymyślonych liczb, opinii klientów, gwarancji efektów i obietnic, których nie ma w ebooku,
 - hashtags: 7-9 polskich hashtagów pasujących do tematu, z #, zawsze dodaj {brand['brand_tag']},
-- pin_title: max 90 znaków, fraza wpisywana w wyszukiwarkę Pinteresta,
-- pin_description: 200-400 znaków, naturalnie wplecione frazy wyszukiwania, bez hashtagów.
+- pin_title: max 90 znaków; zacznij od frazy, którą Polacy wpisują w wyszukiwarkę Pinteresta lub Google (np. "Jak napisać CV bez doświadczenia"), bez emoji,
+- pin_description: 250-450 znaków; pierwsze zdanie powtarza główną frazę; wpleć naturalnie 3-4 pokrewne frazy wyszukiwania (np. "wzór CV", "CV dla studenta"); zakończ zachętą typu "Zapisz pina na później" i informacją o poradniku PDF; bez hashtagów (dodajemy je osobno).
 """
 
 

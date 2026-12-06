@@ -9,6 +9,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import shutil
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
@@ -20,6 +21,15 @@ FEED_ITEMS = 40
 
 def _esc(s):
     return html.escape(s or "", quote=True)
+
+
+def _tags(meta, ebook, n=5):
+    """Hashtagi do pina: tematyczne z posta (lub ebooka) + marka; Pinterest zaleca kilka, nie kilkanaście."""
+    found = re.findall(r"#[\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+", meta.get("caption", "")) or list(meta.get("hashtags") or [])
+    found = found or list(ebook.get("hashtags", []))
+    brand = "#złotestudio"
+    topic = [t for t in dict.fromkeys(found) if t.lower() != brand]
+    return topic[:n - 1] + [brand]
 
 
 def post_page(meta, base, ebook):
@@ -38,7 +48,13 @@ def post_page(meta, base, ebook):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:title" content="{_esc(meta['pin_title'])}">
 <meta property="og:description" content="{_esc(meta['pin_description'])}"><meta property="og:image" content="{img}">
-<meta property="og:url" content="{url}"><meta property="og:site_name" content="Złote Studio">
+<meta property="og:url" content="{url}"><meta property="og:site_name" content="Złote Studio"><meta property="og:locale" content="pl_PL">
+<meta property="article:published_time" content="{day}T11:00:00+01:00"><meta property="article:author" content="Złote Studio">
+<meta name="keywords" content="{_esc(', '.join(t.lstrip('#') for t in _tags(meta, ebook)))}">
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": meta["pin_title"],
+ "description": meta["pin_description"], "image": img, "datePublished": day, "inLanguage": "pl",
+ "author": {"@type": "Organization", "name": "Złote Studio"}, "publisher": {"@type": "Organization", "name": "Złote Studio"},
+ "mainEntityOfPage": url}, ensure_ascii=False)}</script>
 <style>body{{margin:0;font-family:system-ui,sans-serif;background:#f6f3ec;color:#1d1d1d}}
 main{{max-width:680px;margin:auto;padding:20px}}img{{width:100%;border-radius:14px}}
 h1{{font-size:26px;line-height:1.25}}p{{font-size:17px;line-height:1.6}}
@@ -56,6 +72,7 @@ small{{color:#777}}</style></head><body><main>
 
 
 def feeds(base, brand):
+    books = {e["id"]: e for e in brand["ebooks"]}
     posts = []
     pdir = os.path.join(DOCS, "p")
     for day in sorted(os.listdir(pdir), reverse=True) if os.path.isdir(pdir) else []:
@@ -64,11 +81,13 @@ def feeds(base, brand):
         if os.path.exists(m_path):
             m = json.load(open(m_path, encoding="utf-8"))
             keep = {k: m[k] for k in ("date", "ebook", "pin_title", "pin_description")}
+            keep["hashtags"] = _tags(m, books.get(m["ebook"], {}))
             json.dump(keep, open(cache, "w", encoding="utf-8"), ensure_ascii=False)
         elif os.path.exists(cache):
             keep = json.load(open(cache, encoding="utf-8"))
         else:
             continue
+        keep.setdefault("hashtags", _tags({}, books.get(keep["ebook"], {})))
         posts.append(keep)
 
     def write(name, items, title):
@@ -78,7 +97,7 @@ def feeds(base, brand):
             link = f"{base}/p/{m['date']}/"
             img = f"{base}/p/{m['date']}/pin.jpg"
             out.append(f"""<item><title>{_esc(m['pin_title'])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>
-<description>{_esc(m['pin_description'])}</description><pubDate>{format_datetime(d)}</pubDate>
+<description>{_esc(m['pin_description'].strip() + ' ' + ' '.join(m['hashtags']))}</description>{''.join(f'<category>{_esc(t.lstrip("#"))}</category>' for t in m['hashtags'])}<pubDate>{format_datetime(d)}</pubDate>
 <enclosure url="{img}" type="image/jpeg" length="0"/><media:content url="{img}" medium="image" type="image/jpeg"/></item>""")
         xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>

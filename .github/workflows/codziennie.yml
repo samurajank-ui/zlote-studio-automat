@@ -2,10 +2,9 @@ name: Codzienny post
 
 on:
   schedule:
-    # Uruchomienia co godzinę wokół celu; krok "termin" przepuszcza tylko właściwą godzinę czasu polskiego
-    # (sam przechodzi na czas letni). Cel: pn–pt ok. 11:30, sob–ndz ok. 10:30.
-    - cron: "23 9,10 * * 1-5"
-    - cron: "23 8,9 * * 0,6"
+    # Co godzinę w ciągu dnia; krok "termin" sprawdza godzinę z planu (data/plan.json, czas polski)
+    # i przepuszcza pierwsze uruchomienie od tej godziny, jeśli dzisiejszego posta jeszcze nie ma.
+    - cron: "23 6-17 * * *"
   workflow_dispatch:
     inputs:
       format:
@@ -31,16 +30,17 @@ jobs:
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          sparse-checkout: |
+            src
+            data
+            docs/media
       - id: check
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> $GITHUB_OUTPUT; exit 0; fi
-          python3 - <<'PY' >> $GITHUB_OUTPUT
-          import datetime
-          from zoneinfo import ZoneInfo
-          now = datetime.datetime.now(ZoneInfo("Europe/Warsaw"))
-          target = 11 if now.weekday() < 5 else 10
-          print("run=" + ("true" if now.hour == target else "false"))
-          PY
+          python3 src/learn.py gate >> $GITHUB_OUTPUT
 
   post:
     needs: termin
@@ -57,6 +57,14 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q pillow numpy piper-tts
 
+      - name: Statystyki, plan i raport
+        continue-on-error: true
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+        run: python src/main.py learn
+
       - name: Tworzenie posta (tekst AI + grafika/wideo)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -70,7 +78,7 @@ jobs:
         run: |
           git config user.name "zlote-studio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs data/state.json
+          git add -A docs data
           git commit -m "Post na $(date +%F)" || echo "brak zmian"
           git push
 
@@ -89,7 +97,7 @@ jobs:
         if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
-      - name: Publikacja na Instagramie i Pintereście
+      - name: Publikacja na Instagramie i Facebooku
         if: ${{ vars.AUTO_PUBLISH == 'true' }}
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
@@ -102,6 +110,6 @@ jobs:
       - name: Zapis statusu publikacji
         if: ${{ always() && vars.AUTO_PUBLISH == 'true' }}
         run: |
-          git add -A docs
+          git add -A docs data
           git commit -m "Opublikowano $(date +%F)" || echo "brak zmian"
           git pull --rebase -q && git push

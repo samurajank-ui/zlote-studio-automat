@@ -1,7 +1,8 @@
 """Złote Studio – automat.
 
 python src/main.py generate   -> tworzy dzisiejszy post w docs/media/<data>/ i podgląd docs/index.html
-python src/main.py publish    -> publikuje dzisiejszy post na Instagramie i Pintereście
+python src/main.py publish    -> publikuje dzisiejszy post na Instagramie i Facebooku
+python src/main.py learn      -> statystyki, plan na 7 dni i raport docs/raport/
 """
 import datetime as dt
 import html
@@ -14,6 +15,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content  # noqa: E402
+import learn  # noqa: E402
 import pages  # noqa: E402
 import publish  # noqa: E402
 import render  # noqa: E402
@@ -46,9 +48,19 @@ def utm(url, source, campaign):
 
 def generate(day):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+    existing = load(os.path.join(DOCS, f"media/{day.isoformat()}/meta.json"), {})
+    if existing.get("published") and not os.environ.get("FORCE"):
+        # dzisiejszy post już poszedł – nie podmieniamy go, tylko odświeżamy strony i kanały
+        base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
+        pages.feeds(base, brand)
+        build_index()
+        print("Dzisiejszy post jest już opublikowany – bez zmian")
+        return
     state = load(STATE, {"tip_index": {}, "history": []})
-    ebook = brand["ebooks"][day.toordinal() % len(brand["ebooks"])]
-    fmt = os.environ.get("FORMAT") or WEEK[day.weekday()]
+    planned = learn.for_day(day) or {}
+    by_id = {e["id"]: e for e in brand["ebooks"]}
+    ebook = by_id.get(planned.get("ebook")) or brand["ebooks"][day.toordinal() % len(brand["ebooks"])]
+    fmt = os.environ.get("FORMAT") or planned.get("format") or WEEK[day.weekday()]
     eid = ebook["id"]
     i = state["tip_index"].get(eid, 0)
     tip = ebook["tips"][i % len(ebook["tips"])]
@@ -84,7 +96,7 @@ def generate(day):
 
     meta = {
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
-        "caption": text["full_caption"], "pin_title": text["pin_title"], "pin_description": text["pin_description"],
+        "hook": text["hook"], "caption": text["full_caption"], "pin_title": text["pin_title"], "pin_description": text["pin_description"],
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
         "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
@@ -133,7 +145,7 @@ def build_index():
 section{{background:#fff;border-radius:12px;padding:16px;margin:16px 0}}h2{{font-size:17px}}small{{color:#666;font-weight:400}}
 .media{{display:flex;gap:8px;overflow-x:auto}}.media img,.media video{{height:340px;border-radius:8px}}
 pre{{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#faf8f3;padding:12px;border-radius:8px}}</style></head>
-<body><h1>Złote Studio – podgląd postów</h1>{''.join(cards)}</body></html>"""
+<body><h1>Złote Studio – podgląd postów</h1><p><a href="raport/">📊 Raport i plan na 7 dni</a></p>{''.join(cards)}</body></html>"""
     with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
@@ -181,9 +193,20 @@ def do_publish(day):
         except Exception as e:
             errors.append(f"Pinterest: {e}")
     save(path, m)
+    if m["published"].get("instagram") or m["published"].get("facebook"):
+        learn.record(m, dt.datetime.now(learn.TZ).hour)
     build_index()
     if errors:
         sys.exit("Błędy publikacji:\n" + "\n".join(errors))
+
+
+def do_learn():
+    brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+    if os.environ.get("META_TOKEN"):
+        learn.collect()
+    learn.plan(brand)
+    learn.report(brand)
+    print("Raport i plan gotowe")
 
 
 if __name__ == "__main__":
@@ -193,5 +216,8 @@ if __name__ == "__main__":
         generate(day)
     elif cmd == "publish":
         do_publish(day)
+    elif cmd == "learn":
+        do_learn()
+
     else:
         sys.exit(__doc__)

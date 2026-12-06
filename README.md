@@ -1,8 +1,8 @@
 # Złote Studio – automat do Instagrama i Pinteresta
 
-Codziennie (pn–pt ok. 11:30, sob–ndz ok. 10:30 czasu polskiego) GitHub sam:
+Codziennie o godzinie z planu (na start pn–pt 11:30, sob–ndz 10:30 czasu polskiego) GitHub sam:
 
-1. wybiera ebook (rotacja 5 tytułów) i format według dnia tygodnia: pon. karuzela, wt. Reels, śr. post, czw. Reels, pt. oferta, sob. karuzela, niedz. Reels,
+1. pobiera statystyki i według planu na 7 dni (`data/plan.json`) wybiera ebook, format i godzinę,
 2. pisze hasło, opis i hashtagi przez Gemini (bez klucza używa gotowych porad z `data/ebooks.json`),
 3. robi grafiki, karuzelę albo Reelsa z okładki ebooka oraz pin 1000×1500,
 4. publikuje pliki na GitHub Pages; podgląd wszystkich postów: `https://<użytkownik>.github.io/zlote-studio-automat/`,
@@ -46,3 +46,13 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - Witryna `samurajank-ui.github.io` jest potwierdzona na Pintereście (tag w repozytorium `samurajank-ui.github.io`).
 - Ustawienia Pinteresta → Utwórz piny zbiorczo → Automatyczne publikowanie: kanały `https://samurajank-ui.github.io/zlote-studio-automat/rss-<ebook>.xml` (budzet, cv, nauka, bieganie, stewardessa), każdy na swojej tablicy.
 - Pinterest sprawdza kanały mniej więcej raz dziennie; pin prowadzi do strony posta z przyciskiem „Kup poradnik”.
+
+## Raport i samouczący się plan
+
+- Strona: `https://samurajank-ui.github.io/zlote-studio-automat/raport/` (odświeżana codziennie przed postem).
+- Wynik posta = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tych samych ~3 tygodni.
+- Plan na 7 dni: każdy ebook co najmniej raz, 2 dodatkowe dni dla najlepszych; każdy format co najmniej raz, oferta raz, 3 dodatkowe dni dla najlepszych formatów; godzina najlepsza z dotychczasowych, raz w tygodniu test innej godziny (9:30, 11:30, 13:30, 15:30; w weekend 9:30, 10:30, 12:30).
+- Historia opublikowanych postów: `data/posts.json`, liczby konta: `data/account.json`.
+- Uprawnienia tokenu Meta potrzebne do pełnych statystyk: `instagram_manage_insights` i `read_insights` (oprócz dotychczasowych). Bez nich plan uczy się tylko z polubień i komentarzy.
+  Nowy token: business.facebook.com → Ustawienia firmy → Użytkownicy systemowi → wybierz użytkownika → Wygeneruj nowy token → zaznacz wszystkie dotychczasowe uprawnienia oraz te dwa → wklej jako sekret `META_TOKEN`.
+- Ręczne uruchomienie (Run workflow) nie podmienia posta, który już dziś poszedł (chyba że ustawisz `FORCE`).
