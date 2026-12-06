@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 3
+    "cv": 4
   },
   "history": [
     {
@@ -20,6 +20,12 @@
       "format": "carousel",
       "ebook": "cv",
       "hook": "Jak dopasować CV do oferty w 20 minut?"
+    },
+    {
+      "date": "2026-12-06",
+      "format": "reel",
+      "ebook": "cv",
+      "hook": "CV do wszystkiego nie pasuje do niczego"
     }
   ]
 }
