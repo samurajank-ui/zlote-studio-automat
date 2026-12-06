@@ -54,6 +54,7 @@ def generate(day):
     text = content.make(brand, ebook, tip, fmt)
     rel = f"media/{day.isoformat()}"
     out = os.path.join(DOCS, rel)
+    previous = load(os.path.join(out, "meta.json"), {}).get("published", {})
     if os.path.exists(out):
         shutil.rmtree(out)
     files = render.render(ebook, fmt, text, out)
@@ -67,7 +68,7 @@ def generate(day):
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
         "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
-        "published": {},
+        "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz
     }
     save(os.path.join(out, "meta.json"), meta)
     state["history"] = (state["history"] + [{"date": meta["date"], "format": fmt, "ebook": ebook["id"], "hook": text["hook"]}])[-60:]
