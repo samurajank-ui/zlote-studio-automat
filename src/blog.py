@@ -230,7 +230,7 @@ def _page(title, desc, url, body, extra_head=""):
 {extra_head}<style>{CSS}</style></head><body>
 <header><a href="{SITE}/">Złote Studio</a> · <a href="{SITE}/blog/">Poradniki</a></header>
 <main>{body}</main>
-<footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a></footer></body></html>"""
+<footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a> · <a href="{SITE}/polityka-prywatnosci/">polityka prywatności</a></footer></body></html>"""
 
 
 def write_article(base, entry, a, ebook, related):
