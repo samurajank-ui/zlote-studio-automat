@@ -1,0 +1,140 @@
+{
+  "updated": "2026-12-06",
+  "rated_posts": 0,
+  "days": {
+    "2026-12-06": {
+      "format": "reel",
+      "ebook": "budzet",
+      "hour": 10,
+      "note": ""
+    },
+    "2026-12-07": {
+      "format": "carousel",
+      "ebook": "nauka",
+      "hour": 11,
+      "note": ""
+    },
+    "2026-12-08": {
+      "format": "post",
+      "ebook": "bieganie",
+      "hour": 11,
+      "note": ""
+    },
+    "2026-12-09": {
+      "format": "reel",
+      "ebook": "stewardessa",
+      "hour": 11,
+      "note": ""
+    },
+    "2026-12-10": {
+      "format": "carousel",
+      "ebook": "budzet",
+      "hour": 11,
+      "note": ""
+    },
+    "2026-12-11": {
+      "format": "post",
+      "ebook": "cv",
+      "hour": 11,
+      "note": ""
+    },
+    "2026-12-12": {
+      "format": "offer",
+      "ebook": "cv",
+      "hour": 10,
+      "note": ""
+    }
+  },
+  "stats": {
+    "format": {
+      "carousel": {
+        "mean": 1.05,
+        "n": 0,
+        "raw": null
+      },
+      "reel": {
+        "mean": 1.1,
+        "n": 0,
+        "raw": null
+      },
+      "post": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "offer": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      }
+    },
+    "ebook": {
+      "budzet": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "cv": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "nauka": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "bieganie": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "stewardessa": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      }
+    },
+    "hour": {
+      "weekday": {
+        "9": {
+          "mean": 1.0,
+          "n": 0,
+          "raw": null
+        },
+        "11": {
+          "mean": 1.05,
+          "n": 0,
+          "raw": null
+        },
+        "13": {
+          "mean": 1.0,
+          "n": 0,
+          "raw": null
+        },
+        "15": {
+          "mean": 1.0,
+          "n": 0,
+          "raw": null
+        }
+      },
+      "weekend": {
+        "9": {
+          "mean": 1.0,
+          "n": 0,
+          "raw": null
+        },
+        "10": {
+          "mean": 1.05,
+          "n": 0,
+          "raw": null
+        },
+        "12": {
+          "mean": 1.0,
+          "n": 0,
+          "raw": null
+        }
+      }
+    }
+  }
+}
