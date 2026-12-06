@@ -90,12 +90,17 @@ def feeds(base, brand):
         keep.setdefault("hashtags", _tags({}, books.get(keep["ebook"], {})))
         posts.append(keep)
 
+    blog = os.path.join(ROOT, "data", "blog.json")
+    for b in json.load(open(blog, encoding="utf-8")) if os.path.exists(blog) else []:
+        posts.append(dict(b, link=f"{base}/blog/{b['slug']}/", img=f"{base}/blog/{b['slug']}/pin.jpg"))
+    posts.sort(key=lambda m: (m["date"], "link" in m), reverse=True)
+
     def write(name, items, title):
         out = []
         for m in items[:FEED_ITEMS]:
             d = dt.datetime.fromisoformat(m["date"]).replace(hour=11, tzinfo=ZoneInfo("Europe/Warsaw"))
-            link = f"{base}/p/{m['date']}/"
-            img = f"{base}/p/{m['date']}/pin.jpg"
+            link = m.get("link") or f"{base}/p/{m['date']}/"
+            img = m.get("img") or f"{base}/p/{m['date']}/pin.jpg"
             out.append(f"""<item><title>{_esc(m['pin_title'])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>
 <description>{_esc(m['pin_description'].strip() + ' ' + ' '.join(m['hashtags']))}</description>{''.join(f'<category>{_esc(t.lstrip("#"))}</category>' for t in m['hashtags'])}<pubDate>{format_datetime(d)}</pubDate>
 <enclosure url="{img}" type="image/jpeg" length="0"/><media:content url="{img}" medium="image" type="image/jpeg"/></item>""")

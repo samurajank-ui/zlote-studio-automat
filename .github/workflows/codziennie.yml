@@ -11,6 +11,10 @@ on:
         description: "Wymuś format (puste = wg dnia tygodnia): post, carousel, reel, offer"
         required: false
         default: ""
+      blog:
+        description: "Napisz artykuł także dziś (tak/puste)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -73,6 +77,14 @@ jobs:
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
           VOICE_ENGINE: ${{ vars.VOICE_ENGINE }}
         run: python src/main.py generate
+
+      - name: Artykuł pod Google (pon., śr., pt.)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+          FORCE_BLOG: ${{ github.event.inputs.blog }}
+        run: python src/main.py blog
 
       - name: Zapis do repozytorium
         run: |

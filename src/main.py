@@ -2,6 +2,7 @@
 
 python src/main.py generate   -> tworzy dzisiejszy post w docs/media/<data>/ i podgląd docs/index.html
 python src/main.py publish    -> publikuje dzisiejszy post na Instagramie i Facebooku
+python src/main.py blog       -> artykuł pod Google (pon., śr., pt.), sitemap, piny z artykułów
 python src/main.py learn      -> statystyki, plan na 7 dni i raport docs/raport/
 """
 import datetime as dt
@@ -15,6 +16,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content  # noqa: E402
+import blog  # noqa: E402
 import learn  # noqa: E402
 import pages  # noqa: E402
 import publish  # noqa: E402
@@ -145,7 +147,7 @@ def build_index():
 section{{background:#fff;border-radius:12px;padding:16px;margin:16px 0}}h2{{font-size:17px}}small{{color:#666;font-weight:400}}
 .media{{display:flex;gap:8px;overflow-x:auto}}.media img,.media video{{height:340px;border-radius:8px}}
 pre{{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#faf8f3;padding:12px;border-radius:8px}}</style></head>
-<body><h1>Złote Studio – podgląd postów</h1><p><a href="raport/">📊 Raport i plan na 7 dni</a></p>{''.join(cards)}</body></html>"""
+<body><h1>Złote Studio – podgląd postów</h1><p><a href="raport/">📊 Raport i plan na 7 dni</a> · <a href="blog/">📝 Artykuły</a></p>{''.join(cards)}</body></html>"""
     with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
@@ -200,6 +202,13 @@ def do_publish(day):
         sys.exit("Błędy publikacji:\n" + "\n".join(errors))
 
 
+def do_blog(day):
+    brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+    base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
+    blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
+    pages.feeds(base, brand)
+
+
 def do_learn():
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     if os.environ.get("META_TOKEN"):
@@ -216,6 +225,8 @@ if __name__ == "__main__":
         generate(day)
     elif cmd == "publish":
         do_publish(day)
+    elif cmd == "blog":
+        do_blog(day)
     elif cmd == "learn":
         do_learn()
 

@@ -113,13 +113,18 @@ Ujmij go inaczej niż wcześniejsze posty:
 {avoid_txt}"""
 
 
-def from_gemini(prompt):
+def _post_ok(out):
+    out["points"] = [p.strip() for p in out["points"]][:3]
+    return len(out["points"]) == 3 and len(out["hook"]) <= 60
+
+
+def from_gemini(prompt, schema=None, check=_post_ok, temperature=0.9):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.9},
+        "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema or SCHEMA, "temperature": temperature},
     }
     for model in _models(key):
         req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=json.dumps(body).encode(),
@@ -128,8 +133,7 @@ def from_gemini(prompt):
             with urllib.request.urlopen(req, timeout=120) as r:
                 data = json.load(r)
             out = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-            out["points"] = [p.strip() for p in out["points"]][:3]
-            if len(out["points"]) < 3 or len(out["hook"]) > 60:
+            if not check(out):
                 print(f"{model}: odpowiedź nie spełnia zasad, próbuję dalej")
                 continue
             print(f"Tekst napisał model {model}")
