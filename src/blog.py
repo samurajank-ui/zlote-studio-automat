@@ -353,7 +353,8 @@ def run(day, brand, base, force=False):
     import seo
     posts = seo.backfill_pins(brand)
     write_index(base, posts, brand)
-    hubs = seo.hubs(brand, posts)
-    print("Strony tematyczne z artykułami:", len(hubs), "· odświeżone linki:", seo.relink(posts))
+    import inside
+    hubs = seo.hubs(brand, posts) + inside.pages(brand)
+    print("Strony tematyczne i „Zajrzyj do środka”:", len(hubs), "· odświeżone linki:", seo.relink(posts, brand))
     sitemap(base, posts, hubs)
     return posts

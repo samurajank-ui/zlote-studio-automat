@@ -101,7 +101,14 @@ def _sub(page, pattern, new, before=None):
     return page
 
 
-def relink(posts):
+def peek(ebook):
+    """Link do strony „Zajrzyj do środka” (spis treści i fragment)."""
+    import inside
+    return (f'<!--PEEK--><p style="margin:10px 0 0;font-size:15px"><a href="{inside.url(ebook)}" style="color:#a07d2c;font-weight:600">'
+            f'Zajrzyj do środka – spis treści i fragment →</a></p><!--/PEEK-->')
+
+
+def relink(posts, brand=None):
     """Odświeża menu, okruszki i „Przeczytaj też” we wszystkich stronach bloga (także w starszych artykułach)."""
     files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True)
     files += [os.path.join(DOCS, t["slug"], "index.html") for t in TOPICS.values()]
@@ -118,6 +125,11 @@ def relink(posts):
             url = f"{SITE}/blog/{slug}/"
             new = _sub(new, r"<!--CRUMB-->.*?<!--/CRUMB-->", crumbs(p["ebook"], p["title"]), before='<p class="meta">')
             new = _sub(new, r"<!--CRUMBLD-->.*?<!--/CRUMBLD-->", crumbs_ld(p["ebook"], p["title"], url), before="</head>")
+            if brand:
+                e = next((b for b in brand["ebooks"] if b["id"] == p["ebook"]), None)
+                if e:
+                    new = re.sub(r"<!--PEEK-->.*?<!--/PEEK-->", "", new, flags=re.S)
+                    new = re.sub(r'(<div class="cta">.*?<a class="btn"[^>]*>.*?</a>)', lambda m: m.group(1) + peek(e), new, flags=re.S)
             block = related_block(p, posts)
             if '<section class="related">' in new:
                 new = re.sub(r'<section class="related">.*?</section>', lambda _: block, new, count=1, flags=re.S)
@@ -148,7 +160,7 @@ def hubs(brand, posts):
             items = '<p>Pierwsze artykuły z tego tematu pojawią się wkrótce.</p>'
         cta = (f'<div class="cta"><img src="{cover}" alt="{html.escape(e["title"])}"><div><strong>{html.escape(e["title"])}</strong>'
                f'<p style="font-size:16px;margin:6px 0">Cały temat w jednym poradniku PDF – dla: {html.escape(e["audience"])}.</p>'
-               f'<a class="btn" href="{buy}">Zobacz poradnik – {html.escape(e["price"])}</a></div></div>')
+               f'<a class="btn" href="{buy}">Zobacz poradnik – {html.escape(e["price"])}</a>{peek(e)}</div></div>')
         free = (f'<div class="box"><strong>🎁 Darmowa checklista PDF</strong><p style="font-size:17px;margin:6px 0 0">'
                 f'Zacznij od krótkiej listy do odhaczania – <a href="{SITE}/checklisty/" style="color:#113d34">pobierz 5 darmowych checklist</a>.</p></div>')
         intro = "".join(f'<p class="lead">{html.escape(x)}</p>' if i == 0 else f"<p>{html.escape(x)}</p>" for i, x in enumerate(t["intro"]))
