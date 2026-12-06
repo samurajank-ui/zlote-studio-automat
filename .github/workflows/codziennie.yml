@@ -60,9 +60,9 @@ jobs:
       - name: Publikacja na Instagramie i Pintereście
         if: ${{ vars.AUTO_PUBLISH == 'true' }}
         env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
           PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           PINTEREST_BOARDS: ${{ vars.PINTEREST_BOARDS }}
         run: python src/main.py publish

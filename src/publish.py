@@ -25,17 +25,45 @@ def _call(method, url, params=None, headers=None, body=None):
         raise RuntimeError(f"{method} {url.split('?')[0]} -> {e.code}: {e.read().decode()[:500]}")
 
 
-# ---------------- Instagram ----------------
+# ---------------- Meta: wspólny token (użytkownik systemowy, nie wygasa) ----------------
+GRAPH = "https://graph.facebook.com/v22.0"
 
-def _ig(method, path, **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    return _call(method, f"{IG}/{path}", params)
+
+def _token():
+    return os.environ.get("META_TOKEN") or os.environ.get("IG_ACCESS_TOKEN")
+
+
+def _g(method, path, **params):
+    params.setdefault("access_token", _token())
+    return _call(method, f"{GRAPH}/{path}", params)
+
+
+_page_token = None
+
+
+def page_token():
+    """Token strony pobierany z tokenu użytkownika systemowego."""
+    global _page_token
+    if not _page_token:
+        _page_token = os.environ.get("FB_PAGE_TOKEN") or _g("GET", os.environ["FB_PAGE_ID"], fields="access_token")["access_token"]
+    return _page_token
+
+
+def ig_user_id():
+    if os.environ.get("IG_USER_ID"):
+        return os.environ["IG_USER_ID"]
+    page = os.environ.get("FB_PAGE_ID")
+    if page:
+        acc = _g("GET", page, fields="instagram_business_account").get("instagram_business_account")
+        if acc:
+            return acc["id"]
+    raise RuntimeError("Nie znam ID konta Instagram: połącz Instagram ze stroną na Facebooku albo ustaw zmienną IG_USER_ID")
 
 
 def _wait(container):
     for _ in range(60):
-        st = _ig("GET", container, fields="status_code,status").get("status_code")
-        if st == "FINISHED":
+        st = _g("GET", container, fields="status_code").get("status_code")
+        if st in ("FINISHED", "PUBLISHED", None):
             return
         if st in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram odrzucił media: {st}")
@@ -44,28 +72,20 @@ def _wait(container):
 
 
 def instagram(fmt, urls, caption):
-    me = _ig("GET", "me", fields="user_id,username")
-    uid = me["user_id"]
+    uid = ig_user_id()
     if fmt == "reel":
-        c = _ig("POST", f"{uid}/media", media_type="REELS", video_url=urls["video"], cover_url=urls["thumb"], caption=caption, share_to_feed="true")["id"]
+        c = _g("POST", f"{uid}/media", media_type="REELS", video_url=urls["video"], cover_url=urls["thumb"], caption=caption, share_to_feed="true")["id"]
     elif fmt == "carousel":
-        kids = [_ig("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"] for u in urls["images"]]
+        kids = [_g("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"] for u in urls["images"]]
         for k in kids:
             _wait(k)
-        c = _ig("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)["id"]
+        c = _g("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)["id"]
     else:
-        c = _ig("POST", f"{uid}/media", image_url=urls["images"][0], caption=caption)["id"]
+        c = _g("POST", f"{uid}/media", image_url=urls["images"][0], caption=caption)["id"]
     _wait(c)
-    post = _ig("POST", f"{uid}/media_publish", creation_id=c)
-    print(f"Instagram @{me.get('username')}: opublikowano {post.get('id')}")
+    post = _g("POST", f"{uid}/media_publish", creation_id=c)
+    print("Instagram: opublikowano", post.get("id"))
     return post.get("id")
-
-
-def refresh_instagram_token():
-    """Przedłuża token o 60 dni. Zwraca nowy token (zapisywany do sekretów przez workflow, jeśli jest GH_PAT)."""
-    r = _call("GET", "https://graph.instagram.com/refresh_access_token",
-              {"grant_type": "ig_refresh_token", "access_token": os.environ["IG_ACCESS_TOKEN"]})
-    return r["access_token"]
 
 
 # ---------------- Pinterest ----------------
@@ -86,12 +106,10 @@ def pinterest(ebook_id, image_url, title, description, link):
 
 
 # ---------------- Facebook (strona firmowa) ----------------
-FB = "https://graph.facebook.com/v22.0"
-
 
 def _fb(path, **params):
-    params["access_token"] = os.environ["FB_PAGE_TOKEN"]
-    return _call("POST", f"{FB}/{path}", params)
+    params["access_token"] = page_token()
+    return _call("POST", f"{GRAPH}/{path}", params)
 
 
 def facebook(fmt, urls, caption):

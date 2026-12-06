@@ -2,7 +2,6 @@
 
 python src/main.py generate   -> tworzy dzisiejszy post w docs/media/<data>/ i podgląd docs/index.html
 python src/main.py publish    -> publikuje dzisiejszy post na Instagramie i Pintereście
-python src/main.py refresh    -> wypisuje odświeżony token Instagrama (używa tego workflow)
 """
 import datetime as dt
 import html
@@ -138,12 +137,12 @@ def do_publish(day):
         if u:
             wait_online(u)
     errors = []
-    if os.environ.get("IG_ACCESS_TOKEN") and not m["published"].get("instagram"):
+    if (os.environ.get("META_TOKEN") or os.environ.get("IG_ACCESS_TOKEN")) and not m["published"].get("instagram"):
         try:
             m["published"]["instagram"] = publish.instagram("reel" if m["format"] == "reel" else ("carousel" if m["format"] == "carousel" else "post"), urls, m["caption"])
         except Exception as e:
             errors.append(f"Instagram: {e}")
-    if os.environ.get("FB_PAGE_TOKEN") and os.environ.get("FB_PAGE_ID") and not m["published"].get("facebook"):
+    if (os.environ.get("META_TOKEN") or os.environ.get("FB_PAGE_TOKEN")) and os.environ.get("FB_PAGE_ID") and not m["published"].get("facebook"):
         try:
             fb_caption = m["caption"].replace("link w bio", "link poniżej") + "\n\n👉 " + m.get("fb_link", "")
             m["published"]["facebook"] = publish.facebook(m["format"] if m["format"] in ("reel", "carousel") else "post", urls, fb_caption)
@@ -169,7 +168,5 @@ if __name__ == "__main__":
         generate(day)
     elif cmd == "publish":
         do_publish(day)
-    elif cmd == "refresh":
-        print(publish.refresh_instagram_token())
     else:
         sys.exit(__doc__)
