@@ -5,7 +5,7 @@ Codziennie o godzinie z planu (na start pn–pt 11:30, sob–ndz 10:30 czasu pol
 1. pobiera statystyki i według planu na 7 dni (`data/plan.json`) wybiera ebook, format i godzinę,
 2. pisze hasło, opis i hashtagi przez Gemini (bez klucza używa gotowych porad z `data/ebooks.json`),
 3. robi grafiki, karuzelę albo Reelsa z okładki ebooka oraz pin 1000×1500,
-4. publikuje pliki na GitHub Pages; podgląd wszystkich postów: `https://<użytkownik>.github.io/zlote-studio-automat/`,
+4. publikuje pliki na GitHub Pages; podgląd wszystkich postów: `https://zlotestudio.pl/podglad/`,
 5. jeśli zmienna `AUTO_PUBLISH` = `true`, publikuje na Instagramie i Facebooku,
 6. tworzy stałą stronę posta (`docs/p/<data>/`) i kanały RSS, z których Pinterest sam robi piny.
 
@@ -44,12 +44,12 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 ## Pinterest (RSS)
 
 - Witryna `samurajank-ui.github.io` jest potwierdzona na Pintereście (tag w repozytorium `samurajank-ui.github.io`).
-- Ustawienia Pinteresta → Utwórz piny zbiorczo → Automatyczne publikowanie: kanały `https://samurajank-ui.github.io/zlote-studio-automat/rss-<ebook>.xml` (budzet, cv, nauka, bieganie, stewardessa), każdy na swojej tablicy.
+- Ustawienia Pinteresta → Utwórz piny zbiorczo → Automatyczne publikowanie: kanały `https://zlotestudio.pl/rss-<ebook>.xml` (budzet, cv, nauka, bieganie, stewardessa), każdy na swojej tablicy.
 - Pinterest sprawdza kanały mniej więcej raz dziennie; pin prowadzi do strony posta z przyciskiem „Kup poradnik”.
 
 ## Raport i samouczący się plan
 
-- Strona: `https://samurajank-ui.github.io/zlote-studio-automat/raport/` (odświeżana codziennie przed postem).
+- Strona: `https://zlotestudio.pl/raport/` (odświeżana codziennie przed postem).
 - Wynik posta = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tych samych ~3 tygodni.
 - Plan na 7 dni: każdy ebook co najmniej raz, 2 dodatkowe dni dla najlepszych; każdy format co najmniej raz, oferta raz, 3 dodatkowe dni dla najlepszych formatów; godzina najlepsza z dotychczasowych, raz w tygodniu test innej godziny (9:30, 11:30, 13:30, 15:30; w weekend 9:30, 10:30, 12:30).
 - Historia opublikowanych postów: `data/posts.json`, liczby konta: `data/account.json`.

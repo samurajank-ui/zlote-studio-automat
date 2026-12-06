@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SOCIALS = os.path.join(ROOT, "data", "socials.json")
-SITE = "https://samurajank-ui.github.io"
+SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 LABELS = [("instagram", "Instagram", "#E1306C", "codzienne porady i Reelsy"),
           ("facebook", "Facebook", "#1877F2", "porady i nowe artykuły"),
           ("pinterest", "Pinterest", "#E60023", "checklisty do zapisania")]
@@ -108,8 +108,8 @@ img.prev{{width:100%;border-radius:14px;box-shadow:0 6px 24px #0002}}</style></h
 
 def refresh():
     """Blog, artykuły i strony pinów."""
-    landing(f"{SITE}/zlote-studio-automat")
-    files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html"))
+    landing(SITE)
+    files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html")) + [os.path.join(DOCS, "index.html")]
     for f in files:
         page = open(f, encoding="utf-8").read()
         new = apply(page)

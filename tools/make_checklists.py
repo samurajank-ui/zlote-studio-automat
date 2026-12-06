@@ -35,7 +35,7 @@ ul{{list-style:none;padding:0;margin:0}}li{{display:flex;gap:14px;font-size:16.5
 <div class=cta><img src="data:image/png;base64,{cover}"><div><b>Chcesz pełny plan krok po kroku?</b>
 <p>Wszystko, z przykładami i szablonami, znajdziesz w poradniku „{html.escape(b['title'])}” ({html.escape(b['price'])}).</p>
 <p><a href="{link}">Zobacz poradnik →</a></p></div></div>
-<div class=foot>© Złote Studio · samurajank-ui.github.io · Instagram @zlotestudio</div></body></html>"""
+<div class=foot>© Złote Studio · zlotestudio.pl · Instagram @zlotestudio</div></body></html>"""
     hp = os.path.join(tmp, f"{eid}.html")
     open(hp, "w", encoding="utf-8").write(page)
 

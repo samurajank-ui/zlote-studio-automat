@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /media/
+Disallow: /raport/
+Disallow: /podglad/
+Sitemap: https://zlotestudio.pl/sitemap.xml
