@@ -14,6 +14,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content  # noqa: E402
+import pages  # noqa: E402
 import publish  # noqa: E402
 import render  # noqa: E402
 
@@ -90,6 +91,10 @@ def generate(day):
         "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz
     }
     save(os.path.join(out, "meta.json"), meta)
+    base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
+    meta["page_url"] = pages.post_page(meta, base, ebook)
+    save(os.path.join(out, "meta.json"), meta)
+    pages.feeds(base, brand)
     state["history"] = (state["history"] + [{"date": meta["date"], "format": fmt, "ebook": eid, "hook": text["hook"], "style": meta["style"]}])[-120:]
     save(STATE, state)
     prune(day)
