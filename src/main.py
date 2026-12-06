@@ -21,6 +21,7 @@ import learn  # noqa: E402
 import pages  # noqa: E402
 import publish  # noqa: E402
 import render  # noqa: E402
+import social  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -219,6 +220,7 @@ def do_blog(day):
     base = os.environ.get("PAGES_URL", "https://samurajank-ui.github.io/zlote-studio-automat").rstrip("/")
     blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
     pages.feeds(base, brand)
+    print("Strony z przyciskami „Obserwuj”:", social.refresh())
 
 
 def do_learn():

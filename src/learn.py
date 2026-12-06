@@ -119,6 +119,29 @@ def fb_post(pid):
     return out
 
 
+SOCIALS = os.path.join(DATA, "socials.json")
+
+
+def socials(uid=None):
+    """Adresy profili (do przycisków „Obserwuj” i oznaczenia dla Google) – pobierane z Mety."""
+    soc = load(SOCIALS, {})
+    try:
+        uid = uid or publish.ig_user_id()
+        name = publish._g("GET", uid, fields="username").get("username")
+        if name:
+            soc["instagram"] = f"https://www.instagram.com/{name}/"
+    except Exception as e:
+        print("Adres Instagrama:", e)
+    try:
+        if os.environ.get("FB_PAGE_ID"):
+            link = publish._call("GET", f"{publish.GRAPH}/{os.environ['FB_PAGE_ID']}",
+                                 {"access_token": publish.page_token(), "fields": "link"}).get("link")
+            soc["facebook"] = link or f"https://www.facebook.com/{os.environ['FB_PAGE_ID']}"
+    except Exception as e:
+        print("Adres Facebooka:", e)
+    save(SOCIALS, soc)
+
+
 def collect():
     notes = set()
     posts = load(POSTS, [])
@@ -166,6 +189,7 @@ def collect():
             snap["fb_followers"] = f.get("followers_count") or f.get("fan_count")
     except Exception as e:
         print("Facebook:", e)
+    socials()
     if snap:
         acc["days"][now.isoformat()] = snap
     acc["notes"] = sorted(notes)
