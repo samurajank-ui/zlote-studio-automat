@@ -1,6 +1,6 @@
 # Złote Studio – automat do Instagrama i Pinteresta
 
-Codziennie ok. 18:00 (zimą) GitHub sam:
+Codziennie (pn–pt ok. 11:30, sob–ndz ok. 10:30 czasu polskiego) GitHub sam:
 
 1. wybiera ebook (rotacja 5 tytułów) i format według dnia tygodnia: pon. karuzela, wt. Reels, śr. post, czw. Reels, pt. oferta, sob. karuzela, niedz. Reels,
 2. pisze hasło, opis i hashtagi przez Gemini (bez klucza używa gotowych porad z `data/ebooks.json`),
@@ -34,3 +34,8 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - Muzyka: pliki z `assets/music/` (rotacja). Można dodać własne MP3, np. z Pixabay Music albo YouTube Audio Library (sprawdź licencję). Obecne utwory wygenerował `tools/make_music.py`.
 - Lektor czyta hak, 3 punkty i zaproszenie do sklepu. Najpierw Gemini TTS (ten sam klucz), a gdy limit się skończy, Piper (głos `pl_PL-gosia-medium`).
 - Zmienne (Variables): `GEMINI_VOICE` (np. `Kore`, `Puck`), `VOICE_ENGINE` = `auto` / `gemini` / `piper` / `off`.
+
+## Unikalność postów
+
+- Tematy: AI czyta kolejne fragmenty ebooka (zaszyfrowane w `data/books/*.enc`, klucz w sekrecie `BOOKS_KEY`) i wybiera temat, którego jeszcze nie było (historia w `data/state.json`).
+- Wygląd: 4 układy × 4 schematy kolorów × 4 tła × 4 ujęcia okładki = 256 kombinacji; ten sam ebook nie dostaje powtórki, dopóki nie wykorzysta ~200 z nich.
