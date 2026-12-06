@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maile powitalne – Złote Studio</title>
+<style>
+/* VOICE: spokojny, praktyczny warsztat – gotowe do skopiowania
+   IDEA: trzy koperty-listy na biurku, każda dokładnie taka, jak zobaczy ją odbiorca
+   PICTURE: same maile w białych kartach, jak w skrzynce
+   COLOUR and TYPE: zieleń Złotego Studia #113d34, złoto #e6c36a, białe karty; Arial w mailach
+   LAYOUT: jedna kolumna, przy każdym mailu temat, podgląd i przycisk Kopiuj */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#0f1f1b);--ink:light-dark(#1d1d1d,#efe9dc);--muted:light-dark(#5b5b55,#b9b2a3);--green:#113d34;--gold:#e6c36a;--line:light-dark(#e2dccd,#2b3c37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+header{background:var(--green);color:#f7f1e2;padding:clamp(26px,4vw,48px) max(5vw,16px)}
+header h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:#e9e2cf}
+header ol{margin:14px 0 0;padding-left:20px;max-width:70ch;color:#e9e2cf}
+main{max-width:820px;margin:0 auto;padding:clamp(20px,3vw,40px) 16px 60px}
+.card{margin:0 0 40px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-bottom:12px}
+.tag{background:var(--gold);color:#1d1d1d;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.meta h2{margin:0;font-size:20px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{color:var(--muted);font-weight:600}
+.row span{overflow-wrap:anywhere}
+button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--green);color:#f7f1e2}
+button.small{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;padding:8px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.ok{background:#2f7d4f}
+.mail{background:#fff;color:#1d1d1d;border-radius:14px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(17,61,52,.08);padding:clamp(22px,4vw,40px);margin-top:12px}
+.copyrow{display:flex;justify-content:flex-end;margin-top:12px}
+.note{color:var(--muted);font-size:14px;margin-top:6px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row b{grid-column:1/-1}}
+</style></head><body>
+<header>
+<h1>Trzy maile powitalne – gotowe do wklejenia</h1>
+<p>Linki są już podpięte. Kopiujesz cały mail jednym przyciskiem i wklejasz go w MailerLite.</p>
+<ol>
+<li>W automatyzacji otwórz mail i kliknij <b>Edytuj treść</b>.</li>
+<li>Zaznacz starą treść (Ctrl+A) i usuń ją.</li>
+<li>Tutaj kliknij <b>Kopiuj mail</b>, a w MailerLite wklej (Ctrl+V).</li>
+<li>Skopiuj też <b>temat</b> i <b>tekst podglądu</b> do ustawień maila.</li>
+</ol>
+</header>
+<main id="list"></main>
+
+<template id="m1"><div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1d1d1d">
+<p style="margin:0 0 16px">Cześć,</p>
+<p style="margin:0 0 16px">dziękujemy za zapis! Twoje checklisty są gotowe do pobrania. Każda mieści się na jednej stronie – możesz ją wydrukować albo odhaczać na telefonie.</p>
+<p style="margin:0 0 6px">✔ <a href="https://zlotestudio.pl/free/cv.pdf" style="color:#113d34;font-weight:bold">Dopasuj CV do ogłoszenia w 20 minut</a></p>
+<p style="margin:0 0 6px">✔ <a href="https://zlotestudio.pl/free/budzet.pdf" style="color:#113d34;font-weight:bold">Pierwszy tydzień z budżetem</a></p>
+<p style="margin:0 0 6px">✔ <a href="https://zlotestudio.pl/free/nauka.pdf" style="color:#113d34;font-weight:bold">Sesja nauki, która działa</a></p>
+<p style="margin:0 0 6px">✔ <a href="https://zlotestudio.pl/free/bieganie.pdf" style="color:#113d34;font-weight:bold">Przed pierwszym treningiem</a></p>
+<p style="margin:0 0 16px">✔ <a href="https://zlotestudio.pl/free/stewardessa.pdf" style="color:#113d34;font-weight:bold">Angielski na rekrutację do linii lotniczych</a></p>
+<p style="margin:0 0 16px">Wybierz jedną, która dotyczy Cię teraz – i od niej zacznij.</p>
+<p style="margin:0 0 16px">Za dwa dni wyślemy Ci jedną krótką wskazówkę, dzięki której checklista naprawdę zadziała.</p>
+<p style="margin:0">Pozdrawiamy,<br><b>Złote Studio</b></p>
+</div></template>
+
+<template id="m2"><div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1d1d1d">
+<p style="margin:0 0 16px">Cześć,</p>
+<p style="margin:0 0 16px">większość osób pobiera checklistę, przegląda ją… i odkłada na później. Zwykle na zawsze.</p>
+<p style="margin:0 0 8px"><b>Prosty trik, który to zmienia:</b></p>
+<p style="margin:0 0 6px">→ wybierz jedną checklistę,</p>
+<p style="margin:0 0 6px">→ wpisz do kalendarza konkretny termin, np. „czwartek, 20:00”,</p>
+<p style="margin:0 0 16px">→ potraktuj go jak spotkanie, którego się nie odwołuje.</p>
+<p style="margin:0 0 16px">Jedna lista zrobiona do końca daje więcej niż pięć przeczytanych.</p>
+<p style="margin:0 0 16px">Więcej takich porad krok po kroku znajdziesz <a href="https://zlotestudio.pl/blog/" style="color:#113d34;font-weight:bold">na naszym blogu</a>, a codzienne krótkie wskazówki – <a href="https://www.instagram.com/zlotestudio/" style="color:#113d34;font-weight:bold">na Instagramie</a>.</p>
+<p style="margin:0">Powodzenia!<br><b>Złote Studio</b></p>
+</div></template>
+
+<template id="m3"><div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1d1d1d">
+<p style="margin:0 0 16px">Cześć,</p>
+<p style="margin:0 0 16px">checklisty to skrót. Jeśli chcesz przejść cały temat krok po kroku – z przykładami, szablonami i gotowym planem – przygotowaliśmy praktyczne poradniki PDF:</p>
+<p style="margin:0 0 6px">📄 <a href="https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz?utm_source=mailerlite&amp;utm_medium=email&amp;utm_campaign=powitanie" style="color:#113d34;font-weight:bold">CV, które dostaje odpowiedź</a> – 39 zł</p>
+<p style="margin:0 0 6px">💰 <a href="https://zlote-studio-2.ecomfly.store/p/budzet-domowy-ktory-dziala?utm_source=mailerlite&amp;utm_medium=email&amp;utm_campaign=powitanie" style="color:#113d34;font-weight:bold">Budżet domowy, który działa</a> – 39 zł</p>
+<p style="margin:0 0 6px">📚 <a href="https://zlote-studio-2.ecomfly.store/p/ucz-sie-skuteczniej?utm_source=mailerlite&amp;utm_medium=email&amp;utm_campaign=powitanie" style="color:#113d34;font-weight:bold">Ucz się skuteczniej</a> – 29 zł</p>
+<p style="margin:0 0 6px">🏃 <a href="https://zlote-studio-2.ecomfly.store/p/zacznij-biegac?utm_source=mailerlite&amp;utm_medium=email&amp;utm_campaign=powitanie" style="color:#113d34;font-weight:bold">Zacznij biegać</a> – 29 zł</p>
+<p style="margin:0 0 16px">✈️ <a href="https://zlote-studio-2.ecomfly.store/p/jak-przejsc-rekrutacje-na-stewardese-i-stewarda?utm_source=mailerlite&amp;utm_medium=email&amp;utm_campaign=powitanie" style="color:#113d34;font-weight:bold">Rekrutacja na stewardessę i stewarda</a> – 39 zł</p>
+<p style="margin:0 0 16px">Wystarczy wybrać ten jeden, który dotyczy Cię teraz. Plik PDF dostajesz od razu po zakupie.</p>
+<p style="margin:0">Dziękujemy, że jesteś z nami.<br><b>Złote Studio</b></p>
+</div></template>
+
+<script>
+{
+const mails=[
+ {id:'m1',when:'Od razu',name:'Mail 1 – checklisty',subject:'Twoje checklisty są gotowe 🎁',pre:'5 praktycznych list PDF do pobrania i wydrukowania'},
+ {id:'m2',when:'Po 2 dniach',name:'Mail 2 – wskazówka',subject:'Jedna rzecz, która decyduje, czy checklista zadziała',pre:'Prosty trik, który zajmuje 30 sekund'},
+ {id:'m3',when:'Po 4 dniach',name:'Mail 3 – oferta',subject:'Chcesz pełny plan, a nie tylko listę?',pre:'Poradniki PDF krok po kroku – od 29 zł'}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+list.innerHTML=mails.map(m=>`<section class="card">
+<div class="meta"><span class="tag">${m.when}</span><h2>${esc(m.name)}</h2></div>
+<div class="row"><b>Temat</b><span>${esc(m.subject)}</span><button class="small" data-text="${esc(m.subject)}">Kopiuj</button></div>
+<div class="row"><b>Tekst podglądu</b><span>${esc(m.pre)}</span><button class="small" data-text="${esc(m.pre)}">Kopiuj</button></div>
+<div class="mail" id="box-${m.id}">${document.getElementById(m.id).innerHTML}</div>
+<div class="copyrow"><button data-mail="${m.id}">Kopiuj mail</button></div>
+<p class="note">Jeśli przycisk nie zadziała: zaznacz myszką cały tekst w białej karcie, Ctrl+C, a potem w MailerLite Ctrl+V.</p>
+</section>`).join('');
+const flash=(b,t)=>{const o=b.textContent;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1800)};
+const selectCopy=el=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}return ok};
+list.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.text){try{await navigator.clipboard.writeText(b.dataset.text);flash(b,'Skopiowano ✓')}catch(err){flash(b,'Zaznacz i Ctrl+C')}return}
+ const box=document.getElementById('box-'+b.dataset.mail);
+ const html=box.innerHTML,text=box.innerText;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);flash(b,'Skopiowano ✓')}
+ catch(err){selectCopy(box)?flash(b,'Skopiowano ✓'):flash(b,'Tekst zaznaczony – Ctrl+C')}
+});
+}
+</script>
+</body></html>
