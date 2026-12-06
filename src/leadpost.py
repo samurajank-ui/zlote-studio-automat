@@ -240,6 +240,9 @@ def publish_post(day, now_hour):
     errors = []
     if not entry["published"].get("instagram") and os.environ.get("META_TOKEN"):
         try:
+            missing = {"instagram_manage_comments", "instagram_manage_messages"} - set(publish.permissions())
+            if missing:  # bez tego nikt nie dostałby linku po komentarzu – wstrzymujemy post na Instagramie
+                raise RuntimeError("post wstrzymany, token nie ma uprawnień: " + ", ".join(sorted(missing)))
             url = f"{SITE}/{entry['ig_img']}"
             main.wait_online(url)
             entry["published"]["instagram"] = publish.instagram("post", {"images": [url]}, entry["ig"])
