@@ -1,6 +1,7 @@
 """Tworzy teksty posta: przez Gemini (darmowy klucz) albo z gotowych porad, gdy klucza brak."""
 import json
 import os
+import re
 import subprocess
 import urllib.request
 
@@ -68,7 +69,7 @@ Zasady:
 - naturalna polszczyzna, ton życzliwy i konkretny, zwracasz się na "Ty",
 - hook: max 45 znaków, może być przeredagowany, ale ten sam sens,
 - points: dokładnie 3, każdy max 42 znaki, tylko fakty podane wyżej,
-- caption: 500-900 znaków; pierwsze zdanie to hak; potem problem, 3 punkty z emoji ✅, zdanie o ebooku, cena i "link w bio"; {'zachęć do zapisania posta' if fmt in ('carousel','reel') else 'zadaj pytanie do komentarzy'},
+- caption: 500-900 znaków, podzielony na krótkie akapity oddzielone pustą linią (\\n\\n), każdy punkt ✅ w osobnej linii; pierwsze zdanie to hak; potem problem, 3 punkty z emoji ✅, zdanie o ebooku, cena i "link w bio"; {'zachęć do zapisania posta' if fmt in ('carousel','reel') else 'zadaj pytanie do komentarzy'},
 - bez wymyślonych liczb, opinii klientów, gwarancji efektów i obietnic, których nie ma w ebooku,
 - hashtags: 7-9 polskich hashtagów pasujących do tematu, z #, zawsze dodaj {brand['brand_tag']},
 - pin_title: max 90 znaków, fraza wpisywana w wyszukiwarkę Pinteresta,
@@ -167,5 +168,14 @@ def make(brand, ebook, tip, fmt, fragment=None, avoid=()):
     if brand["brand_tag"] not in tags:
         tags.append(brand["brand_tag"])
     out["hashtags"] = tags[:10]
+    cap = out["caption"].replace("\\n", "\n").strip()
+    if "\n" not in cap:  # AI oddało jeden blok – dzielimy na akapity
+        cap = re.sub(r"\s*✅\s*", "\n✅ ", cap)
+        cap = re.sub(r"([.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ📘👉])", r"\1\n\n", cap)
+        cap = re.sub(r"\n✅ ", "\n✅ ", cap).replace("\n\n✅", "\n✅")
+        first = cap.find("✅")
+        if first > 0:
+            cap = cap[:first].rstrip() + "\n\n" + cap[first:]
+    out["caption"] = cap
     out["full_caption"] = out["caption"].strip() + "\n\n" + " ".join(out["hashtags"])
     return out
