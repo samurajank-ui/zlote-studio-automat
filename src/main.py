@@ -294,6 +294,12 @@ if __name__ == "__main__":
         else:
             rows = gsc.query(gsc._token(), dims=("date",))
             print(f"Bot Google: połączenie działa. Dni z danymi: {len(rows)}, wyświetlenia: {sum(r['impressions'] for r in rows)}")
+    elif cmd == "ig-check":
+        uid = publish.ig_user_id()
+        acc = publish._g("GET", uid, fields="username,media_count")
+        print("Konto:", acc)
+        for m in publish._g("GET", f"{uid}/media", fields="id,timestamp,media_type,permalink", limit=6).get("data", []):
+            print("Instagram:", m.get("timestamp"), m.get("media_type"), m.get("permalink"), m.get("id"))
     elif cmd == "uprawnienia":
         print(publish.permissions())
 

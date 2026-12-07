@@ -77,6 +77,13 @@ jobs:
       - env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python src/main.py uprawnienia
+      - name: Ostatnie posty na Instagramie
+        continue-on-error: true
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+        run: python src/main.py ig-check
       - name: Test połączenia z Search Console
         continue-on-error: true
         env:
