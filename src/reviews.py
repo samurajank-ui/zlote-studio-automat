@@ -234,6 +234,13 @@ def landing(brand, data=None):
         m = re.search(r'(<div class="card"><a class="cardlink" href="[^"]*/p/' + re.escape(slug) + r'[^"]*">.*?</h2>)', page, re.S)
         if m:
             page = page[:m.end()] + f"<!--R:{e['id']}-->{b}<!--/R-->" + page[m.end():]
+    page = re.sub(r"<!--ADDREVIEW-->.*?<!--/ADDREVIEW-->", "", page, flags=re.S)
+    form = form_url()
+    if form and "</main>" in page:
+        page = page.replace("</main>", "</main>" + (
+            '<!--ADDREVIEW--><p style="text-align:center;margin:18px 16px 0;font:600 16px system-ui,sans-serif">'
+            f'Czytałaś/eś któryś poradnik? <a href="{html.escape(form)}" target="_blank" rel="noopener" style="color:#113d34">'
+            'Dodaj anonimową opinię →</a></p><!--/ADDREVIEW-->'), 1)
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
 
