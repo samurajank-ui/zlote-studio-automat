@@ -63,6 +63,7 @@ def url(ebook):
 
 def page(ebook, info):
     import blog
+    import reviews
     import seo
     buy = f"{ebook['url']}?utm_source=strona&utm_medium=podglad&utm_campaign={ebook['id']}"
     cover = f"{SITE}/blog/covers/{ebook['id']}.png"
@@ -100,12 +101,14 @@ def page(ebook, info):
 </style>
 <div class="ins-hero"><img src="{cover}" alt="Okładka: {html.escape(ebook['title'])}" width="200" height="290">
 <div><p class="meta" style="margin:0">Poradnik PDF · Złote Studio</p><h1 style="margin:6px 0 4px">Zajrzyj do środka: {html.escape(ebook['title'])}</h1>
+{reviews.badge(ebook['id'], link='#opinie')}
 <p style="font-size:18px;margin:0">Dla: {html.escape(ebook['audience'])}.</p>
 <ul class="chips">{''.join(f'<li>{html.escape(f)}</li>' for f in facts)}</ul>
 <a class="btn" href="{buy}" style="display:inline-block;background:#113d34;color:#f7f1e2;padding:13px 20px;border-radius:10px;text-decoration:none;font:700 17px system-ui,sans-serif">Kup poradnik – {html.escape(ebook['price'])}</a></div></div>
 <div class="paper"><p class="lbl">Spis treści</p><ol class="toc2">{toc}</ol></div>
 <div class="paper"><p class="lbl">Fragment wstępu</p><div class="frag"><p>{html.escape(paras)}</p></div></div>
 <p class="more">To tylko początek – cały plan krok po kroku znajdziesz w poradniku.</p>
+{reviews.section(ebook['id'])}
 <div class="cta"><img src="{cover}" alt=""><div><strong>{html.escape(ebook['title'])}</strong>
 <p style="font-size:16px;margin:6px 0">Ponad {info['pages']} {plural(info['pages'], 'strona', 'strony', 'stron')} konkretów{', szablony do wydruku' if tpl else ''}. PDF dostajesz od razu po zakupie.</p>
 <a class="btn" href="{buy}">Kup poradnik – {html.escape(ebook['price'])}</a></div></div>
@@ -116,6 +119,8 @@ def page(ebook, info):
           "publisher": {"@type": "Organization", "name": "Złote Studio"},
           "offers": {"@type": "Offer", "price": re.sub(r"[^\d,.]", "", ebook["price"]).replace(",", "."), "priceCurrency": "PLN", "url": ebook["url"],
                      "availability": "https://schema.org/InStock"}}
+    if reviews.json_ld(ebook["id"]):
+        ld["aggregateRating"] = reviews.json_ld(ebook["id"])
     head = f'<meta property="og:image" content="{cover}"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     return blog._page(f"{ebook['title']} – spis treści i fragment | Złote Studio", desc, url(ebook), body, head)
 
