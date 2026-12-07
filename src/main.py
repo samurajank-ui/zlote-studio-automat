@@ -55,12 +55,12 @@ def utm(url, source, campaign):
 def generate(day):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     existing = load(os.path.join(DOCS, f"media/{day.isoformat()}/meta.json"), {})
-    if existing.get("published") and not os.environ.get("FORCE"):
-        # dzisiejszy post już poszedł – nie podmieniamy go, tylko odświeżamy strony i kanały
+    if existing and not os.environ.get("FORCE") and not os.environ.get("FORMAT"):
+        # dzisiejszy post już jest (przygotowany wcześniej albo opublikowany) – nie podmieniamy go, tylko odświeżamy strony i kanały
         base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
         pages.feeds(base, brand)
         build_index()
-        print("Dzisiejszy post jest już opublikowany – bez zmian")
+        print("Dzisiejszy post jest już gotowy – bez zmian")
         return
     state = load(STATE, {"tip_index": {}, "history": []})
     planned = learn.for_day(day) or {}
@@ -258,7 +258,7 @@ if __name__ == "__main__":
     elif cmd == "replies":
         import leadpost
         now = dt.datetime.now(learn.TZ)
-        errs = leadpost.publish_post(now.date(), now.hour)
+        errs = leadpost.publish_post(now)
         if os.environ.get("META_TOKEN"):
             try:
                 errs += leadpost.replies(now.date())

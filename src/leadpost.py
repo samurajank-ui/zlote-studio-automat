@@ -230,13 +230,21 @@ DM = ("Cześć! 😊 Dziękuję za komentarz. Oto obiecana darmowa checklista:\n
 PUBLIC = ["Wysłane w wiadomości prywatnej 📩", "Link już czeka w Twoich wiadomościach 📩", "Sprawdź wiadomości – wysłane! 📩"]
 
 
-def publish_post(day, now_hour):
+def publish_post(now):
+    """Niedzielny post z checklistą: zadanie startuje do 80 min wcześniej i czeka na równą godzinę POST_HOUR."""
+    import time
     import main
     import publish
     data = load(STORE, {"posts": [], "replied": {}})
-    entry = next((p for p in data["posts"] if p["date"] == day.isoformat() and p.get("ig_img")), None)
-    if not entry or now_hour < POST_HOUR:
+    entry = next((p for p in data["posts"] if p["date"] == now.date().isoformat() and p.get("ig_img")), None)
+    if not entry or all(entry["published"].get(k) for k in ("instagram", "facebook")):
         return []
+    at = now.replace(hour=POST_HOUR, minute=0, second=0, microsecond=0)
+    if now < at - dt.timedelta(minutes=80):
+        return []
+    if now < at:
+        print(f"Czekam {(at - now).total_seconds() / 60:.0f} min do {POST_HOUR}:00")
+        time.sleep((at - now).total_seconds())
     errors = []
     if not entry["published"].get("instagram") and os.environ.get("META_TOKEN"):
         try:

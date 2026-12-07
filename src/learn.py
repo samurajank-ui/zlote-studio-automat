@@ -430,15 +430,46 @@ Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znan
         f.write(page)
 
 
+LEAD_MIN = 80     # tyle minut przed czasem automat zaczyna przygotowywać post (GitHub potrafi spóźnić start)
+RETRY_HOURS = 3   # jeśli publikacja się nie udała, kolejne uruchomienia próbują jeszcze przez tyle godzin
+
+
+def planned_time(day):
+    hour = (for_day(day) or {}).get("hour") or DEFAULT_HOUR[kind(day)]
+    return dt.datetime.combine(day, dt.time(hour, 30), TZ)
+
+
 def gate():
-    """Harmonogram uruchamia się co godzinę; post powstaje przy pierwszym uruchomieniu od zaplanowanej godziny."""
+    """Harmonogram startuje co 15 min. Post jest przygotowywany z wyprzedzeniem, a publikacja czeka na swoją minutę."""
     now = dt.datetime.now(TZ)
     day = now.date()
-    hour = (for_day(day) or {}).get("hour") or DEFAULT_HOUR[kind(day)]
-    done = os.path.exists(os.path.join(DOCS, "media", day.isoformat(), "meta.json"))
-    print(f"Zaplanowana godzina {hour}:30, teraz {now:%H:%M}, post {'już jest' if done else 'jeszcze nie powstał'}", file=sys.stderr)
-    return (not done) and now.hour >= hour
+    at = planned_time(day)
+    path = os.path.join(DOCS, "media", day.isoformat(), "meta.json")
+    done = os.path.exists(path)
+    published = done and bool(json.load(open(path, encoding="utf-8")).get("published"))
+    print(f"Zaplanowano na {at:%H:%M}, teraz {now:%H:%M}, post: "
+          f"{'opublikowany' if published else 'przygotowany' if done else 'jeszcze nie powstał'}", file=sys.stderr)
+    if not done:
+        return now >= at - dt.timedelta(minutes=LEAD_MIN)
+    # ratunek: post jest, ale nic nie poszło (np. przerwane zadanie) – spróbuj ponownie
+    auto = os.environ.get("AUTO_PUBLISH") == "true"
+    return auto and not published and at + dt.timedelta(minutes=30) <= now <= at + dt.timedelta(hours=RETRY_HOURS)
+
+
+def wait():
+    """Czeka do zaplanowanej minuty (najwyżej LEAD_MIN + 10 min), żeby post wyszedł punktualnie."""
+    import time
+    now = dt.datetime.now(TZ)
+    secs = (planned_time(now.date()) - now).total_seconds()
+    if secs > 0:
+        secs = min(secs, (LEAD_MIN + 10) * 60)
+        print(f"Czekam {secs / 60:.0f} min do zaplanowanej godziny publikacji")
+        time.sleep(secs)
+    else:
+        print("Zaplanowana godzina już minęła – publikuję od razu")
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["gate"]:
     print("run=" + ("true" if gate() else "false"))
+elif __name__ == "__main__" and sys.argv[1:] == ["wait"]:
+    wait()

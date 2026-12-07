@@ -2,9 +2,10 @@ name: Codzienny post
 
 on:
   schedule:
-    # Co godzinę w ciągu dnia; krok "termin" sprawdza godzinę z planu (data/plan.json, czas polski)
-    # i przepuszcza pierwsze uruchomienie od tej godziny, jeśli dzisiejszego posta jeszcze nie ma.
-    - cron: "23 6-17 * * *"
+    # Co 15 minut (GitHub część uruchomień spóźnia albo gubi). Krok "termin" przepuszcza pierwsze uruchomienie
+    # od 80 min przed godziną z planu (data/plan.json, czas polski); post powstaje wcześniej,
+    # a publikacja czeka na swoją minutę (krok "Czekanie do zaplanowanej godziny").
+    - cron: "4,19,34,49 4-20 * * *"
   workflow_dispatch:
     inputs:
       format:
@@ -42,6 +43,8 @@ jobs:
             data
             docs/media
       - id: check
+        env:
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> $GITHUB_OUTPUT; exit 0; fi
           python3 src/learn.py gate >> $GITHUB_OUTPUT
@@ -116,6 +119,10 @@ jobs:
       - name: Zgłoszenie nowych stron do Binga (IndexNow)
         continue-on-error: true
         run: python src/main.py indexnow
+
+      - name: Czekanie do zaplanowanej godziny
+        if: ${{ vars.AUTO_PUBLISH == 'true' && github.event_name == 'schedule' }}
+        run: python src/learn.py wait
 
       - name: Publikacja na Instagramie i Facebooku
         if: ${{ vars.AUTO_PUBLISH == 'true' }}

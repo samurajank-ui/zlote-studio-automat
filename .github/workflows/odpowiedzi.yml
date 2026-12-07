@@ -1,10 +1,10 @@
 name: Checklisty – post i odpowiedzi na komentarze
 
-# Co godzinę (8–23 czasu polskiego): w niedzielę od 18:00 publikuje post z darmową checklistą,
-# a komentującym pod takimi postami na Instagramie wysyła link w wiadomości prywatnej.
+# Co 20 minut (ok. 7–23 czasu polskiego): w niedzielę punktualnie o 18:00 publikuje post z darmową checklistą
+# (zadanie startuje wcześniej i czeka), a komentującym pod takimi postami na Instagramie wysyła link w wiadomości.
 on:
   schedule:
-    - cron: "47 6-22 * * *"
+    - cron: "7,27,47 5-22 * * *"
   workflow_dispatch:
 
 permissions:
