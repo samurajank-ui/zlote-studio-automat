@@ -28,7 +28,10 @@ SHOW = 6
 
 
 def load():
-    return json.load(open(STORE, encoding="utf-8")) if os.path.exists(STORE) else {"approved": [], "held": [], "seen": []}
+    d = json.load(open(STORE, encoding="utf-8")) if os.path.exists(STORE) else {}
+    for k in ("approved", "held", "seen"):
+        d.setdefault(k, [])
+    return d
 
 
 def save(data):
@@ -85,7 +88,7 @@ def _col(header, *keys):
 
 
 def fetch(brand, url=None):
-    url = url or os.environ.get("REVIEWS_CSV")
+    url = url or os.environ.get("REVIEWS_CSV") or load().get("csv")
     if not url:
         print("Opinie: brak REVIEWS_CSV – pomijam")
         return False

@@ -398,6 +398,19 @@ def report(brand):
     if pl["rated_posts"] < 6:
         notes.append(f"Ocenionych postów: {pl['rated_posts']}. Plan zaczyna wyraźnie się zmieniać po ok. 2–3 tygodniach – "
                      "do tego czasu każda opcja jest traktowana prawie jednakowo.")
+    rv_path = os.path.join(ROOT, "data", "reviews.json")
+    if os.path.exists(rv_path):
+        rv = json.load(open(rv_path, encoding="utf-8"))
+        recent = [h for h in rv.get("held", []) if h.get("date", "") >= (today() - dt.timedelta(days=14)).isoformat()]
+        if recent:
+            notes.append("Opinie zatrzymane przez filtr (ostatnie 14 dni): " + "; ".join(
+                f"„{html.escape(h['text'][:80])}” – {html.escape(h['reason'])}" for h in recent[-5:]))
+        if rv.get("approved"):
+            notes.append(f"Opinie na stronie: {len(rv['approved'])}.")
+    leads_path = os.path.join(ROOT, "data", "leads.json")
+    if os.path.exists(leads_path):
+        for e in json.load(open(leads_path, encoding="utf-8")).get("errors", [])[-3:]:
+            notes.append("Checklisty: " + html.escape(e["msg"]))
     notes_html = "".join(f'<p class="note">ℹ️ {n}</p>' for n in notes)
 
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

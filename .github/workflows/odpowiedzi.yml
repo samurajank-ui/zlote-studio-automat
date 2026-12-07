@@ -1,7 +1,9 @@
-name: Checklisty – post i odpowiedzi na komentarze
+name: Checklisty i opinie – co 20 minut
 
-# Co 20 minut (ok. 7–23 czasu polskiego): w niedzielę punktualnie o 18:00 publikuje post z darmową checklistą
-# (zadanie startuje wcześniej i czeka), a komentującym pod takimi postami na Instagramie wysyła link w wiadomości.
+# Co 20 minut (ok. 7–23 czasu polskiego):
+# - w niedzielę punktualnie o 18:00 publikuje post z darmową checklistą (zadanie startuje wcześniej i czeka),
+# - komentującym pod takimi postami na Instagramie wysyła link w wiadomości prywatnej,
+# - pobiera nowe opinie z formularza i – jeśli są – odświeża strony.
 on:
   schedule:
     - cron: "7,27,47 5-22 * * *"
@@ -9,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: odpowiedzi
@@ -21,10 +25,18 @@ jobs:
   odpowiedzi:
     if: ${{ vars.AUTO_PUBLISH == 'true' }}
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ env.PAGES_URL }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow
+      - name: Opinie z formularza
+        id: opinie
+        continue-on-error: true
+        run: python src/main.py reviews
       - name: Post z checklistą i odpowiedzi
+        continue-on-error: true
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
@@ -34,10 +46,27 @@ jobs:
         run: |
           git config user.name "zlote-studio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/leads.json 2>/dev/null || true
-          git commit -m "Checklisty: odpowiedzi $(date +%F\ %H:%M)" || exit 0
+          git add data/leads.json data/reviews.json docs 2>/dev/null || true
+          git commit -m "Checklisty i opinie $(date +%F\ %H:%M)" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*10)); done
           exit 1
+      - uses: actions/configure-pages@v5
+        if: steps.opinie.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.opinie.outputs.changed == 'true'
+        with:
+          path: docs
+      - name: Nowe opinie na stronę
+        id: deploy1
+        if: steps.opinie.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Ponowna próba po 60 s
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - name: Nowe opinie na stronę – druga próba
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
 
   uprawnienia:
     if: ${{ github.event_name == 'workflow_dispatch' }}

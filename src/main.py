@@ -225,6 +225,8 @@ def do_blog(day):
     blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
     pages.feeds(base, brand)
     print("Strony z przyciskami „Obserwuj”:", social.refresh())
+    import reviews
+    reviews.landing(brand)
 
 
 def do_learn():
@@ -268,6 +270,19 @@ if __name__ == "__main__":
         data["errors"] = [{"at": now.isoformat(timespec="minutes"), "msg": m[:300]} for m in errs]
         leadpost.save(data)
         print("\n".join(errs) or "OK")
+    elif cmd == "reviews":
+        import reviews
+        brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+        try:
+            changed = reviews.fetch(brand)
+        except Exception as e:
+            print("Opinie: nie udało się pobrać arkusza:", e)
+            changed = False
+        if changed or os.environ.get("FORCE"):
+            reviews.refresh(brand)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"changed={'true' if changed else 'false'}\n")
     elif cmd == "uprawnienia":
         print(publish.permissions())
 
