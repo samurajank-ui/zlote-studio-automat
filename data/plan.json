@@ -3,44 +3,44 @@
   "rated_posts": 0,
   "days": {
     "2026-12-07": {
-      "format": "carousel",
-      "ebook": "budzet",
-      "hour": 11,
-      "note": ""
-    },
-    "2026-12-08": {
       "format": "reel",
       "ebook": "nauka",
       "hour": 11,
       "note": ""
     },
+    "2026-12-08": {
+      "format": "carousel",
+      "ebook": "bieganie",
+      "hour": 11,
+      "note": ""
+    },
     "2026-12-09": {
       "format": "post",
-      "ebook": "bieganie",
+      "ebook": "stewardessa",
       "hour": 11,
       "note": ""
     },
     "2026-12-10": {
       "format": "reel",
-      "ebook": "stewardessa",
+      "ebook": "cv",
       "hour": 11,
       "note": ""
     },
     "2026-12-11": {
       "format": "carousel",
-      "ebook": "cv",
+      "ebook": "budzet",
       "hour": 11,
       "note": ""
     },
     "2026-12-12": {
       "format": "post",
-      "ebook": "budzet",
+      "ebook": "cv",
       "hour": 10,
       "note": ""
     },
     "2026-12-13": {
       "format": "offer",
-      "ebook": "cv",
+      "ebook": "budzet",
       "hour": 10,
       "note": ""
     }

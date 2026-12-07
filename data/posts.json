@@ -16,7 +16,7 @@
       "comments": 0,
       "shares": 0,
       "total_interactions": 2,
-      "views": 8
+      "views": 9
     },
     "fb": {
       "shares": 0,
@@ -35,6 +35,22 @@
     "style": "top|cover|dots|straight",
     "hour": 12,
     "instagram": "18118430971863561",
-    "facebook": "1492737597254837_122098475727575797"
+    "facebook": "1492737597254837_122098475727575797",
+    "ig": {
+      "reach": 3,
+      "saved": 0,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 12
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-07",
+    "final": false
   }
 ]
