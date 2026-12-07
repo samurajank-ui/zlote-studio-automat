@@ -289,7 +289,7 @@ def write_index(base, posts, brand):
 
 def sitemap(base, posts, extra=()):
     urls = [(f"{SITE}/", None), (f"{SITE}/checklisty/", None), (f"{base}/blog/", None)] + list(extra)
-    urls += [(f"{base}/blog/{p['slug']}/", p["date"]) for p in posts]
+    urls += [(f"{base}/blog/{p['slug']}/", p.get("updated", p["date"])) for p in posts]
     pdir = os.path.join(DOCS, "p")
     urls += [(f"{base}/p/{d}/", d) for d in sorted(os.listdir(pdir))] if os.path.isdir(pdir) else []
     xml = "".join(f"<url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls)

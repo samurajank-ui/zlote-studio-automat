@@ -77,3 +77,8 @@ jobs:
       - env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python src/main.py uprawnienia
+      - name: Test połączenia z Search Console
+        continue-on-error: true
+        env:
+          GSC_KEY: ${{ secrets.GSC_KEY }}
+        run: pip install -q google-auth requests && python src/main.py gsc-test

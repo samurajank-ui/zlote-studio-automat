@@ -407,6 +407,17 @@ def report(brand):
                 f"„{html.escape(h['text'][:80])}” – {html.escape(h['reason'])}" for h in recent[-5:]))
         if rv.get("approved"):
             notes.append(f"Opinie na stronie: {len(rv['approved'])}.")
+    gsc_path = os.path.join(ROOT, "data", "gsc.json")
+    if os.path.exists(gsc_path):
+        g = json.load(open(gsc_path, encoding="utf-8"))
+        if g.get("last"):
+            l = g["last"]
+            tq = ", ".join(f"„{html.escape(q['query'])}” ({q['impressions']})" for q in l["top"][:5])
+            notes.append(f"Google, ostatnie 28 dni (stan na {l['date']}): {l['impressions']} wyświetleń, {l['clicks']} kliknięć, "
+                         f"średnia pozycja {l['position']}." + (f" Najczęstsze hasła: {tq}." if tq else ""))
+        for h in g.get("history", [])[-3:]:
+            notes.append(f"Bot Google rozbudował {h['date']}: „{html.escape(h['title'])}” – pod hasła: "
+                         + ", ".join(html.escape(q) for q in h["queries"]))
     leads_path = os.path.join(ROOT, "data", "leads.json")
     if os.path.exists(leads_path):
         for e in json.load(open(leads_path, encoding="utf-8")).get("errors", [])[-3:]:

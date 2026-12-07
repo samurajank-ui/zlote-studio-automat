@@ -7,6 +7,7 @@ python src/main.py learn      -> statystyki, plan na 7 dni i raport docs/raport/
 python src/main.py lead       -> grafiki posta/pina z darmową checklistą (śr., nd.)
 python src/main.py replies    -> niedzielny post z checklistą (od 18:00) + linki w wiadomościach dla komentujących
 python src/main.py uprawnienia -> jakie uprawnienia ma token Meta
+python src/main.py gsc        -> bot „Google podpowiada” (wtorki): rozbudowa artykułów z 2. strony Google
 """
 import datetime as dt
 import html
@@ -283,6 +284,16 @@ if __name__ == "__main__":
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(f"changed={'true' if changed else 'false'}\n")
+    elif cmd == "gsc":
+        import gsc
+        gsc.run(day, force=bool(os.environ.get("FORCE_GSC")))
+    elif cmd == "gsc-test":
+        import gsc
+        if not os.environ.get("GSC_KEY"):
+            print("Bot Google: brak sekretu GSC_KEY")
+        else:
+            rows = gsc.query(gsc._token(), dims=("date",))
+            print(f"Bot Google: połączenie działa. Dni z danymi: {len(rows)}, wyświetlenia: {sum(r['impressions'] for r in rows)}")
     elif cmd == "uprawnienia":
         print(publish.permissions())
 
