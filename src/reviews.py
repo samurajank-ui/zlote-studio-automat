@@ -97,6 +97,7 @@ def fetch(brand, url=None):
     if not rows:
         return False
     header, rows = rows[0], rows[1:]
+    print(f"Opinie: arkusz odczytany ({len(rows)} odpowiedzi, kolumny: {', '.join(header)})")
     c_time = _col(header, "sygnatura", "timestamp", "czas")
     c_book = _col(header, "poradnik", "ebook")
     c_rate = _col(header, "ocen", "gwiazd")
