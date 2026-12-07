@@ -36,5 +36,44 @@
         "img": "pin-3.jpg"
       }
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "ebook": "budzet",
+    "keyword": "jak zrobić budżet domowy na wos",
+    "seed": "jak zrobić budżet domowy",
+    "slug": "jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku",
+    "score": 7,
+    "title": "Jak zrobić budżet domowy na WOS? Prosty plan krok po kroku",
+    "description": "Zastanawiasz się, jak zrobić budżet domowy na WOS lub do własnego domu? Poznaj prostą metodę krok po kroku i przejmij kontrolę nad pieniędzmi. Sprawdź!",
+    "pin_title": "Jak zrobić budżet domowy na wos - prosty plan w 4 krokach",
+    "pin_description": "Dowiedz się, jak zrobić budżet domowy na wos oraz do codziennego zarządzania domowym portfelem. Poznaj metodę budżetu zerowego, ustal właściwe kategorie budżetu domowego i dowiedz się, jak oszczędzać pieniądze bez zbędnych wyrzeczeń. Zapisz na później i zacznij kontrolować wydatki!",
+    "hashtags": [
+      "#budżetdomowy",
+      "#finanseosobiste",
+      "#oszczędzanie",
+      "#oszczedzanie",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2026-12-10",
+        "title": "Jak zrobić budżet domowy na WOS przy nieregularnych zarobkach?",
+        "description": "Wpisz ostrożną, najniższą przewidywaną kwotę dochodu na dany miesiąc. Jeśli zarobisz więcej, ewentualną nadwyżkę przeznacz na oszczędności lub wydatki nieregularne dopiero po faktycznym wpłynięciu pieniędzy na konto. Pełny poradnik krok po kroku: Jak zrobić budżet domowy na WOS? Prosty plan krok po kroku.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2026-12-15",
+        "title": "Co zrobić, gdy wydatki przewyższają dochody?",
+        "description": "Przejrzyj kategorie zmienne, takie jak rozrywka czy jedzenie na mieście, i obniż planowane kwoty do realizmu. Przeanalizuj też wydatki z ostatnich 30 dni i wyeliminuj opłaty bez wartości, np. nieużywane subskrypcje. Pełny poradnik krok po kroku: Jak zrobić budżet domowy na WOS? Prosty plan krok po kroku.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2026-12-21",
+        "title": "Ile czasu zajmuje prowadzenie budżetu domowego?",
+        "description": "Na początku wystarczy około 2-3 minut dziennie na szybkie zapisanie wydatków oraz 15 minut raz w tygodniu na podsumowanie. Z czasem cały proces staje się automatycznym nawykiem i zajmuje jeszcze mniej czasu. Pełny poradnik krok po kroku: Jak zrobić budżet domowy na WOS? Prosty plan krok po kroku.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]

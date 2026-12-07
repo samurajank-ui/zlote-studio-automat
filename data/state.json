@@ -1,6 +1,7 @@
 {
   "tip_index": {
-    "cv": 7
+    "cv": 7,
+    "budzet": 1
   },
   "history": [
     {
@@ -47,16 +48,27 @@
       "ebook": "cv",
       "hook": "Czy system rekrutacyjny odczyta Twoje CV?",
       "style": "bottom|gradient|none|stack"
+    },
+    {
+      "date": "2026-12-07",
+      "format": "carousel",
+      "ebook": "budzet",
+      "hook": "Na co poszła cała wypłata?",
+      "style": "top|cover|dots|straight"
     }
   ],
   "chunk_index": {
-    "cv": 3
+    "cv": 3,
+    "budzet": 1
   },
   "hooks": {
     "cv": [
       "Czego lepiej NIE wpisywać do CV?",
       "Co wpisać na samej górze CV?",
       "Czy system rekrutacyjny odczyta Twoje CV?"
+    ],
+    "budzet": [
+      "Na co poszła cała wypłata?"
     ]
   },
   "styles": {
@@ -64,6 +76,9 @@
       "quote|cover|dots|straight",
       "bottom|accent|circles|tilt",
       "bottom|gradient|none|stack"
+    ],
+    "budzet": [
+      "top|cover|dots|straight"
     ]
   }
 }
