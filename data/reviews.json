@@ -2,6 +2,17 @@
  "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkcyk0dwIqNawWBPAUVSFoWJod1cJXXS-jTJFuMdNNBDhxuY6jDUSHL2EpYbOo4GK_5nrhJKUoJ1zH/pub?gid=1405998249&single=true&output=csv",
  "form": "https://forms.gle/2qpZz4431Xq7wDuq7",
  "approved": [],
- "held": [],
- "seen": []
+ "held": [
+  {
+   "id": "f24d3adedc4eee2f",
+   "ebook": "budzet",
+   "rating": 5,
+   "text": "TEST",
+   "date": "2026-12-07",
+   "reason": "za krótka"
+  }
+ ],
+ "seen": [
+  "f24d3adedc4eee2f"
+ ]
 }
