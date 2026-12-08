@@ -33,6 +33,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHUNK_WORDS = 900
 
 
+def _open_wrapped(path, wrapped):
+    """Nowsze ebooki: tekst zamknięty jednorazowym kluczem, a ten – kluczem publicznym automatu.
+    Klucz prywatny (data/books/private.enc) jest zaszyfrowany sekretem BOOKS_KEY."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        priv, key = os.path.join(tmp, "p.pem"), os.path.join(tmp, "k")
+        subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", os.path.join(ROOT, "data/books/private.enc"),
+                        "-out", priv, "-pass", "env:BOOKS_KEY"], check=True, capture_output=True)
+        subprocess.run(["openssl", "pkeyutl", "-decrypt", "-inkey", priv, "-in", wrapped, "-out", key,
+                        "-pkeyopt", "rsa_padding_mode:oaep"], check=True, capture_output=True)
+        return subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", path, "-pass", "file:" + key],
+                              capture_output=True, check=True).stdout.decode("utf-8")
+
+
 def book_chunks(ebook_id):
     """Fragmenty zaszyfrowanego ebooka (data/books/<id>.enc, klucz w sekrecie BOOKS_KEY)."""
     key = os.environ.get("BOOKS_KEY")
@@ -40,8 +54,12 @@ def book_chunks(ebook_id):
     if not key or not os.path.exists(path):
         return []
     try:
-        text = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", path, "-pass", "env:BOOKS_KEY"],
-                              capture_output=True, check=True).stdout.decode("utf-8")
+        wrapped = os.path.join(ROOT, "data/books", ebook_id + ".key")
+        if os.path.exists(wrapped):
+            text = _open_wrapped(path, wrapped)
+        else:
+            text = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", path, "-pass", "env:BOOKS_KEY"],
+                                  capture_output=True, check=True).stdout.decode("utf-8")
     except Exception as e:
         print("Nie udało się odszyfrować ebooka:", e)
         return []
@@ -71,7 +89,7 @@ Zasady:
 - points: dokładnie 3, każdy max 42 znaki, tylko fakty podane wyżej,
 - caption: 500-900 znaków, podzielony na krótkie akapity oddzielone pustą linią (\\n\\n), każdy punkt ✅ w osobnej linii; pierwsze zdanie to hak; potem problem, 3 punkty z emoji ✅, zdanie o ebooku, cena i "link w bio"; {'zachęć do zapisania posta' if fmt in ('carousel','reel') else 'zadaj pytanie do komentarzy'},
 - bez wymyślonych liczb, opinii klientów, gwarancji efektów i obietnic, których nie ma w ebooku,
-- hashtags: 7-9 polskich hashtagów pasujących do tematu, z #, zawsze dodaj {brand['brand_tag']},
+{('- WAŻNE: ' + ebook['rules'] + ',' + chr(10)) if ebook.get('rules') else ''}- hashtags: 7-9 polskich hashtagów pasujących do tematu, z #, zawsze dodaj {brand['brand_tag']},
 - pin_title: max 90 znaków; zacznij od frazy, którą Polacy wpisują w wyszukiwarkę Pinteresta lub Google (np. "Jak napisać CV bez doświadczenia"), bez emoji,
 - pin_description: 250-450 znaków; pierwsze zdanie powtarza główną frazę; wpleć naturalnie 3-4 pokrewne frazy wyszukiwania (np. "wzór CV", "CV dla studenta"); zakończ zachętą typu "Zapisz pina na później" i informacją o poradniku PDF; bez hashtagów (dodajemy je osobno).
 """

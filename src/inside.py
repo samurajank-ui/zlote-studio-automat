@@ -68,7 +68,7 @@ def page(ebook, info):
     buy = f"{ebook['url']}?utm_source=strona&utm_medium=podglad&utm_campaign={ebook['id']}"
     cover = f"{SITE}/blog/covers/{ebook['id']}.png"
     chapters = [t for t in info["toc"] if re.match(r"^\D", t["title"]) and t["title"] not in ("Wstęp",)]
-    n_ch = sum(1 for t in chapters if t["title"] not in ("Najczęstsze pytania", "Na koniec", "Na koniec: co dalej", "Szablony do przepisania"))
+    n_ch = sum(1 for t in chapters if t["title"] not in ("Najczęstsze pytania", "Na koniec", "Na koniec: co dalej", "Szablony do przepisania", "Szablony do wydruku"))
     shown, rest = info["toc"][:SHOW], len(info["toc"]) - SHOW
     toc = "".join(f'<li><span>{html.escape(t["title"])}</span><i></i><b>{t["page"]}</b></li>' for t in shown)
     # pozostałych tytułów celowo nie ma w kodzie strony – tylko wygaszone linie

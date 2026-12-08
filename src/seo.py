@@ -49,6 +49,16 @@ TOPICS = {
                     "desc": "Wymagania, CV, assessment day, rozmowa kwalifikacyjna i test z angielskiego. Poradniki dla kandydatów do pracy na pokładzie.",
                     "intro": ["Rekrutacja do linii lotniczych ma swoje zasady: zadania grupowe, rozmowę metodą STAR, test z angielskiego i wymagania dotyczące wyglądu.",
                               "Zebraliśmy tu wszystkie nasze poradniki dla kandydatów – także bez doświadczenia w lotnictwie."]},
+    "oszczedzanie": {"slug": "oszczedzanie-i-oki", "name": "Oszczędzanie i OKI",
+                     "h1": "Jak zacząć oszczędzać – poduszka finansowa, wyzwania i konto OKI",
+                     "desc": "Jak odkładać co miesiąc, zbudować poduszkę finansową, wybrać konto oszczędnościowe, lokatę lub obligacje i zrozumieć OKI od 2027 r. Treści edukacyjne.",
+                     "intro": ["Oszczędzanie zaczyna się od planu, a nie od zaciskania pasa: stały przelew w dniu wypłaty, osobne konto na cele i poduszka finansowa przed inwestowaniem.",
+                               "Tu zbieramy nasze poradniki o regularnym odkładaniu, wyzwaniach oszczędnościowych i nowych Osobistych Kontach Inwestycyjnych. To treści edukacyjne, a nie porada finansowa."]},
+    "przemysliwanie": {"slug": "spokojna-glowa", "name": "Spokojna głowa",
+                       "h1": "Jak przestać przemyśliwać – techniki na gonitwę myśli",
+                       "desc": "Jak zatrzymać krążące myśli, przestać zamartwiać się na zapas, spokojniej podejmować decyzje i wyciszyć głowę przed snem. Praktyczne techniki.",
+                       "intro": ["Myśli, które krążą w kółko, zabierają sen i energię, ale rzadko prowadzą do rozwiązania. Dobra wiadomość: z tym nawykiem można pracować.",
+                                 "Tu zbieramy nasze poradniki z prostymi technikami na co dzień. Nie zastępują one pomocy specjalisty – jeśli trudności trwają długo, porozmawiaj z psychologiem lub lekarzem."]},
 }
 
 
@@ -144,6 +154,7 @@ def relink(posts, brand=None):
 
 def hubs(brand, posts):
     """Strony tematyczne. Temat bez artykułów dostaje noindex (żeby Google nie widział pustej strony)."""
+    import social
     books = {e["id"]: e for e in brand["ebooks"]}
     made = []
     for eid, t in TOPICS.items():
@@ -162,7 +173,7 @@ def hubs(brand, posts):
                f'<p style="font-size:16px;margin:6px 0">Cały temat w jednym poradniku PDF – dla: {html.escape(e["audience"])}.</p>'
                f'<a class="btn" href="{buy}">Zobacz poradnik – {html.escape(e["price"])}</a>{peek(e)}</div></div>')
         free = (f'<div class="box"><strong>🎁 Darmowa checklista PDF</strong><p style="font-size:17px;margin:6px 0 0">'
-                f'Zacznij od krótkiej listy do odhaczania – <a href="{SITE}/checklisty/" style="color:#113d34">pobierz 5 darmowych checklist</a>.</p></div>')
+                f'Zacznij od krótkiej listy do odhaczania – <a href="{SITE}/checklisty/" style="color:#113d34">pobierz {len(social.CHECKLISTS)} darmowych checklist</a>.</p></div>')
         intro = "".join(f'<p class="lead">{html.escape(x)}</p>' if i == 0 else f"<p>{html.escape(x)}</p>" for i, x in enumerate(t["intro"]))
         body = f'<h1>{html.escape(t["h1"])}</h1>{intro}{free}<h2>Wszystkie artykuły</h2><div class="list">{items}</div>{cta}'
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t["h1"], "description": t["desc"], "url": url, "inLanguage": "pl",

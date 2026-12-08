@@ -1,0 +1,25 @@
+name: Klucz do nowych ebooków (jednorazowo)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  klucz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Para kluczy (prywatny zaszyfrowany sekretem BOOKS_KEY)
+        env:
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+        run: |
+          if [ -f data/books/public.pem ]; then echo "Klucz już istnieje"; exit 0; fi
+          test -n "$BOOKS_KEY"
+          umask 077
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$RUNNER_TEMP/p.pem"
+          openssl pkey -in "$RUNNER_TEMP/p.pem" -pubout -out data/books/public.pem
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/p.pem" -out data/books/private.enc -pass env:BOOKS_KEY
+          rm -f "$RUNNER_TEMP/p.pem"
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/books/public.pem data/books/private.enc
+          git commit -m "Klucz publiczny do szyfrowania nowych ebooków"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

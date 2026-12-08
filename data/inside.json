@@ -320,5 +320,129 @@
   ],
   "intro": "Wysyłasz kolejne zgłoszenie i nic. Żadnej odpowiedzi, czasem automatyczne podziękowanie. Po dziesiątym razie łatwo dojść do wniosku, że problem leży w Tobie: za mało doświadczenia, zły wiek, nie ta szkoła. Zwykle problem leży gdzie indziej. Osoba, która przegląda zgłoszenia, ma ich przed sobą kilkadziesiąt lub kilkaset i na pierwsze spojrzenie na każde poświęca bardzo mało czasu. W tej krótkiej chwili szuka odpowiedzi na jedno pytanie: czy ta osoba robiła już to, czego potrzebujemy? Jeśli Twoje CV nie odpowiada na nie wyraźnie i od razu, przegrywa, nawet gdy masz świetne kwalifikacje. Dobra wiadomość: tego da się nauczyć. Pisanie CV i szukanie pracy to umiejętności, a nie talent. Ten poradnik prowadzi przez cały proces w kolejności, w jakiej warto go przejść.",
   "pages": 53
+ },
+ "oszczedzanie": {
+  "toc": [
+   {
+    "title": "Wstęp",
+    "page": 3
+   },
+   {
+    "title": "Ile naprawdę możesz odkładać",
+    "page": 5
+   },
+   {
+    "title": "Na co oszczędzasz",
+    "page": 8
+   },
+   {
+    "title": "Poduszka finansowa krok po kroku",
+    "page": 11
+   },
+   {
+    "title": "Najpierw zapłać sobie",
+    "page": 14
+   },
+   {
+    "title": "Wyzwania na cały rok",
+    "page": 17
+   },
+   {
+    "title": "Gdzie trzymać oszczędności",
+    "page": 21
+   },
+   {
+    "title": "OKI, czyli Osobiste Konto Inwestycyjne",
+    "page": 25
+   },
+   {
+    "title": "OKI, IKE i IKZE: porównanie",
+    "page": 31
+   },
+   {
+    "title": "Najczęstsze błędy i jak wrócić do planu",
+    "page": 34
+   },
+   {
+    "title": "Plan na 12 miesięcy",
+    "page": 37
+   },
+   {
+    "title": "Najczęstsze pytania",
+    "page": 40
+   },
+   {
+    "title": "Na koniec: co dalej",
+    "page": 42
+   },
+   {
+    "title": "Szablony do wydruku",
+    "page": 44
+   }
+  ],
+  "intro": "Co roku w styczniu miliony osób postanawiają, że „w tym roku zaczną oszczędzać”. Pod koniec lutego większość z nich ma na koncie mniej więcej tyle samo co w grudniu. Nie dlatego, że brakuje im silnej woli. Po prostu zaczynają od złej strony: od zaciskania pasa, a nie od planu. Ten poradnik jest planem na cały rok. Prowadzi Cię krok po kroku: od pierwszych odłożonych złotówek, przez poduszkę finansową, która daje spokój, aż do momentu, w którym możesz świadomie zdecydować, czy i jak korzystać z nowych Osobistych Kont Inwestycyjnych (OKI), dostępnych od 1 stycznia 2027 roku. Nie znajdziesz tu obietnic szybkiego bogactwa ani „pewnych” inwestycji. Znajdziesz za to proste zasady, które działają u ludzi zarabiających przeciętnie: oszczędzanie na początku miesiąca, a nie na końcu, automatyczne przelewy, małe wyzwania, które budują nawyk, i jasne odpowiedzi na pytanie „gdzie właściwie trzymać odłożone pieniądze?”.",
+  "pages": 49
+ },
+ "przemysliwanie": {
+  "toc": [
+   {
+    "title": "Wstęp",
+    "page": 3
+   },
+   {
+    "title": "Czym jest przemyśliwanie",
+    "page": 6
+   },
+   {
+    "title": "Twój styl przemyśliwania",
+    "page": 9
+   },
+   {
+    "title": "Zatrzymaj pętlę w 60 sekund",
+    "page": 13
+   },
+   {
+    "title": "Czas na zmartwienia i notes zmartwień",
+    "page": 16
+   },
+   {
+    "title": "Problem czy „co jeśli?”",
+    "page": 19
+   },
+   {
+    "title": "Myśli to nie fakty",
+    "page": 22
+   },
+   {
+    "title": "Decyzje bez paraliżu",
+    "page": 26
+   },
+   {
+    "title": "Gonitwa myśli przed snem",
+    "page": 29
+   },
+   {
+    "title": "Rozmowy odtwarzane w głowie i cudze oceny",
+    "page": 32
+   },
+   {
+    "title": "Plan na 4 tygodnie",
+    "page": 35
+   },
+   {
+    "title": "Najczęstsze pytania",
+    "page": 38
+   },
+   {
+    "title": "Na koniec: co dalej",
+    "page": 40
+   },
+   {
+    "title": "Szablony do wydruku",
+    "page": 41
+   }
+  ],
+  "intro": "Znasz to? Kładziesz się spać, gasisz światło i nagle w głowie startuje maraton. Czy dobrze odpisałaś szefowej? Co miał na myśli kolega, kiedy powiedział „no, ciekawe”? Co będzie, jeśli w przyszłym miesiącu nie starczy pieniędzy? Czy wybór sprzed tygodnia był na pewno dobry? Mija godzina, a Ty nie jesteś ani o krok bliżej rozwiązania, za to coraz bardziej zmęczona albo zmęczony. To jest przemyśliwanie. Myślenie, które kręci się w kółko, zamiast prowadzić do celu. Zdarza się prawie każdemu, szczególnie w okresach stresu i zmian. U niektórych osób staje się jednak nawykiem, który zabiera sen, energię i radość z codziennych rzeczy. Dobra wiadomość jest taka, że nawyk to coś, nad czym można pracować. Ten poradnik zbiera proste, praktyczne techniki, które pomagają zauważyć pętlę myśli, przerwać ją i wrócić do działania. Wiele z nich wywodzi się z podejść stosowanych przez psychologów, między innymi z nurtu poznawczo-behawioralnego, ale opisujemy je tak, żeby można było z nich korzystać samodzielnie na co dzień.",
+  "pages": 46
  }
 }

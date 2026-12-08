@@ -25,7 +25,7 @@ GOLD = (230, 195, 106)
 CREAM = (247, 241, 226)
 INK = (29, 29, 29)
 CHECKLISTS = os.path.join(ROOT, "tools", "checklists.json")
-ORDER = ["cv", "budzet", "nauka", "bieganie", "stewardessa"]
+ORDER = ["cv", "oszczedzanie", "budzet", "przemysliwanie", "nauka", "bieganie", "stewardessa"]
 POST_DAY = 6          # niedziela: post na Instagram i Facebook
 POST_HOUR = 18        # od tej godziny (czas polski)
 PIN_DAYS = (2, 6)     # środa i niedziela: pin
@@ -42,8 +42,12 @@ HOOKS = {
                  ["Pierwszy trening za Tobą… i ostatni?", "Tym razem przygotuj się z tą listą"]],
     "stewardessa": [["Marzysz o pracy na pokładzie?", "Przygotuj angielski na rekrutację z tą listą"],
                     ["Rekrutacja do linii lotniczych już niedługo?", "Sprawdź, czy Twój angielski jest gotowy"]],
+    "oszczedzanie": [["Chcesz w końcu zacząć oszczędzać?", "Pierwszy tydzień krok po kroku – z tą listą"],
+                     ["Postanowienie: odkładać co miesiąc?", "Ustaw wszystko w 7 dni z tą checklistą"]],
+    "przemysliwanie": [["Myśli nie dają Ci zasnąć?", "Wieczorna lista na spokojniejszą głowę"],
+                       ["Wieczorem w głowie startuje maraton?", "Odhacz tę listę przed snem"]],
 }
-EMOJI = {"cv": "💼", "budzet": "💰", "nauka": "📚", "bieganie": "🏃", "stewardessa": "✈️"}
+EMOJI = {"cv": "💼", "budzet": "💰", "nauka": "📚", "bieganie": "🏃", "stewardessa": "✈️", "oszczedzanie": "🐷", "przemysliwanie": "🌙"}
 
 
 def load(path, default):

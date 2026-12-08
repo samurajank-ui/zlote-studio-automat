@@ -149,7 +149,7 @@ Zasady:
 - fakty, liczby i metody bierz z fragmentu; ogólnie znane, bezpieczne wskazówki są dozwolone, ale BEZ wymyślonych statystyk, badań, cytatów, nazw firm, kwot i obietnic efektów,
 - nie przepisuj fragmentu dosłownie i nie zdradzaj całej metody – daj realną wartość, a pełny plan zostaw w ebooku,
 - faq: 3 pytania, które ludzie wpisują w Google, odpowiedzi 2-3 zdania,
-- cta: 1-2 zdania zachęcające do poradnika "{ebook['title']}", bez ceny i linku,
+{('- WAŻNE: ' + ebook['rules'] + ',' + chr(10)) if ebook.get('rules') else ''}- cta: 1-2 zdania zachęcające do poradnika "{ebook['title']}", bez ceny i linku,
 - pin_title: max 90 znaków, zaczyna się od frazy wyszukiwania, bez emoji,
 - pin_description: 250-450 znaków, fraza w pierwszym zdaniu, pokrewne frazy, zachęta "Zapisz na później", bez hashtagów.
 Tytuł musi być wyraźnie inny niż wcześniejsze artykuły:
@@ -280,10 +280,10 @@ def write_index(base, posts, brand):
                     for p in sorted(posts, key=lambda p: p["date"], reverse=True))
     import seo
     topics = " · ".join(f'<a href="{SITE}/{t["slug"]}/" style="color:#113d34;font-weight:700">{html.escape(t["name"])}</a>' for t in seo.TOPICS.values())
-    body = (f'<h1>Poradniki Złote Studio</h1><p class="lead">Praktyczne porady o pracy i CV, pieniądzach, nauce, bieganiu i pracy w lotnictwie.</p>'
+    body = (f'<h1>Poradniki Złote Studio</h1><p class="lead">Praktyczne porady o pracy i CV, pieniądzach i oszczędzaniu, nauce, bieganiu, spokojnej głowie i pracy w lotnictwie.</p>'
             f'<p class="meta" style="font-size:16px">Tematy: {topics}</p><div class="list">{items}</div>')
     with open(os.path.join(DOCS, "blog", "index.html"), "w", encoding="utf-8") as f:
-        f.write(_page("Poradniki – Złote Studio", "Praktyczne porady: CV i praca, budżet domowy, skuteczna nauka, bieganie od zera i rekrutacja na stewardessę.",
+        f.write(_page("Poradniki – Złote Studio", "Praktyczne porady: CV i praca, budżet domowy, oszczędzanie, skuteczna nauka, bieganie od zera, spokojna głowa i rekrutacja na stewardessę.",
                       f"{base}/blog/", body))
 
 

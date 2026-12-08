@@ -1,337 +1,471 @@
 {
-  "shop": "https://zlote-studio-2.ecomfly.store/",
-  "brand": "Złote Studio",
-  "brand_tag": "#złotestudio",
-  "ebooks": [
+ "shop": "https://zlote-studio-2.ecomfly.store/",
+ "brand": "Złote Studio",
+ "brand_tag": "#złotestudio",
+ "ebooks": [
+  {
+   "id": "budzet",
+   "title": "Budżet domowy, który działa",
+   "price": "39 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/budzet-domowy-ktory-dziala",
+   "cover": "assets/covers/budzet-domowy.png",
+   "audience": "dorośli i rodziny, którym pieniądze 'znikają' przed końcem miesiąca",
+   "contents": "budżet zerowy w 4 krokach, miesiąc śledzenia wydatków, wydatki nieregularne, poduszka finansowa, plan wyjścia z długów, oszczędzanie bez zaciskania zębów, budżet we dwoje i z dziećmi, nieregularne dochody, plan na pierwsze 30 dni, szablony",
+   "hashtags": [
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#oszczedzanie",
+    "#pieniądze",
+    "#planfinansowy",
+    "#poradnik",
+    "#ebook"
+   ],
+   "tips": [
     {
-      "id": "budzet",
-      "title": "Budżet domowy, który działa",
-      "price": "39 zł",
-      "url": "https://zlote-studio-2.ecomfly.store/p/budzet-domowy-ktory-dziala",
-      "cover": "assets/covers/budzet-domowy.png",
-      "audience": "dorośli i rodziny, którym pieniądze 'znikają' przed końcem miesiąca",
-      "contents": "budżet zerowy w 4 krokach, miesiąc śledzenia wydatków, wydatki nieregularne, poduszka finansowa, plan wyjścia z długów, oszczędzanie bez zaciskania zębów, budżet we dwoje i z dziećmi, nieregularne dochody, plan na pierwsze 30 dni, szablony",
-      "hashtags": [
-        "#budżetdomowy",
-        "#finanseosobiste",
-        "#oszczędzanie",
-        "#oszczedzanie",
-        "#pieniądze",
-        "#planfinansowy",
-        "#poradnik",
-        "#ebook"
-      ],
-      "tips": [
-        {
-          "hook": "Na co poszła cała wypłata?",
-          "points": [
-            "Spisz dochód faktycznie na rękę",
-            "Wypisz wszystkie wydatki stałe",
-            "Przez miesiąc zapisuj każdy wydatek"
-          ],
-          "insight": "Pieniądze wypływają w dziesiątkach małych decyzji, których nikt nie zapisuje."
-        },
-        {
-          "hook": "Każda złotówka dostaje zadanie",
-          "points": [
-            "Na górze kartki wpisz dochód",
-            "Najpierw odejmij to, co konieczne",
-            "Przydzielaj resztę, aż zostanie 0 zł"
-          ],
-          "insight": "Zero nie znaczy, że wydajesz wszystko. Oszczędności to też jedno z zadań."
-        },
-        {
-          "hook": "Te wydatki rozwalają każdy budżet",
-          "points": [
-            "Ubezpieczenie auta i przegląd",
-            "Święta, urodziny, wyprawka szkolna",
-            "Zsumuj je na cały rok i podziel przez 12"
-          ],
-          "insight": "Odkładaj tę kwotę co miesiąc, a 'niespodzianki' przestaną zaskakiwać."
-        },
-        {
-          "hook": "Najpierw zapłać sobie",
-          "points": [
-            "Oszczędzaj na początku miesiąca, nie na końcu",
-            "Zacznij od kwoty, która nie boli",
-            "Ustaw stały przelew i podnoś go z czasem"
-          ],
-          "insight": "Oszczędzanie tego, co zostanie pod koniec miesiąca, zwykle kończy się tym, że nie zostaje nic."
-        },
-        {
-          "hook": "Budżet bez płatnej aplikacji",
-          "points": [
-            "Wystarczy kartka albo arkusz",
-            "Do tego historia konta",
-            "Ważne, żeby notatki były w jednym miejscu"
-          ],
-          "insight": "Narzędzie ma znaczenie drugorzędne. Liczy się regularność."
-        }
-      ]
+     "hook": "Na co poszła cała wypłata?",
+     "points": [
+      "Spisz dochód faktycznie na rękę",
+      "Wypisz wszystkie wydatki stałe",
+      "Przez miesiąc zapisuj każdy wydatek"
+     ],
+     "insight": "Pieniądze wypływają w dziesiątkach małych decyzji, których nikt nie zapisuje."
     },
     {
-      "id": "cv",
-      "title": "CV, które dostaje odpowiedź",
-      "price": "39 zł",
-      "url": "https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz",
-      "cover": "assets/covers/cv-ktore-dostaje-odpowiedz.png",
-      "audience": "osoby szukające pierwszej pracy, zmieniające branżę lub wracające na rynek pracy",
-      "contents": "jak czytać ogłoszenie, budowa CV, doświadczenie opisane osiągnięciami, podsumowanie zawodowe, dopasowanie CV do ogłoszenia w 20 minut, list motywacyjny, gdzie szukać pracy, rozmowa kwalifikacyjna, wzory i checklisty",
-      "hashtags": [
-        "#cv",
-        "#szukaniepracy",
-        "#praca",
-        "#rekrutacja",
-        "#rozmowakwalifikacyjna",
-        "#listmotywacyjny",
-        "#kariera",
-        "#poradnik"
-      ],
-      "tips": [
-        {
-          "hook": "Wysyłasz CV i cisza?",
-          "points": [
-            "Rekruter ma dziesiątki zgłoszeń",
-            "Na każde patrzy bardzo krótko",
-            "Szuka odpowiedzi: czy ta osoba już to robiła?"
-          ],
-          "insight": "Jeśli CV nie odpowiada na to od razu, przegrywa nawet przy świetnych kwalifikacjach."
-        },
-        {
-          "hook": "Wzór na punkt w CV",
-          "points": [
-            "Czasownik",
-            "Co zrobiłeś i w jakiej skali",
-            "Z jakim efektem"
-          ],
-          "insight": "Np. 'Obsługiwałam około 50 klientów dziennie' mówi więcej niż 'obsługa klienta'."
-        },
-        {
-          "hook": "Dopasuj CV w 20 minut",
-          "points": [
-            "Przeczytaj ogłoszenie i wypisz wymagania konieczne",
-            "Do każdego dopisz dowód ze swojej historii",
-            "Użyj słów kluczowych z ogłoszenia"
-          ],
-          "insight": "Jedno CV dopasowane do oferty działa lepiej niż dziesięć wysłanych 'hurtem'."
-        },
-        {
-          "hook": "CV do wszystkiego nie pasuje do niczego",
-          "points": [
-            "Określ stanowisko, którego szukasz",
-            "Zapisz, co jest warunkiem koniecznym",
-            "Wypisz, co robisz najlepiej"
-          ],
-          "insight": "Dobre CV jest odpowiedzią na konkretną potrzebę pracodawcy."
-        },
-        {
-          "hook": "Nie dopisuj nieprawdy w CV",
-          "points": [
-            "Pokaż dobrze to, co prawdziwe",
-            "Liczby, które potrafisz potwierdzić",
-            "Nieprawda wychodzi na rozmowie"
-          ],
-          "insight": "Techniki pisania CV służą temu, by dobrze pokazać prawdę."
-        }
-      ]
+     "hook": "Każda złotówka dostaje zadanie",
+     "points": [
+      "Na górze kartki wpisz dochód",
+      "Najpierw odejmij to, co konieczne",
+      "Przydzielaj resztę, aż zostanie 0 zł"
+     ],
+     "insight": "Zero nie znaczy, że wydajesz wszystko. Oszczędności to też jedno z zadań."
     },
     {
-      "id": "nauka",
-      "title": "Ucz się skuteczniej",
-      "price": "29 zł",
-      "url": "https://zlote-studio-2.ecomfly.store/p/ucz-sie-skuteczniej",
-      "cover": "assets/covers/ucz-sie-skuteczniej.png",
-      "audience": "uczniowie, maturzyści, studenci, dorośli uczący się do egzaminów i rodzice",
-      "contents": "dlaczego wkuwanie nie działa, przypominanie z pamięci, powtórki rozłożone w czasie, notatki, czytanie trudnych tekstów, skupienie i plan nauki, sposoby na pamięć, plan na 4 tygodnie przed egzaminem, sen i przerwy, rozdział dla rodziców, plan wdrożenia na 14 dni",
-      "hashtags": [
-        "#nauka",
-        "#jaksięuczyć",
-        "#matura",
-        "#sesja",
-        "#studia",
-        "#technikinauki",
-        "#motywacjadonauki",
-        "#poradnik"
-      ],
-      "tips": [
-        {
-          "hook": "Czytasz notatki i nic nie pamiętasz?",
-          "points": [
-            "Drugie czytanie daje złudzenie wiedzy",
-            "Rozpoznać tekst jest łatwo",
-            "Odtworzyć go z pamięci to coś innego"
-          ],
-          "insight": "To nie brak zdolności. To metoda."
-        },
-        {
-          "hook": "Zamknij książkę i sprawdź się",
-          "points": [
-            "Przeczytaj fragment",
-            "Zamknij książkę",
-            "Zapisz z pamięci wszystko, co wiesz"
-          ],
-          "insight": "Przypominanie z pamięci jest trudniejsze, ale właśnie dlatego wiedza zostaje."
-        },
-        {
-          "hook": "Kiedy robić powtórki?",
-          "points": [
-            "1. tego samego dnia lub następnego",
-            "2. po 2–3 dniach, potem po tygodniu",
-            "3. po 2–3 tygodniach i po miesiącu"
-          ],
-          "insight": "Powtórki rozłożone w czasie zajmują kilka minut, a działają lepiej niż nocne wkuwanie."
-        },
-        {
-          "hook": "Telefon rozprasza, nawet gdy milczy",
-          "points": [
-            "Odłóż go poza zasięg wzroku",
-            "Ucz się w blokach z przerwą",
-            "Długość bloku dobierz do zadania"
-          ],
-          "insight": "Do fiszek wystarczy kwadrans, do zadań z matematyki lepsze są dłuższe odcinki."
-        },
-        {
-          "hook": "Ucz się krócej, pamiętaj dłużej",
-          "points": [
-            "Mniej czytania, więcej odtwarzania",
-            "Powtórki rozłożone w czasie",
-            "Plan na 4 tygodnie przed egzaminem"
-          ],
-          "insight": "Daj nowym metodom dwa tygodnie, zanim je ocenisz."
-        }
-      ]
+     "hook": "Te wydatki rozwalają każdy budżet",
+     "points": [
+      "Ubezpieczenie auta i przegląd",
+      "Święta, urodziny, wyprawka szkolna",
+      "Zsumuj je na cały rok i podziel przez 12"
+     ],
+     "insight": "Odkładaj tę kwotę co miesiąc, a 'niespodzianki' przestaną zaskakiwać."
     },
     {
-      "id": "bieganie",
-      "title": "Zacznij biegać",
-      "price": "29 zł",
-      "url": "https://zlote-studio-2.ecomfly.store/p/zacznij-biegac",
-      "cover": "assets/covers/zacznij-biegac.png",
-      "audience": "osoby, które nigdy nie biegały albo rezygnowały po tygodniu",
-      "contents": "plan na 10 tygodni od marszobiegu do 30 minut biegu, 3 treningi w tygodniu, buty i strój, rozgrzewka, technika, odpoczynek i sygnały ciała, motywacja, pogoda i bezpieczeństwo, ćwiczenia w domu, dziennik treningowy",
-      "hashtags": [
-        "#bieganie",
-        "#biegamy",
-        "#bieganiedlapoczątkujących",
-        "#marszobieg",
-        "#biegaczka",
-        "#ruch",
-        "#zdrowynawyk",
-        "#poradnik"
-      ],
-      "tips": [
-        {
-          "hook": "Biegnij tak wolno, żeby móc rozmawiać",
-          "points": [
-            "Brakuje tchu? Zwolnij",
-            "Albo przejdź do marszu",
-            "Wolny bieg to nadal bieg"
-          ],
-          "insight": "Większość osób rezygnuje, bo zaczyna za szybko i za mocno."
-        },
-        {
-          "hook": "Pierwszy tydzień biegania",
-          "points": [
-            "1 minuta biegu",
-            "2 minuty marszu",
-            "Powtórz 7 razy, 3 razy w tygodniu"
-          ],
-          "insight": "Wystarczy, że dasz radę maszerować pół godziny."
-        },
-        {
-          "hook": "Od zera do 30 minut biegu",
-          "points": [
-            "Tydzień 5: 5 minut bez przerwy",
-            "Tydzień 7: 10 minut bez przerwy",
-            "Tydzień 10: 30 minut spokojnego biegu"
-          ],
-          "insight": "Plan na 10 tygodni, bez ścigania i liczenia tempa."
-        },
-        {
-          "hook": "Opuściłeś trening? Spokojnie",
-          "points": [
-            "Trening przesunięty o dzień niczego nie psuje",
-            "Idź dalej zgodnie z planem",
-            "Notuj samopoczucie w dzienniku"
-          ],
-          "insight": "Liczy się regularność, a nie perfekcja."
-        },
-        {
-          "hook": "Nie musisz być w formie",
-          "points": [
-            "Zacznij od marszobiegu",
-            "3 krótkie treningi w tygodniu",
-            "Stopniowo wydłużaj bieg"
-          ],
-          "insight": "Problemem prawie nigdy nie są predyspozycje, tylko zbyt mocny początek."
-        }
-      ]
+     "hook": "Najpierw zapłać sobie",
+     "points": [
+      "Oszczędzaj na początku miesiąca, nie na końcu",
+      "Zacznij od kwoty, która nie boli",
+      "Ustaw stały przelew i podnoś go z czasem"
+     ],
+     "insight": "Oszczędzanie tego, co zostanie pod koniec miesiąca, zwykle kończy się tym, że nie zostaje nic."
     },
     {
-      "id": "stewardessa",
-      "title": "Jak przejść rekrutację na stewardessę i stewarda",
-      "price": "39 zł",
-      "url": "https://zlote-studio-2.ecomfly.store/p/jak-przejsc-rekrutacje-na-stewardese-i-stewarda",
-      "cover": "assets/covers/stewardessa.png",
-      "audience": "osoby marzące o pracy na pokładzie, także bez doświadczenia w lotnictwie",
-      "contents": "realia pracy, wymagania, porównanie linii, jak i gdzie aplikować, CV i zdjęcia, wygląd na rekrutację, assessment day krok po kroku, zadania grupowe, test z angielskiego, rozmowa indywidualna i metoda STAR, plan na 14 dni",
-      "hashtags": [
-        "#stewardessa",
-        "#steward",
-        "#cabincrew",
-        "#lotnictwo",
-        "#praca",
-        "#rekrutacja",
-        "#assessmentday",
-        "#poradnik"
-      ],
-      "tips": [
-        {
-          "hook": "Nie masz doświadczenia w lotnictwie?",
-          "points": [
-            "Nie jest wymagane",
-            "Wiele osób zaczyna zaraz po maturze",
-            "Atutem jest każda praca z ludźmi"
-          ],
-          "insight": "Rekruterzy szukają przede wszystkim osobowości, a nie dyplomu."
-        },
-        {
-          "hook": "Metoda STAR na rozmowie",
-          "points": [
-            "S i T: opisz sytuację i swoje zadanie",
-            "A: co konkretnie zrobiłeś",
-            "R: jaki był wynik i czego się nauczyłeś"
-          ],
-          "insight": "Pytania zaczynające się od 'Tell me about a time when...' sprawdzają prawdziwe zachowanie."
-        },
-        {
-          "hook": "Assessment day: co Cię czeka",
-          "points": [
-            "Zadania grupowe",
-            "Test z angielskiego",
-            "Rozmowa indywidualna"
-          ],
-          "insight": "Kandydaci, którzy przychodzą przygotowani, wyraźnie się wyróżniają."
-        },
-        {
-          "hook": "Zadanie grupowe: nie dominuj",
-          "points": [
-            "Nie przerywaj i nie narzucaj zdania",
-            "Mówisz dużo? Zrób pauzę, oddaj głos",
-            "Lider? Pytaj, podsumowuj, rozdzielaj role"
-          ],
-          "insight": "Unikaj krytykowania pomysłów innych i patrzenia na rekruterów zamiast na grupę."
-        },
-        {
-          "hook": "Zanim zaaplikujesz",
-          "points": [
-            "Sprawdź stronę kariery linii",
-            "Wymagania zmieniają się często",
-            "Zachowaj potwierdzenie aplikacji"
-          ],
-          "insight": "Źródłem, któremu masz ufać, jest strona linii, a nie forum."
-        }
-      ]
+     "hook": "Budżet bez płatnej aplikacji",
+     "points": [
+      "Wystarczy kartka albo arkusz",
+      "Do tego historia konta",
+      "Ważne, żeby notatki były w jednym miejscu"
+     ],
+     "insight": "Narzędzie ma znaczenie drugorzędne. Liczy się regularność."
     }
-  ]
+   ]
+  },
+  {
+   "id": "cv",
+   "title": "CV, które dostaje odpowiedź",
+   "price": "39 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz",
+   "cover": "assets/covers/cv-ktore-dostaje-odpowiedz.png",
+   "audience": "osoby szukające pierwszej pracy, zmieniające branżę lub wracające na rynek pracy",
+   "contents": "jak czytać ogłoszenie, budowa CV, doświadczenie opisane osiągnięciami, podsumowanie zawodowe, dopasowanie CV do ogłoszenia w 20 minut, list motywacyjny, gdzie szukać pracy, rozmowa kwalifikacyjna, wzory i checklisty",
+   "hashtags": [
+    "#cv",
+    "#szukaniepracy",
+    "#praca",
+    "#rekrutacja",
+    "#rozmowakwalifikacyjna",
+    "#listmotywacyjny",
+    "#kariera",
+    "#poradnik"
+   ],
+   "tips": [
+    {
+     "hook": "Wysyłasz CV i cisza?",
+     "points": [
+      "Rekruter ma dziesiątki zgłoszeń",
+      "Na każde patrzy bardzo krótko",
+      "Szuka odpowiedzi: czy ta osoba już to robiła?"
+     ],
+     "insight": "Jeśli CV nie odpowiada na to od razu, przegrywa nawet przy świetnych kwalifikacjach."
+    },
+    {
+     "hook": "Wzór na punkt w CV",
+     "points": [
+      "Czasownik",
+      "Co zrobiłeś i w jakiej skali",
+      "Z jakim efektem"
+     ],
+     "insight": "Np. 'Obsługiwałam około 50 klientów dziennie' mówi więcej niż 'obsługa klienta'."
+    },
+    {
+     "hook": "Dopasuj CV w 20 minut",
+     "points": [
+      "Przeczytaj ogłoszenie i wypisz wymagania konieczne",
+      "Do każdego dopisz dowód ze swojej historii",
+      "Użyj słów kluczowych z ogłoszenia"
+     ],
+     "insight": "Jedno CV dopasowane do oferty działa lepiej niż dziesięć wysłanych 'hurtem'."
+    },
+    {
+     "hook": "CV do wszystkiego nie pasuje do niczego",
+     "points": [
+      "Określ stanowisko, którego szukasz",
+      "Zapisz, co jest warunkiem koniecznym",
+      "Wypisz, co robisz najlepiej"
+     ],
+     "insight": "Dobre CV jest odpowiedzią na konkretną potrzebę pracodawcy."
+    },
+    {
+     "hook": "Nie dopisuj nieprawdy w CV",
+     "points": [
+      "Pokaż dobrze to, co prawdziwe",
+      "Liczby, które potrafisz potwierdzić",
+      "Nieprawda wychodzi na rozmowie"
+     ],
+     "insight": "Techniki pisania CV służą temu, by dobrze pokazać prawdę."
+    }
+   ]
+  },
+  {
+   "id": "nauka",
+   "title": "Ucz się skuteczniej",
+   "price": "29 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/ucz-sie-skuteczniej",
+   "cover": "assets/covers/ucz-sie-skuteczniej.png",
+   "audience": "uczniowie, maturzyści, studenci, dorośli uczący się do egzaminów i rodzice",
+   "contents": "dlaczego wkuwanie nie działa, przypominanie z pamięci, powtórki rozłożone w czasie, notatki, czytanie trudnych tekstów, skupienie i plan nauki, sposoby na pamięć, plan na 4 tygodnie przed egzaminem, sen i przerwy, rozdział dla rodziców, plan wdrożenia na 14 dni",
+   "hashtags": [
+    "#nauka",
+    "#jaksięuczyć",
+    "#matura",
+    "#sesja",
+    "#studia",
+    "#technikinauki",
+    "#motywacjadonauki",
+    "#poradnik"
+   ],
+   "tips": [
+    {
+     "hook": "Czytasz notatki i nic nie pamiętasz?",
+     "points": [
+      "Drugie czytanie daje złudzenie wiedzy",
+      "Rozpoznać tekst jest łatwo",
+      "Odtworzyć go z pamięci to coś innego"
+     ],
+     "insight": "To nie brak zdolności. To metoda."
+    },
+    {
+     "hook": "Zamknij książkę i sprawdź się",
+     "points": [
+      "Przeczytaj fragment",
+      "Zamknij książkę",
+      "Zapisz z pamięci wszystko, co wiesz"
+     ],
+     "insight": "Przypominanie z pamięci jest trudniejsze, ale właśnie dlatego wiedza zostaje."
+    },
+    {
+     "hook": "Kiedy robić powtórki?",
+     "points": [
+      "1. tego samego dnia lub następnego",
+      "2. po 2–3 dniach, potem po tygodniu",
+      "3. po 2–3 tygodniach i po miesiącu"
+     ],
+     "insight": "Powtórki rozłożone w czasie zajmują kilka minut, a działają lepiej niż nocne wkuwanie."
+    },
+    {
+     "hook": "Telefon rozprasza, nawet gdy milczy",
+     "points": [
+      "Odłóż go poza zasięg wzroku",
+      "Ucz się w blokach z przerwą",
+      "Długość bloku dobierz do zadania"
+     ],
+     "insight": "Do fiszek wystarczy kwadrans, do zadań z matematyki lepsze są dłuższe odcinki."
+    },
+    {
+     "hook": "Ucz się krócej, pamiętaj dłużej",
+     "points": [
+      "Mniej czytania, więcej odtwarzania",
+      "Powtórki rozłożone w czasie",
+      "Plan na 4 tygodnie przed egzaminem"
+     ],
+     "insight": "Daj nowym metodom dwa tygodnie, zanim je ocenisz."
+    }
+   ]
+  },
+  {
+   "id": "bieganie",
+   "title": "Zacznij biegać",
+   "price": "29 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/zacznij-biegac",
+   "cover": "assets/covers/zacznij-biegac.png",
+   "audience": "osoby, które nigdy nie biegały albo rezygnowały po tygodniu",
+   "contents": "plan na 10 tygodni od marszobiegu do 30 minut biegu, 3 treningi w tygodniu, buty i strój, rozgrzewka, technika, odpoczynek i sygnały ciała, motywacja, pogoda i bezpieczeństwo, ćwiczenia w domu, dziennik treningowy",
+   "hashtags": [
+    "#bieganie",
+    "#biegamy",
+    "#bieganiedlapoczątkujących",
+    "#marszobieg",
+    "#biegaczka",
+    "#ruch",
+    "#zdrowynawyk",
+    "#poradnik"
+   ],
+   "tips": [
+    {
+     "hook": "Biegnij tak wolno, żeby móc rozmawiać",
+     "points": [
+      "Brakuje tchu? Zwolnij",
+      "Albo przejdź do marszu",
+      "Wolny bieg to nadal bieg"
+     ],
+     "insight": "Większość osób rezygnuje, bo zaczyna za szybko i za mocno."
+    },
+    {
+     "hook": "Pierwszy tydzień biegania",
+     "points": [
+      "1 minuta biegu",
+      "2 minuty marszu",
+      "Powtórz 7 razy, 3 razy w tygodniu"
+     ],
+     "insight": "Wystarczy, że dasz radę maszerować pół godziny."
+    },
+    {
+     "hook": "Od zera do 30 minut biegu",
+     "points": [
+      "Tydzień 5: 5 minut bez przerwy",
+      "Tydzień 7: 10 minut bez przerwy",
+      "Tydzień 10: 30 minut spokojnego biegu"
+     ],
+     "insight": "Plan na 10 tygodni, bez ścigania i liczenia tempa."
+    },
+    {
+     "hook": "Opuściłeś trening? Spokojnie",
+     "points": [
+      "Trening przesunięty o dzień niczego nie psuje",
+      "Idź dalej zgodnie z planem",
+      "Notuj samopoczucie w dzienniku"
+     ],
+     "insight": "Liczy się regularność, a nie perfekcja."
+    },
+    {
+     "hook": "Nie musisz być w formie",
+     "points": [
+      "Zacznij od marszobiegu",
+      "3 krótkie treningi w tygodniu",
+      "Stopniowo wydłużaj bieg"
+     ],
+     "insight": "Problemem prawie nigdy nie są predyspozycje, tylko zbyt mocny początek."
+    }
+   ]
+  },
+  {
+   "id": "stewardessa",
+   "title": "Jak przejść rekrutację na stewardessę i stewarda",
+   "price": "39 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/jak-przejsc-rekrutacje-na-stewardese-i-stewarda",
+   "cover": "assets/covers/stewardessa.png",
+   "audience": "osoby marzące o pracy na pokładzie, także bez doświadczenia w lotnictwie",
+   "contents": "realia pracy, wymagania, porównanie linii, jak i gdzie aplikować, CV i zdjęcia, wygląd na rekrutację, assessment day krok po kroku, zadania grupowe, test z angielskiego, rozmowa indywidualna i metoda STAR, plan na 14 dni",
+   "hashtags": [
+    "#stewardessa",
+    "#steward",
+    "#cabincrew",
+    "#lotnictwo",
+    "#praca",
+    "#rekrutacja",
+    "#assessmentday",
+    "#poradnik"
+   ],
+   "tips": [
+    {
+     "hook": "Nie masz doświadczenia w lotnictwie?",
+     "points": [
+      "Nie jest wymagane",
+      "Wiele osób zaczyna zaraz po maturze",
+      "Atutem jest każda praca z ludźmi"
+     ],
+     "insight": "Rekruterzy szukają przede wszystkim osobowości, a nie dyplomu."
+    },
+    {
+     "hook": "Metoda STAR na rozmowie",
+     "points": [
+      "S i T: opisz sytuację i swoje zadanie",
+      "A: co konkretnie zrobiłeś",
+      "R: jaki był wynik i czego się nauczyłeś"
+     ],
+     "insight": "Pytania zaczynające się od 'Tell me about a time when...' sprawdzają prawdziwe zachowanie."
+    },
+    {
+     "hook": "Assessment day: co Cię czeka",
+     "points": [
+      "Zadania grupowe",
+      "Test z angielskiego",
+      "Rozmowa indywidualna"
+     ],
+     "insight": "Kandydaci, którzy przychodzą przygotowani, wyraźnie się wyróżniają."
+    },
+    {
+     "hook": "Zadanie grupowe: nie dominuj",
+     "points": [
+      "Nie przerywaj i nie narzucaj zdania",
+      "Mówisz dużo? Zrób pauzę, oddaj głos",
+      "Lider? Pytaj, podsumowuj, rozdzielaj role"
+     ],
+     "insight": "Unikaj krytykowania pomysłów innych i patrzenia na rekruterów zamiast na grupę."
+    },
+    {
+     "hook": "Zanim zaaplikujesz",
+     "points": [
+      "Sprawdź stronę kariery linii",
+      "Wymagania zmieniają się często",
+      "Zachowaj potwierdzenie aplikacji"
+     ],
+     "insight": "Źródłem, któremu masz ufać, jest strona linii, a nie forum."
+    }
+   ]
+  },
+  {
+   "id": "oszczedzanie",
+   "title": "Rok oszczędzania 2027",
+   "price": "45 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki",
+   "cover": "assets/covers/rok-oszczedzania-2027.png",
+   "audience": "dorośli, którzy chcą w 2027 roku zacząć regularnie oszczędzać, zbudować poduszkę finansową i zrozumieć nowe konta OKI",
+   "contents": "ile naprawdę możesz odkładać, cele oszczędnościowe, poduszka finansowa w 3 etapach, zasada najpierw zapłać sobie i automatyczne przelewy, wyzwanie 52 tygodni i inne wyzwania, konto oszczędnościowe, lokata i obligacje skarbowe, Osobiste Konto Inwestycyjne OKI od 2027 (limit zwolnienia 100 000 zł, w tym 25 000 zł na lokaty i obligacje), porównanie OKI, IKE i IKZE, plan na 12 miesięcy, 7 szablonów do wydruku",
+   "rules": "to treści edukacyjne, nie porada finansowa ani inwestycyjna; nie polecaj konkretnych banków, funduszy, akcji ani produktów; nie podawaj oprocentowań ani rocznych limitów IKE/IKZE; nie obiecuj zysków; o OKI pisz tylko to, co podano w zawartości ebooka, i zachęcaj do sprawdzenia aktualnych zasad u instytucji",
+   "hashtags": [
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#finanseosobiste",
+    "#wyzwanie52tygodnie",
+    "#OKI",
+    "#budżetdomowy",
+    "#poradnik"
+   ],
+   "tips": [
+    {
+     "hook": "Wyzwanie 52 tygodni",
+     "points": [
+      "Tydzień 1: odkładasz 1 zł",
+      "Co tydzień o 1 zł więcej",
+      "Po roku masz 1 378 zł"
+     ],
+     "insight": "Wariant odwrócony (od 52 zł do 1 zł) jest łatwiejszy, bo najwięcej odkładasz w styczniu, a nie w grudniu."
+    },
+    {
+     "hook": "Najpierw zapłać sobie",
+     "points": [
+      "Stały przelew w dniu wypłaty",
+      "Osobne konto na oszczędności",
+      "Resztę miesiąca żyjesz za resztę"
+     ],
+     "insight": "Na koniec miesiąca zwykle nic nie zostaje. Dlatego odkładaj na początku."
+    },
+    {
+     "hook": "Poduszka finansowa w 3 krokach",
+     "points": [
+      "Najpierw 1 000 zł na drobne awarie",
+      "Potem 1 miesiąc wydatków",
+      "Docelowo 3–6 miesięcy"
+     ],
+     "insight": "Liczą się niezbędne wydatki: mieszkanie, rachunki, jedzenie, dojazdy, raty."
+    },
+    {
+     "hook": "OKI od 2027: w skrócie",
+     "points": [
+      "Konto dla pełnoletnich z PESEL",
+      "Bez podatku Belki do limitu",
+      "Limit zwolnienia: 100 000 zł"
+     ],
+     "insight": "W limicie 100 000 zł mieści się 25 000 zł na lokaty i obligacje skarbowe. Szczegóły sprawdź u instytucji."
+    },
+    {
+     "hook": "Ile naprawdę możesz odkładać?",
+     "points": [
+      "Policz dochód na rękę",
+      "Odejmij wydatki z 3 miesięcy",
+      "Odkładaj połowę marginesu"
+     ],
+     "insight": "Kwota, która nie boli, ma szansę przetrwać cały rok."
+    }
+   ]
+  },
+  {
+   "id": "przemysliwanie",
+   "title": "Przestań przemyśliwać",
+   "price": "39 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej",
+   "cover": "assets/covers/przestan-przemysliwac.png",
+   "audience": "osoby, którym myśli krążą w kółko: analizują rozmowy, martwią się na zapas, długo podejmują decyzje albo nie mogą zasnąć przez gonitwę myśli",
+   "contents": "czym jest przemyśliwanie, test stylu przemyśliwania, techniki przerwania pętli w 60 sekund (nazwij to, 5-4-3-2-1, dłuższy wydech), czas na zmartwienia i notes zmartwień, problem czy „co jeśli?”, pułapki myślenia i 5 pytań do trudnej myśli, decyzje metodą 10/10/10, wieczorny rytuał i zrzut myśli przed snem, rozmowy odtwarzane w głowie i krytyka, plan na 4 tygodnie, 6 szablonów do wydruku",
+   "rules": "to treści edukacyjne, nie porada medyczna ani psychologiczna; nie stawiaj diagnoz, nie używaj nazw zaburzeń w odniesieniu do czytelnika, nie obiecuj wyleczenia ani efektów; gdy temat dotyczy silnego lęku, długotrwałych problemów ze snem lub kryzysu, dodaj zachętę do kontaktu ze specjalistą",
+   "hashtags": [
+    "#przemyśliwanie",
+    "#gonitwamyśli",
+    "#spokój",
+    "#zdrowiepsychiczne",
+    "#samorozwój",
+    "#mindfulness",
+    "#decyzje",
+    "#poradnik"
+   ],
+   "tips": [
+    {
+     "hook": "Czas na zmartwienia",
+     "points": [
+      "Wybierz 15 minut dziennie",
+      "W ciągu dnia zapisuj i odkładaj",
+      "O tej porze: działam albo odpuszczam"
+     ],
+     "insight": "Nie zabraniasz sobie zmartwień. Dajesz im termin."
+    },
+    {
+     "hook": "Zatrzymaj pętlę w 60 sekund",
+     "points": [
+      "Nazwij to: „znowu pętla”",
+      "Zapytaj: czy to prowadzi do działania?",
+      "Jeśli nie: przekieruj uwagę"
+     ],
+     "insight": "Polecenie „przestań o tym myśleć” zwykle działa odwrotnie. Lepiej zmienić to, czym zajmuje się uwaga."
+    },
+    {
+     "hook": "Problem czy „co jeśli?”",
+     "points": [
+      "Problem: masz wpływ, robisz plan",
+      "„Co jeśli?”: może się nie zdarzyć",
+      "Nie traktuj obu tak samo"
+     ],
+     "insight": "Pierwsze potrzebuje planu, drugie akceptacji, że nie wszystko da się przewidzieć."
+    },
+    {
+     "hook": "Decyzja metodą 10/10/10",
+     "points": [
+      "Jak będę się czuć za 10 minut?",
+      "A za 10 miesięcy?",
+      "A za 10 lat?"
+     ],
+     "insight": "To, czego boisz się w najbliższych minutach, za 10 miesięcy często nie ma znaczenia."
+    },
+    {
+     "hook": "Gonitwa myśli przed snem",
+     "points": [
+      "Zamknij dzień: 3 sukcesy, 3 zadania",
+      "Zrzut myśli na kartkę",
+      "Zeszyt zostaw poza sypialnią"
+     ],
+     "insight": "To, co o 2:00 wygląda na katastrofę, rano często jest zwykłą sprawą do załatwienia."
+    }
+   ]
+  }
+ ]
 }
