@@ -52,5 +52,16 @@
     },
     "fetched": "2026-12-08",
     "final": false
+  },
+  {
+    "date": "2026-12-08",
+    "format": "reel",
+    "ebook": "nauka",
+    "title": "Ucz się skuteczniej",
+    "hook": "Czytasz ten sam tekst 5 razy? Stop!",
+    "style": "quote|gradient|dots|tablet",
+    "hour": 11,
+    "instagram": "18082993955414863",
+    "facebook": "1023159140213074"
   }
 ]
