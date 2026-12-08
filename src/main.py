@@ -302,6 +302,10 @@ if __name__ == "__main__":
             print("Instagram:", m.get("timestamp"), m.get("media_type"), m.get("permalink"), m.get("id"))
     elif cmd == "uprawnienia":
         print(publish.permissions())
+    elif cmd == "ksiazki":
+        brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+        for e in brand["ebooks"]:
+            print(f"Ebook {e['id']}: {len(content.book_chunks(e['id']))} fragmentów")
 
     else:
         sys.exit(__doc__)

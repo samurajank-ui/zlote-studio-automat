@@ -89,3 +89,8 @@ jobs:
         env:
           GSC_KEY: ${{ secrets.GSC_KEY }}
         run: pip install -q google-auth requests && python src/main.py gsc-test
+      - name: Test odczytu zaszyfrowanych ebooków
+        continue-on-error: true
+        env:
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+        run: python src/main.py ksiazki
