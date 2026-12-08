@@ -24,7 +24,9 @@
       "comments": 0
     },
     "fetched": "2026-12-08",
-    "final": false
+    "final": false,
+    "published_at": "2026-12-06 12:40",
+    "source": "ai"
   },
   {
     "date": "2026-12-07",
@@ -51,7 +53,9 @@
       "comments": 0
     },
     "fetched": "2026-12-08",
-    "final": false
+    "final": false,
+    "published_at": "2026-12-07 12:15",
+    "source": "zapas"
   },
   {
     "date": "2026-12-08",
@@ -62,6 +66,8 @@
     "style": "quote|gradient|dots|tablet",
     "hour": 11,
     "instagram": "18082993955414863",
-    "facebook": "1023159140213074"
+    "facebook": "1023159140213074",
+    "published_at": "2026-12-08 11:36",
+    "source": "ai"
   }
 ]

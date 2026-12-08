@@ -63,7 +63,8 @@ def record(meta, hour):
         entry = {"date": meta["date"]}
         posts.append(entry)
     entry.update({"format": meta["format"], "ebook": meta["ebook"], "title": meta["title"], "hook": meta.get("hook", ""),
-                  "style": meta.get("style", ""), "hour": entry.get("hour", hour)})
+                  "style": meta.get("style", ""), "hour": entry.get("hour", hour), "source": meta.get("source", entry.get("source")),
+                  "published_at": entry.get("published_at") or dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")})
     for net in ("instagram", "facebook"):
         if meta["published"].get(net):
             entry[net] = meta["published"][net]
@@ -423,6 +424,8 @@ def report(brand):
         for e in json.load(open(leads_path, encoding="utf-8")).get("errors", [])[-3:]:
             notes.append("Checklisty: " + html.escape(e["msg"]))
     notes_html = "".join(f'<p class="note">ℹ️ {n}</p>' for n in notes)
+    import analiza
+    top_html, middle_html = analiza.sections(brand, now, r)
 
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title>
@@ -438,9 +441,9 @@ th{{color:#666;font-weight:600}}small{{color:#777}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}}.grid .card{{margin:0}}
 .card h3{{margin:0 0 10px;font-size:16px}}.row{{display:grid;grid-template-columns:150px 1fr auto auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}}
 .bar{{background:#eee;border-radius:6px;height:10px;overflow:hidden}}.bar span{{display:block;height:100%;background:#113d34}}
-.note{{background:#fff7e0;border-radius:10px;padding:10px 14px}}.wrap{{overflow-x:auto}}</style></head><body>
+.note{{background:#fff7e0;border-radius:10px;padding:10px 14px}}.wrap{{overflow-x:auto}}{analiza.CSS}</style></head><body>
 <h1>Raport Złote Studio</h1><p class="sub">Aktualizacja: {now.isoformat()} · odświeża się codziennie przed nowym postem</p>
-{notes_html}<div class="tiles">{tiles_html}</div>{best_html}
+{top_html}<div class="tiles">{tiles_html}</div>{best_html}{middle_html}{notes_html}
 <section><h2>Posty z ostatnich 2 tygodni</h2><div class="wrap">{table}</div>
 <p><small>Wynik = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tego samego okresu (1,0× = przeciętny).</small></p></section>
 <h2>Czego automat się nauczył</h2><p><small>Średni wynik (1,0 = przeciętny post). Im dłuższy pasek, tym lepiej.</small></p>
