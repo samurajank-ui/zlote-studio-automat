@@ -64,4 +64,6 @@ if __name__ == "__main__":
                 open(os.path.join(out, f"test-{name}.png"), "wb").write(img)
                 print("OK:", name, len(img), "bajtów")
             except Exception as e:  # noqa: BLE001
-                print("Nie działa:", name, str(e)[:200])
+                body = e.read().decode()[:400] if hasattr(e, "read") else ""
+                print("Nie działa:", name, str(e)[:100], body.replace("\n", " "))
+                break
