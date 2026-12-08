@@ -144,7 +144,12 @@ def from_gemini(prompt, schema=None, check=_post_ok, temperature=0.9):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema or SCHEMA, "temperature": temperature},
     }
-    for model in _models(key):
+    import time
+    models = _models(key)
+    for attempt, model in enumerate(models + models[:2]):
+        if attempt == len(models):
+            print("Wszystkie modele zajęte – druga próba za 45 s")
+            time.sleep(45)
         req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
@@ -179,7 +184,8 @@ def fallback(brand, ebook, tip, fmt):
 
 
 def make(brand, ebook, tip, fmt, fragment=None, avoid=()):
-    out = from_gemini(build_prompt(brand, ebook, tip, fmt, fragment, avoid)) or fallback(brand, ebook, tip, fmt)
+    out = from_gemini(build_prompt(brand, ebook, tip, fmt, fragment, avoid))
+    out = dict(out, source="ai") if out else dict(fallback(brand, ebook, tip, fmt), source="zapas")
     if out["hook"] in avoid and fragment is None:
         out["hook"] = tip["hook"]
     tags = []

@@ -56,7 +56,11 @@ def utm(url, source, campaign):
 def generate(day):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     existing = load(os.path.join(DOCS, f"media/{day.isoformat()}/meta.json"), {})
-    if existing and not os.environ.get("FORCE") and not os.environ.get("FORMAT"):
+    retry = (existing.get("source") == "zapas" and not existing.get("published")
+             and dt.datetime.now(learn.TZ) < learn.planned_time(day) - dt.timedelta(minutes=15))
+    if retry:
+        print("Dzisiejszy post ma tekst zapasowy – próbuję jeszcze raz napisać go przez AI")
+    if existing and not retry and not os.environ.get("FORCE") and not os.environ.get("FORMAT"):
         # dzisiejszy post już jest (przygotowany wcześniej albo opublikowany) – nie podmieniamy go, tylko odświeżamy strony i kanały
         base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
         pages.feeds(base, brand)
@@ -103,7 +107,7 @@ def generate(day):
 
     meta = {
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
-        "hook": text["hook"], "caption": text["full_caption"], "pin_title": text["pin_title"], "pin_description": text["pin_description"],
+        "hook": text["hook"], "caption": text["full_caption"], "source": text.get("source", "ai"), "pin_title": text["pin_title"], "pin_description": text["pin_description"],
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
         "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
