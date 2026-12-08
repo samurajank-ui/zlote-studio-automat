@@ -1,69 +1,386 @@
-"""Makiety produktu: realistyczne zdjęcie (AI) z urządzeniem, na którego ekran wklejamy prawdziwą stronę poradnika.
+"""Cotygodniowy post „makieta”: poradnik pokazany na tablecie i telefonie, bez niczyjej twarzy.
 
-python src/makieta.py modele   -> lista modeli obrazowych dostępnych dla klucza
-python src/makieta.py test     -> scena testowa do data/makiety/
+Dwa tryby:
+1. Zdjęcie AI (gdy są sekrety CF_API_TOKEN i CF_ACCOUNT_ID): Cloudflare Workers AI (FLUX.1 schnell, darmowy
+   dzienny limit) robi realistyczne zdjęcie dłoni / biurka z urządzeniem, którego ekran jest jednolicie zielony.
+   Zielony ekran wykrywamy i wklejamy w niego w perspektywie prawdziwą stronę poradnika (okładka albo spis treści).
+   Palce, które zachodzą na ekran, zostają na wierzchu.
+2. Scena rysowana (zawsze działa, także gdy AI zawiedzie): biurko z tabletem, telefonem, wydrukiem i kawą.
+
+Strony na ekranach powstają z danych publicznych (okładka, spis treści i wstęp z data/inside.json,
+checklista z tools/checklists.json) – płatna treść poradnika nie trafia do repozytorium.
+
+python src/makieta.py podglad [ebook]  -> docs/makieta-podglad/ (bez publikacji; workflow „Makieta – podgląd”)
 """
 import base64
+import glob
+import html
+import io
 import json
 import os
+import random
+import shutil
+import subprocess
 import sys
+import tempfile
+import unicodedata
 import urllib.request
 
-API = "https://generativelanguage.googleapis.com/v1beta"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "assets/fonts")
+CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+GREEN = "#113d34"
+GOLD = "#f0b84a"
+CREAM = "#f6f1e4"
+
+# Sceny bez twarzy: same dłonie albo samo urządzenie. Ekran ma być jednolicie zielony – tam trafi strona poradnika.
+SCENES = [
+    ("tablet", "close-up photo from above of a woman's hands holding a tablet over a light oak desk, a cup of coffee and a notebook "
+               "nearby, soft morning window light"),
+    ("tablet", "a tablet lying on a cozy knitted blanket on a sofa next to a mug of tea, warm evening lamp light, top-down view"),
+    ("phone", "close-up of a hand holding a smartphone above a wooden kitchen table with a cup of coffee, natural daylight, "
+              "shallow depth of field"),
+    ("tablet", "hands holding a tablet on a lap, sitting on a bed with white linen, morning sunlight, view over the shoulder, "
+               "face not in frame"),
+    ("tablet", "a tablet on a minimalist white desk next to a planner, a pen and a small glass of water, bright scandinavian interior, "
+               "top-down flat lay"),
+    ("phone", "a smartphone lying on an open paper planner on a cafe table next to a cappuccino, top-down view, soft daylight"),
+]
+SCREEN_RULE = ("The device screen is turned on and shows a completely flat, uniform, pure bright chroma-key green color (#00FF00) "
+               "filling the whole screen edge to edge, no text, no icons, no reflections. Photorealistic lifestyle photography, "
+               "35mm, high detail, no people's faces, no logos, no text anywhere, no plants.")
 
 
-def _req(path, body=None):
-    key = os.environ["GEMINI_API_KEY"]
-    req = urllib.request.Request(f"{API}/{path}", data=json.dumps(body).encode() if body else None,
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.load(r)
+# ---------- pomocnicze ----------
+
+def _b64(path, mime="image/png"):
+    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
 
 
-def image_models():
-    out = []
-    for m in _req("models?pageSize=200").get("models", []):
-        name = m["name"].split("/")[-1]
-        methods = m.get("supportedGenerationMethods", [])
-        if "image" in name or "imagen" in name:
-            out.append((name, methods))
+def _font_css():
+    def face(fam, file_, weight):
+        lat = os.path.join(FONTS, file_.format("latin"))
+        ext = os.path.join(FONTS, file_.format("latin-ext"))
+        return (f"@font-face{{font-family:{fam};src:url({_b64(ext, 'font/woff2')});font-weight:{weight};unicode-range:U+0100-024F}}"
+                f"@font-face{{font-family:{fam};src:url({_b64(lat, 'font/woff2')});font-weight:{weight};"
+                f"unicode-range:U+0000-00FF,U+2000-206F,U+20AC}}")
+    return (face("Fraunces", "fraunces-{}-900-normal.woff2", 900) + face("Inter", "inter-{}-700-normal.woff2", 700)
+            + face("Inter", "inter-{}-400-normal.woff2", 400) + face("Serif", "source-serif-4-{}-400-normal.woff2", 400))
+
+
+def chrome():
+    for p in [os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser"),
+              *sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))]:
+        if p and os.path.exists(p):
+            return p
+    return None
+
+
+def shot(body, w, h, out):
+    """Renderuje HTML do PNG przeglądarką Chrome (headless)."""
+    exe = chrome()
+    if not exe:
+        raise RuntimeError("brak przeglądarki Chrome do renderowania")
+    page = (f"<!DOCTYPE html><html><head><meta charset=utf-8><style>{_font_css()}"
+            f"html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}{CSS}</style></head>"
+            f"<body>{unicodedata.normalize('NFC', body)}</body></html>")
+    with tempfile.TemporaryDirectory() as tmp:
+        src = os.path.join(tmp, "p.html")
+        open(src, "w", encoding="utf-8").write(page)
+        png = os.path.join(tmp, "p.png")
+        subprocess.run([exe, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        f"--window-size={w},{h}", "--virtual-time-budget=4000", f"--screenshot={png}", f"file://{src}"],
+                       check=True, capture_output=True, timeout=120)
+        from PIL import Image
+        img = Image.open(png).convert("RGB")
+        if img.size != (w, h):
+            img = img.crop((0, 0, w, h))
+        if out.endswith(".png"):
+            img.save(out)
+        else:
+            img.save(out, quality=92)
     return out
 
 
-def generate(prompt, model):
-    if "imagen" in model:
-        r = _req(f"models/{model}:predict", {"instances": [{"prompt": prompt}], "parameters": {"sampleCount": 1, "aspectRatio": "3:4"}})
-        return base64.b64decode(r["predictions"][0]["bytesBase64Encoded"])
-    r = _req(f"models/{model}:generateContent", {"contents": [{"parts": [{"text": prompt}]}],
-                                                  "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}})
-    for part in r["candidates"][0]["content"]["parts"]:
-        if "inlineData" in part:
-            return base64.b64decode(part["inlineData"]["data"])
-    raise RuntimeError("model nie zwrócił obrazu: " + json.dumps(r)[:300])
+def _inside(eid):
+    p = os.path.join(ROOT, "data/inside.json")
+    return json.load(open(p, encoding="utf-8")).get(eid, {}) if os.path.exists(p) else {}
 
 
-SCENE = ("Photorealistic lifestyle photograph, natural window light, shallow depth of field. "
-         "A woman's hands holding a modern tablet in landscape-free portrait orientation over a wooden table with a cup of coffee "
-         "and a small plant. The tablet screen is completely filled with flat pure chroma-key green (#00FF00), "
-         "no reflections, no text, no icons, all four screen corners clearly visible and not covered by fingers. "
-         "Warm, calm, cozy mood. No logos.")
+def _checklist(eid):
+    p = os.path.join(ROOT, "tools/checklists.json")
+    return json.load(open(p, encoding="utf-8")).get(eid) if os.path.exists(p) else None
+
+
+# ---------- strony na ekranach (z danych publicznych) ----------
+
+def page_toc(ebook, w, h):
+    ins = _inside(ebook["id"])
+    rows = [t for t in ins.get("toc", []) if t["title"] not in ("Wstęp",)][:11]
+    s = min(w / 430, h / 760)
+    items = "".join(f'<div class="tr"><span>{html.escape(t["title"])}</span><i></i><b>{t["page"]}</b></div>' for t in rows)
+    return (f'<div class="pg" style="width:{w}px;height:{h}px;padding:{54*s}px {48*s}px;font-size:{19*s}px">'
+            f'<div class="kick" style="font-size:{14*s}px">{html.escape(ebook["title"])}</div>'
+            f'<h2 style="font-size:{46*s}px;margin:{14*s}px 0 {26*s}px">Spis treści</h2>{items}</div>')
+
+
+def page_intro(ebook, w, h):
+    ins = _inside(ebook["id"])
+    intro = ins.get("intro", "")
+    s = w / 600
+    return (f'<div class="pg" style="width:{w}px;height:{h}px;padding:{54*s}px {48*s}px;font-size:{20*s}px">'
+            f'<div class="kick" style="font-size:{14*s}px">{html.escape(ebook["title"])}</div>'
+            f'<h2 style="font-size:{46*s}px;margin:{14*s}px 0 {22*s}px">Wstęp</h2>'
+            f'<p class="body">{html.escape(intro)}</p></div>')
+
+
+def page_sheet(ebook, w):
+    c = _checklist(ebook["id"])
+    s = w / 600
+    if not c:
+        return page_toc(ebook, w, int(w * 1.41))
+    rows = ""
+    for name, items in c["groups"][:2]:
+        rows += f'<div class="gh" style="font-size:{17*s}px;margin:{18*s}px 0 {8*s}px">{html.escape(name)}</div>'
+        rows += "".join(f'<div class="ck" style="font-size:{14*s}px;padding:{6*s}px 0"><u></u>{html.escape(i)}</div>' for i in items[:4])
+    return (f'<div class="pg" style="width:{w}px;height:{int(w*1.41)}px;padding:{44*s}px;font-size:{15*s}px">'
+            f'<div class="kick" style="font-size:{12*s}px">Checklista · do wydruku</div>'
+            f'<h2 style="font-size:{34*s}px;margin:{10*s}px 0 {6*s}px">{html.escape(c["title"])}</h2>{rows}</div>')
+
+
+def screen_png(ebook, kind, w, h, path):
+    """Obraz ekranu: okładka, spis treści albo wstęp. Proporcje dopasowane do ekranu ze zdjęcia."""
+    cover = _b64(os.path.join(ROOT, ebook["cover"]))
+    if kind == "cover":
+        if w > h * 1.1:  # ekran poziomy: okładka + spis treści obok siebie
+            body = (f'<div style="display:flex;width:{w}px;height:{h}px;background:#fff">'
+                    f'<img src="{cover}" style="height:{h}px;width:auto;display:block">'
+                    f'<div style="flex:1;overflow:hidden">{page_toc(ebook, w - int(h * 873 / 1240), h)}</div></div>')
+        else:
+            body = (f'<div style="width:{w}px;height:{h}px;background:#111;display:flex;align-items:center;justify-content:center">'
+                    f'<img src="{cover}" style="width:{w}px;height:{h}px;object-fit:cover"></div>')
+    elif kind == "intro":
+        body = page_intro(ebook, w, h)
+    else:
+        body = page_toc(ebook, w, h)
+    return shot(body, w, h, path)
+
+
+# ---------- scena rysowana ----------
+
+def scene(w, h, screen, sheet, phone):
+    """Biurko z góry: drewno, tablet z okładką, wydruk z długopisem, telefon ze spisem treści, kawa, roślina."""
+    s = w / 1080
+    return f"""<div class="scene" style="width:{w}px;height:{h}px">
+<svg class="wood" width="{w}" height="{h}"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.18" numOctaves="4" seed="7"/>
+<feColorMatrix values="0 0 0 0 .42  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .55 0"/></filter>
+<rect width="100%" height="100%" fill="#c89462"/><rect width="100%" height="100%" filter="url(#g)"/>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0"/></filter>
+<rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="light"></div>
+<div class="sheet" style="left:{560*s}px;top:{690*s}px;width:{430*s}px;transform:rotate(9deg)"><img src="{sheet}"></div>
+<div class="pen" style="left:{600*s}px;top:{1010*s}px;width:{360*s}px;transform:rotate(-28deg)"></div>
+<div class="tablet" style="left:{70*s}px;top:{250*s}px;width:{560*s}px;height:{780*s}px;transform:rotate(-7deg);border-radius:{38*s}px;padding:{26*s}px">
+<img src="{screen}" style="border-radius:{10*s}px"><i class="glare"></i></div>
+<div class="phone" style="left:{735*s}px;top:{150*s}px;width:{250*s}px;height:{520*s}px;transform:rotate(11deg);border-radius:{36*s}px;padding:{12*s}px">
+<img src="{phone}" style="border-radius:{26*s}px;object-position:top"><i class="glare"></i></div>
+<div class="cup" style="left:{330*s}px;top:{-120*s}px;width:{300*s}px;height:{300*s}px"><div class="coffee"></div><div class="handle" style="width:{90*s}px;height:{46*s}px;right:{-58*s}px;top:{130*s}px"></div></div>
+<svg class="plant" style="left:{720*s}px;top:{-140*s}px" width="{420*s}" height="{360*s}" viewBox="0 0 420 360">
+<defs><linearGradient id="lf" x1="0" x2="1"><stop offset="0" stop-color="#2f7a4b"/><stop offset="1" stop-color="#1d5535"/></linearGradient></defs>
+<g filter="drop-shadow(0 18px 14px rgba(0,0,0,.35))">
+<path d="M210 330 C120 300 60 210 90 120 C150 150 220 230 210 330Z" fill="url(#lf)"/>
+<path d="M215 330 C240 230 320 160 400 170 C390 260 310 320 215 330Z" fill="url(#lf)"/>
+<path d="M212 330 C200 220 230 110 300 40 C330 140 290 260 212 330Z" fill="#2a6d43"/>
+<path d="M210 330 L120 160 M215 330 L360 200 M212 330 L290 80" stroke="#7fbf8f" stroke-width="3" opacity=".6"/></g></svg>
+</div>"""
+
+
+CSS = """
+.scene{position:relative;overflow:hidden;background:#c89462}
+.wood{position:absolute;inset:0}.light{position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 0%,rgba(255,240,215,.45),transparent 55%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(40,20,5,.25))}
+.tablet,.phone{position:absolute;background:linear-gradient(145deg,#2c2c30,#111114);box-shadow:0 2px 0 #444 inset,0 40px 60px -10px rgba(40,20,0,.55),0 12px 20px rgba(40,20,0,.35)}
+.tablet img,.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.glare{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.07));pointer-events:none}
+.sheet{position:absolute;background:#fff;padding:6px;box-shadow:0 18px 30px -8px rgba(40,20,0,.45)}.sheet img{width:100%;display:block}
+.pen{position:absolute;height:14px;border-radius:7px;background:linear-gradient(180deg,#e9c46a,#b8892c 60%,#8a6418);box-shadow:0 10px 12px rgba(40,20,0,.4)}
+.pen:after{content:"";position:absolute;right:-22px;top:3px;border-left:24px solid #2b2b2b;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.cup{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 55%,#f1ece4 70%,#e7dfd2);box-shadow:0 30px 40px -6px rgba(40,20,0,.5)}
+.coffee{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 45% 40%,#c08a55,#7a4b25 45%,#3d220f 75%);box-shadow:inset 0 0 0 8px #f6f2ea,inset 0 6px 14px rgba(0,0,0,.4)}
+.handle{position:absolute;border:14px solid #f3eee6;border-left:none;border-radius:0 30px 30px 0;box-shadow:6px 12px 14px rgba(40,20,0,.3)}
+.plant{position:absolute}
+.pg{box-sizing:border-box;background:#fffdf8;color:#1f2a27;font-family:Serif;overflow:hidden}
+.pg h2{font-family:Fraunces;font-weight:900;color:#113d34;line-height:1.05}
+.kick{font-family:Inter;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#a8781f}
+.tr{display:flex;align-items:baseline;gap:.5em;padding:.62em 0;border-bottom:1px solid #eadfca;font-family:Inter;font-weight:400}
+.tr span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr i{flex:1}.tr b{color:#113d34}
+.body{line-height:1.55;margin:0}.gh{font-family:Inter;font-weight:700;color:#113d34}
+.ck{display:flex;gap:.7em;font-family:Inter;font-weight:400;line-height:1.35;border-bottom:1px dashed #e4d8c2}
+.ck u{flex:none;width:.95em;height:.95em;border:2px solid #113d34;border-radius:3px;margin-top:.1em}
+.badge{position:absolute;background:#113d34;color:#f0b84a;font:700 22px Inter;letter-spacing:4px;padding:14px 22px;border-radius:40px}
+"""
+
+
+# ---------- zdjęcie AI (Cloudflare Workers AI) ----------
+
+def ai_available():
+    return bool(os.environ.get("CF_API_TOKEN") and os.environ.get("CF_ACCOUNT_ID"))
+
+
+def ai_photo(prompt, seed):
+    acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
+    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
+                                 data=json.dumps({"prompt": prompt, "steps": 8, "seed": seed}).encode(),
+                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        data = json.load(r)
+    from PIL import Image
+    return Image.open(io.BytesIO(base64.b64decode(data["result"]["image"]))).convert("RGB")
+
+
+def find_screen(img):
+    """Szuka zielonego ekranu. Zwraca (narożniki TL, TR, BR, BL, maska 0..1) albo None, gdy zdjęcie się nie nadaje."""
+    import numpy as np
+    a = np.asarray(img).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mask = (g > 120) & (g - r > 60) & (g - b > 60)
+    n = int(mask.sum())
+    H, W = mask.shape
+    if not (0.05 * H * W < n < 0.7 * H * W):
+        return None
+    ys, xs = np.nonzero(mask)
+    pts = []
+    for key in (xs + ys, xs - ys):
+        pts.append((xs[np.argmin(key)], ys[np.argmin(key)]))
+        pts.append((xs[np.argmax(key)], ys[np.argmax(key)]))
+    tl, br, bl, tr = pts[0], pts[1], pts[2], pts[3]
+    quad = [tl, tr, br, bl]
+    area = 0.5 * abs(sum(quad[i][0] * quad[(i + 1) % 4][1] - quad[(i + 1) % 4][0] * quad[i][1] for i in range(4)))
+    if area <= 0 or not (0.78 < n / area < 1.12):  # zielone plamy poza ekranem albo ekran nie jest czworokątem
+        return None
+    # krawędzie wypukłego czworokąta: znaki iloczynów wektorowych muszą być zgodne
+    cross = [(quad[(i + 1) % 4][0] - quad[i][0]) * (quad[(i + 2) % 4][1] - quad[(i + 1) % 4][1])
+             - (quad[(i + 1) % 4][1] - quad[i][1]) * (quad[(i + 2) % 4][0] - quad[(i + 1) % 4][0]) for i in range(4)]
+    if not (all(c > 0 for c in cross) or all(c < 0 for c in cross)):
+        return None
+    # miękka maska: im bardziej zielony piksel, tym bardziej przezroczysty (palce na ekranie zostają)
+    soft = np.clip(((g - np.maximum(r, b)) - 30) / 60.0, 0, 1)
+    return [tuple(map(float, p)) for p in quad], soft
+
+
+def _coeffs(dst, src):
+    """Współczynniki PIL PERSPECTIVE: dla punktu wyniku (dst) zwraca punkt źródła (src)."""
+    import numpy as np
+    A, B = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
+        B += [u, v]
+    return np.linalg.solve(np.array(A, float), np.array(B, float)).tolist()
+
+
+def paste_screen(photo, quad, soft, screen):
+    import numpy as np
+    from PIL import Image, ImageFilter
+    sw, sh = screen.size
+    warped = screen.transform(photo.size, Image.PERSPECTIVE, _coeffs(quad, [(0, 0), (sw, 0), (sw, sh), (0, sh)]), Image.BICUBIC)
+    inside = Image.new("L", photo.size, 0)
+    from PIL import ImageDraw
+    ImageDraw.Draw(inside).polygon(quad, fill=255)
+    alpha = (np.asarray(inside, float) / 255) * soft
+    alpha = np.asarray(Image.fromarray((alpha * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8)), float) / 255
+    p = np.asarray(photo, float)
+    p[..., 1] = np.minimum(p[..., 1], np.maximum(p[..., 0], p[..., 2]) + 12)  # usuwa zielony poblask na krawędziach
+    s = np.asarray(warped.filter(ImageFilter.GaussianBlur(0.5)), float) * 0.95
+    out = p * (1 - alpha[..., None]) + s * alpha[..., None]
+    return Image.fromarray(out.clip(0, 255).astype("uint8"))
+
+
+def _side(a, b):
+    return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+
+
+def ai_scene(ebook, seed, tmp, log=print):
+    """Zdjęcie AI z wklejoną stroną poradnika albo None (wtedy używamy sceny rysowanej)."""
+    rng = random.Random(seed)
+    order = SCENES[:]
+    rng.shuffle(order)
+    for attempt, (device, desc) in enumerate(order[:4]):
+        try:
+            photo = ai_photo(f"{desc}. {SCREEN_RULE}", seed + attempt)
+        except Exception as e:
+            log(f"Zdjęcie AI: błąd ({str(e)[:200]})")
+            return None
+        found = find_screen(photo)
+        if not found:
+            log(f"Zdjęcie AI {attempt + 1}: nie widać czystego zielonego ekranu – próbuję inną scenę")
+            continue
+        quad, soft = found
+        w = int((_side(quad[0], quad[1]) + _side(quad[3], quad[2])) / 2)
+        h = int((_side(quad[0], quad[3]) + _side(quad[1], quad[2])) / 2)
+        k = 1400 / max(w, h)  # ekran renderujemy ostrzej niż zdjęcie
+        kind = "cover" if device == "tablet" or rng.random() < 0.5 else "toc"
+        from PIL import Image
+        scr = Image.open(screen_png(ebook, kind, int(w * k), int(h * k), os.path.join(tmp, "ekran.png"))).convert("RGB")
+        log(f"Zdjęcie AI {attempt + 1}: ekran {w}×{h} px, wklejam „{kind}”")
+        return paste_screen(photo, quad, soft, scr)
+    return None
+
+
+# ---------- układy posta i pina ----------
+
+def _meta_line(ebook):
+    ins = _inside(ebook["id"])
+    pages = f"{ins['pages']} stron · " if ins.get("pages") else ""
+    return f"{pages}poradnik PDF · {ebook['price']}"
+
+
+def build(ebook, text, outdir, seed=0, log=print):
+    """Tworzy post 1080×1350 i pin 1000×1500. Zwraca pliki i informację, czy użyto zdjęcia AI."""
+    os.makedirs(outdir, exist_ok=True)
+    hook = html.escape(text.get("hook") or ebook["title"])
+    pin_title = html.escape(text.get("pin_title") or ebook.get("pin_title") or ebook["title"])
+    line = html.escape(_meta_line(ebook))
+    with tempfile.TemporaryDirectory() as tmp:
+        photo = ai_scene(ebook, seed, tmp, log) if ai_available() else None
+        if photo is not None:
+            ph = os.path.join(tmp, "foto.jpg")
+            photo.save(ph, quality=95)
+            img = _b64(ph, "image/jpeg")
+            top = lambda size: f'<img src="{img}" style="position:absolute;left:0;top:0;width:{size}px;height:{size}px;object-fit:cover">'
+            top_ig, top_pin = top(1080), top(1000)
+        else:
+            cover = _b64(os.path.join(ROOT, ebook["cover"]))
+            toc = _b64(screen_png(ebook, "toc", 500, 1040, os.path.join(tmp, "toc.png")))
+            sheet = _b64(shot(page_sheet(ebook, 860), 860, int(860 * 1.41), os.path.join(tmp, "sheet.png")))
+            top_ig = scene(1080, 1350, cover, sheet, toc)
+            top_pin = f'<div style="position:absolute;left:0;top:0">{scene(1000, 1000, cover, sheet, toc)}</div>'
+        ig = f"""<div style="position:relative;width:1080px;height:1350px;background:{GREEN}">{top_ig}
+<div class="badge" style="left:48px;top:48px">NOWY TYDZIEŃ · PORADNIK PDF</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:{360 if photo is None else 330}px;background:linear-gradient(180deg,rgba(17,61,52,0),rgba(17,61,52,.94) {55 if photo is None else 22}%)"></div>
+<div style="position:absolute;left:52px;right:52px;bottom:56px;color:{CREAM}">
+<div style="font:900 60px/1.06 Fraunces">{hook}</div>
+<div style="font:400 26px Inter;margin-top:14px;opacity:.92">{line} · link w bio</div></div></div>"""
+        pin = f"""<div style="position:relative;width:1000px;height:1500px;background:{GREEN}">{top_pin}
+<div style="position:absolute;left:60px;right:60px;top:1050px;color:{CREAM}">
+<div style="font:700 22px Inter;letter-spacing:4px;color:{GOLD}">{html.escape(ebook['title']).upper()}</div>
+<div style="font:900 68px/1.06 Fraunces;margin-top:14px">{pin_title}</div>
+<div style="font:400 28px Inter;margin-top:20px;opacity:.9">{line}</div>
+<div style="font:700 24px Inter;margin-top:30px;color:{GOLD}">zlotestudio.pl</div></div></div>"""
+        files = {"images": [shot(ig, 1080, 1350, os.path.join(outdir, "post.jpg"))],
+                 "pin": shot(pin, 1000, 1500, os.path.join(outdir, "pin.jpg"))}
+    return files, photo is not None
+
+
+AI_NOTE = "\n\n📷 Zdjęcie wygenerowane przez AI, na ekranie prawdziwe strony poradnika."
+
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "modele"
-    models = image_models()
-    for name, methods in models:
-        print("Model obrazowy:", name, methods)
-    if cmd == "test":
-        out = os.path.join(ROOT, "data", "makiety")
-        os.makedirs(out, exist_ok=True)
-        cands = [n for n, m in models if "generateContent" in m] + [n for n, m in models if "predict" in m]
-        for name in cands:
-            try:
-                img = generate(SCENE, name)
-                open(os.path.join(out, f"test-{name}.png"), "wb").write(img)
-                print("OK:", name, len(img), "bajtów")
-            except Exception as e:  # noqa: BLE001
-                body = e.read().decode()[:400] if hasattr(e, "read") else ""
-                print("Nie działa:", name, str(e)[:100], body.replace("\n", " "))
-                break
+    if len(sys.argv) > 1 and sys.argv[1] == "podglad":
+        brand = json.load(open(os.path.join(ROOT, "data/ebooks.json"), encoding="utf-8"))
+        ids = sys.argv[2:] or [e["id"] for e in brand["ebooks"]]
+        for e in brand["ebooks"]:
+            if e["id"] in ids:
+                t = {"hook": e["tips"][0]["hook"], "pin_title": e.get("pin_title")}
+                files, used_ai = build(e, t, os.path.join(ROOT, "docs/makieta-podglad", e["id"]), seed=len(e["id"]))
+                print(e["id"], "AI" if used_ai else "scena", files)
+    else:
+        print(__doc__)

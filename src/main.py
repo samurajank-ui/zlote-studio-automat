@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content  # noqa: E402
 import blog  # noqa: E402
 import learn  # noqa: E402
+import makieta  # noqa: E402
 import pages  # noqa: E402
 import publish  # noqa: E402
 import render  # noqa: E402
@@ -100,7 +101,19 @@ def generate(day):
     previous = load(os.path.join(out, "meta.json"), {}).get("published", {})
     if os.path.exists(out):
         shutil.rmtree(out)
-    files = render.render(ebook, fmt, text, out, day.toordinal(), st)
+    files = None
+    if fmt == "offer":
+        # raz w tygodniu: poradnik na tablecie i telefonie (zdjęcie AI, a gdy go brak – scena rysowana)
+        try:
+            files, used_ai = makieta.build(ebook, text, out, day.toordinal())
+            st = dict(st, layout="makieta-ai" if used_ai else "makieta")
+            if used_ai:
+                text["full_caption"] += makieta.AI_NOTE
+        except Exception as e:
+            print(f"Makieta nie wyszła ({str(e)[:200]}) – zwykła grafika")
+            files = None
+    if not files:
+        files = render.render(ebook, fmt, text, out, day.toordinal(), st)
 
     def r(p):
         return f"{rel}/{os.path.basename(p)}"

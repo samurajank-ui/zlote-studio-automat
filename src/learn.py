@@ -27,7 +27,7 @@ PLAN = os.path.join(DATA, "plan.json")
 TZ = ZoneInfo("Europe/Warsaw")
 
 FORMATS = ["carousel", "reel", "post"]  # + "offer" raz w tygodniu (sprzedaż)
-FORMAT_PL = {"carousel": "karuzela", "reel": "Reels", "post": "post", "offer": "oferta"}
+FORMAT_PL = {"carousel": "karuzela", "reel": "Reels", "post": "post", "offer": "oferta (makieta)"}
 HOURS = {"weekday": [9, 11, 13, 15], "weekend": [9, 10, 12]}
 DEFAULT_HOUR = {"weekday": 11, "weekend": 10}
 PRIOR_N = 2          # tyle „wirtualnych” przeciętnych postów ma każda opcja na start
