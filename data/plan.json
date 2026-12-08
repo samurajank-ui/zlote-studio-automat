@@ -1,47 +1,47 @@
 {
-  "updated": "2026-12-07",
-  "rated_posts": 0,
+  "updated": "2026-12-08",
+  "rated_posts": 1,
   "days": {
-    "2026-12-07": {
+    "2026-12-08": {
       "format": "reel",
       "ebook": "nauka",
       "hour": 11,
       "note": ""
     },
-    "2026-12-08": {
+    "2026-12-09": {
       "format": "carousel",
       "ebook": "bieganie",
       "hour": 11,
       "note": ""
     },
-    "2026-12-09": {
+    "2026-12-10": {
       "format": "post",
       "ebook": "stewardessa",
       "hour": 11,
       "note": ""
     },
-    "2026-12-10": {
+    "2026-12-11": {
       "format": "reel",
       "ebook": "cv",
       "hour": 11,
       "note": ""
     },
-    "2026-12-11": {
+    "2026-12-12": {
       "format": "carousel",
       "ebook": "budzet",
-      "hour": 11,
+      "hour": 10,
       "note": ""
     },
-    "2026-12-12": {
+    "2026-12-13": {
       "format": "post",
       "ebook": "cv",
       "hour": 10,
       "note": ""
     },
-    "2026-12-13": {
+    "2026-12-14": {
       "format": "offer",
       "ebook": "budzet",
-      "hour": 10,
+      "hour": 11,
       "note": ""
     }
   },
@@ -53,9 +53,9 @@
         "raw": null
       },
       "reel": {
-        "mean": 1.1,
-        "n": 0,
-        "raw": null
+        "mean": 1.0666666666666667,
+        "n": 1,
+        "raw": 1.0
       },
       "post": {
         "mean": 1.0,
@@ -76,8 +76,8 @@
       },
       "cv": {
         "mean": 1.0,
-        "n": 0,
-        "raw": null
+        "n": 1,
+        "raw": 1.0
       },
       "nauka": {
         "mean": 1.0,
@@ -131,8 +131,8 @@
         },
         "12": {
           "mean": 1.0,
-          "n": 0,
-          "raw": null
+          "n": 1,
+          "raw": 1.0
         }
       }
     }

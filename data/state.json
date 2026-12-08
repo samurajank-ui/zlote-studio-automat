@@ -1,7 +1,8 @@
 {
   "tip_index": {
     "cv": 7,
-    "budzet": 1
+    "budzet": 1,
+    "nauka": 1
   },
   "history": [
     {
@@ -55,11 +56,19 @@
       "ebook": "budzet",
       "hook": "Na co poszła cała wypłata?",
       "style": "top|cover|dots|straight"
+    },
+    {
+      "date": "2026-12-08",
+      "format": "reel",
+      "ebook": "nauka",
+      "hook": "Czytasz ten sam tekst 5 razy? Stop!",
+      "style": "quote|gradient|dots|tablet"
     }
   ],
   "chunk_index": {
     "cv": 3,
-    "budzet": 1
+    "budzet": 1,
+    "nauka": 1
   },
   "hooks": {
     "cv": [
@@ -69,6 +78,9 @@
     ],
     "budzet": [
       "Na co poszła cała wypłata?"
+    ],
+    "nauka": [
+      "Czytasz ten sam tekst 5 razy? Stop!"
     ]
   },
   "styles": {
@@ -79,6 +91,9 @@
     ],
     "budzet": [
       "top|cover|dots|straight"
+    ],
+    "nauka": [
+      "quote|gradient|dots|tablet"
     ]
   }
 }
