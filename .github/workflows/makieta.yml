@@ -1,4 +1,6 @@
 name: Makieta – podgląd (bez publikacji)
+permissions:
+  contents: write
 on:
   workflow_dispatch:
     inputs:
@@ -16,7 +18,13 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: python src/makieta.py podglad ${{ github.event.inputs.ebook }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: makiety
-          path: docs/makieta-podglad
+      - name: Zapis podglądu na gałęzi makieta-podglad (nie trafia na stronę)
+        run: |
+          cp -r docs/makieta-podglad /tmp/podglad
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan makieta-podglad
+          git rm -rq --cached .
+          rm -rf ./* && cp -r /tmp/podglad/. .
+          git add -A && git commit -qm "Podgląd makiet"
+          git push -qf origin HEAD:makieta-podglad
