@@ -71,6 +71,17 @@ small{{color:#777}}</style></head><body><main>
     return url
 
 
+def _starter(base, e):
+    """Pin startowy z okładką – żeby kanał nowego poradnika nie był pusty, zanim wyjdzie pierwszy post."""
+    import inside
+    img = os.path.basename(e["cover"]).rsplit(".", 1)[0] + ".jpg"
+    return {"date": e.get("added", dt.date.today().isoformat()), "ebook": e["id"],
+            "pin_title": e.get("pin_title", e["title"] + " – poradnik PDF"),
+            "pin_description": e.get("pin_description", f"Poradnik PDF dla: {e['audience']}. Zajrzyj do środka: spis treści i fragment. Zapisz pina na później."),
+            "hashtags": _tags({}, e), "link": f"{inside.url(e)}?utm_source=pinterest&utm_medium=pin&utm_campaign={e['id']}",
+            "img": f"{base}/img/{img}"}
+
+
 def feeds(base, brand):
     books = {e["id"]: e for e in brand["ebooks"]}
     posts = []
@@ -121,4 +132,5 @@ def feeds(base, brand):
 
     write("rss.xml", posts, "Złote Studio – poradniki")
     for e in brand["ebooks"]:
-        write(f"rss-{e['id']}.xml", [p for p in posts if p["ebook"] == e["id"]], f"Złote Studio – {e['title']}")
+        items = [p for p in posts if p["ebook"] == e["id"]] or [_starter(base, e)]
+        write(f"rss-{e['id']}.xml", items, f"Złote Studio – {e['title']}")
