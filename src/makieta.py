@@ -116,7 +116,7 @@ def _checklist(eid):
 
 def page_toc(ebook, w, h):
     ins = _inside(ebook["id"])
-    rows = [t for t in ins.get("toc", []) if t["title"] not in ("Wstęp",)][:11]
+    rows = [t for t in ins.get("toc", []) if t["title"] != "Wstęp" and t["page"] >= 3 and not t["title"].isupper()][:11]
     s = min(w / 430, h / 760)
     items = "".join(f'<div class="tr"><span>{html.escape(t["title"])}</span><i></i><b>{t["page"]}</b></div>' for t in rows)
     return (f'<div class="pg" style="width:{w}px;height:{h}px;padding:{54*s}px {48*s}px;font-size:{19*s}px">'
