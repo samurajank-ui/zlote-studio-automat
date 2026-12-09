@@ -345,6 +345,19 @@ def _fit_quad(mask):
         mu = S.mean(0)
         _, _, vt = np.linalg.svd(S - mu)
         lines.append((mu, vt[0]))
+    # krawędź dosuwamy na zewnątrz, jeśli za nią został zielony brzeg (np. „uszka” obok wycięcia w telefonie)
+    c = corners.mean(0)
+    short = min(np.linalg.norm(corners[(t + 1) % 4] - corners[t]) for t in range(4))
+    moved = []
+    for mu, dv in lines:
+        nv = np.array([-dv[1], dv[0]])
+        if (mu - c) @ nv < 0:
+            nv = -nv
+        dist = (pts - mu) @ nv
+        out = dist[(dist > 0) & (dist < 0.12 * short)]
+        shift = float(np.percentile(out, 99.5)) if len(out) > 20 else 0.0
+        moved.append((mu + nv * shift, dv))
+    lines = moved
     quad = []
     for t in range(4):
         (p1, d1), (p2, d2) = lines[t - 1], lines[t]
