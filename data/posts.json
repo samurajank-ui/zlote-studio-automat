@@ -84,5 +84,18 @@
     },
     "fetched": "2026-12-09",
     "final": false
+  },
+  {
+    "date": "2026-12-09",
+    "format": "post",
+    "ebook": "bieganie",
+    "title": "Zacznij biegać",
+    "hook": "Jak wybrać pierwsze buty do biegania?",
+    "style": "top|light|stripes|straight",
+    "hour": 11,
+    "source": "ai",
+    "published_at": "2026-12-09 11:30",
+    "instagram": "18101408777689040",
+    "facebook": "1492737597254837_122100278325575797"
   }
 ]
