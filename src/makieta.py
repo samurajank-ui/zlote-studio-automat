@@ -490,5 +490,12 @@ if __name__ == "__main__":
                 t = {"hook": e["tips"][0]["hook"], "pin_title": e.get("pin_title")}
                 files, used_ai = build(e, t, os.path.join(ROOT, "docs/makieta-podglad", e["id"]), seed=len(e["id"]))
                 print(e["id"], "AI" if used_ai else "scena", files)
+    elif len(sys.argv) > 1 and sys.argv[1] == "modele":
+        acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
+        req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/models/search?task=Text-to-Image&per_page=100",
+                                     headers={"Authorization": f"Bearer {tok}"})
+        for m in json.load(urllib.request.urlopen(req, timeout=60))["result"]:
+            props = {p_["property_id"]: p_["value"] for p_ in m.get("properties", [])}
+            print("MODEL", m["name"], "|", (m.get("description") or "")[:160].replace("\n", " "), "|", json.dumps(props, ensure_ascii=False)[:300])
     else:
         print(__doc__)
