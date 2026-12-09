@@ -76,13 +76,31 @@ def book_chunks(ebook_id):
     return chunks[1:] if len(chunks) > 3 else chunks  # pomiń stronę tytułową i spis treści
 
 
-def build_prompt(brand, ebook, tip, fmt, fragment=None, avoid=()):
+# Kierunek „pieniądze i praca”: stałe hashtagi, po których algorytm łączy konto z tematem.
+CORE_TAGS = {
+    "oszczedzanie": ["#finanseosobiste", "#pieniądze", "#praca"],
+    "budzet": ["#finanseosobiste", "#pieniądze", "#praca"],
+    "cv": ["#praca", "#kariera", "#pieniądze"],
+    "stewardessa": ["#praca", "#kariera"],
+    "nauka": ["#kariera"],
+    "przemysliwanie": ["#praca"],
+}
+MAX_TAGS = 8
+# Poradniki spoza głównego kierunku pokazujemy w kontekście pracy i pieniędzy.
+SIDE_ANGLE = {
+    "nauka": "pokaż temat w kontekście nauki do egzaminów, kursów i certyfikatów, które pomagają w pracy i karierze",
+    "bieganie": "pokaż temat jako sposób na energię i odskocznię od pracy przy biurku, bez obietnic zdrowotnych",
+    "przemysliwanie": "pokaż temat w kontekście stresu przed rozmową o pracę, decyzjami zawodowymi i finansowymi, bez obietnic zdrowotnych",
+}
+
+
+def build_prompt(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None):
     return f"""Jesteś copywriterem marki "{brand['brand']}" sprzedającej poradniki PDF po polsku.
 Napisz treść na Instagram ({FORMAT_HINT[fmt]}) promującą ebook "{ebook['title']}" ({ebook['price']}).
 Grupa docelowa: {ebook['audience']}.
 Zawartość ebooka: {ebook['contents']}.
 {_topic(tip, fragment, avoid)}
-
+{('TEMAT NA CZASIE (ten tydzień): ' + moment + '. Zacznij od tej sytuacji, a z ebooka weź pasującą, konkretną poradę. Hak ma nawiązywać do tej pory roku. Nie wymyślaj dat, przepisów ani statystyk.' + chr(10)) if moment else ''}{('KONTEKST: ' + SIDE_ANGLE[ebook['id']] + '.' + chr(10)) if ebook['id'] in SIDE_ANGLE else ''}
 Zasady:
 - naturalna polszczyzna, ton życzliwy i konkretny, zwracasz się na "Ty",
 - hook: max 45 znaków, może być przeredagowany, ale ten sam sens,
@@ -183,19 +201,18 @@ def fallback(brand, ebook, tip, fmt):
     }
 
 
-def make(brand, ebook, tip, fmt, fragment=None, avoid=()):
-    out = from_gemini(build_prompt(brand, ebook, tip, fmt, fragment, avoid))
+def make(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None):
+    out = from_gemini(build_prompt(brand, ebook, tip, fmt, fragment, avoid, moment))
     out = dict(out, source="ai") if out else dict(fallback(brand, ebook, tip, fmt), source="zapas")
     if out["hook"] in avoid and fragment is None:
         out["hook"] = tip["hook"]
-    tags = []
+    tags = list(CORE_TAGS.get(ebook["id"], []))
     for t in out["hashtags"]:
         t = "#" + t.strip().lstrip("#").replace(" ", "")
         if t not in tags:
             tags.append(t)
-    if brand["brand_tag"] not in tags:
-        tags.append(brand["brand_tag"])
-    out["hashtags"] = tags[:10]
+    tags = [t for t in tags if t != brand["brand_tag"]][:MAX_TAGS - 1] + [brand["brand_tag"]]
+    out["hashtags"] = tags
     cap = out["caption"].replace("\\n", "\n").strip()
     if "\n" not in cap:  # AI oddało jeden blok – dzielimy na akapity
         cap = re.sub(r"\s*✅\s*", "\n✅ ", cap)

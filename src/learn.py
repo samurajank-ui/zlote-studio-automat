@@ -27,6 +27,20 @@ PLAN = os.path.join(DATA, "plan.json")
 TZ = ZoneInfo("Europe/Warsaw")
 
 FORMATS = ["carousel", "reel", "post"]  # + "offer" raz w tygodniu (sprzedaż)
+# Kierunek 2027/28: „pieniądze i praca”. 6 z 7 postów tygodniowo to te poradniki, 1 – pozostałe (po kolei).
+CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
+MOMENTS = os.path.join(ROOT, "data", "na_czasie.json")
+MOMENT_DAY = 3  # czwartek: post „na czasie”
+
+
+def moment(day):
+    """Sezonowy temat „na czasie” na dany dzień (tylko czwartki) albo None."""
+    if day.weekday() != MOMENT_DAY:
+        return None
+    for m in load(MOMENTS, {}).get("momenty", []):
+        if m["od"] <= day.isoformat() <= m["do"]:
+            return m
+    return None
 FORMAT_PL = {"carousel": "karuzela", "reel": "Reels", "post": "post", "offer": "oferta (makieta)"}
 HOURS = {"weekday": [9, 11, 13, 15], "weekend": [9, 10, 12]}
 DEFAULT_HOUR = {"weekday": 11, "weekend": 10}
@@ -266,9 +280,12 @@ def plan(brand):
 
     f_count = _allocate(1, 3, {f: f_stats[f]["mean"] ** 3 for f in FORMATS})
     f_count["offer"] = 1
-    e_count = _allocate(1, 2, {e: e_stats[e]["mean"] ** 1.5 for e in ebook_ids}, cap=3)
-
     last_ebook = {p["ebook"]: p["date"] for p in posts}
+    core = [e for e in CORE if e in ebook_ids]
+    side = [e for e in ebook_ids if e not in core]
+    e_count = _allocate(1, 2, {e: e_stats[e]["mean"] ** 1.5 for e in core}, cap=3)
+    if side:  # jeden post tygodniowo dla pozostałych tematów – ten, który najdłużej czekał
+        e_count[min(side, key=lambda e: (last_ebook.get(e, ""), e))] = 1
     prev_f = posts[-1]["format"] if posts else None
     prev_e = posts[-1]["ebook"] if posts else None
     # najlepsza godzina wybierana tylko spośród już sprawdzonych; nowe godziny wchodzą przez „test godziny”
@@ -282,8 +299,19 @@ def plan(brand):
         d = now + dt.timedelta(days=i)
         fs = [f for f in f_count if f_count[f] > 0 and f != prev_f] or [f for f in f_count if f_count[f] > 0]
         fmt = max(fs, key=lambda f: (f_count[f], f_stats[f]["mean"]))
-        es = [e for e in e_count if e_count[e] > 0 and e != prev_e] or [e for e in e_count if e_count[e] > 0]
-        eid = min(es, key=lambda e: (last_ebook.get(e, ""), -e_stats[e]["mean"]))
+        m = moment(d)
+        if m and m["ebook"] in ebook_ids:
+            if f_count.get("carousel", 0) > 0 and fmt != "offer":
+                fmt = "carousel"  # karuzele najczęściej się zapisuje i udostępnia
+            eid = m["ebook"]
+            if e_count.get(eid, 0) <= 0:  # zabieramy slot temu poradnikowi, który ma ich najwięcej
+                donor = max((e for e in e_count if e_count[e] > 0), key=lambda e: e_count[e], default=None)
+                if donor:
+                    e_count[donor] -= 1
+                e_count[eid] = 1
+        else:
+            es = [e for e in e_count if e_count[e] > 0 and e != prev_e] or [e for e in e_count if e_count[e] > 0]
+            eid = min(es, key=lambda e: (last_ebook.get(e, ""), -e_stats[e]["mean"]))
         f_count[fmt] -= 1
         e_count[eid] -= 1
         prev_f, prev_e, last_ebook[eid] = fmt, eid, d.isoformat()
@@ -296,6 +324,8 @@ def plan(brand):
             hour, why = least_h[k], "test godziny"
             tested.add(k)
         days[d.isoformat()] = {"format": fmt, "ebook": eid, "hour": hour, "note": why}
+        if m and m["ebook"] == eid:
+            days[d.isoformat()].update(moment=m["temat"], note=(why + ", " if why else "") + "na czasie")
 
     result = {"updated": now.isoformat(), "rated_posts": len(r), "days": days,
               "stats": {"format": f_stats, "ebook": e_stats, "hour": h_stats}}

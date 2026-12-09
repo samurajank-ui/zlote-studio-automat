@@ -87,7 +87,7 @@ def generate(day):
         fragment = chunks[ci % len(chunks)]
         state["chunk_index"][eid] = ci + 1
     hooks = state.setdefault("hooks", {}).setdefault(eid, [])
-    text = content.make(brand, ebook, tip, fmt, fragment, hooks)
+    text = content.make(brand, ebook, tip, fmt, fragment, hooks, planned.get("moment"))
     hooks.append(text["hook"])
     line = narzedzia.caption_line(eid, day)
     if line:  # zdanie o darmowym narzędziu przed hashtagami

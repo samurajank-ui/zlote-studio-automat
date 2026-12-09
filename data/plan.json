@@ -3,20 +3,21 @@
   "rated_posts": 2,
   "days": {
     "2026-12-09": {
-      "format": "post",
-      "ebook": "bieganie",
+      "format": "reel",
+      "ebook": "oszczedzanie",
       "hour": 11,
       "note": ""
     },
     "2026-12-10": {
-      "format": "reel",
-      "ebook": "stewardessa",
-      "hour": 11,
-      "note": ""
-    },
-    "2026-12-11": {
       "format": "carousel",
       "ebook": "oszczedzanie",
+      "hour": 11,
+      "note": "na czasie",
+      "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
+    },
+    "2026-12-11": {
+      "format": "post",
+      "ebook": "stewardessa",
       "hour": 11,
       "note": ""
     },
@@ -40,7 +41,7 @@
     },
     "2026-12-15": {
       "format": "carousel",
-      "ebook": "nauka",
+      "ebook": "cv",
       "hour": 11,
       "note": ""
     }

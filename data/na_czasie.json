@@ -1,0 +1,19 @@
+{
+  "_opis": "Czwartkowe posty „na czasie” (kierunek: pieniądze i praca). Automat bierze moment, w którego zakres wpada czwartek. Daty bez sztywnych terminów prawnych – tylko sezonowe sytuacje.",
+  "momenty": [
+    {"od": "2026-12-10", "do": "2026-12-31", "ebook": "oszczedzanie", "temat": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"},
+    {"od": "2027-01-01", "do": "2027-01-14", "ebook": "oszczedzanie", "temat": "start nowego roku: pierwszy tydzień oszczędzania i wytrwanie w postanowieniu"},
+    {"od": "2027-01-15", "do": "2027-01-31", "ebook": "budzet", "temat": "styczeń po świętach: rachunki, chudy portfel i budżet na nowy rok"},
+    {"od": "2027-02-01", "do": "2027-02-28", "ebook": "budzet", "temat": "ferie i zimowe wyjazdy bez debetu: zaplanuj wydatki z wyprzedzeniem"},
+    {"od": "2027-03-01", "do": "2027-03-31", "ebook": "cv", "temat": "wiosna to dobry moment na zmianę pracy: odśwież CV i dopasuj je do ogłoszenia"},
+    {"od": "2027-04-01", "do": "2027-04-30", "ebook": "budzet", "temat": "święta wiosenne i majówka: jak nie przepłacić i zaplanować wydatki"},
+    {"od": "2027-05-01", "do": "2027-05-20", "ebook": "nauka", "temat": "matura i egzaminy: plan powtórek na ostatnie tygodnie (w kontekście egzaminów, które otwierają drogę do pracy i studiów)"},
+    {"od": "2027-05-21", "do": "2027-06-15", "ebook": "cv", "temat": "koniec szkoły i studiów: pierwsza praca, CV bez doświadczenia, praca wakacyjna"},
+    {"od": "2027-06-16", "do": "2027-06-30", "ebook": "stewardessa", "temat": "wakacje i lotniska pełne ludzi: jak wygląda droga do pracy na pokładzie samolotu"},
+    {"od": "2027-07-01", "do": "2027-08-15", "ebook": "oszczedzanie", "temat": "wakacje: ile odkładać co tydzień, żeby urlop nie był na kredyt"},
+    {"od": "2027-08-16", "do": "2027-09-15", "ebook": "budzet", "temat": "wyprawka szkolna i wrzesień bez debetu: lista wydatków i plan"},
+    {"od": "2027-09-16", "do": "2027-10-31", "ebook": "cv", "temat": "jesienne rekrutacje: rozmowa kwalifikacyjna i CV, które dostaje odpowiedź"},
+    {"od": "2027-11-01", "do": "2027-11-30", "ebook": "budzet", "temat": "Black Friday i prezenty: jak kupować z planem i nie żałować w styczniu"},
+    {"od": "2027-12-01", "do": "2027-12-31", "ebook": "oszczedzanie", "temat": "podsumowanie roku i plan oszczędzania na 2028"}
+  ]
+}
