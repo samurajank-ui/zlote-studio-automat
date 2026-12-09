@@ -145,6 +145,13 @@ def run(day, force=False):
                    "position": round(r["position"], 1)} for r in rows), key=lambda x: -x["impressions"])
     state["last"] = {"date": day.isoformat(), "clicks": clicks, "impressions": impr, "position": round(pos, 1), "top": top[:15]}
     print(f"Google (28 dni): {impr} wyświetleń, {clicks} kliknięć, średnia pozycja {pos:.1f}")
+    tool_rows = [r for r in rows if "/narzedzia/" in r["keys"][0]]
+    t_impr = sum(r["impressions"] for r in tool_rows)
+    t_clicks = sum(r["clicks"] for r in tool_rows)
+    t_top = sorted(tool_rows, key=lambda r: -r["impressions"])[:5]
+    state["last"]["tools"] = {"impressions": t_impr, "clicks": t_clicks,
+                              "top": [{"query": r["keys"][1], "impressions": r["impressions"], "position": round(r["position"], 1)} for r in t_top]}
+    print(f"Narzędzia w Google (28 dni): {t_impr} wyświetleń, {t_clicks} kliknięć")
 
     posts = load(BLOG, [])
     by_url = {f"{SITE}/blog/{p['slug']}/": p for p in posts}

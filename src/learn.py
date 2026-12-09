@@ -416,6 +416,11 @@ def report(brand):
             tq = ", ".join(f"„{html.escape(q['query'])}” ({q['impressions']})" for q in l["top"][:5])
             notes.append(f"Google, ostatnie 28 dni (stan na {l['date']}): {l['impressions']} wyświetleń, {l['clicks']} kliknięć, "
                          f"średnia pozycja {l['position']}." + (f" Najczęstsze hasła: {tq}." if tq else ""))
+            t = l.get("tools")
+            if t:
+                tt = ", ".join(f"„{html.escape(q['query'])}” ({q['impressions']}, poz. {q['position']})" for q in t["top"])
+                notes.append(f"Darmowe narzędzia w Google (28 dni): {t['impressions']} wyświetleń, {t['clicks']} kliknięć."
+                             + (f" Hasła: {tt}." if tt else " Na razie brak wyświetleń – Google potrzebuje kilku tygodni."))
         for h in g.get("history", [])[-3:]:
             notes.append(f"Bot Google rozbudował {h['date']}: „{html.escape(h['title'])}” – pod hasła: "
                          + ", ".join(html.escape(q) for q in h["queries"]))
