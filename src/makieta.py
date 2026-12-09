@@ -230,15 +230,30 @@ def ai_available():
     return bool(os.environ.get("CF_API_TOKEN") and os.environ.get("CF_ACCOUNT_ID"))
 
 
-def ai_photo(prompt, seed):
+def ai_photo(prompt, seed=0, model=None, w=1024, h=1024):
+    """Zdjęcie z Cloudflare Workers AI. FLUX.2 przyjmuje formularz (multipart), pozostałe modele JSON."""
+    model = model or CF_MODEL
     acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
-    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
-                                 data=json.dumps({"prompt": prompt, "steps": 8}).encode(),
-                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.load(r)
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+    if "flux-2" in model:
+        bnd = "----zlotestudio" + str(random.randint(10 ** 8, 10 ** 9))
+        fields = {"prompt": prompt, "width": str(w), "height": str(h), "steps": "28" if "dev" in model else "4"}
+        body = b"".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+        body += f"--{bnd}--\r\n".encode()
+        ctype = f"multipart/form-data; boundary={bnd}"
+    else:
+        args = {"prompt": prompt, "steps": 8} if "schnell" in model else {"prompt": prompt, "width": w, "height": h, "steps": 25}
+        body, ctype = json.dumps(args).encode(), "application/json"
+    req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype})
+    with urllib.request.urlopen(req, timeout=240) as r:
+        raw = r.read()
+        kind = r.headers.get("Content-Type", "")
     from PIL import Image
-    return Image.open(io.BytesIO(base64.b64decode(data["result"]["image"]))).convert("RGB")
+    if kind.startswith("image/"):
+        return Image.open(io.BytesIO(raw)).convert("RGB")
+    data = json.loads(raw)
+    img = data.get("result", data)["image"]
+    return Image.open(io.BytesIO(base64.b64decode(img))).convert("RGB")
 
 
 def find_screen(img):
@@ -497,6 +512,22 @@ if __name__ == "__main__":
         for m in json.load(urllib.request.urlopen(req, timeout=60))["result"]:
             props = {p_["property_id"]: p_["value"] for p_ in m.get("properties", [])}
             print("MODEL", m["name"], "|", (m.get("description") or "")[:160].replace("\n", " "), "|", json.dumps(props, ensure_ascii=False)[:300])
+    elif len(sys.argv) > 1 and sys.argv[1] == "surowe":
+        # porównanie realizmu: te same sceny z różnych modeli, bez wklejania stron
+        outdir = os.path.join(ROOT, "docs/makieta-podglad/surowe")
+        os.makedirs(outdir, exist_ok=True)
+        models = sys.argv[2:] or ["@cf/black-forest-labs/flux-2-dev", "@cf/black-forest-labs/flux-2-klein-9b",
+                                  "@cf/leonardo/lucid-origin", CF_MODEL]
+        for mi, model in enumerate(models):
+            for si in (0, 2, 4):
+                dev, desc = SCENES[si]
+                t0 = __import__("time").time()
+                try:
+                    img = ai_photo(f"{desc}. {SCREEN_RULE}", model=model, w=880, h=1100)
+                    img.save(os.path.join(outdir, f"m{mi}-s{si}.jpg"), quality=92)
+                    print("SUROWE", model, si, img.size, f"{__import__('time').time() - t0:.0f}s", "ekran:", bool(find_screen(img)))
+                except Exception as e:
+                    print("SUROWE", model, si, "błąd", str(e)[:150], e.read().decode()[:300] if hasattr(e, "read") else "")
     elif len(sys.argv) > 1 and sys.argv[1] == "schemat":
         acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
         for name in ["@cf/black-forest-labs/flux-2-dev", "@cf/black-forest-labs/flux-2-klein-9b", "@cf/leonardo/lucid-origin"]:
