@@ -229,7 +229,7 @@ def ai_available():
 def ai_photo(prompt, seed):
     acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
     req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
-                                 data=json.dumps({"prompt": prompt, "steps": 8, "seed": seed}).encode(),
+                                 data=json.dumps({"prompt": prompt, "steps": 8}).encode(),
                                  headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.load(r)
