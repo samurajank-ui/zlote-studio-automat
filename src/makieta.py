@@ -251,13 +251,9 @@ def find_screen(img):
     H, W = mask.shape
     if not (0.05 * H * W < n < 0.7 * H * W):
         return None
-    ys, xs = np.nonzero(mask)
-    pts = []
-    for key in (xs + ys, xs - ys):
-        pts.append((xs[np.argmin(key)], ys[np.argmin(key)]))
-        pts.append((xs[np.argmax(key)], ys[np.argmax(key)]))
-    tl, br, bl, tr = pts[0], pts[1], pts[2], pts[3]
-    quad = [tl, tr, br, bl]
+    quad = _fit_quad(mask)
+    if quad is None:
+        return None
     area = 0.5 * abs(sum(quad[i][0] * quad[(i + 1) % 4][1] - quad[(i + 1) % 4][0] * quad[i][1] for i in range(4)))
     if area <= 0 or not (0.78 < n / area < 1.12):  # zielone plamy poza ekranem albo ekran nie jest czworokątem
         return None
@@ -266,9 +262,100 @@ def find_screen(img):
              - (quad[(i + 1) % 4][1] - quad[i][1]) * (quad[(i + 2) % 4][0] - quad[(i + 1) % 4][0]) for i in range(4)]
     if not (all(c > 0 for c in cross) or all(c < 0 for c in cross)):
         return None
+    # zapas 1,5%, żeby przy krawędziach nie został zielony pasek (nadmiar zakrywa maska – liczy się tylko zielony piksel)
+    cx, cy = sum(p[0] for p in quad) / 4, sum(p[1] for p in quad) / 4
+    quad = [(cx + (x - cx) * 1.015, cy + (y - cy) * 1.015) for x, y in quad]
     # miękka maska: im bardziej zielony piksel, tym bardziej przezroczysty (palce na ekranie zostają)
     soft = np.clip(((g - np.maximum(r, b)) - 12) / 40.0, 0, 1)
     return [tuple(map(float, p)) for p in quad], soft
+
+
+def _hull(pts):
+    pts = sorted(set(map(tuple, pts)))
+    if len(pts) < 3:
+        return pts
+
+    def half(seq):
+        out = []
+        for p in seq:
+            while len(out) >= 2 and ((out[-1][0] - out[-2][0]) * (p[1] - out[-2][1]) - (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0])) <= 0:
+                out.pop()
+            out.append(p)
+        return out
+    lo, up = half(pts), half(reversed(pts))
+    return lo[:-1] + up[:-1]
+
+
+def _fit_quad(mask):
+    """Narożniki ekranu (także z zaokrąglonymi rogami i pod dowolnym kątem): do każdej z 4 krawędzi
+    dopasowujemy prostą, a narożniki to przecięcia sąsiednich prostych. Kolejność: górna krawędź jako pierwsza, zgodnie z zegarem."""
+    import numpy as np
+    inner = mask[1:-1, 1:-1] & mask[:-2, 1:-1] & mask[2:, 1:-1] & mask[1:-1, :-2] & mask[1:-1, 2:]
+    edge = mask.copy()
+    edge[1:-1, 1:-1] &= ~inner
+    ys, xs = np.nonzero(edge)
+    if len(xs) < 50:
+        return None
+    hull = np.array(_hull(np.stack([xs, ys], 1).tolist()), float)
+    if len(hull) < 4:
+        return None
+    # 4 punkty otoczki o największym polu: najdłuższa przekątna + najdalsze punkty po obu jej stronach
+    d = ((hull[:, None, :] - hull[None, :, :]) ** 2).sum(-1)
+    i, j = np.unravel_index(np.argmax(d), d.shape)
+    A, B = hull[i], hull[j]
+    side = (B[0] - A[0]) * (hull[:, 1] - A[1]) - (B[1] - A[1]) * (hull[:, 0] - A[0])
+    k, m = int(np.argmax(side)), int(np.argmin(side))
+    if side[k] <= 0 or side[m] >= 0:
+        return None
+    corners = np.array([A, hull[k], B, hull[m]])
+    c = corners.mean(0)
+    corners = corners[np.argsort(np.arctan2(corners[:, 1] - c[1], corners[:, 0] - c[0]))]  # zgodnie z zegarem (oś y w dół)
+    # prosta dla każdej krawędzi: punkty brzegu leżące przy odcinku, bez okolic narożników
+    pts = np.stack([xs, ys], 1).astype(float)
+    lines = []
+    for t in range(4):
+        P, Q = corners[t], corners[(t + 1) % 4]
+        L = np.linalg.norm(Q - P)
+        if L < 10:
+            return None
+        u = (Q - P) / L
+        nrm = np.array([-u[1], u[0]])
+        rel = pts - P
+        along, off = rel @ u, rel @ nrm
+        sel = (along > 0.2 * L) & (along < 0.8 * L) & (np.abs(off) < max(6, 0.06 * L))
+        if sel.sum() < 10:
+            return None
+        S = pts[sel]
+        # RANSAC: prosta, na której leży najwięcej punktów brzegu (wcięcia od palców nie przeszkadzają)
+        rng = np.random.default_rng(t)
+        best = None
+        for _ in range(150):
+            a1, a2 = S[rng.choice(len(S), 2, replace=False)]
+            dv = a2 - a1
+            ln = np.linalg.norm(dv)
+            if ln < 5:
+                continue
+            nv = np.array([-dv[1], dv[0]]) / ln
+            inl = np.abs((S - a1) @ nv) < 1.5
+            if best is None or inl.sum() > best.sum():
+                best = inl
+        if best is None or best.sum() < 10:
+            return None
+        S = S[best]
+        mu = S.mean(0)
+        _, _, vt = np.linalg.svd(S - mu)
+        lines.append((mu, vt[0]))
+    quad = []
+    for t in range(4):
+        (p1, d1), (p2, d2) = lines[t - 1], lines[t]
+        M = np.array([d1, -d2]).T
+        if abs(np.linalg.det(M)) < 1e-6:
+            return None
+        a_, _ = np.linalg.solve(M, p2 - p1)
+        quad.append(p1 + a_ * d1)
+    quad = np.array(quad)
+    top = min(range(4), key=lambda t: (quad[t][1] + quad[(t + 1) % 4][1]))
+    return [tuple(map(float, quad[(top + t) % 4])) for t in range(4)]
 
 
 def _coeffs(dst, src):
@@ -290,7 +377,7 @@ def paste_screen(photo, quad, soft, screen):
     inside = Image.new("L", photo.size, 0)
     ImageDraw.Draw(inside).polygon(quad, fill=255, outline=255, width=3)
     near = Image.new("L", photo.size, 0)
-    ImageDraw.Draw(near).polygon(quad, fill=255, outline=255, width=24)  # pas wokół ekranu
+    ImageDraw.Draw(near).polygon(quad, fill=255, outline=255, width=30)  # pas wokół ekranu
     alpha = (np.asarray(inside, float) / 255) * soft
     alpha = np.asarray(Image.fromarray((alpha * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8)), float) / 255
     p = np.asarray(photo, float)
