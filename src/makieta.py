@@ -34,23 +34,98 @@ GREEN = "#113d34"
 GOLD = "#f0b84a"
 CREAM = "#f6f1e4"
 
-# Sceny bez twarzy: same dłonie albo samo urządzenie. Ekran ma być jednolicie zielony – tam trafi strona poradnika.
-SCENES = [
-    ("tablet", "close-up photo from above of a woman's hands holding a tablet over a light oak desk, a cup of coffee and a notebook "
-               "nearby, soft morning window light"),
-    ("tablet", "a tablet lying on a cozy knitted blanket on a sofa next to a mug of tea, warm evening lamp light, top-down view"),
-    ("phone", "close-up of a hand holding a smartphone above a wooden kitchen table with a cup of coffee, natural daylight, "
-              "shallow depth of field"),
-    ("tablet", "hands holding a tablet on a lap, sitting on a bed with white linen, morning sunlight, view over the shoulder, "
-               "face not in frame"),
-    ("tablet", "a tablet on a minimalist white desk next to a closed plain notebook, a pen and a small glass of water, bright "
-               "scandinavian interior, top-down flat lay"),
-    ("phone", "a smartphone lying on a marble cafe table next to a cappuccino and a croissant, top-down view, soft daylight"),
+# Sceny: zawsze dłonie trzymające JEDNO urządzenie (tablet albo telefon), nigdy twarz. Scena składa się z miejsca, ujęcia,
+# światła i rękawa – miejsca nie powtarzają się, dopóki nie zostaną użyte wszystkie (pamięć w data/makieta.json).
+# Ekran ma być jednolicie zielony – tam trafia strona poradnika.
+PLACES = [  # (klucz, opis, rekwizyty – bez żadnej elektroniki)
+    ("kuchnia", "at a wooden kitchen table in a bright apartment kitchen", "a ceramic mug of coffee and a bowl of fruit"),
+    ("kanapa", "sitting on a soft linen sofa in a cozy living room", "a knitted blanket and a cushion"),
+    ("lozko", "sitting in bed with white rumpled linen", "a cup of tea on the duvet"),
+    ("biurko", "at a tidy wooden home desk by a window", "a closed paper notebook and a pen"),
+    ("balkon", "on a small city balcony with a wooden chair", "a glass of lemonade on the railing table"),
+    ("kawiarnia", "at a small marble table in a busy cafe", "a cappuccino in a white cup"),
+    ("pociag", "in a train seat next to a window with countryside passing by", "a paper coffee cup on the fold-down table"),
+    ("park", "on a park bench in autumn with orange leaves on the ground", "a scarf and a paper bag"),
+    ("pikinik", "on a checkered picnic blanket in a summer park", "a basket with bread and strawberries"),
+    ("biblioteka", "at a long oak table in a quiet library with bookshelves in the background", "a stack of closed books"),
+    ("parapet", "sitting on a wide window sill with cushions, rainy window behind", "a mug of hot chocolate"),
+    ("taras", "on a wooden terrace at golden hour sunset", "a glass of iced tea"),
+    ("hamak", "lying in a hammock in a garden", "a straw hat"),
+    ("gory", "on a wooden porch of a mountain cabin with pine forest view", "a thermos cup with steaming tea"),
+    ("jezioro", "sitting on a wooden pier by a calm lake", "a canvas tote bag"),
+    ("plaza", "on a striped beach towel on sand", "sunglasses and a bottle of water"),
+    ("zima", "on a bench in a snowy park in winter, wearing gloves with exposed fingertips", "a takeaway cup of hot coffee"),
+    ("piekarnia", "at a counter by the window of a small bakery", "a croissant on a paper napkin"),
+    ("ksiegarnia", "in a leather armchair in a cozy bookstore", "a closed hardcover book on the armrest"),
+    ("cowork", "at a large shared wooden table in a bright coworking space", "a glass of water and a paper planner, closed"),
+    ("schody", "sitting on stone steps of an old European building", "a backpack"),
+    ("dach", "on a rooftop terrace with city skyline at dusk", "a small potted lavender"),
+    ("ogrod", "on a garden chair among flower beds", "a watering can"),
+    ("namiot", "sitting at the entrance of a camping tent in the forest", "an enamel camping mug"),
+    ("prom", "on a ferry deck by the railing with sea in the background", "a windbreaker jacket"),
+    ("hotel", "sitting on a neatly made hotel bed", "a breakfast tray with orange juice"),
+    ("wanna", "relaxing in a bathroom, sitting on the edge of a bathtub", "a rolled white towel and a candle"),
+    ("jadalnia", "at a dining table with a linen tablecloth", "a plate with a slice of cake"),
+    ("poczekalnia", "on a chair in a calm, bright waiting room", "a coat on the next chair"),
+    ("las", "on a fallen log on a forest trail", "a hiking backpack"),
+    ("tramwaj", "seated by the window of a city tram", "a folded umbrella"),
+    ("kuchnia-wieczor", "at a kitchen island in the evening", "a pot of herbs and a mug of tea"),
+    ("swieta", "on a sofa in a living room decorated for winter holidays with a pine wreath", "a mug of cocoa with cinnamon"),
+    ("akademik", "at a small desk in a student dorm room", "sticky notes and highlighters"),
+    ("ogrod-zimowy", "in a sunlit conservatory with wicker furniture", "a teapot and a cup"),
 ]
+EBOOK_PLACES = {  # miejsca pasujące do konkretnego poradnika (losowane częściej)
+    "bieganie": [("bieznia", "sitting on a bench next to an outdoor running track, wearing a sports jacket", "running shoes and a water bottle"),
+                 ("trasa", "on a park path at sunrise, wearing running gloves", "a sports water bottle")],
+    "stewardessa": [("lotnisko", "in an airport departure lounge seat with large windows and airplanes outside", "a small carry-on suitcase"),
+                    ("samolot", "in an airplane window seat with clouds outside", "a cup of tea on the tray table")],
+    "cv": [("rozmowa", "in a bright office reception area, wearing a blazer sleeve", "a paper folder")],
+    "nauka": [("nauka", "at a desk covered with open paper notes and highlighters", "a cup of coffee")],
+    "budzet": [("zakupy", "at a kitchen table with paper grocery bags", "a paper receipt and a jar of coins")],
+    "oszczedzanie": [("skarbonka", "at a desk next to a glass jar of coins", "a ceramic piggy bank")],
+    "przemysliwanie": [("wieczor", "sitting on a sofa in a calm, dim evening room with candles", "a cup of chamomile tea")],
+}
+POSES = {
+    "tablet": ["both hands holding the tablet in front of the camera", "the tablet resting on the lap, both hands holding its sides",
+               "one hand holding the tablet, the other hand's finger lightly touching the edge of the screen",
+               "both hands holding the tablet slightly tilted towards the camera"],
+    "phone": ["one hand holding the smartphone, thumb resting on the side of the phone", "both hands holding the smartphone",
+              "one hand holding the smartphone above the table", "a hand holding the smartphone at chest height"],
+}
+VIEWS = ["first-person point of view looking down at the hands", "over-the-shoulder view, head and face out of frame",
+         "close-up from slightly above, shallow depth of field", "close-up from the side at eye level with the device, background softly blurred"]
+LIGHTS = ["soft morning window light", "warm golden hour sunlight", "overcast natural daylight", "bright midday light with soft shadows",
+          "warm evening light from a window", "cool blue hour light"]
+SLEEVES = ["a beige knitted sweater sleeve", "a white linen shirt sleeve", "a grey hoodie sleeve", "a denim jacket sleeve",
+           "a cream turtleneck sleeve", "a green cardigan sleeve", "rolled-up shirt sleeves"]
+REALISM = ("Candid real-life photo taken with a smartphone camera, natural colors, slight natural grain, imperfect casual framing, "
+           "realistic skin texture with visible pores and fine lines, natural relaxed hands with exactly five fingers each, realistic nails. "
+           "No studio lighting, not a stock photo, not CGI, not an illustration.")
 SCREEN_RULE = ("The device screen is turned on and shows a completely flat, uniform, pure bright chroma-key green color (#00FF00) "
-               "filling the whole screen edge to edge, no text, no icons, no reflections. Photorealistic lifestyle photography, "
-               "35mm, high detail, no people's faces, no logos. Absolutely no text, letters, words, captions, watermarks or banners anywhere "
-               "in the image; any paper or notebook is blank or closed. No plants.")
+               "filling the whole screen edge to edge, no text, no icons, no reflections. "
+               "This {device} is the ONLY electronic device in the photo: no laptop, no second phone, no tablet, no headphones, no smartwatch, "
+               "no TV, no lamp, no cables, no chargers. No faces. No logos. Absolutely no text, letters, words, captions, watermarks or banners "
+               "anywhere; any paper or notebook is blank or closed. No green objects and no plants.")
+MEMORY = os.path.join(ROOT, "data/makieta.json")
+
+
+def scene_prompt(ebook, rng, used=()):
+    """Losuje scenę z nieużytego jeszcze miejsca. Zwraca (urządzenie, prompt, klucz miejsca)."""
+    own = EBOOK_PLACES.get(ebook["id"], [])
+    pool = [p for p in own if p[0] not in used] if own and rng.random() < 0.35 else []
+    pool = pool or [p for p in PLACES if p[0] not in used] or PLACES
+    key, place, props = rng.choice(pool)
+    device = rng.choice(["tablet", "phone"])
+    dev_txt = "tablet" if device == "tablet" else "smartphone"
+    sleeve = "" if "wearing" in place else f" and {rng.choice(SLEEVES)}"
+    view = rng.choice(VIEWS)
+    prompt = (f"Photo of a person's hands{sleeve}, {rng.choice(POSES[device])}, {place}, {props} nearby. "
+              f"{view[0].upper() + view[1:]}, {rng.choice(LIGHTS)}. {REALISM} {SCREEN_RULE.format(device=dev_txt)}")
+    return device, prompt, key
+
+
+def _memory():
+    return json.load(open(MEMORY, encoding="utf-8")) if os.path.exists(MEMORY) else {"used": []}
 
 
 # ---------- pomocnicze ----------
@@ -468,13 +543,14 @@ def _side(a, b):
 def ai_scene(ebook, seed, tmp, log=print):
     """Zdjęcie AI z wklejoną stroną poradnika albo None (wtedy używamy sceny rysowanej)."""
     rng = random.Random(seed)
-    order = SCENES[:]
-    rng.shuffle(order)
-    for attempt, (device, desc) in enumerate(order[:4]):
+    mem = _memory()
+    for attempt in range(4):
+        device, prompt, key = scene_prompt(ebook, rng, mem["used"])
         try:
             model = os.environ.get("MAKIETA_MODEL") or MODEL
             pw, ph = (1024, 1024) if "schnell" in model else (880, 1100)  # 4:5 – zdjęcie na cały post
-            photo = ai_photo(f"{desc}. {SCREEN_RULE}", seed + attempt, model, pw, ph)
+            log(f"Zdjęcie AI {attempt + 1}: miejsce „{key}”, {device}")
+            photo = ai_photo(prompt, seed + attempt, model, pw, ph)
             if os.environ.get("MAKIETA_SUROWE"):
                 photo.save(os.path.join(os.environ["MAKIETA_SUROWE"], f"{ebook['id']}-{attempt}.jpg"), quality=92)
         except Exception as e:
@@ -489,10 +565,14 @@ def ai_scene(ebook, seed, tmp, log=print):
         w = int((_side(quad[0], quad[1]) + _side(quad[3], quad[2])) / 2)
         h = int((_side(quad[0], quad[3]) + _side(quad[1], quad[2])) / 2)
         k = 1400 / max(w, h)  # ekran renderujemy ostrzej niż zdjęcie
-        kind = "cover" if device == "tablet" or rng.random() < 0.5 else "toc"
+        kind = "cover" if device == "tablet" or rng.random() < 0.7 else "toc"
         from PIL import Image
         scr = Image.open(screen_png(ebook, kind, int(w * k), int(h * k), os.path.join(tmp, "ekran.png"))).convert("RGB")
         log(f"Zdjęcie AI {attempt + 1}: ekran {w}×{h} px, wklejam „{kind}”")
+        if not os.environ.get("MAKIETA_SUROWE"):  # podgląd nie zużywa miejsc
+            all_keys = {p[0] for p in PLACES} | {p[0] for v in EBOOK_PLACES.values() for p in v}
+            mem["used"] = ([] if set(mem["used"]) | {key} >= all_keys else mem["used"]) + [key]
+            json.dump(mem, open(MEMORY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return finish(paste_screen(photo, quad, soft, scr, seed), seed)
     return None
 
@@ -588,10 +668,11 @@ if __name__ == "__main__":
                                   "@cf/black-forest-labs/flux-2-dev"]
         for mi, model in enumerate(models):
             for si in (0, 2):
-                dev, desc = SCENES[si]
+                e_ = json.load(open(os.path.join(ROOT, "data/ebooks.json"), encoding="utf-8"))["ebooks"][si]
+                dev, desc, key = scene_prompt(e_, random.Random(si * 7 + 1))
                 t0 = __import__("time").time()
                 try:
-                    img = ai_photo(f"{desc}. {SCREEN_RULE}", model=model, w=880, h=1100)
+                    img = ai_photo(desc, model=model, w=880, h=1100)
                     img.save(os.path.join(outdir, f"m{mi}-s{si}.jpg"), quality=92)
                     fs = find_screen(img)
                     if fs:
