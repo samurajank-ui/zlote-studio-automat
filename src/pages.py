@@ -111,6 +111,8 @@ def feeds(base, brand):
                                   img=f"{base}/blog/{b['slug']}/{pin['img']}"))
     import leadpost  # piny z darmowymi checklistami (zapis na maila)
     posts += leadpost.pins(base, dt.date.today().isoformat())
+    import narzedzia  # piny darmowych narzędzi (kalkulator poduszki, plan oszczędzania)
+    posts += narzedzia.pins(base, dt.date.today().isoformat())
     posts.sort(key=lambda m: (m["date"], "link" in m), reverse=True)
 
     def write(name, items, title):

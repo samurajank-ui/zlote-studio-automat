@@ -23,6 +23,7 @@ import content  # noqa: E402
 import blog  # noqa: E402
 import learn  # noqa: E402
 import makieta  # noqa: E402
+import narzedzia  # noqa: E402
 import pages  # noqa: E402
 import publish  # noqa: E402
 import render  # noqa: E402
@@ -88,6 +89,11 @@ def generate(day):
     hooks = state.setdefault("hooks", {}).setdefault(eid, [])
     text = content.make(brand, ebook, tip, fmt, fragment, hooks)
     hooks.append(text["hook"])
+    line = narzedzia.caption_line(eid, day)
+    if line:  # zdanie o darmowym narzędziu przed hashtagami
+        cap = text["full_caption"]
+        cut = cap.rfind("\n\n#")
+        text["full_caption"] = (cap[:cut] + line + cap[cut:]) if cut > 0 else cap + line
     state["hooks"][eid] = hooks[-80:]
 
     # wygląd: kombinacja, której ten ebook jeszcze nie miał

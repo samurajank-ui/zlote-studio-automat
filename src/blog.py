@@ -356,5 +356,10 @@ def run(day, brand, base, force=False):
     import inside
     hubs = seo.hubs(brand, posts) + inside.pages(brand)
     print("Strony tematyczne i „Zajrzyj do środka”:", len(hubs), "· odświeżone linki:", seo.relink(posts, brand))
+    import narzedzia
+    try:
+        hubs += narzedzia.build(base)
+    except Exception as e:  # narzędzia nie mogą zatrzymać bloga
+        print("Narzędzia: błąd", e)
     sitemap(base, posts, hubs)
     return posts

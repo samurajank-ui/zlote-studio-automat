@@ -65,7 +65,7 @@ TOPICS = {
 def nav():
     """Menu tematów w nagłówku każdej strony bloga."""
     links = "".join(f' · <a href="{SITE}/{t["slug"]}/">{html.escape(t["name"])}</a>' for t in TOPICS.values())
-    return (f'<!--NAV--><header><a href="{SITE}/">Złote Studio</a> · <a href="{SITE}/blog/">Poradniki</a>'
+    return (f'<!--NAV--><header><a href="{SITE}/">Złote Studio</a> · <a href="{SITE}/blog/">Poradniki</a> · <a href="{SITE}/narzedzia/">Narzędzia</a>'
             f'<span style="font-weight:400;opacity:.9">{links}</span></header><!--/NAV-->')
 
 
@@ -140,6 +140,13 @@ def relink(posts, brand=None):
                 if e:
                     new = re.sub(r"<!--PEEK-->.*?<!--/PEEK-->", "", new, flags=re.S)
                     new = re.sub(r'(<div class="cta">.*?<a class="btn"[^>]*>.*?</a>)', lambda m: m.group(1) + peek(e), new, flags=re.S)
+            import narzedzia
+            tool = narzedzia.box(p["ebook"])
+            if tool:
+                if "<!--TOOL-->" in new:
+                    new = re.sub(r"<!--TOOL-->.*?<!--/TOOL-->", lambda _: tool, new, count=1, flags=re.S)
+                elif '<nav class="toc">' in new:
+                    new = new.replace('<nav class="toc">', tool + '<nav class="toc">', 1)
             block = related_block(p, posts)
             if '<section class="related">' in new:
                 new = re.sub(r'<section class="related">.*?</section>', lambda _: block, new, count=1, flags=re.S)
@@ -175,7 +182,8 @@ def hubs(brand, posts):
         free = (f'<div class="box"><strong>🎁 Darmowa checklista PDF</strong><p style="font-size:17px;margin:6px 0 0">'
                 f'Zacznij od krótkiej listy do odhaczania – <a href="{SITE}/checklisty/" style="color:#113d34">pobierz {len(social.CHECKLISTS)} darmowych checklist</a>.</p></div>')
         intro = "".join(f'<p class="lead">{html.escape(x)}</p>' if i == 0 else f"<p>{html.escape(x)}</p>" for i, x in enumerate(t["intro"]))
-        body = f'<h1>{html.escape(t["h1"])}</h1>{intro}{free}<h2>Wszystkie artykuły</h2><div class="list">{items}</div>{cta}'
+        import narzedzia
+        body = f'<h1>{html.escape(t["h1"])}</h1>{intro}{free}{narzedzia.box(eid)}<h2>Wszystkie artykuły</h2><div class="list">{items}</div>{cta}'
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t["h1"], "description": t["desc"], "url": url, "inLanguage": "pl",
               "mainEntity": {"@type": "ItemList", "itemListElement": [
                   {"@type": "ListItem", "position": i, "url": f"{SITE}/blog/{p['slug']}/", "name": p["title"]} for i, p in enumerate(mine, 1)]}}
