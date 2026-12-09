@@ -307,7 +307,8 @@ def ai_scene(ebook, seed, tmp, log=print):
         try:
             photo = ai_photo(f"{desc}. {SCREEN_RULE}", seed + attempt)
         except Exception as e:
-            log(f"Zdjęcie AI: błąd ({str(e)[:200]})")
+            body = e.read().decode("utf-8", "replace")[:400] if hasattr(e, "read") else ""
+            log(f"Zdjęcie AI: błąd ({str(e)[:200]}) {body}")
             return None
         found = find_screen(photo)
         if not found:
