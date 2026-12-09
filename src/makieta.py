@@ -29,6 +29,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets/fonts")
 CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+MODEL = CF_MODEL  # model do zdjęć (wybrany po porównaniu realizmu)
 GREEN = "#113d34"
 GOLD = "#f0b84a"
 CREAM = "#f6f1e4"
@@ -396,24 +397,68 @@ def _coeffs(dst, src):
     return np.linalg.solve(np.array(A, float), np.array(B, float)).tolist()
 
 
-def paste_screen(photo, quad, soft, screen):
+def paste_screen(photo, quad, soft, screen, seed=0):
+    """Wkleja stronę w ekran tak, żeby wyglądała na sfotografowaną: światło i kolor otoczenia, odbicie, ostrość jak na zdjęciu."""
     import numpy as np
-    from PIL import Image, ImageFilter
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = random.Random(seed)
     sw, sh = screen.size
     warped = screen.transform(photo.size, Image.PERSPECTIVE, _coeffs(quad, [(0, 0), (sw, 0), (sw, sh), (0, sh)]), Image.BICUBIC)
-    from PIL import ImageDraw
     inside = Image.new("L", photo.size, 0)
     ImageDraw.Draw(inside).polygon(quad, fill=255, outline=255, width=3)
     near = Image.new("L", photo.size, 0)
     ImageDraw.Draw(near).polygon(quad, fill=255, outline=255, width=30)  # pas wokół ekranu
+    wide = Image.new("L", photo.size, 0)
+    ImageDraw.Draw(wide).polygon(quad, fill=255, outline=255, width=160)
     alpha = (np.asarray(inside, float) / 255) * soft
     alpha = np.asarray(Image.fromarray((alpha * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8)), float) / 255
     p = np.asarray(photo, float)
     m = np.asarray(near) > 0  # zielony poblask usuwamy tylko przy ekranie, rośliny dalej zostają zielone
     p[..., 1] = np.where(m, np.minimum(p[..., 1], np.maximum(p[..., 0], p[..., 2]) + 4), p[..., 1])
-    s = np.asarray(warped.filter(ImageFilter.GaussianBlur(0.5)), float) * 0.95
+
+    # otoczenie ekranu (pierścień wokół urządzenia): kolor światła, jasność i ostrość sceny
+    ring = (np.asarray(wide) > 0) & ~m
+    amb = p[ring].mean(0) if ring.sum() > 500 else np.array([128.0, 128, 128])
+    lum = float(amb @ [0.299, 0.587, 0.114])
+    gray = np.asarray(photo.convert("L"), float)
+    lap = np.abs(4 * gray[1:-1, 1:-1] - gray[:-2, 1:-1] - gray[2:, 1:-1] - gray[1:-1, :-2] - gray[1:-1, 2:])
+    sharp = float(lap[ring[1:-1, 1:-1]].mean()) if ring.sum() > 500 else 8.0
+    blur = 1.3 if sharp < 4 else (0.9 if sharp < 8 else 0.6)  # nieostre tło = ekran też trochę miękki
+
+    s = np.asarray(warped.filter(ImageFilter.GaussianBlur(blur)), float)
+    tint = amb / max(amb.mean(), 1)
+    s = s * (1 + 0.10 * (tint - 1))                      # lekki odcień światła z pokoju
+    gain = float(np.clip(0.80 + 0.20 * lum / 170, 0.80, 0.97))
+    s = s * gain + 9                                     # ekran na zdjęciu nigdy nie ma idealnej czerni i bieli
+    # odbicie światła na szkle: miękki, ukośny pas pod losowym kątem
+    H, W = gray.shape
+    yy, xx = np.mgrid[0:H, 0:W]
+    cx, cy = np.mean([q[0] for q in quad]), np.mean([q[1] for q in quad])
+    ang = rng.uniform(0.3, 1.2) * rng.choice([-1, 1])
+    size = max(_side(quad[0], quad[2]), 1)
+    d = ((xx - cx) * np.cos(ang) + (yy - cy) * np.sin(ang)) / size
+    glare = np.exp(-((d - rng.uniform(-0.25, 0.1)) / 0.22) ** 2) * rng.uniform(0.07, 0.13) + np.clip(-d, 0, None) * 0.05
+    s = s + (255 - s) * glare[..., None]
     out = p * (1 - alpha[..., None]) + s * alpha[..., None]
     return Image.fromarray(out.clip(0, 255).astype("uint8"))
+
+
+def finish(photo, seed=0):
+    """Wspólne „zdjęciowe” wykończenie całego kadru: ziarno matrycy, delikatna winieta i kompresja jak z telefonu."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(seed)
+    a = np.asarray(photo, float)
+    H, W = a.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
+    a = a * (1 - 0.10 * np.clip(r - 0.55, 0, None) ** 1.5)[..., None]
+    noise = rng.normal(0, 2.6, (H, W))[..., None] + rng.normal(0, 0.9, (H, W, 3))
+    a = a + noise
+    out = Image.fromarray(a.clip(0, 255).astype("uint8"))
+    buf = io.BytesIO()
+    out.save(buf, "JPEG", quality=88)
+    return Image.open(io.BytesIO(buf.getvalue())).convert("RGB")
 
 
 def _side(a, b):
@@ -427,7 +472,11 @@ def ai_scene(ebook, seed, tmp, log=print):
     rng.shuffle(order)
     for attempt, (device, desc) in enumerate(order[:4]):
         try:
-            photo = ai_photo(f"{desc}. {SCREEN_RULE}", seed + attempt)
+            model = os.environ.get("MAKIETA_MODEL") or MODEL
+            pw, ph = (1024, 1024) if "schnell" in model else (880, 1100)  # 4:5 – zdjęcie na cały post
+            photo = ai_photo(f"{desc}. {SCREEN_RULE}", seed + attempt, model, pw, ph)
+            if os.environ.get("MAKIETA_SUROWE"):
+                photo.save(os.path.join(os.environ["MAKIETA_SUROWE"], f"{ebook['id']}-{attempt}.jpg"), quality=92)
         except Exception as e:
             body = e.read().decode("utf-8", "replace")[:400] if hasattr(e, "read") else ""
             log(f"Zdjęcie AI: błąd ({str(e)[:200]}) {body}")
@@ -444,7 +493,7 @@ def ai_scene(ebook, seed, tmp, log=print):
         from PIL import Image
         scr = Image.open(screen_png(ebook, kind, int(w * k), int(h * k), os.path.join(tmp, "ekran.png"))).convert("RGB")
         log(f"Zdjęcie AI {attempt + 1}: ekran {w}×{h} px, wklejam „{kind}”")
-        return paste_screen(photo, quad, soft, scr)
+        return finish(paste_screen(photo, quad, soft, scr, seed), seed)
     return None
 
 
@@ -464,25 +513,44 @@ def build(ebook, text, outdir, seed=0, log=print):
     line = html.escape(_meta_line(ebook))
     with tempfile.TemporaryDirectory() as tmp:
         photo = ai_scene(ebook, seed, tmp, log) if ai_available() else None
+        tall = False
         if photo is not None:
             ph = os.path.join(tmp, "foto.jpg")
             photo.save(ph, quality=95)
             img = _b64(ph, "image/jpeg")
-            top = lambda size: f'<img src="{img}" style="position:absolute;left:0;top:0;width:{size}px;height:{size}px;object-fit:cover">'
-            top_ig, top_pin = top(1080), top(1000)
+            tall = photo.size[1] > photo.size[0] * 1.1
+            if tall:  # zdjęcie 4:5 na cały kadr, dyskretny podpis – wygląda jak zwykłe zdjęcie, nie reklama
+                top_ig = f'<img src="{img}" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover">'
+                top_pin = f'<img src="{img}" style="position:absolute;left:0;top:0;width:1000px;height:1250px;object-fit:cover">'
+            else:
+                top = lambda size: f'<img src="{img}" style="position:absolute;left:0;top:0;width:{size}px;height:{size}px;object-fit:cover">'
+                top_ig, top_pin = top(1080), top(1000)
         else:
             cover = _b64(os.path.join(ROOT, ebook["cover"]))
             toc = _b64(screen_png(ebook, "toc", 500, 1040, os.path.join(tmp, "toc.png")))
             sheet = _b64(shot(page_sheet(ebook, 860), 860, int(860 * 1.41), os.path.join(tmp, "sheet.png")))
             top_ig = scene(1080, 1350, cover, sheet, toc)
             top_pin = f'<div style="position:absolute;left:0;top:0">{scene(1000, 1000, cover, sheet, toc)}</div>'
-        ig = f"""<div style="position:relative;width:1080px;height:1350px;background:{GREEN}">{top_ig}
+        full = photo is not None and tall
+        if full:
+            ig = f"""<div style="position:relative;width:1080px;height:1350px;background:#000">{top_ig}
+<div style="position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.28) 45%,rgba(0,0,0,.62))"></div>
+<div style="position:absolute;left:56px;right:56px;bottom:58px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">
+<div style="font:900 58px/1.08 Fraunces">{hook}</div>
+<div style="font:400 25px Inter;margin-top:14px;opacity:.9">{line} · link w bio</div></div></div>"""
+            pin = f"""<div style="position:relative;width:1000px;height:1500px;background:{GREEN}">{top_pin}
+<div style="position:absolute;left:60px;right:60px;top:1282px;color:{CREAM}">
+<div style="font:900 50px/1.08 Fraunces">{pin_title}</div>
+<div style="font:400 24px Inter;margin-top:14px;opacity:.9">{line} · <b style="color:{GOLD}">zlotestudio.pl</b></div></div></div>"""
+        else:
+            ig = pin = None
+        ig = ig or f"""<div style="position:relative;width:1080px;height:1350px;background:{GREEN}">{top_ig}
 <div class="badge" style="left:48px;top:48px">NOWY TYDZIEŃ · PORADNIK PDF</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:{360 if photo is None else 330}px;background:linear-gradient(180deg,rgba(17,61,52,0),rgba(17,61,52,.94) {55 if photo is None else 22}%)"></div>
 <div style="position:absolute;left:52px;right:52px;bottom:56px;color:{CREAM}">
 <div style="font:900 60px/1.06 Fraunces">{hook}</div>
 <div style="font:400 26px Inter;margin-top:14px;opacity:.92">{line} · link w bio</div></div></div>"""
-        pin = f"""<div style="position:relative;width:1000px;height:1500px;background:{GREEN}">{top_pin}
+        pin = pin or f"""<div style="position:relative;width:1000px;height:1500px;background:{GREEN}">{top_pin}
 <div style="position:absolute;left:60px;right:60px;top:1050px;color:{CREAM}">
 <div style="font:700 22px Inter;letter-spacing:4px;color:{GOLD}">{html.escape(ebook['title']).upper()}</div>
 <div style="font:900 68px/1.06 Fraunces;margin-top:14px">{pin_title}</div>
@@ -516,15 +584,26 @@ if __name__ == "__main__":
         # porównanie realizmu: te same sceny z różnych modeli, bez wklejania stron
         outdir = os.path.join(ROOT, "docs/makieta-podglad/surowe")
         os.makedirs(outdir, exist_ok=True)
-        models = sys.argv[2:] or ["@cf/black-forest-labs/flux-2-dev", "@cf/black-forest-labs/flux-2-klein-9b",
-                                  "@cf/leonardo/lucid-origin", CF_MODEL]
+        models = sys.argv[2:] or ["@cf/black-forest-labs/flux-2-klein-9b", "@cf/leonardo/lucid-origin",
+                                  "@cf/black-forest-labs/flux-2-dev"]
         for mi, model in enumerate(models):
-            for si in (0, 2, 4):
+            for si in (0, 2):
                 dev, desc = SCENES[si]
                 t0 = __import__("time").time()
                 try:
                     img = ai_photo(f"{desc}. {SCREEN_RULE}", model=model, w=880, h=1100)
                     img.save(os.path.join(outdir, f"m{mi}-s{si}.jpg"), quality=92)
+                    fs = find_screen(img)
+                    if fs:
+                        import tempfile as _t
+                        e0 = json.load(open(os.path.join(ROOT, "data/ebooks.json"), encoding="utf-8"))["ebooks"][si]
+                        q = fs[0]
+                        w_ = int((_side(q[0], q[1]) + _side(q[3], q[2])) / 2)
+                        h_ = int((_side(q[0], q[3]) + _side(q[1], q[2])) / 2)
+                        k_ = 1400 / max(w_, h_)
+                        from PIL import Image as _I
+                        sc = _I.open(screen_png(e0, "cover", int(w_ * k_), int(h_ * k_), _t.mktemp(suffix=".png"))).convert("RGB")
+                        finish(paste_screen(img, q, fs[1], sc, si), si).save(os.path.join(outdir, f"m{mi}-s{si}-gotowe.jpg"), quality=92)
                     print("SUROWE", model, si, img.size, f"{__import__('time').time() - t0:.0f}s", "ekran:", bool(find_screen(img)))
                 except Exception as e:
                     print("SUROWE", model, si, "błąd", str(e)[:150], e.read().decode()[:300] if hasattr(e, "read") else "")
