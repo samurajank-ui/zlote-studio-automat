@@ -227,7 +227,24 @@ def _nav():
     return seo.nav()
 
 
+def seo_title(title, limit=70):
+    """Tytuł do wyników Google: za długi traci dopisek marki, a potem jest skracany na granicy słowa."""
+    if len(title) > limit and title.endswith(" | Złote Studio"):
+        title = title[: -len(" | Złote Studio")]
+    return clip(title, limit)
+
+
+def clip(text, limit=160):
+    """Skraca opis (meta description) do `limit` znaków na granicy słowa."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:–-")
+    return cut + "…"
+
+
 def _page(title, desc, url, body, extra_head=""):
+    title, desc = seo_title(title), clip(desc)
     return f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">

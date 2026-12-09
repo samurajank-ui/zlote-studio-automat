@@ -40,7 +40,7 @@ TOOLS = {
         "ebook": "oszczedzanie",
         "name": "Generator planu oszczędzania",
         "card": "Wpisz cel i termin – dostaniesz tabelę wpłat do wydruku. Także wyzwanie 52 tygodni na Twoją kwotę.",
-        "title": "Wyzwanie 52 tygodni i plan oszczędzania na cel – generator tabeli do druku",
+        "title": "Wyzwanie 52 tygodni: generator planu oszczędzania",
         "desc": "Darmowy generator: wpisz, ile chcesz uzbierać i do kiedy, a dostaniesz plan wpłat z datami i tabelę do odhaczania. "
                 "Wyzwanie 52 tygodni na dowolną kwotę: rosnąco, malejąco, równo albo w losowej kolejności.",
         "h1": "Plan oszczędzania na cel – generator tabeli do druku",
@@ -49,7 +49,7 @@ TOOLS = {
         "ebook": "oszczedzanie",
         "name": "Kalkulator poduszki finansowej",
         "card": "Policz, ile powinna wynosić Twoja poduszka, ile miesięcy wystarczy Ci obecny zapas i kiedy dojdziesz do celu.",
-        "title": "Kalkulator poduszki finansowej {year} – ile odłożyć i kiedy zdążysz",
+        "title": "Kalkulator poduszki finansowej {year} – ile odłożyć?",
         "desc": "Darmowy kalkulator poduszki finansowej: policz kwotę dopasowaną do Twojej umowy i sytuacji, sprawdź, na ile miesięcy "
                 "wystarczą Ci oszczędności, i zobacz plan dojścia do celu z kamieniami milowymi.",
         "h1": "Kalkulator poduszki finansowej",

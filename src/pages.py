@@ -33,6 +33,7 @@ def _tags(meta, ebook, n=5):
 
 
 def post_page(meta, base, ebook):
+    import blog
     day = meta["date"]
     folder = os.path.join(DOCS, "p", day)
     os.makedirs(folder, exist_ok=True)
@@ -43,8 +44,8 @@ def post_page(meta, base, ebook):
     body = _esc(meta["caption"].split("\n#")[0].strip()).replace("\n", "<br>")
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{_esc(meta['pin_title'])} | Złote Studio</title>
-<meta name="description" content="{_esc(meta['pin_description'])}">
+<title>{_esc(blog.seo_title(meta['pin_title'] + ' | Złote Studio'))}</title>
+<meta name="description" content="{_esc(blog.clip(meta['pin_description']))}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:title" content="{_esc(meta['pin_title'])}">
 <meta property="og:description" content="{_esc(meta['pin_description'])}"><meta property="og:image" content="{img}">
