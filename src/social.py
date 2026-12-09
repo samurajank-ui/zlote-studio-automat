@@ -156,7 +156,7 @@ def contact():
     soc = links()
     social_links = " · ".join(f'<a href="{html.escape(soc[k])}" target="_blank" rel="noopener me">{n}</a>' for k, n, *_ in LABELS if soc.get(k))
     body = f"""<h1>O nas i kontakt</h1>
-<p class="lead">Złote Studio tworzy praktyczne poradniki PDF po polsku – takie, które da się od razu zastosować: z planami, checklistami i szablonami do wydruku zamiast ogólników.</p>
+<p class="lead">Działamy pod marką <strong>Złote Studio</strong> – tworzymy praktyczne poradniki PDF po polsku – takie, które da się od razu zastosować: z planami, checklistami i szablonami do wydruku zamiast ogólników.</p>
 <h2>Czym się zajmujemy</h2>
 <p>Piszemy o sprawach, z którymi wiele osób zmaga się na co dzień: domowy budżet i oszczędzanie, szukanie pracy i CV, skuteczna nauka, pierwsze kroki w bieganiu, rekrutacja do linii lotniczych i spokojniejsza głowa przy natłoku myśli. Na blogu i w mediach społecznościowych codziennie dzielimy się darmowymi poradami, a na stronie udostępniamy <a href="{SITE}/narzedzia/">darmowe narzędzia</a> do planowania oszczędności.</p>
 <h2>Jak powstają nasze treści</h2>
