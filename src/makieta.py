@@ -42,13 +42,14 @@ SCENES = [
               "shallow depth of field"),
     ("tablet", "hands holding a tablet on a lap, sitting on a bed with white linen, morning sunlight, view over the shoulder, "
                "face not in frame"),
-    ("tablet", "a tablet on a minimalist white desk next to a planner, a pen and a small glass of water, bright scandinavian interior, "
-               "top-down flat lay"),
-    ("phone", "a smartphone lying on an open paper planner on a cafe table next to a cappuccino, top-down view, soft daylight"),
+    ("tablet", "a tablet on a minimalist white desk next to a closed plain notebook, a pen and a small glass of water, bright "
+               "scandinavian interior, top-down flat lay"),
+    ("phone", "a smartphone lying on a marble cafe table next to a cappuccino and a croissant, top-down view, soft daylight"),
 ]
 SCREEN_RULE = ("The device screen is turned on and shows a completely flat, uniform, pure bright chroma-key green color (#00FF00) "
                "filling the whole screen edge to edge, no text, no icons, no reflections. Photorealistic lifestyle photography, "
-               "35mm, high detail, no people's faces, no logos, no text anywhere, no plants.")
+               "35mm, high detail, no people's faces, no logos. Absolutely no text, letters, words, captions, watermarks or banners anywhere "
+               "in the image; any paper or notebook is blank or closed. No plants.")
 
 
 # ---------- pomocnicze ----------
@@ -157,8 +158,11 @@ def screen_png(ebook, kind, w, h, path):
                     f'<img src="{cover}" style="height:{h}px;width:auto;display:block">'
                     f'<div style="flex:1;overflow:hidden">{page_toc(ebook, w - int(h * 873 / 1240), h)}</div></div>')
         else:
-            body = (f'<div style="width:{w}px;height:{h}px;background:#111;display:flex;align-items:center;justify-content:center">'
-                    f'<img src="{cover}" style="width:{w}px;height:{h}px;object-fit:cover"></div>')
+            from PIL import Image
+            bg = "#%02x%02x%02x" % Image.open(os.path.join(ROOT, ebook["cover"])).convert("RGB").getpixel((12, 12))
+            fit = "cover" if abs(w / h - 873 / 1240) < 0.08 else "contain"
+            body = (f'<div style="width:{w}px;height:{h}px;background:{bg};display:flex;align-items:center;justify-content:center">'
+                    f'<img src="{cover}" style="width:{w}px;height:{h}px;object-fit:{fit}"></div>')
     elif kind == "intro":
         body = page_intro(ebook, w, h)
     else:
@@ -263,7 +267,7 @@ def find_screen(img):
     if not (all(c > 0 for c in cross) or all(c < 0 for c in cross)):
         return None
     # miękka maska: im bardziej zielony piksel, tym bardziej przezroczysty (palce na ekranie zostają)
-    soft = np.clip(((g - np.maximum(r, b)) - 30) / 60.0, 0, 1)
+    soft = np.clip(((g - np.maximum(r, b)) - 12) / 40.0, 0, 1)
     return [tuple(map(float, p)) for p in quad], soft
 
 
@@ -282,13 +286,16 @@ def paste_screen(photo, quad, soft, screen):
     from PIL import Image, ImageFilter
     sw, sh = screen.size
     warped = screen.transform(photo.size, Image.PERSPECTIVE, _coeffs(quad, [(0, 0), (sw, 0), (sw, sh), (0, sh)]), Image.BICUBIC)
-    inside = Image.new("L", photo.size, 0)
     from PIL import ImageDraw
-    ImageDraw.Draw(inside).polygon(quad, fill=255)
+    inside = Image.new("L", photo.size, 0)
+    ImageDraw.Draw(inside).polygon(quad, fill=255, outline=255, width=3)
+    near = Image.new("L", photo.size, 0)
+    ImageDraw.Draw(near).polygon(quad, fill=255, outline=255, width=24)  # pas wokół ekranu
     alpha = (np.asarray(inside, float) / 255) * soft
     alpha = np.asarray(Image.fromarray((alpha * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8)), float) / 255
     p = np.asarray(photo, float)
-    p[..., 1] = np.minimum(p[..., 1], np.maximum(p[..., 0], p[..., 2]) + 12)  # usuwa zielony poblask na krawędziach
+    m = np.asarray(near) > 0  # zielony poblask usuwamy tylko przy ekranie, rośliny dalej zostają zielone
+    p[..., 1] = np.where(m, np.minimum(p[..., 1], np.maximum(p[..., 0], p[..., 2]) + 4), p[..., 1])
     s = np.asarray(warped.filter(ImageFilter.GaussianBlur(0.5)), float) * 0.95
     out = p * (1 - alpha[..., None]) + s * alpha[..., None]
     return Image.fromarray(out.clip(0, 255).astype("uint8"))
