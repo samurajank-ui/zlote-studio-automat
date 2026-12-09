@@ -497,5 +497,14 @@ if __name__ == "__main__":
         for m in json.load(urllib.request.urlopen(req, timeout=60))["result"]:
             props = {p_["property_id"]: p_["value"] for p_ in m.get("properties", [])}
             print("MODEL", m["name"], "|", (m.get("description") or "")[:160].replace("\n", " "), "|", json.dumps(props, ensure_ascii=False)[:300])
+    elif len(sys.argv) > 1 and sys.argv[1] == "schemat":
+        acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
+        for name in ["@cf/black-forest-labs/flux-2-dev", "@cf/black-forest-labs/flux-2-klein-9b", "@cf/leonardo/lucid-origin"]:
+            try:
+                req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/models/schema?model={name}",
+                                             headers={"Authorization": f"Bearer {tok}"})
+                print("SCHEMAT", name, json.dumps(json.load(urllib.request.urlopen(req, timeout=60))["result"], ensure_ascii=False)[:2500])
+            except Exception as e:
+                print("SCHEMAT", name, "błąd", e, e.read().decode()[:300] if hasattr(e, "read") else "")
     else:
         print(__doc__)
