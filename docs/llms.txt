@@ -1,0 +1,42 @@
+# Złote Studio
+
+> Polskie praktyczne poradniki PDF (oszczędzanie, budżet domowy, CV i praca, skuteczna nauka, bieganie od zera, rekrutacja na stewardessę, spokojna głowa) oraz darmowe narzędzia do oszczędzania działające w przeglądarce.
+
+Treści są edukacyjne. Narzędzia są darmowe, bez logowania; obliczenia odbywają się w przeglądarce użytkownika i nie są nigdzie wysyłane. Strona nie poleca konkretnych banków ani produktów finansowych.
+
+## Darmowe narzędzia
+
+- [Generator planu oszczędzania](https://zlotestudio.pl/narzedzia/plan-oszczedzania/): Darmowy generator: wpisz, ile chcesz uzbierać i do kiedy, a dostaniesz plan wpłat z datami i tabelę do odhaczania. Wyzwanie 52 tygodni na dowolną kwotę: rosnąco, malejąco, równo albo w losowej kolejności.
+- [Kalkulator poduszki finansowej](https://zlotestudio.pl/narzedzia/poduszka-finansowa/): Darmowy kalkulator poduszki finansowej: policz kwotę dopasowaną do Twojej umowy i sytuacji, sprawdź, na ile miesięcy wystarczą Ci oszczędności, i zobacz plan dojścia do celu z kamieniami milowymi.
+
+## Poradniki PDF
+
+- [Budżet domowy, który działa](https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/) (39 zł): dla kogo – dorośli i rodziny, którym pieniądze 'znikają' przed końcem miesiąca. W środku: budżet zerowy w 4 krokach, miesiąc śledzenia wydatków, wydatki nieregularne, poduszka finansowa, plan wyjścia z długów, oszczędzanie bez zaciskania zębów, budżet we dwoje i z dziećmi, nieregularne dochody, plan na pierwsze 30 dni, szablony
+- [CV, które dostaje odpowiedź](https://zlotestudio.pl/poradnik/cv-ktore-dostaje-odpowiedz/) (39 zł): dla kogo – osoby szukające pierwszej pracy, zmieniające branżę lub wracające na rynek pracy. W środku: jak czytać ogłoszenie, budowa CV, doświadczenie opisane osiągnięciami, podsumowanie zawodowe, dopasowanie CV do ogłoszenia w 20 minut, list motywacyjny, gdzie szukać pracy, rozmowa kwalifikacyjna, wzory i checklisty
+- [Ucz się skuteczniej](https://zlotestudio.pl/poradnik/ucz-sie-skuteczniej/) (29 zł): dla kogo – uczniowie, maturzyści, studenci, dorośli uczący się do egzaminów i rodzice. W środku: dlaczego wkuwanie nie działa, przypominanie z pamięci, powtórki rozłożone w czasie, notatki, czytanie trudnych tekstów, skupienie i plan nauki, sposoby na pamięć, plan na 4 tygodnie przed egzaminem, sen i przerwy, rozdział dla rodziców, plan wdrożenia na 14 dni
+- [Zacznij biegać](https://zlotestudio.pl/poradnik/zacznij-biegac/) (29 zł): dla kogo – osoby, które nigdy nie biegały albo rezygnowały po tygodniu. W środku: plan na 10 tygodni od marszobiegu do 30 minut biegu, 3 treningi w tygodniu, buty i strój, rozgrzewka, technika, odpoczynek i sygnały ciała, motywacja, pogoda i bezpieczeństwo, ćwiczenia w domu, dziennik treningowy
+- [Jak przejść rekrutację na stewardessę i stewarda](https://zlotestudio.pl/poradnik/jak-przejsc-rekrutacje-na-stewardese-i-stewarda/) (39 zł): dla kogo – osoby marzące o pracy na pokładzie, także bez doświadczenia w lotnictwie. W środku: realia pracy, wymagania, porównanie linii, jak i gdzie aplikować, CV i zdjęcia, wygląd na rekrutację, assessment day krok po kroku, zadania grupowe, test z angielskiego, rozmowa indywidualna i metoda STAR, plan na 14 dni
+- [Rok oszczędzania 2027](https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/) (45 zł): dla kogo – dorośli, którzy chcą w 2027 roku zacząć regularnie oszczędzać, zbudować poduszkę finansową i zrozumieć nowe konta OKI. W środku: ile naprawdę możesz odkładać, cele oszczędnościowe, poduszka finansowa w 3 etapach, zasada najpierw zapłać sobie i automatyczne przelewy, wyzwanie 52 tygodni i inne wyzwania, konto oszczędnościowe, lokata i obligacje skarbowe, Osobiste Konto Inwestycyjne OKI od 2027 (limit zwolnienia 100 000 zł, w tym 25 000 zł na lokaty i obligacje), porównanie OKI, IKE i IKZE, plan na 12 miesięcy, 7 szablonów do wydruku
+- [Przestań przemyśliwać](https://zlotestudio.pl/poradnik/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej/) (39 zł): dla kogo – osoby, którym myśli krążą w kółko: analizują rozmowy, martwią się na zapas, długo podejmują decyzje albo nie mogą zasnąć przez gonitwę myśli. W środku: czym jest przemyśliwanie, test stylu przemyśliwania, techniki przerwania pętli w 60 sekund (nazwij to, 5-4-3-2-1, dłuższy wydech), czas na zmartwienia i notes zmartwień, problem czy „co jeśli?”, pułapki myślenia i 5 pytań do trudnej myśli, decyzje metodą 10/10/10, wieczorny rytuał i zrzut myśli przed snem, rozmowy odtwarzane w głowie i krytyka, plan na 4 tygodnie, 6 szablonów do wydruku
+
+## Tematy
+
+- [Praca i CV](https://zlotestudio.pl/praca-i-cv/)
+- [Budżet domowy](https://zlotestudio.pl/budzet-domowy/)
+- [Skuteczna nauka](https://zlotestudio.pl/skuteczna-nauka/)
+- [Bieganie od zera](https://zlotestudio.pl/bieganie-od-zera/)
+- [Praca stewardessy](https://zlotestudio.pl/praca-stewardessy/)
+- [Oszczędzanie i OKI](https://zlotestudio.pl/oszczedzanie-i-oki/)
+- [Spokojna głowa](https://zlotestudio.pl/spokojna-glowa/)
+
+## Artykuły
+
+- [Jak napisać CV, które zachwyci rekrutera? Poradnik krok po kroku](https://zlotestudio.pl/blog/jak-napisac-cv-ktore-zachwyci-rekrutera-poradnik-krok-po-kroku/): Zastanawiasz się, jak napisać CV, które przyniesie zaproszenia na rozmowy? Poznaj sprawdzony wzór, przykłady i uniknij błędów. Sprawdź nasz poradnik!
+- [Jak zrobić budżet domowy na WOS? Prosty plan krok po kroku](https://zlotestudio.pl/blog/jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku/): Zastanawiasz się, jak zrobić budżet domowy na WOS lub do własnego domu? Poznaj prostą metodę krok po kroku i przejmij kontrolę nad pieniędzmi. Sprawdź!
+- [Bieganie dla początkujących plan na skuteczny start](https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/): Poznaj sprawdzony plan biegania dla początkujących. Dowiedz się, jak zacząć biegać od zera, dobrać buty i trenować bez zadyszki. Kliknij i sprawdź!
+
+## Optional
+
+- [Wszystkie artykuły](https://zlotestudio.pl/blog/)
+- [Darmowe checklisty PDF](https://zlotestudio.pl/checklisty/)
+- [Mapa strony](https://zlotestudio.pl/sitemap.xml)

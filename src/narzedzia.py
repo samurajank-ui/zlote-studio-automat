@@ -18,7 +18,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
-VERSION = "1"  # zmiana wymusza odświeżenie JS/CSS w przeglądarkach
+VERSION = "2"  # zmiana wymusza odświeżenie JS/CSS w przeglądarkach
+UPDATED = "2026-12-09"  # data ostatniej zmiany treści (dla Google i wyszukiwarek AI)
 
 
 def _year():
@@ -137,7 +138,8 @@ def cushion_form():
 
 # ---------------- treści pod Google ----------------
 
-PLAN_TEXT = """<h2>Jak działa generator planu oszczędzania?</h2>
+PLAN_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li>Wyzwanie 52 tygodni: w tygodniu 1 odkładasz 1 zł, w tygodniu 2 – 2 zł, … w tygodniu 52 – 52 zł. Razem 1378 zł po roku.</li><li>Na własny cel (np. 5000 zł) wpłaty przelicza się proporcjonalnie: średnio cel ÷ 52 na tydzień, czyli ok. 96 zł przy 5000 zł.</li><li>Generator robi to automatycznie, z datami i tabelą A4 do wydruku – za darmo, bez logowania.</li></ul></div>
+<h2>Jak działa generator planu oszczędzania?</h2>
 <p>Wpisujesz, ile chcesz uzbierać, a generator rozkłada tę kwotę na konkretne wpłaty z datami. Wynik możesz od razu wydrukować albo zapisać jako PDF i odhaczać kolejne pola – na kartce przyklejonej do lodówki albo tutaj, w przeglądarce. Nic nie wysyłasz i nigdzie się nie logujesz: wszystko liczy się na Twoim urządzeniu.</p>
 <p>Masz dwa tryby. <strong>Wyzwanie 52 tygodni</strong> to plan na rok z cotygodniową wpłatą. <strong>Cel na konkretną datę</strong> przydaje się, gdy wiesz, na kiedy potrzebujesz pieniędzy – na wakacje, prezenty, wkład własny albo poduszkę finansową – i chcesz odkładać co tydzień, co dwa tygodnie albo raz w miesiącu po wypłacie.</p>
 <h2>Wyzwanie 52 tygodni – na czym polega?</h2>
@@ -161,7 +163,8 @@ PLAN_FAQ = [
     ("Co, jeśli kwoty na końcu są dla mnie za wysokie?", "Wybierz wariant „malejąco” albo „równe kwoty”, obniż cel lub przesuń termin. W „Więcej opcji” wpisz swój limit na jedną wpłatę – generator pokaże, kiedy realnie dojdziesz do celu."),
 ]
 
-CUSHION_TEXT = """<h2>Co to jest poduszka finansowa?</h2>
+CUSHION_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li>Poduszka finansowa = niezbędne wydatki miesięczne × liczba miesięcy.</li><li>Najczęstsza reguła to 3–6 miesięcy wydatków; więcej przy nieregularnym dochodzie, jednej pensji w domu lub osobach na utrzymaniu.</li><li>Przykład: 4000 zł niezbędnych wydatków × 6 miesięcy = 24 000 zł. Pierwszy cel pośredni to jeden miesiąc wydatków.</li></ul></div>
+<h2>Co to jest poduszka finansowa?</h2>
 <p>Poduszka finansowa (fundusz awaryjny, „pieniądze na czarną godzinę”) to oszczędności, które pokrywają Twoje niezbędne wydatki, gdy nagle zniknie dochód albo pojawi się duży, niespodziewany koszt: utrata pracy, choroba, awaria auta czy pralki. Dzięki niej trudny moment nie zamienia się w zadłużenie na karcie albo szybką pożyczkę.</p>
 <h2>Jak kalkulator liczy wysokość poduszki?</h2>
 <p>Wzór jest prosty: <strong>niezbędne wydatki miesięczne × liczba miesięcy</strong>. Ważne, żeby wliczać tylko to, co musisz zapłacić nawet w kryzysie – mieszkanie, rachunki, jedzenie, transport, leki, raty. Wyjścia, zakupy „dla przyjemności” i odkładanie w trudnym miesiącu da się ograniczyć, więc ich nie liczymy.</p>
@@ -192,7 +195,7 @@ def _ld(slug, t, faq, year):
         {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": url, "description": t["desc"],
          "applicationCategory": "FinanceApplication", "operatingSystem": "Każda przeglądarka", "inLanguage": "pl", "isAccessibleForFree": True,
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "publisher": {"@type": "Organization", "name": "Złote Studio", "url": f"{SITE}/"},
-         "image": f"{url}pin-1.jpg"},
+         "image": f"{url}pin-1.jpg", "dateModified": UPDATED},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

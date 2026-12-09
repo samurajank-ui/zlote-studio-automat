@@ -362,4 +362,9 @@ def run(day, brand, base, force=False):
     except Exception as e:  # narzędzia nie mogą zatrzymać bloga
         print("Narzędzia: błąd", e)
     sitemap(base, posts, hubs)
+    try:
+        import llms
+        llms.build(brand, posts)
+    except Exception as e:  # nie może zatrzymać bloga
+        print("llms.txt: błąd", e)
     return posts
