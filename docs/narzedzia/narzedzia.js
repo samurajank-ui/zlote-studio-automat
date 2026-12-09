@@ -1,4 +1,4 @@
-/* Złote Studio – darmowe narzędzia: generator planu oszczędzania i kalkulator poduszki finansowej.
+/* Złote Studio – darmowe narzędzia: plan oszczędzania, poduszka finansowa, plan spłaty długów, godziny pracy.
    Bez bibliotek i bez wysyłania danych: wszystko liczy się w przeglądarce. Obliczenia (Z.*) są testowane: tools/test_narzedzia.js */
 (function (root) {
   "use strict";
@@ -38,6 +38,7 @@
   };
   var MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
   var MONTHS_NOM = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+  Z.MONTHS_SHORT = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
   Z.longDate = function (d) { return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
   Z.monthYear = function (d) { return MONTHS_NOM[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
   Z.shortDate = function (d) { return ("0" + d.getUTCDate()).slice(-2) + "." + ("0" + (d.getUTCMonth() + 1)).slice(-2); };
@@ -183,6 +184,132 @@
              monthly: monthly, runway: runway, monthsTo: monthsTo, reach: reach, marks: marks, options: options,
              share: Math.min(1, saved / target) };
   };
+
+  // ---------- plan spłaty długów ----------
+  // o: {dlugi:[{nazwa,kwota,proc,rata}], dodatkowo, metoda:'lawina'|'sniezna', start}
+  // Co miesiąc: najpierw odsetki (oprocentowanie roczne / 12), potem raty minimalne, a cała reszta budżetu
+  // (dopłata + raty już spłaconych długów) idzie na dług, który jest pierwszy w kolejności metody.
+  Z.MAX_DEBTS = 10;
+  Z.MAX_MONTHS = 600;
+  Z.debtOrder = function (debts, method) {
+    var idx = debts.map(function (_, i) { return i; });
+    return idx.sort(function (a, b) {
+      var x = debts[a], y = debts[b];
+      if (method === "sniezna") return x.kwota - y.kwota || y.proc - x.proc || a - b;
+      return y.proc - x.proc || x.kwota - y.kwota || a - b;
+    });
+  };
+  Z.simulateDebts = function (debts, budget, order) {
+    var bal = debts.map(function (d) { return d.kwota; });
+    var paidOff = debts.map(function () { return null; });
+    var months = [], interest = 0, m = 0;
+    function left() { return bal.some(function (b) { return b > 0.005; }); }
+    while (left() && m < Z.MAX_MONTHS) {
+      m++;
+      var monthInterest = 0;
+      bal.forEach(function (b, i) { if (b > 0.005) { var it = b * debts[i].proc / 100 / 12; bal[i] += it; monthInterest += it; } });
+      interest += monthInterest;
+      var cash = budget, paid = 0;
+      bal.forEach(function (b, i) { if (b > 0.005) { var p = Math.min(debts[i].rata, b, cash); bal[i] -= p; cash -= p; paid += p; } });
+      for (var k = 0; k < order.length && cash > 0.005; k++) {
+        var i = order[k];
+        if (bal[i] > 0.005) { var p = Math.min(cash, bal[i]); bal[i] -= p; cash -= p; paid += p; }
+      }
+      bal.forEach(function (b, i) { if (b <= 0.005 && paidOff[i] === null) { bal[i] = 0; paidOff[i] = m; } });
+      months.push({ n: m, paid: paid, interest: monthInterest, left: bal.reduce(function (a, v) { return a + Math.max(0, v); }, 0) });
+    }
+    return { done: !left(), months: months, count: m, interest: interest, paidOff: paidOff };
+  };
+  Z.debts = function (o) {
+    var err = [], warn = [];
+    var list = [];
+    (o.dlugi || []).forEach(function (d, i) {
+      var kwota = Z.parseAmount(d.kwota), proc = Z.parseAmount(d.proc), rata = Z.parseAmount(d.rata);
+      var name = String(d.nazwa || "").trim();
+      var empty = isNaN(kwota) && isNaN(rata) && !name;
+      if (empty) return;
+      var label = name || "Dług " + (i + 1);
+      if (!(kwota > 0)) { err.push("„" + label + "”: wpisz, ile zostało do spłaty."); return; }
+      if (isNaN(proc) || String(d.proc).trim() === "") proc = 0;
+      if (proc < 0 || proc > 200) { err.push("„" + label + "”: sprawdź oprocentowanie (0–200% rocznie)."); return; }
+      if (!(rata > 0)) { err.push("„" + label + "”: wpisz ratę minimalną (ile musisz płacić co miesiąc)."); return; }
+      if (kwota > 1e8) { err.push("„" + label + "”: kwota wygląda na zbyt dużą."); return; }
+      list.push({ nazwa: label, kwota: kwota, proc: proc, rata: Math.min(rata, kwota * (1 + proc / 1200)) });
+    });
+    if (!list.length && !err.length) err.push("Wpisz co najmniej jeden dług: ile zostało do spłaty i jaka jest rata minimalna.");
+    if (list.length > Z.MAX_DEBTS) err.push("Kalkulator obsługuje do " + Z.MAX_DEBTS + " długów naraz.");
+    var extra = Z.parseAmount(o.dodatkowo);
+    if (isNaN(extra) || extra < 0) extra = 0;
+    if (err.length) return { ok: false, errors: err };
+    var method = o.metoda === "sniezna" ? "sniezna" : "lawina";
+    var mins = list.reduce(function (a, d) { return a + d.rata; }, 0);
+    var budget = mins + extra;
+    var firstInterest = list.reduce(function (a, d) { return a + d.kwota * d.proc / 1200; }, 0);
+    if (budget <= firstInterest + 0.01) {
+      return { ok: false, errors: ["Przy tych kwotach raty nie pokrywają nawet odsetek (ok. " + Z.fmt(Math.ceil(firstInterest)) + " miesięcznie) – dług by rósł. " +
+        "Sprawdź oprocentowanie i raty albo zwiększ dopłatę. W takiej sytuacji warto jak najszybciej porozmawiać z wierzycielem lub skorzystać z bezpłatnego poradnictwa."] };
+    }
+    var order = Z.debtOrder(list, method);
+    var sim = Z.simulateDebts(list, budget, order);
+    if (!sim.done) return { ok: false, errors: ["Przy tych kwotach spłata trwałaby ponad " + (Z.MAX_MONTHS / 12) + " lat. Zwiększ dopłatę albo sprawdź oprocentowanie i raty."] };
+    var otherMethod = method === "lawina" ? "sniezna" : "lawina";
+    var other = Z.simulateDebts(list, budget, Z.debtOrder(list, otherMethod));
+    var base = extra > 0 ? Z.simulateDebts(list, mins, Z.debtOrder(list, method)) : null;
+    var start = Z.parseDate(o.start) || Z.today();
+    var dateOf = function (m) { return Z.addMonths(start, m - 1); };
+    var total = list.reduce(function (a, d) { return a + d.kwota; }, 0);
+    list.forEach(function (d, i) {
+      if (d.rata < d.kwota * d.proc / 1200) warn.push("„" + d.nazwa + "”: rata minimalna jest niższa niż miesięczne odsetki – bez dopłat ten dług by rósł.");
+    });
+    var steps = order.map(function (i, k) { return { nr: k + 1, nazwa: list[i].nazwa, kwota: list[i].kwota, proc: list[i].proc, miesiac: sim.paidOff[i], data: dateOf(sim.paidOff[i]) }; })
+      .sort(function (a, b) { return a.miesiac - b.miesiac || a.nr - b.nr; });
+    return {
+      ok: true, errors: [], warnings: warn, method: method, debts: list, budget: budget, mins: mins, extra: extra, total: total,
+      months: sim.count, end: dateOf(sim.count), interest: sim.interest, schedule: sim.months.map(function (x) { return { n: x.n, data: dateOf(x.n), kwota: x.paid, zostalo: x.left }; }),
+      steps: steps, start: start,
+      other: { method: otherMethod, months: other.count, end: dateOf(other.count), interest: other.interest },
+      base: base ? { done: base.done, months: base.count, end: base.done ? dateOf(base.count) : null, interest: base.interest } : null
+    };
+  };
+
+  // ---------- ile godzin pracy kosztuje rzecz ----------
+  // o: {zarobki, okres:'m'|'h', godziny (dziennie), dojazd (h dziennie, w obie strony), koszty (zł miesięcznie), cena}
+  Z.WORKDAYS = 21;
+  Z.hours = function (o) {
+    var err = [];
+    var pay = Z.parseAmount(o.zarobki), price = Z.parseAmount(o.cena);
+    var perDay = Z.parseAmount(o.godziny); if (!(perDay > 0) || perDay > 16) perDay = 8;
+    var commute = Z.parseAmount(o.dojazd); if (isNaN(commute) || commute < 0 || commute > 8) commute = 0;
+    var costs = Z.parseAmount(o.koszty); if (isNaN(costs) || costs < 0) costs = 0;
+    if (!(pay > 0)) err.push(o.okres === "h" ? "Wpisz, ile zarabiasz na rękę za godzinę." : "Wpisz, ile zarabiasz miesięcznie na rękę.");
+    if (err.length) return { ok: false, errors: err };
+    var workHours = perDay * Z.WORKDAYS;
+    var monthly = o.okres === "h" ? pay * workHours : pay;
+    var nominal = monthly / workHours;
+    var realMoney = monthly - costs;
+    if (realMoney <= 0) return { ok: false, errors: ["Koszty dojazdu są równe zarobkom albo wyższe – sprawdź kwoty."] };
+    var real = realMoney / (workHours + commute * Z.WORKDAYS);
+    var res = { ok: true, errors: [], monthly: monthly, nominal: nominal, real: real, perDay: perDay, adjusted: costs > 0 || commute > 0 };
+    if (price > 0) {
+      res.price = price;
+      res.hours = price / real;
+      res.days = res.hours / perDay;
+      res.shareOfMonth = price / monthly;
+    }
+    res.habits = [
+      { nazwa: "Kawa na mieście w dni robocze", opis: "15 zł × 250 dni", rok: 15 * 250 },
+      { nazwa: "Jedzenie z dowozem 2× w tygodniu", opis: "60 zł × 104 razy", rok: 60 * 104 },
+      { nazwa: "3 subskrypcje", opis: "90 zł × 12 miesięcy", rok: 90 * 12 }
+    ].map(function (h) { h.godziny = h.rok / real; return h; });
+    return res;
+  };
+  Z.fmtHours = function (h) {
+    if (h < 1) { var m = Math.max(1, Math.round(h * 60)); return m + " " + Z.plural(m, "minuta", "minuty", "minut"); }
+    var r = h < 10 ? Math.round(h * 10) / 10 : Math.round(h);
+    var s = String(r).replace(".", ",");
+    return s + " " + (r % 1 ? "godziny" : Z.plural(r, "godzina", "godziny", "godzin"));
+  };
+  Z.fmtRate = function (n) { return (Math.round(n * 100) / 100).toFixed(2).replace(".", ",") + " zł/h"; };
 
   // ---------- zapis stanu w adresie strony (link do planu) ----------
   Z.encode = function (obj) {
@@ -401,11 +528,227 @@
     render();
   }
 
+  // ---------- plan spłaty długów ----------
+  var DEBT_ROWS_START = 3;
+  function initDebts(box) {
+    var form = $("form", box), out = $("#wynik", box), sheet = $("#arkusz", box), rowsEl = $("#dlugi", form);
+    var tpl = function (i) {
+      return '<div class="zs-debt" data-i="' + i + '"><div class="zs-debt-top"><input type="text" name="n' + i + '" maxlength="30" placeholder="Nazwa, np. karta kredytowa" aria-label="Nazwa długu ' + (i + 1) + '">' +
+        '<button type="button" class="zs-del" data-del aria-label="Usuń dług ' + (i + 1) + '">✕</button></div>' +
+        '<div class="zs-debt-row"><label><span>Ile zostało</span><div class="zs-money"><input type="text" inputmode="decimal" autocomplete="off" name="k' + i + '" placeholder="np. 3000"></div></label>' +
+        '<label><span>Oprocentowanie</span><div class="zs-pct"><input type="text" inputmode="decimal" autocomplete="off" name="p' + i + '" placeholder="0"></div></label>' +
+        '<label><span>Rata min.</span><div class="zs-money"><input type="text" inputmode="decimal" autocomplete="off" name="r' + i + '" placeholder="np. 150"></div></label></div></div>';
+    };
+    var count = 0;
+    function addRow() { if (count >= Z.MAX_DEBTS) return; rowsEl.insertAdjacentHTML("beforeend", tpl(count)); count++; $("#dodaj", form).hidden = count >= Z.MAX_DEBTS; }
+    function rows(n) { while (count < n) addRow(); }
+    var fromHash = Z.decode(root.location.hash), saved = store("zs-dlugi-form");
+    var init = Object.keys(fromHash).length ? fromHash : saved || {};
+    var need = DEBT_ROWS_START;
+    Object.keys(init).forEach(function (k) { var m = /^[nkpr](\d+)$/.exec(k); if (m && init[k] !== "") need = Math.max(need, +m[1] + 1); });
+    rows(Math.min(need, Z.MAX_DEBTS));
+    if (Object.keys(init).length) fillForm(form, init);
+    if (!$("[name=start]", form).value) { var t = Z.today(); $("[name=start]", form).value = Z.iso(Z.utc(t.getUTCFullYear(), t.getUTCMonth() + 1, 1)); }
+
+    function readDebts(st) {
+      var list = [];
+      for (var i = 0; i < count; i++) list.push({ nazwa: st["n" + i], kwota: st["k" + i], proc: st["p" + i], rata: st["r" + i] });
+      return list;
+    }
+    var last = null;
+    function render(force) {
+      var st = formState(form);
+      var sig = JSON.stringify(st) + count;
+      if (sig === last && force !== true) return;
+      last = sig;
+      store("zs-dlugi-form", st);
+      var r = Z.debts({ dlugi: readDebts(st), dodatkowo: st.dodatkowo, metoda: st.metoda, start: st.start });
+      if (!r.ok) { out.innerHTML = '<div class="zs-info" role="status">' + r.errors.map(esc).join("<br>") + "</div>"; sheet.innerHTML = ""; sheet.hidden = true; return; }
+      var y = Math.floor(r.months / 12), mo = r.months % 12;
+      var dur = (y ? y + " " + Z.plural(y, "rok", "lata", "lat") + (mo ? " i " : "") : "") + (mo ? mo + " " + Z.plural(mo, "miesiąc", "miesiące", "miesięcy") : "");
+      var h = '<div class="zs-sum"><p class="zs-label">Wolność od długów</p><p class="zs-huge">' + Z.monthYear(r.end) + " 🎉</p>" +
+        "<p>Za " + dur + " · co miesiąc <strong>" + Z.fmt(Math.round(r.budget)) + "</strong> (raty " + Z.fmt(Math.round(r.mins)) + (r.extra ? " + dopłata " + Z.fmt(Math.round(r.extra)) : "") + ")" +
+        " · odsetki razem ok. <strong>" + Z.fmt(Math.round(r.interest)) + "</strong></p>";
+      if (r.base) {
+        if (!r.base.done) h += '<p class="zs-ok">Bez dopłaty spłata trwałaby ponad ' + (Z.MAX_MONTHS / 12) + " lat – dopłata robi ogromną różnicę.</p>";
+        else {
+          var dm = r.base.months - r.months, di = Math.round(r.base.interest - r.interest);
+          if (dm > 0 || di > 0) h += '<p class="zs-ok">Dzięki dopłacie: <strong>' + dm + " " + Z.plural(dm, "miesiąc", "miesiące", "miesięcy") + " szybciej</strong> i <strong>" + Z.fmt(di) + " mniej odsetek</strong> niż bez dopłaty.</p>";
+        }
+      } else h += '<p class="zs-hint">Wpisz dopłatę – nawet 50 zł miesięcznie – a zobaczysz, ile szybciej i taniej spłacisz długi.</p>';
+      r.warnings.forEach(function (w) { h += '<p class="zs-warn">' + esc(w) + "</p>"; });
+      var names = { lawina: ["🏔️ Lawina", "najpierw najwyżej oprocentowany – najtaniej"], sniezna: ["❄️ Kula śnieżna", "najpierw najmniejszy – szybkie sukcesy"] };
+      var mine = { method: r.method, end: r.end, interest: r.interest, months: r.months };
+      var both = r.method === "lawina" ? [mine, r.other] : [r.other, mine];
+      h += '<div class="zs-cmp">' + both.map(function (x) {
+        var on = x.method === r.method;
+        return '<button type="button" class="zs-cmpbox' + (on ? " zs-on" : "") + '" data-metoda="' + x.method + '" aria-pressed="' + on + '"><small>' + names[x.method][0] + (on ? " ✓" : "") + "</small><b>" +
+          Z.monthYear(x.end) + "</b><small>" + names[x.method][1] + " · odsetki " + Z.fmt(Math.round(x.interest)) + "</small></button>";
+      }).join("") + "</div>";
+      h += '<h3>Kolejność i daty spłaty</h3><ol class="zs-steps">' + r.steps.map(function (s) {
+        return "<li><b>" + esc(s.nazwa) + "</b><span>" + Z.monthYear(s.data) + "</span><small>" + Z.fmt(Math.round(s.kwota)) + (s.proc ? " · " + String(s.proc).replace(".", ",") + "%" : " · 0%") + "</small></li>";
+      }).join("") + "</ol>";
+      h += '<div class="zs-actions"><button type="button" class="zs-btn" id="drukuj">🖨️ Drukuj / zapisz PDF</button><button type="button" class="zs-btn zs-ghost" id="udostepnij">🔗 Link do planu</button></div>' +
+        '<p class="zs-small">Symulacja zakłada stałe oprocentowanie i raty. Odhaczaj wpłaty na wydruku albo tutaj – zaznaczenia zapamiętuje ta przeglądarka.</p></div>';
+      out.innerHTML = h;
+      // arkusz do odhaczania
+      var marks = {};
+      r.steps.forEach(function (s) { (marks[s.miesiac] = marks[s.miesiac] || []).push(s.nazwa); });
+      var shown = r.schedule.slice(0, 120);
+      var k = "zs-dlugi-" + Z.encode({ s: Z.iso(r.start), b: Math.round(r.budget), m: r.months, t: Math.round(r.total) }), done = store(k) || {};
+      var cells = shown.map(function (c) {
+        var mk = marks[c.n], lastOne = c.n === r.months;
+        return '<button type="button" class="zs-cell' + (mk ? " zs-mark" : "") + (done[c.n] ? " zs-done" : "") + '" data-n="' + c.n + '" aria-pressed="' + (done[c.n] ? "true" : "false") + '">' +
+          '<span class="zs-no">' + c.n + "</span><b>" + Z.fmt(Math.round(c.kwota)).replace(" zł", "") + "<i> zł</i></b>" +
+          '<span class="zs-date">' + Z.MONTHS_SHORT[c.data.getUTCMonth()] + " " + String(c.data.getUTCFullYear()).slice(2) + "</span>" +
+          (mk ? '<span class="zs-tag">' + (lastOne ? "🏁 koniec" : "🎯 " + esc(mk.join(", "))) + "</span>" : "") + "</button>";
+      }).join("");
+      sheet.innerHTML = '<div class="zs-sheet-head"><div><h3>Mój plan wyjścia z długów</h3><p>Co miesiąc <strong>' + Z.fmt(Math.round(r.budget)) + "</strong> · " +
+        (r.method === "lawina" ? "metoda lawiny" : "metoda kuli śnieżnej") + " · cel: <strong>" + Z.monthYear(r.end) + '</strong></p></div><div class="zs-prog"><span>Spłacone: <b id="splacone">0 zł</b></span><i><u id="pasek"></u></i></div></div>' +
+        '<div class="zs-grid">' + cells + "</div>" + (r.months > 120 ? '<p class="zs-small">Pokazujemy pierwsze 120 miesięcy z ' + r.months + ".</p>" : "") +
+        '<p class="zs-foot">Plan z darmowego kalkulatora · zlotestudio.pl/narzedzia</p>';
+      sheet.hidden = false;
+      var paidTotal = r.schedule.reduce(function (a, c) { return a + c.kwota; }, 0);
+      function progress() {
+        var sum = 0; shown.forEach(function (c) { if (done[c.n]) sum += c.kwota; });
+        $("#splacone", sheet).textContent = Z.fmt(Math.round(sum));
+        $("#pasek", sheet).style.width = Math.min(100, Math.round(100 * sum / paidTotal)) + "%";
+      }
+      progress();
+      $$(".zs-cell", sheet).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = b.getAttribute("data-n");
+          if (done[n]) delete done[n]; else done[n] = 1;
+          b.classList.toggle("zs-done", !!done[n]); b.setAttribute("aria-pressed", done[n] ? "true" : "false");
+          store(k, done); progress();
+        });
+      });
+      $$("[data-metoda]", out).forEach(function (b) {
+        b.addEventListener("click", function () { var v = b.getAttribute("data-metoda"); var radio = $("[name=metoda][value=" + v + "]", form); if (radio) { radio.checked = true; render(); } });
+      });
+      $("#drukuj", out).addEventListener("click", function () { track("dlugi_druk"); root.print(); });
+      shareLink($("#udostepnij", out), function () { return root.location.href.split("#")[0] + "#" + Z.encode(formState(form)); }, "Mój plan spłaty długów");
+    }
+    var timer;
+    form.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 150); });
+    form.addEventListener("change", render);
+    form.addEventListener("submit", function (e) { e.preventDefault(); render(); track("dlugi_licz"); var yy = out.getBoundingClientRect().top + root.pageYOffset - 20; root.scrollTo({ top: yy, behavior: "smooth" }); });
+    $("#dodaj", form).addEventListener("click", function () { addRow(); var inp = $('[name="n' + (count - 1) + '"]', form); if (inp) inp.focus(); render(true); });
+    rowsEl.addEventListener("click", function (e) {
+      var del = e.target.closest ? e.target.closest("[data-del]") : null;
+      if (!del) return;
+      var row = del.parentNode.parentNode;
+      $$("input", row).forEach(function (inp) { inp.value = ""; });
+      render(true);
+    });
+    root.addEventListener("hashchange", function () { var hh = Z.decode(root.location.hash); if (Object.keys(hh).length) { fillForm(form, hh); render(true); } });
+    render();
+  }
+
+  // ---------- ile godzin pracy ----------
+  function initHours(box) {
+    var form = $("form", box), out = $("#wynik", box);
+    var fromHash = Z.decode(root.location.hash);
+    if (Object.keys(fromHash).length) fillForm(form, fromHash);
+    else { var saved = store("zs-godziny-form"); if (saved) fillForm(form, saved); }
+    var last = null, current = null;
+    function render(force) {
+      var st = formState(form);
+      var sig = JSON.stringify(st);
+      if (sig === last && force !== true) return;
+      last = sig;
+      store("zs-godziny-form", st);
+      var r = Z.hours(st);
+      current = r;
+      if (!r.ok) { out.innerHTML = '<div class="zs-info" role="status">' + r.errors.map(esc).join("<br>") + "</div>"; return; }
+      var what = (st.co || "").trim();
+      var h = "";
+      if (r.hours) {
+        h += '<div class="zs-hours"><p>' + (what ? esc(what) + " za " : "Zakup za ") + Z.fmt(r.price) + " to</p><p class=\"zs-hours-n\">" + Z.fmtHours(r.hours) + "</p>" +
+          "<p><strong>" + (r.days >= 1 ? "≈ " + String(Math.round(r.days * 10) / 10).replace(".", ",") + " " + (Math.round(r.days * 10) / 10 % 1 ? "dnia" : Z.plural(Math.round(r.days), "dzień", "dni", "dni")) + " pracy" : "część jednego dnia pracy") + "</strong>" +
+          " · " + (r.shareOfMonth < 0.01 ? "mniej niż 1%" : Math.round(r.shareOfMonth * 100) + "%") + " miesięcznych zarobków</p>" +
+          '<p class="zs-small" style="color:#cfe3d7">Twoja realna stawka: <b>' + Z.fmtRate(r.real) + "</b>" + (r.adjusted ? " (bez dojazdów: " + Z.fmtRate(r.nominal) + " – dojazd też jest Twoim czasem i pieniędzmi)" : "") + "</p>";
+        var tiles = [];
+        if (r.price >= 300) tiles.push("<div><b>" + Z.fmtHours(r.hours / 12) + "</b>co miesiąc przez rok, gdyby rozłożyć na 12 równych części</div>");
+        var cups = Math.round(r.price / 15);
+        if (r.price >= 45) tiles.push("<div><b>" + cups + "</b>" + Z.plural(cups, "kawa", "kawy", "kaw") + " na mieście po 15 zł</div>");
+        var dd = Math.ceil(r.price / 20);
+        if (r.price >= 100) tiles.push("<div><b>" + dd + " " + Z.plural(dd, "dzień", "dni", "dni") + "</b>odkładania po 20 zł, żeby kupić bez długu</div>");
+        h += (tiles.length ? '<div class="zs-eq">' + tiles.join("") + "</div>" : "") + "</div>";
+        h += '<div class="zs-actions"><button type="button" class="zs-btn" id="obrazek">📲 Grafika do udostępnienia</button><button type="button" class="zs-btn zs-ghost" id="udostepnij">🔗 Link do wyniku</button></div>';
+      } else {
+        h += '<div class="zs-info" role="status">Twoja realna stawka: <strong>' + Z.fmtRate(r.real) + "</strong>. Wpisz cenę rzeczy, którą chcesz kupić – albo kliknij jeden z przykładów.</div>";
+      }
+      h += '<h3>Małe rzeczy, duże sumy (rocznie)</h3><div class="zs-habits">' + r.habits.map(function (x) {
+        return "<div><span>" + esc(x.nazwa) + "<small>" + esc(x.opis) + "</small></span><b>" + Z.fmtHours(x.godziny) + "<small>" + Z.fmt(x.rok) + "</small></b></div>";
+      }).join("") + "</div>" +
+        '<p class="zs-hint">To nie zakaz wydawania. Chodzi o świadomy wybór: czy ta rzecz jest warta tylu godzin Twojego życia?</p>';
+      out.innerHTML = h;
+      shareLink($("#udostepnij", out), function () { return root.location.href.split("#")[0] + "#" + Z.encode(formState(form)); }, "Ile godzin pracy to kosztuje?");
+      var img = $("#obrazek", out);
+      if (img) img.addEventListener("click", function () { track("godziny_obrazek"); shareImage(r, what); });
+    }
+    var timer;
+    form.addEventListener("input", function (e) {
+      if (e.target.name === "cena") $("[name=co]", form).value = "";   // własna cena = już nie ten przykład
+      clearTimeout(timer); timer = setTimeout(render, 150);
+    });
+    form.addEventListener("change", render);
+    form.addEventListener("submit", function (e) { e.preventDefault(); render(); track("godziny_licz"); var y = out.getBoundingClientRect().top + root.pageYOffset - 20; root.scrollTo({ top: y, behavior: "smooth" }); });
+    $$("[data-cena]", form).forEach(function (b) {
+      b.addEventListener("click", function () { $("[name=cena]", form).value = b.getAttribute("data-cena"); $("[name=co]", form).value = b.getAttribute("data-co"); render(); });
+    });
+    var per = function () { var st = formState(form); $("#zarobki-l", form).textContent = st.okres === "h" ? "Ile zarabiasz na rękę za godzinę?" : "Ile zarabiasz na rękę miesięcznie?"; };
+    form.addEventListener("change", per); per();
+    root.addEventListener("hashchange", function () { var hh = Z.decode(root.location.hash); if (Object.keys(hh).length) { fillForm(form, hh); render(true); } });
+    render();
+  }
+
+  // grafika 1080×1920 do Instagram Stories – rysowana w przeglądarce, nic nie jest wysyłane
+  function shareImage(r, what) {
+    var c = doc.createElement("canvas"); c.width = 1080; c.height = 1920;
+    var g = c.getContext("2d");
+    g.fillStyle = "#113d34"; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = "#1b5246"; g.beginPath(); g.arc(1000, 120, 330, 0, 7); g.fill();
+    g.textAlign = "center"; g.fillStyle = "#f7f1e2";
+    g.font = "500 54px system-ui, sans-serif";
+    var label = (what ? what : "Ta rzecz") + " (" + Z.fmt(r.price) + ") to";
+    wrap(g, label, 540, 640, 900, 66);
+    var hrs = r.hours < 1 ? Math.max(1, Math.round(r.hours * 60)) : Math.round(r.hours);
+    g.fillStyle = "#e6c36a"; g.font = "900 300px Georgia, serif"; g.fillText(String(hrs), 540, 1010);
+    g.fillStyle = "#f7f1e2"; g.font = "800 82px system-ui, sans-serif";
+    g.fillText(r.hours < 1 ? Z.plural(hrs, "minuta", "minuty", "minut") + " mojej pracy" : Z.plural(hrs, "godzina", "godziny", "godzin") + " mojej pracy", 540, 1140);
+    g.font = "400 50px system-ui, sans-serif"; g.globalAlpha = .88;
+    var dr = Math.round(r.days * 10) / 10;
+    if (r.days >= 1) g.fillText("≈ " + String(dr).replace(".", ",") + " " + (dr % 1 ? "dnia roboczego" : Z.plural(dr, "dzień roboczy", "dni robocze", "dni roboczych")), 540, 1260);
+    g.fillText("A Ty? Policz swoje 👇", 540, 1340);
+    g.globalAlpha = .75; g.font = "600 44px system-ui, sans-serif"; g.fillText("zlotestudio.pl/narzedzia", 540, 1800);
+    c.toBlob(function (blob) {
+      if (!blob) return;
+      var file = null;
+      try { file = new root.File([blob], "ile-godzin-pracy.png", { type: "image/png" }); } catch (e) { file = null; }
+      if (file && root.navigator.canShare && root.navigator.canShare({ files: [file] })) {
+        root.navigator.share({ files: [file], title: "Ile godzin pracy to kosztuje?" }).catch(function () {});
+        return;
+      }
+      var a = doc.createElement("a"); a.href = root.URL.createObjectURL(blob); a.download = "ile-godzin-pracy.png";
+      doc.body.appendChild(a); a.click(); setTimeout(function () { root.URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
+  }
+  function wrap(g, text, x, y, maxW, lh) {
+    var words = text.split(" "), line = "", lines = [];
+    words.forEach(function (w) { var t = line ? line + " " + w : w; if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    lines.push(line);
+    lines.forEach(function (l, i) { g.fillText(l, x, y - (lines.length - 1 - i) * lh); });
+  }
+
   function boot() {
     $$("[data-narzedzie]").forEach(function (box) {
       try {
         if (box.getAttribute("data-narzedzie") === "plan") initPlan(box);
         else if (box.getAttribute("data-narzedzie") === "poduszka") initCushion(box);
+        else if (box.getAttribute("data-narzedzie") === "dlugi") initDebts(box);
+        else if (box.getAttribute("data-narzedzie") === "godziny") initHours(box);
       } catch (e) {
         var o = $("#wynik", box);
         if (o) o.innerHTML = '<div class="zs-err">Coś poszło nie tak. Odśwież stronę – a jeśli to nie pomoże, napisz do nas: zlotestudio52@gmail.com</div>';

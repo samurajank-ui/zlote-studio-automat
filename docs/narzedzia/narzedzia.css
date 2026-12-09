@@ -75,3 +75,25 @@
   .zs-sheet-head h3{font-size:20pt}
 }
 .zs-skrot{background:#fff;border-left:4px solid #c9a24a;border-radius:10px;padding:12px 16px;margin:22px 0;font-family:system-ui,sans-serif;font-size:15px}.zs-skrot ul{margin:6px 0 0;padding-left:20px}.zs-skrot li{margin:4px 0}
+/* plan spłaty długów */
+.zs-debt{background:#faf7ef;border:1.5px solid #e6dfcf;border-radius:12px;padding:10px;margin-bottom:10px}
+.zs-debt-top{display:flex;gap:8px;align-items:center;margin-bottom:8px}.zs-debt-top input{font-weight:700}
+.zs-del{flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid #d9d2c3;background:#fff;color:#8a3a2a;font-size:16px;cursor:pointer}
+.zs-debt-row{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:8px}.zs-debt-row label span{display:block;font-size:13px;font-weight:700;color:#555;margin-bottom:4px}
+@media(max-width:420px){.zs-debt-row{grid-template-columns:1fr 1fr}.zs-debt-row label:first-child{grid-column:1/-1}}
+.zs-pct{position:relative}.zs-pct input{padding-right:30px!important}.zs-pct:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#777;pointer-events:none}
+.zs-add{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;color:#8a6a1f;background:none;border:2px dashed #c9a24a;border-radius:12px;padding:11px;cursor:pointer;margin:4px 0 6px}
+.zs-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.zs-cmpbox{font:inherit;text-align:left;background:#fff;border:2px solid #e6dfcf;border-radius:12px;padding:12px;cursor:pointer;color:#1d1d1d}
+.zs-cmpbox b{display:block;font-size:20px;color:#113d34;margin:4px 0}.zs-cmpbox small{display:block;font-size:13px;color:#666;line-height:1.4}.zs-cmpbox.zs-on{border-color:#113d34;box-shadow:0 0 0 2px #113d3433}
+.zs-steps{padding-left:22px;margin:8px 0}.zs-steps li{margin:8px 0;font-size:17px}.zs-steps li span{float:right;font-weight:700;color:#113d34}.zs-steps small{display:block;color:#777;font-size:13px}
+.zs-cell.zs-mark{border-color:#c9a24a;background:#fbf3dc}.zs-tag{display:block;font-size:10px;line-height:1.2;margin-top:3px;color:#6d5520;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zs-cell.zs-done .zs-tag{color:#e6c36a}
+/* ile godzin pracy */
+.zs-hours{background:#113d34;color:#f7f1e2;border-radius:16px;padding:20px 18px;text-align:center}
+.zs-hours p{margin:6px 0;font-size:17px}.zs-hours-n{font-family:Georgia,serif;font-size:52px!important;font-weight:900;color:#e6c36a;line-height:1.05;margin:4px 0!important}
+.zs-eq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}@media(max-width:560px){.zs-eq{grid-template-columns:1fr}}
+.zs-eq div{background:#ffffff14;border-radius:10px;padding:10px;font-size:14px;line-height:1.4}.zs-eq b{display:block;font-size:19px;color:#fff;margin-bottom:2px}
+.zs-habits{display:grid;gap:8px}.zs-habits div{display:flex;justify-content:space-between;gap:12px;background:#f6f3ec;border-radius:10px;padding:10px 12px;font-size:16px}
+.zs-habits small{display:block;font-size:13px;color:#777;font-weight:400}.zs-habits b{text-align:right;color:#113d34;white-space:nowrap}
+@media print{.zs-tag{color:#000}.zs-cell.zs-mark{background:#fff}}

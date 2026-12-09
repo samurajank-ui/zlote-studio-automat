@@ -8,6 +8,8 @@ Treści są edukacyjne. Narzędzia są darmowe, bez logowania; obliczenia odbywa
 
 - [Generator planu oszczędzania](https://zlotestudio.pl/narzedzia/plan-oszczedzania/): Darmowy generator: wpisz, ile chcesz uzbierać i do kiedy, a dostaniesz plan wpłat z datami i tabelę do odhaczania. Wyzwanie 52 tygodni na dowolną kwotę: rosnąco, malejąco, równo albo w losowej kolejności.
 - [Kalkulator poduszki finansowej](https://zlotestudio.pl/narzedzia/poduszka-finansowa/): Darmowy kalkulator poduszki finansowej: policz kwotę dopasowaną do Twojej umowy i sytuacji, sprawdź, na ile miesięcy wystarczą Ci oszczędności, i zobacz plan dojścia do celu z kamieniami milowymi.
+- [Plan spłaty długów](https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/): Darmowy kalkulator spłaty długów: wpisz kredyty, karty i pożyczki, porównaj metodę lawiny i kuli śnieżnej, zobacz datę wolności od długów i wydrukuj plan do odhaczania.
+- [Ile godzin pracy to kosztuje?](https://zlotestudio.pl/narzedzia/ile-godzin-pracy/): Darmowy kalkulator: przelicz cenę telefonu, butów czy wakacji na godziny swojej pracy. Policz realną stawkę godzinową z dojazdami i udostępnij wynik jako grafikę.
 
 ## Poradniki PDF
 

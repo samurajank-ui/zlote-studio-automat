@@ -3,6 +3,8 @@
 /narzedzia/                       – lista narzędzi
 /narzedzia/plan-oszczedzania/     – generator planu oszczędzania na cel + wyzwanie 52 tygodni (tabela do druku)
 /narzedzia/poduszka-finansowa/    – kalkulator poduszki finansowej z planem dojścia
+/narzedzia/plan-splaty-dlugow/    – plan spłaty długów (lawina / kula śnieżna) z tabelą do druku
+/narzedzia/ile-godzin-pracy/      – ile godzin pracy kosztuje zakup (realna stawka godzinowa) + grafika do udostępnienia
 
 Logika i interfejs: docs/narzedzia/narzedzia.js (+ narzedzia.css), testy: node tools/test_narzedzia.js
 build(base) – strony, grafiki pinów (gdy ich brak), sekcja na stronie głównej; zwraca adresy do sitemap.xml
@@ -18,7 +20,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
-VERSION = "2"  # zmiana wymusza odświeżenie JS/CSS w przeglądarkach
+VERSION = "5"  # zmiana wymusza odświeżenie JS/CSS w przeglądarkach
 UPDATED = "2026-12-09"  # data ostatniej zmiany treści (dla Google i wyszukiwarek AI)
 
 
@@ -54,9 +56,28 @@ TOOLS = {
                 "wystarczą Ci oszczędności, i zobacz plan dojścia do celu z kamieniami milowymi.",
         "h1": "Kalkulator poduszki finansowej",
     },
+    "plan-splaty-dlugow": {
+        "ebook": "budzet",
+        "name": "Plan spłaty długów",
+        "card": "Wpisz długi – zobaczysz kolejność spłaty, datę wolności od długów i ile zaoszczędzisz na odsetkach. Z tabelą do druku.",
+        "title": "Plan spłaty długów – kalkulator: lawina czy kula śnieżna",
+        "desc": "Darmowy kalkulator spłaty długów: wpisz kredyty, karty i pożyczki, porównaj metodę lawiny i kuli śnieżnej, "
+                "zobacz datę wolności od długów i wydrukuj plan do odhaczania.",
+        "h1": "Plan spłaty długów – kalkulator i tabela do druku",
+    },
+    "ile-godzin-pracy": {
+        "ebook": "budzet",
+        "name": "Ile godzin pracy to kosztuje?",
+        "card": "Przelicz cenę na godziny swojej pracy – z dojazdami. Zanim klikniesz „kup”, zobacz, ile naprawdę Cię to kosztuje.",
+        "title": "Ile godzin pracy kosztuje zakup? Kalkulator realnej stawki",
+        "desc": "Darmowy kalkulator: przelicz cenę telefonu, butów czy wakacji na godziny swojej pracy. Policz realną stawkę godzinową "
+                "z dojazdami i udostępnij wynik jako grafikę.",
+        "h1": "Ile godzin pracy kosztuje ta rzecz?",
+    },
 }
-# narzędzie polecane przy artykułach i stronach tematycznych danego poradnika
-TOOL_FOR = {"oszczedzanie": "plan-oszczedzania", "budzet": "poduszka-finansowa"}
+# narzędzia polecane przy artykułach i stronach tematycznych danego poradnika (pierwsze – główne)
+TOOL_FOR = {"oszczedzanie": ["plan-oszczedzania", "poduszka-finansowa"],
+            "budzet": ["plan-splaty-dlugow", "ile-godzin-pracy", "poduszka-finansowa"]}
 
 
 # ---------------- formularze ----------------
@@ -136,6 +157,45 @@ def cushion_form():
 </form><div id="wynik" aria-live="polite"></div></div>"""
 
 
+def debts_form():
+    return f"""<div class="zs-tool" data-narzedzie="dlugi"><form novalidate>
+<h3 style="margin-top:0">1. Twoje długi</h3>
+<p class="zs-hint" style="margin-top:0">Kredyty, karty kredytowe, pożyczki, zakupy na raty. Kwotę do spłaty i ratę znajdziesz w harmonogramie albo na wyciągu, oprocentowanie roczne – w umowie (przy ratach 0% wpisz 0).</p>
+<div id="dlugi"></div>
+<button type="button" class="zs-add" id="dodaj">+ dodaj kolejny dług</button>
+<h3>2. Ile możesz dopłacać?</h3>
+<div class="zs-row">{_money("dodatkowo", "Dopłata ponad raty minimalne (miesięcznie)", "np. 200", "Nawet 50 zł robi różnicę – od razu zobaczysz, o ile szybciej spłacisz długi.")}
+<div><label class="zs-l" for="f-start">Od kiedy?</label><input type="date" id="f-start" name="start"><p class="zs-hint">Miesiąc pierwszej wpłaty według planu.</p></div></div>
+<fieldset style="margin-top:14px"><legend>Którą metodą spłacać?</legend>
+{_seg("metoda", [("lawina", "🏔️ lawina – najpierw najdroższy"), ("sniezna", "❄️ kula śnieżna – najpierw najmniejszy")], "lawina")}
+<p class="zs-hint">Nie wiesz, którą wybrać? Kalkulator pokaże wynik obu – kliknięciem przełączysz się na drugą.</p></fieldset>
+<p style="margin-top:16px"><button type="submit" class="zs-btn">Pokaż mój plan spłaty</button></p>
+</form><div id="wynik" aria-live="polite"></div><div id="arkusz" hidden></div></div>"""
+
+
+def hours_form():
+    hours = "".join(f'<option value="{h}"{" selected" if h == 8 else ""}>{h} godzin{"y" if h in (4,) else ""}</option>' for h in (4, 5, 6, 7, 8, 9, 10, 12))
+    commute = "".join(f'<option value="{v}"{" selected" if v == "0" else ""}>{t}</option>' for v, t in
+                      [("0", "pracuję zdalnie / brak"), ("0.25", "15 minut"), ("0.5", "30 minut"), ("1", "1 godzina"), ("1.5", "1,5 godziny"), ("2", "2 godziny"), ("3", "3 godziny")])
+    chips = "".join(f'<button type="button" data-cena="{c}" data-co="{n}">{e} {n} {c} zł</button>' for e, n, c in
+                    [("☕", "Kawa na mieście", 15), ("🍕", "Jedzenie z dowozem", 60), ("👟", "Buty", 450), ("📱", "Telefon", 3999), ("🏖️", "Wakacje", 5000)])
+    return f"""<div class="zs-tool" data-narzedzie="godziny"><form novalidate>
+<fieldset><legend>Jak zarabiasz?</legend>{_seg("okres", [("m", "miesięcznie"), ("h", "na godzinę")], "m")}</fieldset>
+<div class="zs-row"><div><label class="zs-l" for="f-zarobki" id="zarobki-l">Ile zarabiasz na rękę miesięcznie?</label><div class="zs-money"><input type="text" inputmode="decimal" autocomplete="off" id="f-zarobki" name="zarobki" placeholder="np. 5000"></div>
+<p class="zs-hint">Kwota „na rękę”, czyli to, co faktycznie wpływa na konto.</p></div>
+<div><label class="zs-l" for="f-cena">Ile kosztuje rzecz?</label><div class="zs-money"><input type="text" inputmode="decimal" autocomplete="off" id="f-cena" name="cena" placeholder="np. 3999"></div>
+<input type="hidden" name="co"></div></div>
+<div class="zs-chips">{chips}</div>
+<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700;font-size:16px">Uwzględnij dojazdy (realna stawka)</summary>
+<div class="zs-row" style="margin-top:10px">
+<div><label class="zs-l" for="f-godziny">Ile godzin dziennie pracujesz?</label><select id="f-godziny" name="godziny">{hours}</select></div>
+<div><label class="zs-l" for="f-dojazd">Dojazd dziennie (w obie strony)</label><select id="f-dojazd" name="dojazd">{commute}</select></div>
+{_money("koszty", "Koszty dojazdu miesięcznie", "np. 300", "Bilet, paliwo, parking.")}
+</div></details>
+<button type="submit" class="zs-btn">Policz</button>
+</form><div id="wynik" aria-live="polite"></div></div>"""
+
+
 # ---------------- treści pod Google ----------------
 
 PLAN_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li>Wyzwanie 52 tygodni: w tygodniu 1 odkładasz 1 zł, w tygodniu 2 – 2 zł, … w tygodniu 52 – 52 zł. Razem 1378 zł po roku.</li><li>Na własny cel (np. 5000 zł) wpłaty przelicza się proporcjonalnie: średnio cel ÷ 52 na tydzień, czyli ok. 96 zł przy 5000 zł.</li><li>Generator robi to automatycznie, z datami i tabelą A4 do wydruku – za darmo, bez logowania.</li></ul></div>
@@ -182,6 +242,50 @@ CUSHION_FAQ = [
     ("Ile miesięcy wytrzymam bez pensji?", "Podziel to, co masz odłożone, przez swoje niezbędne wydatki miesięczne. Kalkulator robi to automatycznie i pokazuje wynik w miesiącach albo dniach."),
     ("Od czego zacząć, jeśli nie mam żadnych oszczędności?", "Od pierwszego progu: jednego miesiąca niezbędnych wydatków. Ustal stałą kwotę, którą odkładasz w dniu wypłaty, nawet małą. Kalkulator pokaże, ile miesięcy zajmie dojście do każdego progu."),
     ("Czy poduszka finansowa to to samo co oszczędzanie na cel?", "Nie. Poduszka czeka na nieprzewidziane sytuacje i nie wydajesz jej na zaplanowane rzeczy. Na wakacje czy prezenty lepiej odkładać osobno – pomoże w tym nasz generator planu oszczędzania."),
+]
+
+
+DEBTS_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li><b>Metoda lawiny:</b> dopłacasz najpierw do długu z najwyższym oprocentowaniem – płacisz najmniej odsetek.</li><li><b>Metoda kuli śnieżnej:</b> dopłacasz najpierw do najmniejszego długu – szybciej widzisz efekty i łatwiej wytrwać.</li><li>W obu metodach pozostałe długi spłacasz ratami minimalnymi, a gdy jeden dług znika, jego rata przechodzi na kolejny.</li></ul></div>
+<h2>Jak działa kalkulator spłaty długów?</h2>
+<p>Wpisujesz swoje długi: ile zostało do spłaty, oprocentowanie i ratę minimalną, a do tego kwotę, którą możesz co miesiąc dopłacić. Kalkulator symuluje spłatę miesiąc po miesiącu: dolicza odsetki, płaci raty minimalne, a całą resztę przeznacza na dług, który jest pierwszy w kolejności. Gdy ten dług zniknie, jego rata „przechodzi” na następny – dlatego z każdym spłaconym długiem tempo rośnie.</p>
+<p>Na końcu dostajesz datę wolności od długów, kolejność spłaty z datami, porównanie obu metod i tabelę do wydruku, w której odhaczasz kolejne miesiące. Wszystko liczy się w Twojej przeglądarce – nic nie wysyłasz i nigdzie się nie logujesz.</p>
+<h2>Lawina czy kula śnieżna – którą metodę wybrać?</h2>
+<p><strong>Lawina</strong> jest najtańsza: najpierw spłacasz najdroższy dług, więc płacisz najmniej odsetek. <strong>Kula śnieżna</strong> daje szybkie sukcesy: najmniejszy dług znika najszybciej, a każdy zamknięty dług dodaje motywacji. Różnica w kosztach bywa niewielka – kalkulator pokaże ją na Twoich liczbach. Najlepsza metoda to ta, przy której wytrwasz do końca.</p>
+<h2>Skąd wziąć pieniądze na dopłatę?</h2>
+<ul><li><strong>Zrób budżet</strong> i sprawdź, gdzie uciekają pieniądze – często to drobne, powtarzające się wydatki i subskrypcje.</li>
+<li><strong>Dopłacaj w dniu wypłaty</strong>, a nie „z tego, co zostanie”.</li>
+<li><strong>Przeznacz na długi nieregularne wpływy</strong>: premię, zwrot podatku, sprzedaż niepotrzebnych rzeczy.</li>
+<li><strong>Nie zaciągaj nowych długów</strong> w trakcie spłaty. Zanim weźmiesz kredyt konsolidacyjny, policz jego całkowity koszt i porównaj z planem z kalkulatora.</li></ul>
+<h2>Co, jeśli nie dajesz rady spłacać rat?</h2>
+<p>Nie czekaj, aż pojawią się zaległości. Skontaktuj się z wierzycielem jak najwcześniej i zapytaj o możliwości, np. rozłożenie zadłużenia na raty albo zmianę harmonogramu. Możesz też skorzystać z bezpłatnego poradnictwa dla osób zadłużonych. Kalkulator pomaga zaplanować spłatę, ale nie zastąpi indywidualnej porady.</p>
+<p class="zs-hint">Kalkulator ma charakter edukacyjny i pokazuje uproszczoną symulację: stałe oprocentowanie i raty, bez prowizji i opłat. Rzeczywiste kwoty mogą się różnić – sprawdzaj je w umowach i harmonogramach.</p>"""
+
+DEBTS_FAQ = [
+    ("Która metoda spłaty długów jest lepsza: lawina czy kula śnieżna?", "Lawina (najpierw najwyżej oprocentowany dług) daje najniższy koszt odsetek. Kula śnieżna (najpierw najmniejszy dług) szybciej daje poczucie postępu. Kalkulator pokazuje obie na Twoich liczbach – wybierz tę, przy której wytrwasz."),
+    ("Jakie oprocentowanie wpisać?", "Roczne oprocentowanie z umowy albo z wyciągu karty. Przy zakupach na raty 0% wpisz 0. Jeśli znasz tylko RRSO, możesz je wpisać – wynik będzie przybliżony."),
+    ("Czy kalkulator uwzględnia prowizje i opłaty?", "Nie. To uproszczona symulacja ze stałym oprocentowaniem i ratami. Prowizje, ubezpieczenia czy zmiany stóp procentowych mogą zmienić wynik, dlatego traktuj go jako plan, a dokładne kwoty sprawdzaj w umowach."),
+    ("Co, jeśli rata minimalna jest niższa niż odsetki?", "Wtedy bez dopłat dług rośnie. Kalkulator ostrzeże Cię przed taką sytuacją. Zwiększ dopłatę na ten dług albo jak najszybciej porozmawiaj z wierzycielem."),
+    ("Czy moje dane są gdzieś zapisywane?", "Nie wysyłamy ich na żaden serwer. Wpisane długi i odhaczone miesiące zapamiętuje tylko Twoja przeglądarka. Przycisk „Link do planu” zapisuje ustawienia w adresie strony – nie udostępniaj go, jeśli nie chcesz, by ktoś zobaczył Twoje kwoty."),
+]
+
+HOURS_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li><b>Realna stawka</b> = (zarobki na rękę − koszty dojazdu) ÷ (godziny pracy + godziny dojazdu).</li><li><b>Ile godzin pracy kosztuje rzecz</b> = cena ÷ realna stawka.</li><li>Przykład: 5000 zł na rękę, 8 godzin pracy i 1 godzina dojazdu dziennie, 300 zł za dojazdy → 24,87 zł/h. Telefon za 3999 zł to ok. 161 godzin, czyli ponad 20 dni pracy.</li></ul></div>
+<h2>Skąd pomysł, żeby liczyć ceny w godzinach?</h2>
+<p>Pomysł spopularyzowała książka „Your Money or Your Life” Vicki Robin i Joe Domingueza (1992): pieniądze to czas Twojego życia, który na nie wymieniasz. Gdy zamiast „3999 zł” widzisz „161 godzin pracy”, łatwiej ocenić, czy zakup jest tego wart – bez poczucia winy i bez zakazów.</p>
+<h2>Jak liczymy realną stawkę godzinową?</h2>
+<p>Przyjmujemy 21 dni roboczych w miesiącu i liczbę godzin pracy, którą wybierzesz. Jeśli dojeżdżasz, kalkulator dolicza czas dojazdu do czasu pracy i odejmuje koszty dojazdu od zarobków – bo to czas i pieniądze, które poświęcasz, żeby zarobić. Dlatego realna stawka jest zwykle niższa niż „pensja podzielona przez godziny”. Wpisuj kwoty na rękę, czyli to, co faktycznie wpływa na konto.</p>
+<h2>Jak korzystać z wyniku przed zakupem?</h2>
+<ul><li><strong>Przelicz, zanim klikniesz „kup”.</strong> Szczególnie przy zakupach pod wpływem chwili i promocji.</li>
+<li><strong>Daj sobie dobę na decyzję</strong> przy większych wydatkach. Jeśli po 24 godzinach nadal chcesz tę rzecz, kup ją świadomie.</li>
+<li><strong>Policz drobne nawyki w skali roku.</strong> Codzienna kawa czy jedzenie z dowozem rzadko bolą jednorazowo, ale w ciągu roku to dziesiątki albo setki godzin pracy.</li>
+<li><strong>Odkładaj zamiast kupować na raty.</strong> Kalkulator pokazuje też, ile dni odkładania wystarczy, żeby kupić bez długu.</li></ul>
+<p class="zs-hint">Wynik jest szacunkiem na podstawie wpisanych kwot. Kalkulator nie zbiera ani nie wysyła żadnych danych.</p>"""
+
+HOURS_FAQ = [
+    ("Jak obliczyć, ile godzin pracy kosztuje zakup?", "Podziel cenę przez swoją realną stawkę godzinową. Realna stawka to zarobki na rękę minus koszty dojazdu, podzielone przez godziny pracy razem z dojazdem. Kalkulator robi to automatycznie."),
+    ("Dlaczego moja realna stawka jest niższa niż pensja podzielona przez godziny?", "Bo dojazd też jest Twoim czasem i kosztuje pieniądze. Kalkulator dolicza czas dojazdu do godzin pracy i odejmuje jego koszt od zarobków."),
+    ("Ile dni roboczych przyjmuje kalkulator?", "21 dni roboczych w miesiącu i wybraną przez Ciebie liczbę godzin pracy dziennie (domyślnie 8)."),
+    ("Czy mogę wpisać stawkę godzinową zamiast pensji?", "Tak. Wybierz „na godzinę” i wpisz stawkę na rękę – kalkulator przeliczy resztę."),
+    ("Jak udostępnić wynik?", "Kliknij „Grafika do udostępnienia”. Na telefonie otworzy się menu udostępniania (np. Instagram Stories), a na komputerze pobierze się obrazek. Grafika powstaje w Twojej przeglądarce – nic nie jest wysyłane."),
 ]
 
 
@@ -260,16 +364,39 @@ def pages():
     _write(f"narzedzia/{slug}", blog._page(title + " | Złote Studio", t["desc"], f"{SITE}/narzedzia/{slug}/", body, _head(slug, _ld(slug, dict(t, title=title), CUSHION_FAQ, year))))
     out.append((f"{SITE}/narzedzia/{slug}/", None))
 
+    # plan spłaty długów
+    slug, t = "plan-splaty-dlugow", TOOLS["plan-splaty-dlugow"]
+    b = books["budzet"]
+    body = (crumbs(t["name"]) + f'<h1>{t["h1"]}</h1><p class="lead">Wpisz swoje długi, a pokażemy, w jakiej kolejności je spłacać, kiedy będziesz wolny/wolna od długów '
+            f'i ile zaoszczędzisz na odsetkach. Za darmo, bez logowania – dane zostają w Twojej przeglądarce.</p>'
+            + debts_form() + _cta(b, slug, "Plan wyjścia z długów, budżet zerowy w 4 krokach i wydatki nieregularne – w jednym poradniku PDF.")
+            + DEBTS_TEXT + f'<p>Chcesz zobaczyć, ile godzin pracy kosztują Twoje codzienne wydatki? Sprawdź <a href="{SITE}/narzedzia/ile-godzin-pracy/" style="color:#113d34;font-weight:700">kalkulator godzin pracy</a>. '
+            f'Po spłacie długów zbuduj <a href="{SITE}/narzedzia/poduszka-finansowa/" style="color:#113d34;font-weight:700">poduszkę finansową</a>.</p>'
+            + f'<section class="faq"><h2>Najczęstsze pytania</h2>{_faq_html(DEBTS_FAQ)}</section>' + script)
+    _write(f"narzedzia/{slug}", blog._page(t["title"] + " | Złote Studio", t["desc"], f"{SITE}/narzedzia/{slug}/", body, _head(slug, _ld(slug, t, DEBTS_FAQ, year))))
+    out.append((f"{SITE}/narzedzia/{slug}/", None))
+
+    # ile godzin pracy
+    slug, t = "ile-godzin-pracy", TOOLS["ile-godzin-pracy"]
+    body = (crumbs(t["name"]) + f'<h1>{t["h1"]}</h1><p class="lead">Przelicz cenę na czas swojego życia. Zanim klikniesz „kup”, zobacz, ile godzin musisz na to przepracować – '
+            f'razem z dojazdami. Wynik udostępnisz jako grafikę.</p>'
+            + hours_form() + _cta(b, slug, "Zobacz, gdzie naprawdę uciekają pieniądze, i zatrzymaj je: budżet w 4 krokach, miesiąc śledzenia wydatków i szablony.")
+            + HOURS_TEXT + f'<p>Chcesz odłożyć na większy zakup zamiast brać go na raty? Rozpisz to w <a href="{SITE}/narzedzia/plan-oszczedzania/" style="color:#113d34;font-weight:700">generatorze planu oszczędzania</a>.</p>'
+            + f'<section class="faq"><h2>Najczęstsze pytania</h2>{_faq_html(HOURS_FAQ)}</section>'
+            + _cta(e, slug, "Rok oszczędzania krok po kroku: poduszka finansowa, wyzwania i 7 szablonów do wydruku.") + script)
+    _write(f"narzedzia/{slug}", blog._page(t["title"] + " | Złote Studio", t["desc"], f"{SITE}/narzedzia/{slug}/", body, _head(slug, _ld(slug, t, HOURS_FAQ, year))))
+    out.append((f"{SITE}/narzedzia/{slug}/", None))
+
     # lista narzędzi
     cards = "".join(f'<a href="{SITE}/narzedzia/{s}/"><span>🧮 Darmowe narzędzie</span><b>{html.escape(x["name"])}</b><span>{html.escape(x["card"])}</span><br><em>Otwórz →</em></a>'
                     for s, x in TOOLS.items())
-    body = (f'<h1>Darmowe narzędzia do oszczędzania</h1><p class="lead">Proste kalkulatory i generatory, które od razu dają konkretny plan – z tabelą do wydruku. '
+    body = (f'<h1>Darmowe narzędzia: oszczędzanie, długi, budżet</h1><p class="lead">Proste kalkulatory i generatory, które od razu dają konkretny plan – często z tabelą do wydruku. '
             f'Bez logowania i bez wysyłania danych: wszystko liczy się w Twojej przeglądarce.</p><div class="zs-cards">{cards}</div>')
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Darmowe narzędzia do oszczędzania", "url": f"{SITE}/narzedzia/", "inLanguage": "pl",
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Darmowe narzędzia finansowe", "url": f"{SITE}/narzedzia/", "inLanguage": "pl",
            "mainEntity": {"@type": "ItemList", "itemListElement": [
                {"@type": "ListItem", "position": i, "url": f"{SITE}/narzedzia/{s}/", "name": x["name"]} for i, (s, x) in enumerate(TOOLS.items(), 1)]}}]
-    _write("narzedzia", blog._page("Darmowe narzędzia do oszczędzania – Złote Studio", "Darmowy generator planu oszczędzania (wyzwanie 52 tygodni) "
-                                   "i kalkulator poduszki finansowej. Konkretny plan z tabelą do wydruku, bez logowania.", f"{SITE}/narzedzia/", body, _head("", ld)))
+    _write("narzedzia", blog._page("Darmowe kalkulatory finansowe – Złote Studio", "Darmowe narzędzia: plan oszczędzania (wyzwanie 52 tygodni), poduszka finansowa, "
+                                   "plan spłaty długów i ile godzin pracy kosztuje zakup. Bez logowania.", f"{SITE}/narzedzia/", body, _head("", ld)))
     out.append((f"{SITE}/narzedzia/", None))
     return out
 
@@ -277,13 +404,15 @@ def pages():
 # ---------------- ramki z linkiem (artykuły, strony tematyczne, strona główna) ----------------
 
 def box(ebook_id):
-    slug = TOOL_FOR.get(ebook_id)
-    if not slug:
+    slugs = TOOL_FOR.get(ebook_id)
+    if not slugs:
         return ""
-    t = TOOLS[slug]
+    slug, t = slugs[0], TOOLS[slugs[0]]
+    more = " · ".join(f'<a href="{SITE}/narzedzia/{s}/?utm_source=blog&utm_medium=box" style="color:#113d34">{html.escape(TOOLS[s]["name"])}</a>' for s in slugs[1:])
     return (f'<!--TOOL--><div class="box" style="border-left-color:#113d34"><strong>🧮 {html.escape(t["name"])} – za darmo</strong>'
             f'<p style="font-size:17px;margin:6px 0 0">{html.escape(t["card"])} <a href="{SITE}/narzedzia/{slug}/?utm_source=blog&utm_medium=box" '
-            f'style="color:#113d34;font-weight:700">Otwórz narzędzie →</a></p></div><!--/TOOL-->')
+            f'style="color:#113d34;font-weight:700">Otwórz narzędzie →</a></p>'
+            + (f'<p style="font-size:15px;margin:6px 0 0">Zobacz też: {more}</p>' if more else "") + '</div><!--/TOOL-->')
 
 
 def home():
@@ -339,6 +468,24 @@ PINS = [  # (narzędzie, tytuł pina, opis, tablica = poradnik, wariant grafiki)
     ("plan-oszczedzania", "Prezenty na święta bez stresu – odkładaj od stycznia",
      "Rozpisz budżet na prezenty na cały rok i zapomnij o grudniowym zastrzyku wydatków. Darmowa tabela do druku.", "budzet",
      {"tytul": "Prezenty na święta bez stresu", "cel": 1500, "wariant": "rowno", "mies": 11}),
+    ("plan-splaty-dlugow", "Plan spłaty długów: lawina czy kula śnieżna? Darmowy kalkulator",
+     "Wpisz kredyty, karty i pożyczki – zobaczysz kolejność spłaty, datę wolności od długów i ile zaoszczędzisz na odsetkach. Z tabelą do druku.", "budzet",
+     {"tytul": "Kiedy spłacisz wszystkie długi?", "dlugi": [("Karta kredytowa", 3200, 20, 160), ("Raty za telefon", 2400, 0, 200), ("Pożyczka", 6000, 12, 300)], "extra": 300}),
+    ("ile-godzin-pracy", "Ile godzin pracy kosztuje nowy telefon? Policz swoje",
+     "Przelicz cenę na godziny swojej pracy – razem z dojazdami. Darmowy kalkulator realnej stawki godzinowej.", "budzet",
+     {"tytul": "Ile godzin pracy kosztuje nowy telefon?", "co": "Telefon", "cena": 3999, "pensja": 5000, "dojazd": 1, "koszty": 300}),
+    ("plan-splaty-dlugow", "Jak wyjść z długów krok po kroku – plan do wydruku",
+     "Rozpisz spłatę na miesiące i odhaczaj kolejne raty. Dopłata nawet 100 zł skraca spłatę – sprawdź o ile.", "budzet",
+     {"tytul": "Plan wyjścia z długów do wydruku", "dlugi": [("Karta kredytowa", 4500, 22, 225), ("Pożyczka", 8000, 14, 400)], "extra": 200}),
+    ("ile-godzin-pracy", "Codzienna kawa na mieście = ile godzin pracy rocznie?",
+     "Małe wydatki, duże sumy: przelicz kawę, jedzenie z dowozem i subskrypcje na godziny swojej pracy.", "budzet",
+     {"tytul": "Kawa na mieście codziennie przez rok to…", "co": "Kawa codziennie przez rok", "cena": 3750, "pensja": 5000, "dojazd": 1, "koszty": 300}),
+    ("plan-splaty-dlugow", "Metoda kuli śnieżnej – spłać najpierw najmniejszy dług",
+     "Szybkie sukcesy motywują. Porównaj kulę śnieżną z lawiną na swoich liczbach i wydrukuj plan.", "budzet",
+     {"tytul": "Metoda kuli śnieżnej: najpierw najmniejszy dług", "dlugi": [("Raty za laptop", 1800, 0, 150), ("Karta kredytowa", 2500, 20, 125), ("Pożyczka", 5000, 12, 250)], "extra": 150, "metoda": "sniezna"}),
+    ("ile-godzin-pracy", "Zanim kupisz na Black Friday – przelicz cenę na godziny pracy",
+     "Promocja wygląda inaczej, gdy widzisz, ile godzin musisz na nią przepracować. Darmowy kalkulator z grafiką do udostępnienia.", "budzet",
+     {"tytul": "Promocja? Najpierw przelicz na godziny pracy", "co": "Telewizor", "cena": 2499, "pensja": 4500, "dojazd": 0.5, "koszty": 200}),
 ]
 PIN_START = dt.date(2026, 12, 11)
 PIN_EVERY = 3  # dni między pinami narzędzi
@@ -353,6 +500,43 @@ def _distribute(total, weights):
     for i in sorted(range(len(raw)), key=lambda i: (-(raw[i] - int(raw[i])), i))[:left]:
         out[i] += 1
     return out
+
+
+def debt_sim(debts, extra, method="lawina"):
+    """Ta sama symulacja co Z.debts w narzedzia.js (do grafik pinów): [(nazwa, kwota, proc, rata)] -> (miesiące, odsetki, {nazwa: miesiąc})."""
+    order = sorted(range(len(debts)), key=lambda i: ((debts[i][1], -debts[i][2], i) if method == "sniezna" else (-debts[i][2], debts[i][1], i)))
+    bal = [d[1] for d in debts]
+    budget = sum(d[3] for d in debts) + extra
+    m, interest, done = 0, 0.0, {}
+    while any(b > 0.005 for b in bal) and m < 600:
+        m += 1
+        for i, b in enumerate(bal):
+            if b > 0.005:
+                it = b * debts[i][2] / 1200
+                bal[i] += it
+                interest += it
+        cash = budget
+        for i, b in enumerate(bal):
+            if b > 0.005:
+                p = min(debts[i][3], b, cash)
+                bal[i] -= p
+                cash -= p
+        for i in order:
+            if cash <= 0.005:
+                break
+            if bal[i] > 0.005:
+                p = min(cash, bal[i])
+                bal[i] -= p
+                cash -= p
+        for i, b in enumerate(bal):
+            if b <= 0.005 and debts[i][0] not in done:
+                bal[i] = 0
+                done[debts[i][0]] = m
+    return m, interest, done
+
+
+def real_rate(pay, commute, costs, per_day=8, days=21):
+    return (pay - costs) / (per_day * days + commute * days)
 
 
 def _zl(n):
@@ -379,6 +563,28 @@ def _pin_html(slug, v):
                   f'<div style="font:900 34px Fraunces;color:{g}">Mój plan: {_zl(v["cel"])}</div>'
                   f'<div style="font:400 18px Inter;color:#666;margin:4px 0 16px">{"52 tygodnie" if n == 52 else f"{n} miesięcy"} · odhaczaj kolejne wpłaty</div>'
                   f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:7px">{cells}</div></div>')
+    elif slug == "plan-splaty-dlugow":
+        months, interest, done = debt_sim(v["dlugi"], v["extra"], v.get("metoda", "lawina"))
+        base, base_int, _ = debt_sim(v["dlugi"], 0, v.get("metoda", "lawina"))
+        steps = sorted(done.items(), key=lambda kv: kv[1])
+        rows = "".join(f'<div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px dashed #d9d2c3;font:400 32px Inter">'
+                       f'<span>{i + 1}. {html.escape(n)}</span><b>za {m} mies.</b></div>' for i, (n, m) in enumerate(steps))
+        cells = "".join(f'<div style="border:2px solid {"#113d34" if i < 3 else "#cfc6b3"};background:{"#113d34" if i < 3 else "#fff"};border-radius:10px;height:52px"></div>'
+                        for i in range(min(months, 24)))
+        visual = (f'<div style="background:#fffdf8;border-radius:18px;padding:44px 40px;box-shadow:0 20px 50px #0006;transform:rotate(-2deg)">'
+                  f'<div style="font:700 22px Inter;letter-spacing:3px;color:#a07d2c">WOLNOŚĆ OD DŁUGÓW</div>'
+                  f'<div style="font:900 96px Fraunces;color:{g};margin:8px 0">za {months} miesięcy</div>'
+                  f'<div style="font:400 28px/1.4 Inter;color:#555">dopłata {_zl(v["extra"])} miesięcznie · {base - months} mies. szybciej i {_zl(base_int - interest)} mniej odsetek</div>'
+                  f'<div style="margin-top:14px">{rows}</div>'
+                  f'<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:26px">{cells}</div></div>')
+    elif slug == "ile-godzin-pracy":
+        rate = real_rate(v["pensja"], v["dojazd"], v["koszty"])
+        hrs = round(v["cena"] / rate)
+        visual = (f'<div style="background:#fffdf8;border-radius:18px;padding:70px 40px;box-shadow:0 20px 50px #0006;transform:rotate(-2deg);text-align:center">'
+                  f'<div style="font:400 38px Inter;color:#555">{html.escape(v["co"])} za {_zl(v["cena"])} to</div>'
+                  f'<div style="font:900 280px/1 Fraunces;color:{g};margin:20px 0 0">{hrs}</div>'
+                  f'<div style="font:800 64px Inter;color:{g}">godzin pracy</div>'
+                  f'<div style="font:400 30px/1.5 Inter;color:#555;margin-top:26px">przy {_zl(v["pensja"])} na rękę i dojazdach<br>realna stawka: {f"{rate:.2f}".replace(".", ",")} zł/h</div></div>')
     else:
         target = v["wyd"] * v["mies"]
         gap = max(0, target - v["ma"])
@@ -399,7 +605,7 @@ def _pin_html(slug, v):
 <div style="font:900 76px/1.04 Fraunces;margin-top:18px">{html.escape(v["tytul"])}</div></div>
 <div style="position:absolute;left:70px;right:70px;top:560px">{visual}</div>
 <div style="position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;align-items:center;color:{cream}">
-<div style="font:400 26px Inter;opacity:.9">Bez logowania · tabela do druku</div>
+<div style="font:400 26px Inter;opacity:.9">{"Bez logowania · grafika do udostępnienia" if slug == "ile-godzin-pracy" else "Bez logowania · tabela do druku"}</div>
 <div style="font:700 28px Inter;color:{gold}">zlotestudio.pl</div></div></div>"""
 
 
@@ -433,17 +639,22 @@ def pins(base, today):
         out.append({"date": day, "ebook": board, "pin_title": title, "pin_description": desc,
                     "link": f"{base}/narzedzia/{slug}/?utm_source=pinterest&utm_medium=pin&utm_content=narzedzie{count[slug]}",
                     "img": f"{base}/narzedzia/{slug}/pin-{count[slug]}.jpg",
-                    "hashtags": ["#oszczędzanie", "#poduszkafinansowa", "#wyzwanie52tygodnie", "#finanseosobiste", "#złotestudio"]})
+                    "hashtags": {"plan-splaty-dlugow": ["#spłatadługów", "#długi", "#budżetdomowy", "#finanseosobiste", "#złotestudio"],
+                                 "ile-godzin-pracy": ["#oszczędzanie", "#budżetdomowy", "#świadomezakupy", "#finanseosobiste", "#złotestudio"]}.get(
+                        slug, ["#oszczędzanie", "#poduszkafinansowa", "#wyzwanie52tygodnie", "#finanseosobiste", "#złotestudio"])})
     return out
 
 
 def caption_line(ebook_id, day):
     """Co drugi post o oszczędzaniu/budżecie dostaje zdanie o darmowym narzędziu (link w bio prowadzi na stronę główną z narzędziami)."""
-    slug = TOOL_FOR.get(ebook_id)
-    if not slug or day.toordinal() % 2:
+    slugs = TOOL_FOR.get(ebook_id)
+    if not slugs or day.toordinal() % 2:
         return ""
+    slug = slugs[(day.toordinal() // 2) % len(slugs)]
     return {"plan-oszczedzania": "\n\n🧮 Darmowy generator planu oszczędzania (też wyzwanie 52 tygodni na Twoją kwotę): link w bio → Narzędzia.",
-            "poduszka-finansowa": "\n\n🧮 Policz swoją poduszkę finansową w darmowym kalkulatorze: link w bio → Narzędzia."}[slug]
+            "poduszka-finansowa": "\n\n🧮 Policz swoją poduszkę finansową w darmowym kalkulatorze: link w bio → Narzędzia.",
+            "plan-splaty-dlugow": "\n\n🧮 Darmowy plan spłaty długów – zobacz datę, kiedy będziesz wolny/wolna od długów: link w bio → Narzędzia.",
+            "ile-godzin-pracy": "\n\n🧮 Ile godzin pracy kosztuje to, co chcesz kupić? Policz w darmowym kalkulatorze: link w bio → Narzędzia."}[slug]
 
 
 def build(base=SITE):
