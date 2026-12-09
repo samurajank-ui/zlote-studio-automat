@@ -1,41 +1,35 @@
 {
-  "updated": "2026-12-08",
-  "rated_posts": 1,
+  "updated": "2026-12-09",
+  "rated_posts": 2,
   "days": {
-    "2026-12-08": {
-      "format": "reel",
-      "ebook": "nauka",
-      "hour": 11,
-      "note": ""
-    },
     "2026-12-09": {
-      "format": "carousel",
+      "format": "post",
       "ebook": "bieganie",
       "hour": 11,
       "note": ""
     },
     "2026-12-10": {
-      "format": "post",
+      "format": "reel",
       "ebook": "stewardessa",
       "hour": 11,
       "note": ""
     },
     "2026-12-11": {
-      "format": "reel",
-      "ebook": "cv",
+      "format": "carousel",
+      "ebook": "oszczedzanie",
       "hour": 11,
       "note": ""
     },
     "2026-12-12": {
-      "format": "carousel",
-      "ebook": "budzet",
+      "format": "reel",
+      "ebook": "przemysliwanie",
       "hour": 10,
-      "note": ""
+      "note": "test godziny"
     },
     "2026-12-13": {
       "format": "post",
       "ebook": "cv",
-      "hour": 10,
+      "hour": 12,
       "note": ""
     },
     "2026-12-14": {
@@ -43,19 +37,25 @@
       "ebook": "budzet",
       "hour": 11,
       "note": ""
+    },
+    "2026-12-15": {
+      "format": "carousel",
+      "ebook": "nauka",
+      "hour": 11,
+      "note": ""
     }
   },
   "stats": {
     "format": {
       "carousel": {
-        "mean": 1.05,
-        "n": 0,
-        "raw": null
+        "mean": 0.9456140350877194,
+        "n": 1,
+        "raw": 0.7368421052631579
       },
       "reel": {
-        "mean": 1.0666666666666667,
+        "mean": 1.1543859649122807,
         "n": 1,
-        "raw": 1.0
+        "raw": 1.263157894736842
       },
       "post": {
         "mean": 1.0,
@@ -70,14 +70,14 @@
     },
     "ebook": {
       "budzet": {
-        "mean": 1.0,
-        "n": 0,
-        "raw": null
+        "mean": 0.912280701754386,
+        "n": 1,
+        "raw": 0.7368421052631579
       },
       "cv": {
-        "mean": 1.0,
+        "mean": 1.087719298245614,
         "n": 1,
-        "raw": 1.0
+        "raw": 1.263157894736842
       },
       "nauka": {
         "mean": 1.0,
@@ -90,6 +90,16 @@
         "raw": null
       },
       "stewardessa": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "oszczedzanie": {
+        "mean": 1.0,
+        "n": 0,
+        "raw": null
+      },
+      "przemysliwanie": {
         "mean": 1.0,
         "n": 0,
         "raw": null
@@ -130,9 +140,9 @@
           "raw": null
         },
         "12": {
-          "mean": 1.0,
+          "mean": 1.087719298245614,
           "n": 1,
-          "raw": 1.0
+          "raw": 1.263157894736842
         }
       }
     }

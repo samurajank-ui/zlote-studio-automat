@@ -2,7 +2,8 @@
   "tip_index": {
     "cv": 7,
     "budzet": 1,
-    "nauka": 1
+    "nauka": 1,
+    "bieganie": 1
   },
   "history": [
     {
@@ -63,12 +64,20 @@
       "ebook": "nauka",
       "hook": "Czytasz ten sam tekst 5 razy? Stop!",
       "style": "quote|gradient|dots|tablet"
+    },
+    {
+      "date": "2026-12-09",
+      "format": "post",
+      "ebook": "bieganie",
+      "hook": "Jak wybrać pierwsze buty do biegania?",
+      "style": "top|light|stripes|straight"
     }
   ],
   "chunk_index": {
     "cv": 3,
     "budzet": 1,
-    "nauka": 1
+    "nauka": 1,
+    "bieganie": 1
   },
   "hooks": {
     "cv": [
@@ -81,6 +90,9 @@
     ],
     "nauka": [
       "Czytasz ten sam tekst 5 razy? Stop!"
+    ],
+    "bieganie": [
+      "Jak wybrać pierwsze buty do biegania?"
     ]
   },
   "styles": {
@@ -94,6 +106,9 @@
     ],
     "nauka": [
       "quote|gradient|dots|tablet"
+    ],
+    "bieganie": [
+      "top|light|stripes|straight"
     ]
   }
 }

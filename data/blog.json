@@ -76,5 +76,44 @@
       }
     ],
     "fb": "1492737597254837_122098475979575797"
+  },
+  {
+    "date": "2026-12-09",
+    "ebook": "cv",
+    "keyword": "jak napisać cv",
+    "seed": "jak napisać CV",
+    "slug": "jak-napisac-cv-ktore-zachwyci-rekrutera-poradnik-krok-po-kroku",
+    "score": 10,
+    "title": "Jak napisać CV, które zachwyci rekrutera? Poradnik krok po kroku",
+    "description": "Zastanawiasz się, jak napisać CV, które przyniesie zaproszenia na rozmowy? Poznaj sprawdzony wzór, przykłady i uniknij błędów. Sprawdź nasz poradnik!",
+    "pin_title": "Jak napisać CV krok po kroku: wzór i praktyczne przykłady",
+    "pin_description": "Zastanawiasz się, jak napisać CV, które przyciągnie uwagę rekruterów i da Ci przewagę na rynku pracy? Poznaj sprawdzone wzory na opis doświadczenia, podsumowanie zawodowe oraz umiejętności. Zobacz, jak przedstawić zmianę branży lub przerwy w pracy. Zapisz na później i stwórz dokument, który otworzy Ci drzwi do nowej kariery!",
+    "hashtags": [
+      "#cv",
+      "#szukaniepracy",
+      "#praca",
+      "#rekrutacja",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2026-12-12",
+        "title": "Czy w CV warto podawać swoje zainteresowania?",
+        "description": "Sekcja ta jest opcjonalna, ale warto ją dodać, jeśli pasje mówią coś o Twoim charakterze w kontekście pracy lub dają ciekawy temat do rozmowy. Unikaj powszechnych sformułowań typu „film, muzyka, podróże”, a postaw na konkrety, takie jak maratony, szachy czy fotografia. Pełny poradnik krok po kroku: Jak napisać CV, które zachwyci rekrutera? Poradnik krok po kroku.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2026-12-17",
+        "title": "Gdzie umieścić podsumowanie zawodowe w CV?",
+        "description": "Podsumowanie zawodowe umieszcza się na samej górze dokumentu, tuż pod danymi kontaktowymi. Powinno składać się z około trzech zdań określających Twoją specjalizację, kluczowe umiejętności oraz cel zawodowy. Pełny poradnik krok po kroku: Jak napisać CV, które zachwyci rekrutera? Poradnik krok po kroku.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2026-12-23",
+        "title": "Jak ukryć krótkie przerwy w zatrudnieniu w CV?",
+        "description": "Krótkie przerwy stają się mniej widoczne, gdy w sekcji doświadczenia podajesz wyłącznie lata zatrudnienia zamiast dokładnych miesięcy. Ważne jest jednak, aby utrzymać ten sam sposób zapisu dat w całym dokumencie. Pełny poradnik krok po kroku: Jak napisać CV, które zachwyci rekrutera? Poradnik krok po kroku.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]
