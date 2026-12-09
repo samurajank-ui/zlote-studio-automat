@@ -18,6 +18,10 @@ LABELS = [("instagram", "Instagram", "#E1306C", "codzienne porady i Reelsy"),
           ("pinterest", "Pinterest", "#E60023", "checklisty do zapisania")]
 
 
+MAIL = "zlotestudio52@gmail.com"
+SHOP = "https://zlote-studio-2.ecomfly.store/"
+
+
 def links():
     return json.load(open(SOCIALS, encoding="utf-8")) if os.path.exists(SOCIALS) else {}
 
@@ -34,12 +38,14 @@ def block():
     return ('<!--SOCIAL--><section style="text-align:center;margin:36px 0;padding:22px;background:#fff;border-radius:16px;font-family:system-ui,sans-serif">'
             '<h2 style="margin:0 0 6px;font-size:22px">Obserwuj Złote Studio</h2>'
             '<p style="margin:0 0 10px;color:#555;font-size:16px">Nowa praktyczna porada codziennie – za darmo.</p>'
-            f'{btns}</section><!--/SOCIAL-->')
+            f'{btns}<p style="margin:12px 0 0;font-size:13px;color:#666">Pytania? <a href="{SITE}/kontakt/" style="color:#113d34">Kontakt i o nas</a> · '
+            f'<a href="mailto:{MAIL}" style="color:#113d34">{MAIL}</a></p></section><!--/SOCIAL-->')
 
 
 def org():
     data = {"@context": "https://schema.org", "@type": "Organization", "name": "Złote Studio", "url": f"{SITE}/",
             "logo": f"{SITE}/img/logo.png", "description": "Praktyczne poradniki PDF po polsku: CV i praca, budżet domowy, oszczędzanie, nauka, bieganie, spokojna głowa, rekrutacja do linii lotniczych.",
+            "email": MAIL, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": MAIL, "availableLanguage": "Polish"},
             "sameAs": [v for k, *_ in LABELS if (v := links().get(k))] + ["https://zlote-studio-2.ecomfly.store/"]}
     return f'<!--ORG--><script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script><!--/ORG-->'
 
@@ -143,10 +149,45 @@ h1{{font-size:30px}}h2{{font-size:19px;margin-top:28px}}a{{color:#113d34}}header
         f.write(page)
 
 
+def contact():
+    """Strona „O nas i kontakt” – zaufanie kupujących i sygnał dla Google (kto prowadzi stronę, jak się skontaktować)."""
+    folder = os.path.join(DOCS, "kontakt")
+    os.makedirs(folder, exist_ok=True)
+    soc = links()
+    social_links = " · ".join(f'<a href="{html.escape(soc[k])}" target="_blank" rel="noopener me">{n}</a>' for k, n, *_ in LABELS if soc.get(k))
+    body = f"""<h1>O nas i kontakt</h1>
+<p class="lead">Złote Studio tworzy praktyczne poradniki PDF po polsku – takie, które da się od razu zastosować: z planami, checklistami i szablonami do wydruku zamiast ogólników.</p>
+<h2>Czym się zajmujemy</h2>
+<p>Piszemy o sprawach, z którymi wiele osób zmaga się na co dzień: domowy budżet i oszczędzanie, szukanie pracy i CV, skuteczna nauka, pierwsze kroki w bieganiu, rekrutacja do linii lotniczych i spokojniejsza głowa przy natłoku myśli. Na blogu i w mediach społecznościowych codziennie dzielimy się darmowymi poradami, a na stronie udostępniamy <a href="{SITE}/narzedzia/">darmowe narzędzia</a> do planowania oszczędności.</p>
+<h2>Jak powstają nasze treści</h2>
+<ul><li>Stawiamy na konkret: kroki, przykłady i szablony, które można od razu wykorzystać.</li>
+<li>Treści o pieniądzach mają charakter edukacyjny. Nie polecamy konkretnych banków, funduszy ani produktów finansowych i nie obiecujemy zysków.</li>
+<li>Treści o samopoczuciu nie zastępują porady specjalisty.</li>
+<li>Część zdjęć w naszych postach jest generowana przez AI – zawsze zaznaczamy to w opisie. Strony poradników widoczne na ekranach są prawdziwe.</li></ul>
+<h2>Kontakt</h2>
+<p>Masz pytanie o poradnik, darmowe checklisty albo współpracę? Napisz: <a href="mailto:{MAIL}"><strong>{MAIL}</strong></a>. Odpowiadamy zwykle w ciągu 1–2 dni roboczych.</p>
+<p>Znajdziesz nas też tutaj: {social_links}.</p>
+<p class="fine">Poradniki są sprzedawane przez sklep <a href="{SHOP}">zlote-studio-2.ecomfly.store</a>; zamówienia realizowane są zgodnie z regulaminem sklepu. Dane osobowe: <a href="{SITE}/polityka-prywatnosci/">polityka prywatności</a>.</p>"""
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "O nas i kontakt – Złote Studio", "url": f"{SITE}/kontakt/",
+          "about": {"@type": "Organization", "name": "Złote Studio", "url": f"{SITE}/", "email": MAIL}}
+    page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O nas i kontakt – Złote Studio</title><meta name="description" content="Kim jesteśmy, jak powstają poradniki Złote Studio i jak się z nami skontaktować: {MAIL}.">
+<link rel="canonical" href="{SITE}/kontakt/"><meta property="og:title" content="O nas i kontakt – Złote Studio">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>body{{margin:0;font-family:system-ui,sans-serif;background:#f6f3ec;color:#1d1d1d;line-height:1.6}}main{{max-width:760px;margin:auto;padding:24px 18px 60px}}
+h1{{font-size:30px}}h2{{font-size:19px;margin-top:28px}}a{{color:#113d34}}.lead{{font-size:18px}}.fine{{font-size:12px;color:#888;margin-top:40px}}.fine a{{color:#888}}
+header{{background:#113d34;padding:14px 18px}}header a{{color:#f7f1e2;font-weight:700;text-decoration:none}}</style></head>
+<body><header><a href="{SITE}/">Złote Studio</a></header><main>{body}</main></body></html>"""
+    page = apply(page)
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def refresh():
     """Blog, artykuły i strony pinów."""
     landing(SITE)
     privacy()
+    contact()
     files = glob.glob(os.path.join(DOCS, "blog", "**", "index.html"), recursive=True) + glob.glob(os.path.join(DOCS, "p", "*", "index.html")) + glob.glob(os.path.join(DOCS, "poradnik", "*", "index.html")) + [os.path.join(DOCS, "index.html")] + [f for f in glob.glob(os.path.join(DOCS, "*", "index.html")) if os.path.basename(os.path.dirname(f)) not in ("podglad", "raport", "media")]
     for f in files:
         page = open(f, encoding="utf-8").read()

@@ -235,7 +235,7 @@ def _page(title, desc, url, body, extra_head=""):
 {extra_head}<style>{CSS}</style></head><body>
 {_nav()}
 <main>{body}</main>
-<footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a> · <a href="{SITE}/polityka-prywatnosci/">polityka prywatności</a></footer></body></html>"""
+<footer>© Złote Studio · praktyczne poradniki PDF po polsku · <a href="{SITE}/">sklep</a> · <a href="{SITE}/kontakt/">kontakt</a> · <a href="{SITE}/polityka-prywatnosci/">polityka prywatności</a></footer></body></html>"""
 
 
 def write_article(base, entry, a, ebook, related):
@@ -288,7 +288,7 @@ def write_index(base, posts, brand):
 
 
 def sitemap(base, posts, extra=()):
-    urls = [(f"{SITE}/", None), (f"{SITE}/checklisty/", None), (f"{base}/blog/", None)] + list(extra)
+    urls = [(f"{SITE}/", None), (f"{SITE}/checklisty/", None), (f"{SITE}/kontakt/", None), (f"{base}/blog/", None)] + list(extra)
     urls += [(f"{base}/blog/{p['slug']}/", p.get("updated", p["date"])) for p in posts]
     pdir = os.path.join(DOCS, "p")
     urls += [(f"{base}/p/{d}/", d) for d in sorted(os.listdir(pdir))] if os.path.isdir(pdir) else []
