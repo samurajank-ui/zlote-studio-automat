@@ -113,5 +113,18 @@
     },
     "fetched": "2026-12-10",
     "final": false
+  },
+  {
+    "date": "2026-12-10",
+    "format": "carousel",
+    "ebook": "oszczedzanie",
+    "title": "Rok oszczędzania 2027",
+    "hook": "Nowy rok, nowe oszczędności? Zrób to tak!",
+    "style": "quote|accent|none|tablet",
+    "hour": 11,
+    "source": "ai",
+    "published_at": "2026-12-10 11:30",
+    "instagram": "17876005146648731",
+    "facebook": "1492737597254837_122101184133575797"
   }
 ]
