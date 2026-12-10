@@ -1,13 +1,7 @@
 {
-  "updated": "2026-12-09",
-  "rated_posts": 2,
+  "updated": "2026-12-10",
+  "rated_posts": 3,
   "days": {
-    "2026-12-09": {
-      "format": "reel",
-      "ebook": "oszczedzanie",
-      "hour": 11,
-      "note": ""
-    },
     "2026-12-10": {
       "format": "carousel",
       "ebook": "oszczedzanie",
@@ -16,31 +10,37 @@
       "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
     },
     "2026-12-11": {
-      "format": "post",
+      "format": "reel",
       "ebook": "stewardessa",
-      "hour": 11,
-      "note": ""
+      "hour": 9,
+      "note": "test godziny"
     },
     "2026-12-12": {
-      "format": "reel",
+      "format": "post",
       "ebook": "przemysliwanie",
       "hour": 10,
       "note": "test godziny"
     },
     "2026-12-13": {
-      "format": "post",
+      "format": "reel",
       "ebook": "cv",
       "hour": 12,
       "note": ""
     },
     "2026-12-14": {
-      "format": "offer",
+      "format": "carousel",
       "ebook": "budzet",
       "hour": 11,
       "note": ""
     },
     "2026-12-15": {
-      "format": "carousel",
+      "format": "post",
+      "ebook": "oszczedzanie",
+      "hour": 11,
+      "note": ""
+    },
+    "2026-12-16": {
+      "format": "offer",
       "ebook": "cv",
       "hour": 11,
       "note": ""
@@ -49,14 +49,14 @@
   "stats": {
     "format": {
       "carousel": {
-        "mean": 0.9456140350877194,
+        "mean": 1.0333333333333334,
         "n": 1,
-        "raw": 0.7368421052631579
+        "raw": 1.0
       },
       "reel": {
-        "mean": 1.1543859649122807,
-        "n": 1,
-        "raw": 1.263157894736842
+        "mean": 1.077777777777778,
+        "n": 2,
+        "raw": 1.0555555555555556
       },
       "post": {
         "mean": 1.0,
@@ -71,19 +71,19 @@
     },
     "ebook": {
       "budzet": {
-        "mean": 0.912280701754386,
+        "mean": 1.0,
         "n": 1,
-        "raw": 0.7368421052631579
+        "raw": 1.0
       },
       "cv": {
-        "mean": 1.087719298245614,
+        "mean": 1.1851851851851851,
         "n": 1,
-        "raw": 1.263157894736842
+        "raw": 1.5555555555555556
       },
       "nauka": {
-        "mean": 1.0,
-        "n": 0,
-        "raw": null
+        "mean": 0.8518518518518517,
+        "n": 1,
+        "raw": 0.5555555555555556
       },
       "bieganie": {
         "mean": 1.0,
@@ -114,9 +114,9 @@
           "raw": null
         },
         "11": {
-          "mean": 1.05,
-          "n": 0,
-          "raw": null
+          "mean": 0.8851851851851853,
+          "n": 1,
+          "raw": 0.5555555555555556
         },
         "13": {
           "mean": 1.0,
@@ -141,9 +141,9 @@
           "raw": null
         },
         "12": {
-          "mean": 1.087719298245614,
+          "mean": 1.1851851851851851,
           "n": 1,
-          "raw": 1.263157894736842
+          "raw": 1.5555555555555556
         }
       }
     }

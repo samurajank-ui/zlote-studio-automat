@@ -3,7 +3,8 @@
     "cv": 7,
     "budzet": 1,
     "nauka": 1,
-    "bieganie": 1
+    "bieganie": 1,
+    "oszczedzanie": 1
   },
   "history": [
     {
@@ -71,13 +72,21 @@
       "ebook": "bieganie",
       "hook": "Jak wybrać pierwsze buty do biegania?",
       "style": "top|light|stripes|straight"
+    },
+    {
+      "date": "2026-12-10",
+      "format": "carousel",
+      "ebook": "oszczedzanie",
+      "hook": "Nowy rok, nowe oszczędności? Zrób to tak!",
+      "style": "quote|accent|none|tablet"
     }
   ],
   "chunk_index": {
     "cv": 3,
     "budzet": 1,
     "nauka": 1,
-    "bieganie": 1
+    "bieganie": 1,
+    "oszczedzanie": 1
   },
   "hooks": {
     "cv": [
@@ -93,6 +102,9 @@
     ],
     "bieganie": [
       "Jak wybrać pierwsze buty do biegania?"
+    ],
+    "oszczedzanie": [
+      "Nowy rok, nowe oszczędności? Zrób to tak!"
     ]
   },
   "styles": {
@@ -109,6 +121,9 @@
     ],
     "bieganie": [
       "top|light|stripes|straight"
+    ],
+    "oszczedzanie": [
+      "quote|accent|none|tablet"
     ]
   }
 }
