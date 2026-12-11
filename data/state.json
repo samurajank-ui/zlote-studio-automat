@@ -4,7 +4,8 @@
     "budzet": 1,
     "nauka": 1,
     "bieganie": 1,
-    "oszczedzanie": 1
+    "oszczedzanie": 1,
+    "stewardessa": 1
   },
   "history": [
     {
@@ -79,6 +80,13 @@
       "ebook": "oszczedzanie",
       "hook": "Nowy rok, nowe oszczędności? Zrób to tak!",
       "style": "quote|accent|none|tablet"
+    },
+    {
+      "date": "2026-12-11",
+      "format": "reel",
+      "ebook": "stewardessa",
+      "hook": "Jak nie przegapić naboru na stewardessę?",
+      "style": "quote|light|dots|tilt"
     }
   ],
   "chunk_index": {
@@ -86,7 +94,8 @@
     "budzet": 1,
     "nauka": 1,
     "bieganie": 1,
-    "oszczedzanie": 1
+    "oszczedzanie": 1,
+    "stewardessa": 1
   },
   "hooks": {
     "cv": [
@@ -105,6 +114,9 @@
     ],
     "oszczedzanie": [
       "Nowy rok, nowe oszczędności? Zrób to tak!"
+    ],
+    "stewardessa": [
+      "Jak nie przegapić naboru na stewardessę?"
     ]
   },
   "styles": {
@@ -124,6 +136,9 @@
     ],
     "oszczedzanie": [
       "quote|accent|none|tablet"
+    ],
+    "stewardessa": [
+      "quote|light|dots|tilt"
     ]
   }
 }

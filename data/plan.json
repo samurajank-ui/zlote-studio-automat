@@ -1,40 +1,33 @@
 {
-  "updated": "2026-12-10",
-  "rated_posts": 3,
+  "updated": "2026-12-11",
+  "rated_posts": 4,
   "days": {
-    "2026-12-10": {
-      "format": "carousel",
-      "ebook": "oszczedzanie",
-      "hour": 11,
-      "note": "na czasie",
-      "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
-    },
     "2026-12-11": {
       "format": "reel",
       "ebook": "stewardessa",
-      "hour": 9,
-      "note": "test godziny"
+      "hour": 11,
+      "note": ""
     },
     "2026-12-12": {
-      "format": "post",
+      "format": "carousel",
       "ebook": "przemysliwanie",
       "hour": 10,
       "note": "test godziny"
     },
     "2026-12-13": {
-      "format": "reel",
+      "format": "post",
       "ebook": "cv",
       "hour": 12,
       "note": ""
     },
     "2026-12-14": {
-      "format": "carousel",
+      "format": "reel",
       "ebook": "budzet",
-      "hour": 11,
-      "note": ""
+      "hour": 9,
+      "note": "test godziny"
     },
     "2026-12-15": {
-      "format": "post",
+      "format": "carousel",
       "ebook": "oszczedzanie",
       "hour": 11,
       "note": ""
@@ -44,24 +37,31 @@
       "ebook": "cv",
       "hour": 11,
       "note": ""
+    },
+    "2026-12-17": {
+      "format": "post",
+      "ebook": "oszczedzanie",
+      "hour": 11,
+      "note": "na czasie",
+      "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
     }
   },
   "stats": {
     "format": {
       "carousel": {
-        "mean": 1.0333333333333334,
+        "mean": 1.0999999999999999,
         "n": 1,
-        "raw": 1.0
+        "raw": 1.2
       },
       "reel": {
-        "mean": 1.077777777777778,
+        "mean": 1.2166666666666668,
         "n": 2,
-        "raw": 1.0555555555555556
+        "raw": 1.3333333333333335
       },
       "post": {
-        "mean": 1.0,
-        "n": 0,
-        "raw": null
+        "mean": 0.8444444444444444,
+        "n": 1,
+        "raw": 0.5333333333333333
       },
       "offer": {
         "mean": 1.0,
@@ -71,24 +71,24 @@
     },
     "ebook": {
       "budzet": {
-        "mean": 1.0,
+        "mean": 1.0666666666666667,
         "n": 1,
-        "raw": 1.0
+        "raw": 1.2
       },
       "cv": {
-        "mean": 1.1851851851851851,
+        "mean": 1.288888888888889,
         "n": 1,
-        "raw": 1.5555555555555556
+        "raw": 1.8666666666666667
       },
       "nauka": {
-        "mean": 0.8518518518518517,
+        "mean": 0.9333333333333332,
         "n": 1,
-        "raw": 0.5555555555555556
+        "raw": 0.8
       },
       "bieganie": {
-        "mean": 1.0,
-        "n": 0,
-        "raw": null
+        "mean": 0.8444444444444444,
+        "n": 1,
+        "raw": 0.5333333333333333
       },
       "stewardessa": {
         "mean": 1.0,
@@ -114,9 +114,9 @@
           "raw": null
         },
         "11": {
-          "mean": 0.8851851851851853,
-          "n": 1,
-          "raw": 0.5555555555555556
+          "mean": 0.8583333333333334,
+          "n": 2,
+          "raw": 0.6666666666666667
         },
         "13": {
           "mean": 1.0,
@@ -141,9 +141,9 @@
           "raw": null
         },
         "12": {
-          "mean": 1.1851851851851851,
+          "mean": 1.288888888888889,
           "n": 1,
-          "raw": 1.5555555555555556
+          "raw": 1.8666666666666667
         }
       }
     }
