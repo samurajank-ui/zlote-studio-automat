@@ -170,5 +170,18 @@
     },
     "fetched": "2026-12-12",
     "final": false
+  },
+  {
+    "date": "2026-12-12",
+    "format": "carousel",
+    "ebook": "przemysliwanie",
+    "title": "Przestań przemyśliwać",
+    "hook": "Gonitwa myśli przed rozmową o pracę?",
+    "style": "top|accent|circles|stack",
+    "hour": 11,
+    "source": "ai",
+    "published_at": "2026-12-12 11:26",
+    "instagram": "18033806132874403",
+    "facebook": "1492737597254837_122103154323575797"
   }
 ]
