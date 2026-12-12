@@ -10,20 +10,20 @@
     "instagram": "18458717233134045",
     "facebook": "1492737597254837_122097699741575797",
     "ig": {
-      "reach": 8,
+      "reach": 9,
       "saved": 0,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "total_interactions": 2,
-      "views": 16
+      "views": 23
     },
     "fb": {
       "shares": 0,
       "reactions": 1,
       "comments": 0
     },
-    "fetched": "2026-12-11",
+    "fetched": "2026-12-12",
     "final": false,
     "published_at": "2026-12-06 12:40",
     "source": "ai"
@@ -39,20 +39,20 @@
     "instagram": "18118430971863561",
     "facebook": "1492737597254837_122098475727575797",
     "ig": {
-      "reach": 7,
+      "reach": 8,
       "saved": 0,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "total_interactions": 1,
-      "views": 23
+      "views": 25
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-11",
+    "fetched": "2026-12-12",
     "final": false,
     "published_at": "2026-12-07 12:15",
     "source": "zapas"
@@ -70,19 +70,19 @@
     "published_at": "2026-12-08 11:36",
     "source": "ai",
     "ig": {
-      "reach": 6,
+      "reach": 7,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 6
+      "views": 7
     },
     "fb": {
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-11",
+    "fetched": "2026-12-12",
     "final": false
   },
   {
@@ -98,20 +98,20 @@
     "instagram": "18101408777689040",
     "facebook": "1492737597254837_122100278325575797",
     "ig": {
-      "reach": 4,
+      "reach": 5,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 5
+      "views": 8
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-11",
+    "fetched": "2026-12-12",
     "final": false
   },
   {
@@ -127,20 +127,20 @@
     "instagram": "17876005146648731",
     "facebook": "1492737597254837_122101184133575797",
     "ig": {
-      "reach": 3,
+      "reach": 4,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 15
+      "views": 18
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-11",
+    "fetched": "2026-12-12",
     "final": false
   },
   {
@@ -154,6 +154,21 @@
     "source": "ai",
     "published_at": "2026-12-11 09:55",
     "instagram": "17882505699632811",
-    "facebook": "1481313573975660"
+    "facebook": "1481313573975660",
+    "ig": {
+      "reach": 11,
+      "saved": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 13
+    },
+    "fb": {
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-12",
+    "final": false
   }
 ]

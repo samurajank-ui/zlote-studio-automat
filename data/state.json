@@ -5,7 +5,8 @@
     "nauka": 1,
     "bieganie": 1,
     "oszczedzanie": 1,
-    "stewardessa": 1
+    "stewardessa": 1,
+    "przemysliwanie": 1
   },
   "history": [
     {
@@ -87,6 +88,13 @@
       "ebook": "stewardessa",
       "hook": "Jak nie przegapić naboru na stewardessę?",
       "style": "quote|light|dots|tilt"
+    },
+    {
+      "date": "2026-12-12",
+      "format": "carousel",
+      "ebook": "przemysliwanie",
+      "hook": "Gonitwa myśli przed rozmową o pracę?",
+      "style": "top|accent|circles|stack"
     }
   ],
   "chunk_index": {
@@ -95,7 +103,8 @@
     "nauka": 1,
     "bieganie": 1,
     "oszczedzanie": 1,
-    "stewardessa": 1
+    "stewardessa": 1,
+    "przemysliwanie": 1
   },
   "hooks": {
     "cv": [
@@ -117,6 +126,9 @@
     ],
     "stewardessa": [
       "Jak nie przegapić naboru na stewardessę?"
+    ],
+    "przemysliwanie": [
+      "Gonitwa myśli przed rozmową o pracę?"
     ]
   },
   "styles": {
@@ -139,6 +151,9 @@
     ],
     "stewardessa": [
       "quote|light|dots|tilt"
+    ],
+    "przemysliwanie": [
+      "top|accent|circles|stack"
     ]
   }
 }
