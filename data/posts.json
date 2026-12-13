@@ -199,5 +199,18 @@
     },
     "fetched": "2026-12-13",
     "final": false
+  },
+  {
+    "date": "2026-12-13",
+    "format": "reel",
+    "ebook": "cv",
+    "title": "CV, które dostaje odpowiedź",
+    "hook": "Wysyłasz 30 identycznych CV bez efektu?",
+    "style": "split|gradient|circles|tablet",
+    "hour": 12,
+    "source": "ai",
+    "published_at": "2026-12-13 12:24",
+    "instagram": "18129272896910081",
+    "facebook": "1179250764686629"
   }
 ]
