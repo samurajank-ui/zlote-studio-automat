@@ -22,11 +22,18 @@
    "pin_description": "Marzysz o pracy na pokładzie? Przygotuj angielski na rekrutację z tą listą. Pobierz darmową checklistę PDF „Angielski na rekrutację do linii lotniczych” do wydruku i odhaczania – wpisz e-mail, a lista przyjdzie na Twoją skrzynkę.",
    "pin": "zapisy/2026-12-13/pin.jpg",
    "pin_link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=social&utm_campaign=checklista-stewardessa&utm_content=2026-12-13",
-   "published": {},
+   "published": {
+    "facebook": "1492737597254837_122104353261575797"
+   },
    "ig_img": "zapisy/2026-12-13/ig.jpg",
    "fb_img": "zapisy/2026-12-13/fb.jpg"
   }
  ],
  "replied": {},
- "errors": []
+ "errors": [
+  {
+   "at": "2026-12-13T16:45+01:00",
+   "msg": "Instagram (checklista): post wstrzymany, token nie ma uprawnień: instagram_manage_comments, instagram_manage_messages"
+  }
+ ]
 }
