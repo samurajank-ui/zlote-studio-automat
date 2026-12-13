@@ -23,17 +23,13 @@
    "pin": "zapisy/2026-12-13/pin.jpg",
    "pin_link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=social&utm_campaign=checklista-stewardessa&utm_content=2026-12-13",
    "published": {
-    "facebook": "1492737597254837_122104353261575797"
+    "facebook": "1492737597254837_122104353261575797",
+    "instagram": "18209677798383748"
    },
    "ig_img": "zapisy/2026-12-13/ig.jpg",
    "fb_img": "zapisy/2026-12-13/fb.jpg"
   }
  ],
  "replied": {},
- "errors": [
-  {
-   "at": "2026-12-13T16:45+01:00",
-   "msg": "Instagram (checklista): post wstrzymany, token nie ma uprawnień: instagram_manage_comments, instagram_manage_messages"
-  }
- ]
+ "errors": []
 }
