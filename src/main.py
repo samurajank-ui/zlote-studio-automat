@@ -257,6 +257,8 @@ def do_learn():
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     if os.environ.get("META_TOKEN"):
         learn.collect()
+    import zasiegi
+    zasiegi.collect(learn.today())
     learn.plan(brand)
     learn.report(brand)
     print("Raport i plan gotowe")

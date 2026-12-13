@@ -460,8 +460,18 @@ def report(brand):
             notes.append("Checklisty: " + html.escape(e["msg"]))
     notes_html = "".join(f'<p class="note">ℹ️ {n}</p>' for n in notes)
     import analiza
+    import zasiegi
     top_html, middle_html = analiza.sections(brand, now, r)
 
+    main_html = f"""{top_html}<div class="tiles">{tiles_html}</div>{best_html}{middle_html}{notes_html}
+<section><h2>Posty z ostatnich 2 tygodni</h2><div class="wrap">{table}</div>
+<p><small>Wynik = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tego samego okresu (1,0× = przeciętny).</small></p></section>
+<h2>Czego automat się nauczył</h2><p><small>Średni wynik (1,0 = przeciętny post). Im dłuższy pasek, tym lepiej.</small></p>
+<div class="grid">{learn_html}</div>
+<section><h2>Plan na najbliższe 7 dni</h2><table><tr><th>Dzień</th><th>Godzina</th><th>Format</th><th>Ebook</th><th>Uwagi</th></tr>{plan_rows}</table>
+<p><small>Zasady: każdy ebook co najmniej raz w tygodniu, a 2 dodatkowe dni dostają ebooki z najlepszym wynikiem. Każdy format co najmniej raz, oferta raz w tygodniu, 3 dodatkowe dni dla najlepszych formatów.
+Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znaną godzinę, żeby się czegoś nauczyć.</small></p></section>"""
+    tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc))
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title>
 <style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px;background:#f6f3ec;color:#1d1d1d}}
@@ -476,16 +486,9 @@ th{{color:#666;font-weight:600}}small{{color:#777}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}}.grid .card{{margin:0}}
 .card h3{{margin:0 0 10px;font-size:16px}}.row{{display:grid;grid-template-columns:150px 1fr auto auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}}
 .bar{{background:#eee;border-radius:6px;height:10px;overflow:hidden}}.bar span{{display:block;height:100%;background:#113d34}}
-.note{{background:#fff7e0;border-radius:10px;padding:10px 14px}}.wrap{{overflow-x:auto}}{analiza.CSS}</style></head><body>
+.note{{background:#fff7e0;border-radius:10px;padding:10px 14px}}.wrap{{overflow-x:auto}}{analiza.CSS}{zasiegi.TABS_CSS}</style></head><body>
 <h1>Raport Złote Studio</h1><p class="sub">Aktualizacja: {now.isoformat()} · odświeża się codziennie przed nowym postem</p>
-{top_html}<div class="tiles">{tiles_html}</div>{best_html}{middle_html}{notes_html}
-<section><h2>Posty z ostatnich 2 tygodni</h2><div class="wrap">{table}</div>
-<p><small>Wynik = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tego samego okresu (1,0× = przeciętny).</small></p></section>
-<h2>Czego automat się nauczył</h2><p><small>Średni wynik (1,0 = przeciętny post). Im dłuższy pasek, tym lepiej.</small></p>
-<div class="grid">{learn_html}</div>
-<section><h2>Plan na najbliższe 7 dni</h2><table><tr><th>Dzień</th><th>Godzina</th><th>Format</th><th>Ebook</th><th>Uwagi</th></tr>{plan_rows}</table>
-<p><small>Zasady: każdy ebook co najmniej raz w tygodniu, a 2 dodatkowe dni dostają ebooki z najlepszym wynikiem. Każdy format co najmniej raz, oferta raz w tygodniu, 3 dodatkowe dni dla najlepszych formatów.
-Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znaną godzinę, żeby się czegoś nauczyć.</small></p></section>
+{tabs_html}
 </body></html>"""
     os.makedirs(os.path.join(DOCS, "raport"), exist_ok=True)
     with open(os.path.join(DOCS, "raport", "index.html"), "w", encoding="utf-8") as f:

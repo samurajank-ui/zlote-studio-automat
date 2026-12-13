@@ -3,26 +3,26 @@
   "rated_posts": 6,
   "days": {
     "2026-12-13": {
-      "format": "reel",
-      "ebook": "cv",
+      "format": "carousel",
+      "ebook": "budzet",
       "hour": 12,
       "note": ""
     },
     "2026-12-14": {
-      "format": "carousel",
-      "ebook": "budzet",
+      "format": "reel",
+      "ebook": "nauka",
       "hour": 13,
       "note": "test godziny"
     },
     "2026-12-15": {
       "format": "post",
-      "ebook": "nauka",
+      "ebook": "oszczedzanie",
       "hour": 9,
       "note": ""
     },
     "2026-12-16": {
       "format": "reel",
-      "ebook": "oszczedzanie",
+      "ebook": "stewardessa",
       "hour": 9,
       "note": ""
     },
@@ -35,13 +35,13 @@
     },
     "2026-12-18": {
       "format": "carousel",
-      "ebook": "stewardessa",
+      "ebook": "cv",
       "hour": 9,
       "note": ""
     },
     "2026-12-19": {
       "format": "post",
-      "ebook": "cv",
+      "ebook": "stewardessa",
       "hour": 12,
       "note": ""
     }
