@@ -227,5 +227,18 @@
     },
     "fetched": "2026-12-14",
     "final": false
+  },
+  {
+    "date": "2026-12-14",
+    "format": "carousel",
+    "ebook": "budzet",
+    "title": "Budżet domowy, który działa",
+    "hook": "Te wydatki nie są żadną niespodzianką",
+    "style": "split|gradient|dots|tilt",
+    "hour": 13,
+    "source": "ai",
+    "published_at": "2026-12-14 13:30",
+    "instagram": "18244838461319065",
+    "facebook": "1492737597254837_122105264661575797"
   }
 ]
