@@ -1,6 +1,11 @@
 {
   "days": {},
   "top": [],
-  "errors": [],
-  "connected": false
+  "errors": [
+    "konto: GET https://api.pinterest.com/v5/user_account -> 401: {\"code\":3,\"message\":\"Your application consumer type is not supported, please contact support.\"}",
+    "statystyki: GET https://api.pinterest.com/v5/user_account/analytics -> 401: {\"code\":3,\"message\":\"Your application consumer type is not supported, please contact support.\"}",
+    "najlepsze piny: GET https://api.pinterest.com/v5/user_account/analytics/top_pins -> 401: {\"code\":3,\"message\":\"Your application consumer type is not supported, please contact support.\"}"
+  ],
+  "connected": true,
+  "updated": "2026-12-14"
 }

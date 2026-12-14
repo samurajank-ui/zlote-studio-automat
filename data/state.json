@@ -1,7 +1,7 @@
 {
   "tip_index": {
     "cv": 8,
-    "budzet": 1,
+    "budzet": 2,
     "nauka": 1,
     "bieganie": 1,
     "oszczedzanie": 1,
@@ -102,11 +102,18 @@
       "ebook": "cv",
       "hook": "Wysyłasz 30 identycznych CV bez efektu?",
       "style": "split|gradient|circles|tablet"
+    },
+    {
+      "date": "2026-12-14",
+      "format": "carousel",
+      "ebook": "budzet",
+      "hook": "Te wydatki nie są żadną niespodzianką",
+      "style": "split|gradient|dots|tilt"
     }
   ],
   "chunk_index": {
     "cv": 4,
-    "budzet": 1,
+    "budzet": 2,
     "nauka": 1,
     "bieganie": 1,
     "oszczedzanie": 1,
@@ -121,7 +128,8 @@
       "Wysyłasz 30 identycznych CV bez efektu?"
     ],
     "budzet": [
-      "Na co poszła cała wypłata?"
+      "Na co poszła cała wypłata?",
+      "Te wydatki nie są żadną niespodzianką"
     ],
     "nauka": [
       "Czytasz ten sam tekst 5 razy? Stop!"
@@ -147,7 +155,8 @@
       "split|gradient|circles|tablet"
     ],
     "budzet": [
-      "top|cover|dots|straight"
+      "top|cover|dots|straight",
+      "split|gradient|dots|tilt"
     ],
     "nauka": [
       "quote|gradient|dots|tablet"
