@@ -174,14 +174,25 @@ def tab_pinterest(today, titles):
     else:
         parts.append(_tiles([("Piny wystawione dla Pinteresta", _num(total), ""),
                              ("Nowe piny (7 dni)", _num(last7), ""),
-                             ("Wyświetlenia, zapisania, wejścia", "—", "<small>po podłączeniu tokenu</small>")]))
-        parts.append('<p class="note">ℹ️ Pinterest pobiera piny sam z kanałów RSS, więc automat wie, ile pinów wystawił, '
-                     "ale nie widzi ich wyświetleń. Żeby liczby pojawiały się tutaj codziennie, potrzebny jest token Pinterest "
-                     "(developers.pinterest.com → aplikacja → token z uprawnieniami <b>user_accounts:read</b> i <b>pins:read</b>), "
-                     "zapisany w GitHub Secrets jako <b>PINTEREST_TOKEN</b>. Do tego czasu statystyki zobaczysz w aplikacji "
-                     "Pinterest: profil → Analityka.</p>")
-    for e in st.get("errors", []):
-        parts.append(f'<p class="note">⚠️ Pinterest: {html.escape(e)}</p>')
+                             ("Wyświetlenia, zapisania, wejścia", "—",
+                              "<small>czekamy na Pinterest</small>" if st.get("connected") else "<small>po podłączeniu tokenu</small>")]))
+        if not st.get("connected"):
+            parts.append('<p class="note">ℹ️ Pinterest pobiera piny sam z kanałów RSS, więc automat wie, ile pinów wystawił, '
+                         "ale nie widzi ich wyświetleń. Żeby liczby pojawiały się tutaj codziennie, potrzebny jest token Pinterest "
+                         "(developers.pinterest.com → aplikacja → token z uprawnieniami <b>user_accounts:read</b> i <b>pins:read</b>), "
+                         "zapisany w GitHub Secrets jako <b>PINTEREST_TOKEN</b>. Do tego czasu statystyki zobaczysz w aplikacji "
+                         "Pinterest: profil → Analityka.</p>")
+    errs = st.get("errors", [])
+    if any("consumer type" in e for e in errs):
+        parts.append('<p class="note">⏳ Token Pinterest jest zapisany, ale aplikacja „Złote Studio raport” czeka jeszcze na '
+                     "zatwierdzenie dostępu (Trial). Pinterest odda statystyki zaraz po zatwierdzeniu – zwykle 1–3 dni, przyjdzie mail. "
+                     "Jeśli po zatwierdzeniu ten komunikat zostanie, wygeneruj nowy token i podmień PINTEREST_TOKEN w GitHubie.</p>")
+    elif any(" 401" in e for e in errs):
+        parts.append('<p class="note">⚠️ Pinterest odrzuca token (wygasł albo został cofnięty). Wygeneruj nowy na '
+                     "developers.pinterest.com → Moje aplikacje i podmień sekret PINTEREST_TOKEN w GitHubie.</p>")
+    else:
+        for e in errs:
+            parts.append(f'<p class="note">⚠️ Pinterest: {html.escape(e)}</p>')
     rows = "".join(
         f"<tr><td>{html.escape(titles.get(eid, eid))}</td><td>{len(v)}</td>"
         f"<td>{sum(1 for d, _ in v if d.isoformat() > week)}</td>"
@@ -253,7 +264,8 @@ def tab_facebook(today, titles, posts, acc):
                   ("Zasięg strony (28 dni)", _num(page_sum(reach_m, (today - dt.timedelta(days=28)).isoformat())), "")]
     if "page_post_engagements" in st.get("metrics", {}):
         tiles.append(("Interakcje (28 dni)", _num(page_sum("page_post_engagements", (today - dt.timedelta(days=28)).isoformat())), ""))
-    tiles += [("Zasięg postów (30 dni)", _num(tot["reach"]) if has_reach else "—", "" if has_reach else "<small>brak uprawnienia</small>"),
+    tiles += [("Zasięg postów (30 dni)", _num(tot["reach"]) if has_reach else "—",
+               "" if has_reach else "<small>Meta nie podaje dla postów</small>" if st.get("perm") else "<small>brak uprawnienia</small>"),
               ("Reakcje / komentarze / udostęp.", f'{_num(tot["reactions"])} / {_num(tot["comments"])} / {_num(tot["shares"])}', "<small>30 dni</small>")]
     parts = [_tiles(tiles)]
 
