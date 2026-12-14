@@ -29,7 +29,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets/fonts")
 CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
-MODEL = CF_MODEL  # model do zdjęć (wybrany po porównaniu realizmu)
+MODEL = "@cf/black-forest-labs/flux-2-klein-9b"  # model do zdjęć: wybrany 14.12 po porównaniu realizmu (ekran wykryty 2/2, naturalne dłonie)
 GREEN = "#113d34"
 GOLD = "#f0b84a"
 CREAM = "#f6f1e4"
