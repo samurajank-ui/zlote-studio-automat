@@ -23,6 +23,9 @@ DOCS = os.path.join(ROOT, "docs")
 STORE = os.path.join(ROOT, "data", "blog.json")
 KEYWORDS = os.path.join(ROOT, "data", "keywords.json")
 BLOG_DAYS = (0, 2, 4)  # pon., śr., pt.
+REJECTED = os.path.join(ROOT, "data", "blog_odrzucone.json")
+# kierunek „pieniądze i praca”: artykuły głównie o tych poradnikach, co 4. o pozostałych
+CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 
 SCHEMA = {
@@ -80,13 +83,20 @@ def _similar(a, b):
     return bool(sa and sb) and len(sa & sb) / len(sa | sb) >= 0.7
 
 
-def choose(brand, posts):
-    """Ebook z najmniejszą liczbą artykułów; fraza z długiego ogona, którą treść ebooka naprawdę pokrywa; najlepszy fragment."""
+def choose(brand, posts, today=None):
+    """Ebook z najmniejszą liczbą artykułów (głównie z kierunku „pieniądze i praca”); fraza z długiego ogona,
+    którą treść ebooka naprawdę pokrywa; najlepszy fragment. Odrzucone niedawno frazy i poradniki są pomijane."""
     kw = load(KEYWORDS, {})
+    today = today or dt.date.today()
+    rej = [r for r in load(REJECTED, []) if (today - dt.date.fromisoformat(r["date"])).days <= 14]
+    blocked = {e for e in {r["ebook"] for r in rej} if sum(r["ebook"] == e for r in rej) >= 2}
     count = {e["id"]: sum(p["ebook"] == e["id"] for p in posts) for e in brand["ebooks"]}
     last = {p["ebook"]: p["date"] for p in posts}
-    ebook = min(brand["ebooks"], key=lambda e: (count[e["id"]], last.get(e["id"], ""), e["id"]))
-    used = [p["keyword"] for p in posts]
+    side_turn = len(posts) >= 3 and not any(p["ebook"] not in CORE for p in posts[-3:])  # 3 × główne, potem 1 × pozostałe
+    pool = [e for e in brand["ebooks"] if (e["id"] not in CORE) == side_turn and e["id"] not in blocked] \
+        or [e for e in brand["ebooks"] if e["id"] not in blocked] or brand["ebooks"]
+    ebook = min(pool, key=lambda e: (count[e["id"]], last.get(e["id"], ""), e["id"]))
+    used = [p["keyword"] for p in posts] + [r["keyword"] for r in rej]
     used_seeds = [p.get("seed", p["keyword"]) for p in posts if p["ebook"] == ebook["id"]]
     seeds = ([k for k in kw.get(ebook["id"], []) if k not in used_seeds] or kw.get(ebook["id"], []))[:3]
     chunks = content.book_chunks(ebook["id"]) or [ebook["contents"]]
@@ -327,12 +337,15 @@ def run(day, brand, base, force=False):
     last = max((dt.date.fromisoformat(p["date"]) for p in posts), default=dt.date.min)
     due = day.weekday() in BLOG_DAYS or (day - last).days > 2  # nieudany dzień nadrabiamy następnego
     if (due or force) and not any(p["date"] == day.isoformat() for p in posts):
-        ebook, keyword, seed, chunk, avoid = choose(brand, posts)
+        ebook, keyword, seed, chunk, avoid = choose(brand, posts, day)
+        print(f"Temat: {ebook['id']} · fraza: „{keyword}”")
         base_prompt = prompt(brand, ebook, keyword, chunk, avoid)
         a = content.from_gemini(base_prompt, schema=SCHEMA, check=_ok, temperature=0.7)
         if a:
             r = review(a, keyword, chunk)
             print(f"Redaktor: ocena {r['score']}/10, uwagi: {len(r['problems'])}")
+            for x in r["problems"]:
+                print("  –", x[:200])
             if r["problems"]:
                 fixes = "\n".join(f"- {x}" for x in r["problems"])
                 b = content.from_gemini(base_prompt + f"\nPoprzednia wersja artykułu:\n{json.dumps(a, ensure_ascii=False)}\n"
@@ -341,10 +354,17 @@ def run(day, brand, base, force=False):
                 if b:
                     r2 = review(b, keyword, chunk)
                     print(f"Po poprawkach: ocena {r2['score']}/10, uwagi: {len(r2['problems'])}")
+                    for x in r2["problems"]:
+                        print("  –", x[:200])
                     if r2["score"] >= r["score"]:
                         a, r = b, r2
             if r["score"] and r["score"] < 6:
-                print("Artykuł odrzucony przez redaktora – spróbujemy przy następnym uruchomieniu")
+                print("Artykuł odrzucony przez redaktora – następnym razem inny temat")
+                rj = load(REJECTED, [])[-50:]
+                rj.append({"date": day.isoformat(), "ebook": ebook["id"], "keyword": keyword, "score": r["score"],
+                           "problems": [x[:200] for x in r["problems"]]})
+                with open(REJECTED, "w", encoding="utf-8") as f:
+                    json.dump(rj, f, ensure_ascii=False, indent=2)
                 a = None
         if not a:
             print("Artykuł pominięty")
