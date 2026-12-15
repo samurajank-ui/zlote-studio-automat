@@ -295,11 +295,24 @@ def plan(brand):
     tested = set()
 
     days = {}
+    # dzisiejszy wpis się nie zmienia – automat już według niego przygotowuje i publikuje post
+    kept = load(PLAN, {}).get("days", {}).get(now.isoformat())
     for i in range(7):
         d = now + dt.timedelta(days=i)
         fs = [f for f in f_count if f_count[f] > 0 and f != prev_f] or [f for f in f_count if f_count[f] > 0]
         fmt = max(fs, key=lambda f: (f_count[f], f_stats[f]["mean"]))
         m = moment(d)
+        if i == 0 and kept and kept.get("format") in f_count and kept.get("ebook") in ebook_ids:
+            fmt, eid = kept["format"], kept["ebook"]
+            f_count[fmt] -= 1
+            if eid in e_count:
+                e_count[eid] -= 1
+            elif eid in side:  # dzisiejszy post zajął już tygodniowe miejsce pozostałych poradników
+                for e in side:
+                    e_count.pop(e, None)
+            prev_f, prev_e, last_ebook[eid] = fmt, eid, d.isoformat()
+            days[d.isoformat()] = kept
+            continue
         if m and m["ebook"] in ebook_ids:
             if f_count.get("carousel", 0) > 0 and fmt != "offer":
                 fmt = "carousel"  # karuzele najczęściej się zapisuje i udostępnia
