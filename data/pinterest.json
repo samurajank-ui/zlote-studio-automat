@@ -2,10 +2,10 @@
   "days": {},
   "top": [],
   "errors": [
-    "konto: GET https://api.pinterest.com/v5/user_account -> 401: {\"code\":3,\"message\":\"Your application consumer type is not supported, please contact support.\"}",
-    "statystyki: GET https://api.pinterest.com/v5/user_account/analytics -> 401: {\"code\":3,\"message\":\"Your application consumer type is not supported, please contact support.\"}",
-    "najlepsze piny: GET https://api.pinterest.com/v5/user_account/analytics/top_pins -> 401: {\"code\":3,\"message\":\"Your application consumer type is not supported, please contact support.\"}"
+    "konto: GET https://api.pinterest.com/v5/user_account -> 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}",
+    "statystyki: GET https://api.pinterest.com/v5/user_account/analytics -> 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}",
+    "najlepsze piny: GET https://api.pinterest.com/v5/user_account/analytics/top_pins -> 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}"
   ],
   "connected": true,
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

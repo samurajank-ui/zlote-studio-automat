@@ -2,7 +2,7 @@
   "tip_index": {
     "cv": 8,
     "budzet": 2,
-    "nauka": 1,
+    "nauka": 2,
     "bieganie": 1,
     "oszczedzanie": 1,
     "stewardessa": 1,
@@ -109,12 +109,19 @@
       "ebook": "budzet",
       "hook": "Te wydatki nie są żadną niespodzianką",
       "style": "split|gradient|dots|tilt"
+    },
+    {
+      "date": "2026-12-15",
+      "format": "reel",
+      "ebook": "nauka",
+      "hook": "Zamknij książkę i sprawdź się",
+      "style": "split|gradient|dots|tablet"
     }
   ],
   "chunk_index": {
     "cv": 4,
     "budzet": 2,
-    "nauka": 1,
+    "nauka": 2,
     "bieganie": 1,
     "oszczedzanie": 1,
     "stewardessa": 1,
@@ -132,7 +139,8 @@
       "Te wydatki nie są żadną niespodzianką"
     ],
     "nauka": [
-      "Czytasz ten sam tekst 5 razy? Stop!"
+      "Czytasz ten sam tekst 5 razy? Stop!",
+      "Zamknij książkę i sprawdź się"
     ],
     "bieganie": [
       "Jak wybrać pierwsze buty do biegania?"
@@ -159,7 +167,8 @@
       "split|gradient|dots|tilt"
     ],
     "nauka": [
-      "quote|gradient|dots|tablet"
+      "quote|gradient|dots|tablet",
+      "split|gradient|dots|tablet"
     ],
     "bieganie": [
       "top|light|stripes|straight"

@@ -2,10 +2,58 @@
  "improved": {},
  "history": [],
  "last": {
-  "date": "2026-12-08",
-  "clicks": 2,
-  "impressions": 2,
-  "position": 1.0,
-  "top": []
+  "date": "2026-12-15",
+  "clicks": 5,
+  "impressions": 31,
+  "position": 9.7,
+  "top": [
+   {
+    "query": "początki biegania",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 3,
+    "position": 26
+   },
+   {
+    "query": "początki biegania jak zacząć",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 2,
+    "position": 11
+   },
+   {
+    "query": "złote studio",
+    "page": "https://zlotestudio.pl/",
+    "clicks": 1,
+    "impressions": 1,
+    "position": 2
+   },
+   {
+    "query": "bieganie początkujący",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 11
+   },
+   {
+    "query": "plan biegowy dla początkujących",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 45
+   },
+   {
+    "query": "trening biegacza poczatkujacy",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 8
+   }
+  ],
+  "tools": {
+   "impressions": 0,
+   "clicks": 0,
+   "top": []
+  }
  }
 }
