@@ -256,5 +256,18 @@
     },
     "fetched": "2026-12-15",
     "final": false
+  },
+  {
+    "date": "2026-12-15",
+    "format": "reel",
+    "ebook": "nauka",
+    "title": "Ucz się skuteczniej",
+    "hook": "Zamknij książkę i sprawdź się",
+    "style": "split|gradient|dots|tablet",
+    "hour": 12,
+    "source": "zapas",
+    "published_at": "2026-12-15 12:43",
+    "instagram": "18118585037175232",
+    "facebook": "2092405745290836"
   }
 ]
