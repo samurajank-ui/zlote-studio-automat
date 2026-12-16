@@ -4,7 +4,7 @@
     "budzet": 2,
     "nauka": 2,
     "bieganie": 1,
-    "oszczedzanie": 1,
+    "oszczedzanie": 2,
     "stewardessa": 1,
     "przemysliwanie": 1
   },
@@ -116,6 +116,13 @@
       "ebook": "nauka",
       "hook": "Zamknij książkę i sprawdź się",
       "style": "split|gradient|dots|tablet"
+    },
+    {
+      "date": "2026-12-16",
+      "format": "post",
+      "ebook": "oszczedzanie",
+      "hook": "Kupujesz pod wpływem impulsu? Sprawdź to!",
+      "style": "split|light|stripes|stack"
     }
   ],
   "chunk_index": {
@@ -123,7 +130,7 @@
     "budzet": 2,
     "nauka": 2,
     "bieganie": 1,
-    "oszczedzanie": 1,
+    "oszczedzanie": 2,
     "stewardessa": 1,
     "przemysliwanie": 1
   },
@@ -146,7 +153,8 @@
       "Jak wybrać pierwsze buty do biegania?"
     ],
     "oszczedzanie": [
-      "Nowy rok, nowe oszczędności? Zrób to tak!"
+      "Nowy rok, nowe oszczędności? Zrób to tak!",
+      "Kupujesz pod wpływem impulsu? Sprawdź to!"
     ],
     "stewardessa": [
       "Jak nie przegapić naboru na stewardessę?"
@@ -174,7 +182,8 @@
       "top|light|stripes|straight"
     ],
     "oszczedzanie": [
-      "quote|accent|none|tablet"
+      "quote|accent|none|tablet",
+      "split|light|stripes|stack"
     ],
     "stewardessa": [
       "quote|light|dots|tilt"
