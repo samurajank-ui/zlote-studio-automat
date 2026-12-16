@@ -284,5 +284,18 @@
     },
     "fetched": "2026-12-16",
     "final": false
+  },
+  {
+    "date": "2026-12-16",
+    "format": "post",
+    "ebook": "oszczedzanie",
+    "title": "Rok oszczędzania 2027",
+    "hook": "Kupujesz pod wpływem impulsu? Sprawdź to!",
+    "style": "split|light|stripes|stack",
+    "hour": 13,
+    "source": "ai",
+    "published_at": "2026-12-16 13:30",
+    "instagram": "17898396732438684",
+    "facebook": "1492737597254837_122107649103575797"
   }
 ]
