@@ -78,6 +78,8 @@ def record(meta, hour):
         posts.append(entry)
     entry.update({"format": meta["format"], "ebook": meta["ebook"], "title": meta["title"], "hook": meta.get("hook", ""),
                   "style": meta.get("style", ""), "hour": entry.get("hour", hour), "source": meta.get("source", entry.get("source")),
+                  "points": meta.get("points", entry.get("points")), "review": meta.get("review", entry.get("review")),
+                  "recykling": meta.get("recykling", entry.get("recykling")),
                   "published_at": entry.get("published_at") or dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")})
     for net in ("instagram", "facebook"):
         if meta["published"].get(net):
@@ -211,6 +213,17 @@ def collect():
     save(ACCOUNT, acc)
 
 
+# ------------------------------------------------------------------ przykłady dla redaktora postów
+
+def examples(n=3):
+    """Haki najlepszych i najsłabszych postów (z ocenionych) – redaktor postów uczy się na nich."""
+    r = sorted(rated(load(POSTS, []), today()), key=lambda p: p["rel"])
+    if len(r) < 6:
+        return {}
+    return {"good": [p["hook"] for p in r[::-1][:n] if p.get("hook") and p["rel"] >= 1.2],
+            "weak": [p["hook"] for p in r[:n] if p.get("hook") and p["rel"] <= 0.8]}
+
+
 # ------------------------------------------------------------------ ocena
 
 def score(p):
@@ -340,6 +353,13 @@ def plan(brand):
         if m and m["ebook"] == eid:
             days[d.isoformat()].update(moment=m["temat"], note=(why + ", " if why else "") + "na czasie")
 
+    import recykling
+    if recykling.backfill_points(posts):
+        save(POSTS, posts)
+        r = rated(posts, now)
+    rec = recykling.apply(days, r, posts, now)
+    if rec:
+        print(f"Plan: recykling hitu z {rec}")
     result = {"updated": now.isoformat(), "rated_posts": len(r), "days": days,
               "stats": {"format": f_stats, "ebook": e_stats, "hour": h_stats}}
     save(PLAN, result)
@@ -411,7 +431,8 @@ def report(brand):
         rel = r.get(p["date"], {}).get("rel")
         rel_txt = "liczy się (2 dni)" if rel is None else f"{rel:.2f}×".replace(".", ",")
         rows.append(f'<tr><td>{p["date"]}<br><small>{p.get("hour", "?")}:30</small></td><td>{FORMAT_PL.get(p["format"], p["format"])}</td>'
-                    f'<td>{html.escape(titles.get(p["ebook"], p["ebook"]))}<br><small>{html.escape(p.get("hook") or "")}</small></td>'
+                    f'<td>{html.escape(titles.get(p["ebook"], p["ebook"]))}<br><small>{"♻️ " if p.get("recykling") else ""}{html.escape(p.get("hook") or "")}'
+                    f'{(" · ✍️ " + str(p["review"]["score"]) + "/10") if p.get("review") else ""}</small></td>'
                     f'<td>{_num(ig.get("reach"))}</td><td>{_num(ig.get("likes"))}</td><td>{_num(ig.get("saved"))}</td>'
                     f'<td>{_num(ig.get("shares"))}</td><td>{_num(ig.get("comments"))}</td>'
                     f'<td>{_num(fb.get("reactions"))} / {_num(fb.get("comments"))} / {_num(fb.get("shares"))}</td><td><b>{rel_txt}</b></td></tr>')

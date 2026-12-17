@@ -75,19 +75,27 @@ def generate(day):
     ebook = by_id.get(planned.get("ebook")) or brand["ebooks"][day.toordinal() % len(brand["ebooks"])]
     fmt = os.environ.get("FORMAT") or planned.get("format") or WEEK[day.weekday()]
     eid = ebook["id"]
-    i = state["tip_index"].get(eid, 0)
-    tip = ebook["tips"][i % len(ebook["tips"])]
-    state["tip_index"][eid] = i + 1
+    import recykling
+    orig = recykling.source(load(os.path.join(ROOT, "data", "posts.json"), []), planned["recykling"]) if planned.get("recykling") else None
+    if orig and orig.get("points"):
+        tip = {"hook": orig["hook"], "points": orig["points"], "insight": "To jeden z naszych najlepszych tematów."}
+        print(f"Recykling hitu z {orig['date']}: „{orig['hook']}” → {fmt}")
+    else:
+        orig = None
+        i = state["tip_index"].get(eid, 0)
+        tip = ebook["tips"][i % len(ebook["tips"])]
+        state["tip_index"][eid] = i + 1
 
     # kolejny fragment ebooka (jeśli jest klucz) + lista tematów, których nie powtarzamy
-    chunks = content.book_chunks(eid)
+    chunks = None if orig else content.book_chunks(eid)  # recykling: fakty z oryginalnego posta
     fragment = None
     if chunks:
         ci = state.setdefault("chunk_index", {}).get(eid, 0)
         fragment = chunks[ci % len(chunks)]
         state["chunk_index"][eid] = ci + 1
     hooks = state.setdefault("hooks", {}).setdefault(eid, [])
-    text = content.make(brand, ebook, tip, fmt, fragment, hooks, planned.get("moment"))
+    text = content.make(brand, ebook, tip, fmt, fragment, hooks, planned.get("moment"), examples=learn.examples(),
+                        extra=recykling.extra_prompt(orig, fmt) if orig else None)
     hooks.append(text["hook"])
     line = narzedzia.caption_line(eid, day)
     if line:  # zdanie o darmowym narzędziu przed hashtagami
@@ -126,7 +134,8 @@ def generate(day):
 
     meta = {
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
-        "hook": text["hook"], "caption": text["full_caption"], "source": text.get("source", "ai"), "pin_title": text["pin_title"], "pin_description": text["pin_description"],
+        "hook": text["hook"], "caption": text["full_caption"], "source": text.get("source", "ai"),
+        "points": text.get("points"), "review": text.get("review"), "recykling": orig["date"] if orig else None, "pin_title": text["pin_title"], "pin_description": text["pin_description"],
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
         "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
@@ -259,6 +268,11 @@ def do_learn():
         learn.collect()
     import zasiegi
     zasiegi.collect(learn.today())
+    import straznik
+    try:
+        straznik.run(learn.today())
+    except Exception as e:  # strażnik nie może zatrzymać raportu
+        print("Strażnik:", e)
     learn.plan(brand)
     learn.report(brand)
     print("Raport i plan gotowe")

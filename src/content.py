@@ -201,10 +201,70 @@ def fallback(brand, ebook, tip, fmt):
     }
 
 
-def make(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None):
-    out = from_gemini(build_prompt(brand, ebook, tip, fmt, fragment, avoid, moment))
+REVIEW_POST = {
+    "type": "OBJECT",
+    "properties": {"score": {"type": "INTEGER"}, "hook": {"type": "INTEGER"}, "value": {"type": "INTEGER"},
+                   "problems": {"type": "ARRAY", "items": {"type": "STRING"}}},
+    "required": ["score", "hook", "value", "problems"],
+}
+POST_MIN_SCORE = 7  # poniżej – post jest pisany od nowa (raz)
+
+
+def review_post(out, fmt, fragment, ebook, examples=None):
+    """Redaktor postów: czy hak zatrzymuje przewijanie, czy post daje konkret wart zapisania, czy fakty zgadzają się ze źródłem."""
+    ex = examples or {}
+    good = "\n".join(f"- {h}" for h in ex.get("good", [])) or "- (jeszcze brak danych)"
+    weak = "\n".join(f"- {h}" for h in ex.get("weak", [])) or "- (jeszcze brak danych)"
+    source = fragment or f"{ebook['contents']} Porady: " + "; ".join(t["hook"] + ": " + ", ".join(t["points"]) for t in ebook.get("tips", [])[:6])
+    return from_gemini(f"""Jesteś wymagającym redaktorem polskiego Instagrama o pieniądzach i pracy. Oceń post ({FORMAT_HINT[fmt]}) przed publikacją.
+Hak (pierwsze zdanie / tekst na grafice): {out['hook']}
+Punkty na slajdach: {' | '.join(out['points'])}
+Opis:
+{out['caption'][:1500]}
+
+Źródło faktów (poradnik):
+<<<
+{source[:6000]}
+>>>
+Haki, które u nas zadziałały najlepiej (więcej zapisań i zasięgu):
+{good}
+Haki, które zadziałały słabo:
+{weak}
+
+Oceń w skali 1–10:
+- "hook": czy pierwsze zdanie zatrzymuje przewijanie – konkretny problem lub ciekawostka odbiorcy, nie ogólnik ani reklama,
+- "value": czy post daje konkret, który chce się ZAPISAĆ (lista, kroki, przykład, kwota z poradnika), a nie tylko zachętę do zakupu,
+- "score": ogólna ocena, czy wypuścić post.
+"problems": konkretne poprawki (max 5), np. słaby hak – zaproponuj lepszy kierunek; punkty zbyt ogólne; fakt, liczba lub obietnica, której nie ma w źródle (zawsze zgłoś!); powtórzenia; błędy językowe.
+Jeśli wszystko w porządku: problems = [].""", schema=REVIEW_POST, temperature=0.2,
+        check=lambda r: isinstance(r.get("problems"), list) and isinstance(r.get("score"), int))
+
+
+def make(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None, examples=None, extra=None):
+    prompt = build_prompt(brand, ebook, tip, fmt, fragment, avoid, moment) + (("\n" + extra) if extra else "")
+    out = from_gemini(prompt)
+    if out:
+        r = review_post(out, fmt, fragment, ebook, examples)
+        if r:
+            print(f"Redaktor postów: ocena {r['score']}/10 (hak {r['hook']}, wartość {r['value']}), uwagi: {len(r['problems'])}")
+            for x in r["problems"]:
+                print("  –", x[:200])
+            review = {"score": r["score"], "hook": r["hook"], "value": r["value"], "rewritten": False}
+            if r["score"] < POST_MIN_SCORE or r["hook"] < POST_MIN_SCORE - 1 or r["value"] < POST_MIN_SCORE - 1:
+                fixes = "\n".join(f"- {x}" for x in r["problems"]) or "- mocniejszy hak i więcej konkretu wartego zapisania"
+                b = from_gemini(prompt + f"\nPoprzednia wersja (JSON): {json.dumps(out, ensure_ascii=False)}\n"
+                                         f"Redaktor ocenił ją na {r['score']}/10 i zgłosił – popraw wszystko, zostaw to, co dobre:\n{fixes}",
+                                temperature=0.7)
+                if b:
+                    r2 = review_post(b, fmt, fragment, ebook, examples)
+                    if r2 and r2["score"] >= r["score"]:
+                        print(f"Po poprawkach: ocena {r2['score']}/10 (hak {r2['hook']}, wartość {r2['value']})")
+                        out, review = b, {"score": r2["score"], "hook": r2["hook"], "value": r2["value"], "rewritten": True}
+                    else:
+                        print("Poprawiona wersja nie była lepsza – zostaje pierwsza")
+            out["review"] = review
     out = dict(out, source="ai") if out else dict(fallback(brand, ebook, tip, fmt), source="zapas")
-    if out["hook"] in avoid and fragment is None:
+    if out["hook"] in avoid and fragment is None and not extra:
         out["hook"] = tip["hook"]
     tags = list(CORE_TAGS.get(ebook["id"], []))
     for t in out["hashtags"]:

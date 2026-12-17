@@ -69,3 +69,8 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - **Lepsze tytuły**: strona z ≥30 wyświetleniami i klikalnością <2% dostaje nowy tytuł; po 4 tygodniach ocena i ewentualny powrót.
 - **Sezon z wyprzedzeniem**: 10–49 dni przed sezonem z `data/na_czasie.json` (pole „fraza”) temat trafia do kolejki bloga.
 - **Strażnik indeksowania**: URL Inspection API, wynik w raporcie (zakładka 🔎 Google).
+
+## Agenci jakości i sprzedaży
+- **Redaktor postów** (src/content.py `review_post`): ocenia hak i wartość do zapisania; poniżej 7/10 post jest pisany od nowa. Uczy się na najlepszych i najsłabszych hakach (`learn.examples`).
+- **Strażnik sklepu i linków** (src/straznik.py): codziennie linki na stronie (offline), strony poradników w sklepie i ceny, link w bio, najważniejsze strony. Wynik w raporcie („Sklep i linki”).
+- **Recykling hitów** (src/recykling.py): post z wynikiem ≥1,3× sprzed 3–17 tygodni wraca w weekend w innej formie i z nowym hakiem (najwyżej raz w tygodniu).

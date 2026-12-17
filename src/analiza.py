@@ -171,6 +171,20 @@ def health(d):
     if errs:
         items.append(("warn", "Odpowiedzi „CHECKLISTA”", esc(errs[-1].get("msg", ""))[:140]))
 
+    # 10. strażnik sklepu i linków
+    st = load(os.path.join(DATA, "straznik.json"), None)
+    if st:
+        import straznik
+        probs = straznik.problems(st)
+        if probs:
+            for lvl, msg in probs:
+                items.append((lvl, "Sklep i linki", msg))
+        else:
+            n = len([x for x in (st.get("shop") or []) if x.get("ok")])
+            items.append(("ok", "Sklep i linki", f"Sprawdzone {st['date']}: linki na stronie działają"
+                          + (f", {n} stron poradników w sklepie odpowiada" if n else "")
+                          + (", link w bio działa" if (st.get("bio") or {}).get("ok") else "") + "."))
+
     cards = "".join(f'<div class="st" style="--c:{STATUS[s][1]}"><span aria-hidden="true">{STATUS[s][0]}</span><div>'
                     f'<span class="l">{STATUS[s][2]}</span><b>{esc(t)}</b>{esc(x)}</div></div>' for s, t, x in items)
     return items, f'<section><h2>Stan automatu</h2><div class="status">{cards}</div></section>'
