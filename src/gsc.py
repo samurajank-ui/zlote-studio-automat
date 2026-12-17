@@ -145,6 +145,9 @@ def run(day, force=False):
     top = sorted(({"query": r["keys"][1], "page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"],
                    "position": round(r["position"], 1)} for r in rows), key=lambda x: -x["impressions"])
     state["last"] = {"date": day.isoformat(), "clicks": clicks, "impressions": impr, "position": round(pos, 1), "top": top[:15]}
+    import google_boty
+    state["last"]["pages"] = {u: {"impressions": v["impressions"], "clicks": v["clicks"], "position": round(v["position"], 1)}
+                              for u, v in google_boty._page_stats(rows).items()}
     print(f"Google (28 dni): {impr} wyświetleń, {clicks} kliknięć, średnia pozycja {pos:.1f}")
     tool_rows = [r for r in rows if "/narzedzia/" in r["keys"][0]]
     t_impr = sum(r["impressions"] for r in tool_rows)
@@ -182,7 +185,6 @@ def run(day, force=False):
         print("Bot Google: na razie brak artykułów na 2. stronie z wystarczającą liczbą wyświetleń")
     state["history"] = (state["history"] + done)[-50:]
     # pozostałe boty: nowe tematy, testy tytułów, strażnik indeksowania
-    import google_boty
     brand = load(os.path.join(ROOT, "data", "ebooks.json"), {"ebooks": []})
     for name, fn in (("Nowe tematy", lambda: google_boty.tematy(rows, day, brand)),
                      ("Tytuły", lambda: google_boty.tytuly(rows, day, state)),

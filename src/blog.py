@@ -83,6 +83,17 @@ def _similar(a, b):
     return bool(sa and sb) and len(sa & sb) / len(sa | sb) >= 0.7
 
 
+def _coverage(phrase, chunks):
+    """Jaką część słów frazy zawiera najlepszy fragment poradnika: (pokrycie 0–1, fragment)."""
+    ps = _stems(phrase)
+    best_ch, best = None, -1.0
+    for ch in chunks:
+        c = len(ps & _stems(ch)) / max(1, len(ps))
+        if c > best:
+            best_ch, best = ch, c
+    return best, best_ch
+
+
 def choose(brand, posts, today=None):
     """Ebook z najmniejszą liczbą artykułów (głównie z kierunku „pieniądze i praca”); fraza z długiego ogona,
     którą treść ebooka naprawdę pokrywa; najlepszy fragment. Odrzucone niedawno frazy i poradniki są pomijane."""
@@ -98,22 +109,37 @@ def choose(brand, posts, today=None):
     ebook = min(pool, key=lambda e: (count[e["id"]], last.get(e["id"], ""), e["id"]))
     used = [p["keyword"] for p in posts] + [r["keyword"] for r in rej]
     import google_boty
-    queued = google_boty.queue_next(today, used + [p.get("title", "") for p in posts])
-    if queued and any(e["id"] == queued["ebook"] for e in brand["ebooks"]):
-        ebook = next(e for e in brand["ebooks"] if e["id"] == queued["ebook"])
-        print(f"Temat z kolejki ({queued['source']}): {queued['reason']}")
+    done_titles = used + [p.get("title", "") for p in posts]
+    for _ in range(3):  # najwyżej 3 tematy z kolejki na próbę – za słabo pokryte odkładamy
+        queued = google_boty.queue_next(today, done_titles)
+        if not queued:
+            break
+        qe = next((e for e in brand["ebooks"] if e["id"] == queued["ebook"]), None)
+        if not qe:
+            google_boty.queue_skip(queued, "nieznany poradnik")
+            continue
+        qchunks = content.book_chunks(qe["id"])
+        if qchunks:
+            cover = lambda ph: _coverage(ph, qchunks)  # noqa: E731
+        else:  # bez pełnej treści poradnika (brak klucza) nie odrzucamy tematu – sprawdzi go redaktor
+            cover = lambda ph: (1.0, qe["contents"])  # noqa: E731
+        pick = google_boty.refine(queued["keyword"], suggest, cover, avoid=used)
+        if pick:
+            phrase, chunk, validated = pick
+            google_boty.queue_mark(queued, phrase, validated)
+            print(f"Temat z kolejki ({queued['source']}): {queued['reason']}")
+            if phrase != queued["keyword"]:
+                print(f"  podpowiedzi Google: „{queued['keyword']}” → „{phrase}”")
+            print("  " + ("potwierdzone w podpowiedziach Google" if validated else "brak w podpowiedziach Google – piszemy, ale ruch może być mały"))
+            return qe, phrase, queued["keyword"], chunk, [p["title"] for p in posts if p["ebook"] == qe["id"]]
+        google_boty.queue_skip(queued, "poradnik ma za mało treści na ten temat")
+        print(f"Temat z kolejki pominięty (za mało treści w poradniku): „{queued['keyword']}”")
     used_seeds = [p.get("seed", p["keyword"]) for p in posts if p["ebook"] == ebook["id"]]
     seeds = ([k for k in kw.get(ebook["id"], []) if k not in used_seeds] or kw.get(ebook["id"], []))[:3]
     chunks = content.book_chunks(ebook["id"]) or [ebook["contents"]]
 
     def coverage(phrase):
-        ps = _stems(phrase)
-        best_ch, best = None, -1.0
-        for ch in chunks:
-            c = len(ps & _stems(ch)) / max(1, len(ps))
-            if c > best:
-                best_ch, best = ch, c
-        return best, best_ch
+        return _coverage(phrase, chunks)
 
     cands = []
     for si, seed in enumerate(seeds):
@@ -134,8 +160,6 @@ def choose(brand, posts, today=None):
         score = cov * 2 + longtail - rank * 0.05
         if not best or score > best[0]:
             best = (score, phrase, seed, ch)
-    if queued and queued["ebook"] == ebook["id"]:
-        best = (9, queued["keyword"], queued["keyword"], coverage(queued["keyword"])[1])
     if not best:
         seed = seeds[0] if seeds else ebook["title"]
         best = (0, seed, seed, coverage(seed)[1])
@@ -384,7 +408,9 @@ def run(day, brand, base, force=False):
             slug = slugify(a["title"])
             if any(p["slug"] == slug for p in posts):
                 slug = f"{slug}-{day.isoformat()}"
+            src = google_boty.queue_source(seed)
             entry = {"date": day.isoformat(), "ebook": ebook["id"], "keyword": keyword, "seed": seed, "slug": slug, "score": r["score"], "title": a["title"],
+                     "source": src or "rotacja",
                      "description": a["meta_description"], "pin_title": a["pin_title"], "pin_description": a["pin_description"],
                      "hashtags": [t if t.startswith("#") else "#" + t for t in ebook.get("hashtags", [])][:4] + [brand["brand_tag"]]}
             related = [p for p in reversed(posts) if p["ebook"] == ebook["id"]][:3]
@@ -397,7 +423,7 @@ def run(day, brand, base, force=False):
             posts.append(entry)
             with open(STORE, "w", encoding="utf-8") as f:
                 json.dump(posts, f, ensure_ascii=False, indent=2)
-            google_boty.queue_done(keyword, day, slug)
+            google_boty.queue_done(seed, day, slug)
             print(f"Artykuł: „{a['title']}” (fraza: {keyword})")
     os.makedirs(os.path.join(DOCS, "blog"), exist_ok=True)
     import seo

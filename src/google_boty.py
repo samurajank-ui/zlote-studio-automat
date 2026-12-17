@@ -76,6 +76,51 @@ def queue_next(today, used):
     return ready[0] if ready else None
 
 
+def refine(keyword, suggest, coverage, avoid=()):
+    """Sprawdza frazę w podpowiedziach Google i w treści poradnika.
+    Zwraca (fraza, fragment poradnika, czy potwierdzona w podpowiedziach) albo None, gdy poradnik nie pokrywa tematu.
+    Podpowiedzi są w kolejności popularności – bliski wariant, który ludzie wpisują częściej, wygrywa z naszą frazą."""
+    words = keyword.split()
+    sugg = []
+    for q in dict.fromkeys([keyword, " ".join(words[:2])]):
+        sugg += [s_.strip().lower() for s_ in suggest(q)]
+    sugg = [s_ for s_ in dict.fromkeys(sugg) if 2 <= len(s_.split()) <= 8
+            and not re.search(r"\b(19|20)\d\d\b|pdf|chomikuj|allegro|olx|forum|wikipedia", s_)]
+    variants = [s_ for s_ in sugg if _cover(keyword, s_) >= 0.6 and _cover(s_, keyword) >= 0.5]
+    validated = bool(variants) or keyword in sugg
+    order = list(dict.fromkeys(variants + [keyword]))  # popularniejsze warianty najpierw, nasza fraza na końcu
+    order = [o for o in order if not any(_cover(o, a) >= 0.8 and _cover(a, o) >= 0.8 for a in avoid)] or [keyword]
+    # wariant z podpowiedzi musi być prawie w całości pokryty treścią poradnika (artykuł ma uczciwie odpowiedzieć),
+    # nasza fraza – tak jak zwykłe tematy bloga; na koniec wystarczy połowa
+    for o in order:
+        cov, chunk = coverage(o)
+        if cov >= (0.6 if o == keyword else 0.75):
+            return o, chunk, validated
+    cov, chunk = coverage(order[-1])
+    return (order[-1], chunk, validated) if cov >= 0.5 else None
+
+
+def queue_mark(item, phrase, validated):
+    q = load(QUEUE, [])
+    for x in q:
+        if x["keyword"] == item["keyword"] and not x.get("done"):
+            x["phrase"], x["validated"] = phrase, validated
+    save(QUEUE, q)
+
+
+def queue_skip(item, reason):
+    q = load(QUEUE, [])
+    for x in q:
+        if x["keyword"] == item["keyword"] and not x.get("done"):
+            x["done"], x["skipped"] = "pominięty", reason
+    save(QUEUE, q)
+
+
+def queue_source(keyword):
+    """Skąd był temat artykułu: „sezon”, „google” albo None (zwykła rotacja)."""
+    return next((x["source"] for x in load(QUEUE, []) if x["keyword"] == keyword and not x.get("done")), None)
+
+
 def queue_done(keyword, day, slug):
     q = load(QUEUE, [])
     for x in q:
@@ -342,14 +387,44 @@ def tab(google_html, esc=html.escape):
         src = {"google": "🔎 z Google", "sezon": "📅 sezon"}
         open_ = [x for x in q if not x.get("done")]
         done = [x for x in q if x.get("done")][-5:][::-1]
-        rows = "".join(f'<tr><td>{esc(x["keyword"])}</td><td>{src.get(x["source"], x["source"])}</td><td><small>{esc(x["reason"])}</small></td></tr>' for x in open_)
-        drows = "".join(f'<li>{x["done"]}: „{esc(x["keyword"])}” ({src.get(x["source"], x["source"])})'
+        def check(x):
+            if "validated" not in x:
+                return "sprawdzi przy pisaniu"
+            return ("✅ ludzie tego szukają" if x["validated"] else "⚠️ brak w podpowiedziach") + (
+                f' → „{esc(x["phrase"])}”' if x.get("phrase") and x["phrase"] != x["keyword"] else "")
+        rows = "".join(f'<tr><td>{esc(x["keyword"])}</td><td>{src.get(x["source"], x["source"])}</td><td><small>{esc(x["reason"])}</small></td>'
+                       f'<td><small>{check(x)}</small></td></tr>' for x in open_)
+        drows = "".join(f'<li>{x["done"]}: „{esc(x.get("phrase") or x["keyword"])}” ({src.get(x["source"], x["source"])})'
+                        + (f' – pominięty: {esc(x["skipped"])}' if x.get("skipped") else "")
                         + (f' – <a href="{SITE}/blog/{x["slug"]}/">artykuł</a>' if x.get("slug") else "") + "</li>" for x in done)
         parts.append('<section><h2>📝 Kolejka tematów bloga</h2>'
-                     + (f'<div class="wrap"><table><tr><th>Temat (fraza)</th><th>Skąd</th><th>Dlaczego</th></tr>{rows}</table></div>' if rows
+                     + (f'<div class="wrap"><table><tr><th>Temat (fraza)</th><th>Skąd</th><th>Dlaczego</th><th>Podpowiedzi Google</th></tr>{rows}</table></div>' if rows
                         else "<p>Kolejka pusta – blog pisze według zwykłej rotacji.</p>")
                      + (f"<h3>Ostatnio napisane z kolejki</h3><ul>{drows}</ul>" if drows else "")
                      + "<p><small>Najpierw tematy sezonowe (pisane 10–49 dni przed sezonem), potem hasła z Google, potem zwykła rotacja poradników.</small></p></section>")
+    pages = (g.get("last") or {}).get("pages") or {}
+    arts = load(os.path.join(DATA, "blog.json"), [])
+    if arts and pages:
+        names = {"sezon": "📅 sezon z wyprzedzeniem", "google": "🔎 tematy z Google", "rotacja": "zwykła rotacja"}
+        groups = {}
+        for a in arts:
+            st = pages.get(f"{SITE}/blog/{a['slug']}/", {})
+            gr = groups.setdefault(a.get("source", "rotacja"), {"n": 0, "impressions": 0, "clicks": 0, "pos": [], "age": []})
+            gr["n"] += 1
+            gr["impressions"] += st.get("impressions", 0)
+            gr["clicks"] += st.get("clicks", 0)
+            if st.get("impressions"):
+                gr["pos"].append(st["position"])
+            gr["age"].append((dt.date.fromisoformat(g["last"]["date"]) - dt.date.fromisoformat(a["date"])).days)
+        rows = "".join(f'<tr><td>{names.get(k, k)}</td><td>{v["n"]}</td><td>{sum(v["age"]) // len(v["age"])} dni</td>'
+                       f'<td>{v["impressions"] / v["n"]:.1f}</td><td>{v["clicks"]}</td>'
+                       f'<td>{(sum(v["pos"]) / len(v["pos"])):.1f}</td></tr>'.replace(".", ",") if v["pos"] else
+                       f'<tr><td>{names.get(k, k)}</td><td>{v["n"]}</td><td>{sum(v["age"]) // len(v["age"])} dni</td><td>0</td><td>0</td><td>–</td></tr>'
+                       for k, v in sorted(groups.items()))
+        parts.append('<section><h2>📈 Czy boty działają?</h2><div class="wrap"><table><tr><th>Skąd temat artykułu</th><th>Artykuły</th>'
+                     '<th>Średni wiek</th><th>Wyświetlenia na artykuł (28 dni)</th><th>Kliknięcia</th><th>Średnia pozycja</th></tr>'
+                     f'{rows}</table></div><p><small>Porównuj grupy o podobnym wieku – Google potrzebuje 4–8 tygodni, żeby ocenić nowy artykuł. '
+                     'Artykuły sprzed botów liczą się jako „zwykła rotacja”.</small></p></section>')
     tests = g.get("titles") or {}
     if tests:
         def pc(v):
