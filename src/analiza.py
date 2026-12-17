@@ -375,5 +375,5 @@ def sections(brand, now, rated):
     d = gather(brand, now)
     items, health_html = health(d)
     top = health_html + todo(d, items)
-    middle = funnel(d) + trends(d) + ebooks(d, rated) + google(d) + calendar(d) + goals(d)
+    middle = funnel(d) + trends(d) + ebooks(d, rated) + calendar(d) + goals(d)
     return top, middle

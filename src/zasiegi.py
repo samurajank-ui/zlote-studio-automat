@@ -306,16 +306,17 @@ def collect(today):
 
 TABS_CSS = """.tabs{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}.tabs label{background:#e8e2d4;border-radius:10px 10px 0 0;
 padding:10px 16px;cursor:pointer;font-weight:600}input.tab{display:none}.panel{display:none}
-#t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3]{background:#113d34;color:#fff}
-#t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3{display:block}"""
+#t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3],#t4:checked~.tabs label[for=t4]{background:#113d34;color:#fff}
+#t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3,#t4:checked~#p4{display:block}"""
 
 
-def tabs(main_html, pin_html, fb_html):
+def tabs(main_html, pin_html, fb_html, google_html=""):
     return ('<input type="radio" name="tab" id="t1" class="tab" checked><input type="radio" name="tab" id="t2" class="tab">'
-            '<input type="radio" name="tab" id="t3" class="tab"><div class="tabs"><label for="t1">📊 Ogólne i Instagram</label>'
+            '<input type="radio" name="tab" id="t3" class="tab"><input type="radio" name="tab" id="t4" class="tab">'
+            '<div class="tabs"><label for="t1">📊 Ogólne i Instagram</label><label for="t4">🔎 Google</label>'
             '<label for="t2">📌 Pinterest</label><label for="t3">👍 Facebook</label></div>'
             f'<div class="panel" id="p1">{main_html}</div><div class="panel" id="p2">{pin_html}</div>'
-            f'<div class="panel" id="p3">{fb_html}</div>'
-            "<script>(function(){var m={'#pinterest':'t2','#facebook':'t3'}[location.hash];if(m)document.getElementById(m).checked=true;"
+            f'<div class="panel" id="p3">{fb_html}</div><div class="panel" id="p4">{google_html}</div>'
+            "<script>(function(){var m={'#pinterest':'t2','#facebook':'t3','#google':'t4'}[location.hash];if(m)document.getElementById(m).checked=true;"
             "document.querySelectorAll('input.tab').forEach(function(i){i.addEventListener('change',function(){"
-            "history.replaceState(null,'',{t2:'#pinterest',t3:'#facebook'}[i.id]||location.pathname)})})})()</script>")
+            "history.replaceState(null,'',{t2:'#pinterest',t3:'#facebook',t4:'#google'}[i.id]||location.pathname)})})})()</script>")

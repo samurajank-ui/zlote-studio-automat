@@ -62,3 +62,10 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - Każda strona bloga ma menu tematów, okruszki (BreadcrumbList) i „Przeczytaj też” odświeżane przy każdym nowym artykule.
 - Do każdego artykułu powstają do 4 dodatkowych pinów (pytania z FAQ), które trafiają do kanałów RSS po 3, 8, 14 i 21 dniach.
 - Po każdej publikacji nowe i zmienione adresy z sitemap.xml są zgłaszane do IndexNow (Bing i inne); klucz w `data/indexnow.json` i `docs/<klucz>.txt`.
+
+## Boty Google (src/google_boty.py, wtorki + blog)
+- **Rozbudowa artykułów** (src/gsc.py): artykuły na pozycjach 5–30 dostają sekcje i FAQ pod hasła z Search Console.
+- **Nowe tematy z Google**: hasła, na które Google nas pokazuje, a nie mamy artykułu → `data/blog_kolejka.json`.
+- **Lepsze tytuły**: strona z ≥30 wyświetleniami i klikalnością <2% dostaje nowy tytuł; po 4 tygodniach ocena i ewentualny powrót.
+- **Sezon z wyprzedzeniem**: 10–49 dni przed sezonem z `data/na_czasie.json` (pole „fraza”) temat trafia do kolejki bloga.
+- **Strażnik indeksowania**: URL Inspection API, wynik w raporcie (zakładka 🔎 Google).

@@ -22,7 +22,7 @@ SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 PROPERTY = os.environ.get("GSC_PROPERTY", SITE + "/")
 RUN_DAY = 1          # wtorek
 MAX_PAGES = 2        # ile artykułów tygodniowo
-MIN_IMPRESSIONS = 3  # minimum wyświetleń hasła w 28 dni
+MIN_IMPRESSIONS = 2  # minimum wyświetleń hasła w 28 dni
 COOLDOWN_DAYS = 30   # ten sam artykuł najwyżej raz na miesiąc
 
 SCHEMA = {
@@ -105,10 +105,11 @@ ARTYKUŁ:
         new_toc += f'<li><a href="#s{i}">{html.escape(s["heading"])}</a></li>'
     faq_new = a["faq"][:3]
     faq_html = "".join(f"<h3>{html.escape(f['question'])}</h3><p>{html.escape(f['answer'])}</p>" for f in faq_new)
-    if '<section class="faq">' not in page or "</ol></nav>" not in page:
+    if '<section class="faq">' not in page:
         return False
     page = page.replace('<section class="faq">', new_secs + '<section class="faq">', 1)
-    page = page.replace("</ol></nav>", new_toc + "</ol></nav>", 1)
+    if "</ol></nav>" in page:  # spis treści (starsze artykuły go nie mają)
+        page = page.replace("</ol></nav>", new_toc + "</ol></nav>", 1)
     page = re.sub(r'(<section class="faq"><h2>Najczęstsze pytania</h2>.*?)(</section>)', lambda m: m.group(1) + faq_html + m.group(2), page, count=1, flags=re.S)
     # dane strukturalne: FAQ i data aktualizacji
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
@@ -158,7 +159,7 @@ def run(day, force=False):
     cand = {}
     for q in top:
         p = by_url.get(q["page"].split("?")[0].split("#")[0])
-        if not p or not (4.5 <= q["position"] <= 20) or q["impressions"] < MIN_IMPRESSIONS:
+        if not p or not (4.5 <= q["position"] <= 30) or q["impressions"] < MIN_IMPRESSIONS:
             continue
         last = state["improved"].get(p["slug"])
         if last and (day - dt.date.fromisoformat(last)).days < COOLDOWN_DAYS:
@@ -180,5 +181,15 @@ def run(day, force=False):
     else:
         print("Bot Google: na razie brak artykułów na 2. stronie z wystarczającą liczbą wyświetleń")
     state["history"] = (state["history"] + done)[-50:]
+    # pozostałe boty: nowe tematy, testy tytułów, strażnik indeksowania
+    import google_boty
+    brand = load(os.path.join(ROOT, "data", "ebooks.json"), {"ebooks": []})
+    for name, fn in (("Nowe tematy", lambda: google_boty.tematy(rows, day, brand)),
+                     ("Tytuły", lambda: google_boty.tytuly(rows, day, state)),
+                     ("Indeksowanie", lambda: google_boty.indeks(token, day, state, PROPERTY))):
+        try:
+            fn()
+        except Exception as e:  # jeden bot nie może zatrzymać pozostałych
+            print(f"Bot „{name}”: błąd", str(e)[:200])
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=1)

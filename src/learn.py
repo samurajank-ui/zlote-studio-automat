@@ -484,7 +484,9 @@ def report(brand):
 <section><h2>Plan na najbliższe 7 dni</h2><table><tr><th>Dzień</th><th>Godzina</th><th>Format</th><th>Ebook</th><th>Uwagi</th></tr>{plan_rows}</table>
 <p><small>Zasady: każdy ebook co najmniej raz w tygodniu, a 2 dodatkowe dni dostają ebooki z najlepszym wynikiem. Każdy format co najmniej raz, oferta raz w tygodniu, 3 dodatkowe dni dla najlepszych formatów.
 Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znaną godzinę, żeby się czegoś nauczyć.</small></p></section>"""
-    tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc))
+    import google_boty
+    tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc),
+                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})))
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title>
 <style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px;background:#f6f3ec;color:#1d1d1d}}
