@@ -95,6 +95,12 @@ jobs:
           GSC_KEY: ${{ secrets.GSC_KEY }}
         run: python src/main.py gsc
 
+      - name: Biuro słów kluczowych (zwiadowca, analityk, strateg, księgowy)
+        continue-on-error: true
+        env:
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+        run: python src/main.py biuro
+
       - name: Magnes ruchu (świeże piny do lejka)
         continue-on-error: true
         env:

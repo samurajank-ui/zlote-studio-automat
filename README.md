@@ -86,3 +86,18 @@ artykułów (starszych niż 25 dni) i stron „zajrzyj do środka”.
 - grafika w wyglądzie, którego poradnik jeszcze nie miał; link z utm_campaign=magnes; grafiki starsze niż 60 dni są usuwane,
 - artykuły i kalkulatory dostają dopasowaną ramkę „🎁 Darmowa checklista”, która przewija do formularza zapisu,
 - wyniki: raport → zakładka Pinterest → „🧲 Magnes ruchu”. Dane: data/magnes.json.
+
+## Biuro słów kluczowych (src/biuro.py, codziennie)
+
+Czterech agentów, którzy wybierają hasła dla bloga i Magnesu ruchu i uczą się na wynikach:
+1. **Zwiadowca** – codziennie 3 tematy: podpowiedzi wyszukiwarki dla „temat + litera” i „jak/czy/ile… temat” (~22 zapytania na temat,
+   ten sam temat najwyżej co 14 dni) + prawdziwe hasła z Search Console. Pamięta popyt (jak wysoko i jak często hasło się pojawia)
+   i datę pierwszego pojawienia (nowe = rosnące).
+2. **Analityk** – pokrycie hasła treścią poradnika, popyt, intencja (pytanie / narzędzie / zakup / temat), pozycja w Google,
+   sezon, czy mamy już artykuł. Odrzuca nazwy banków, kryptowaluty, hazard, leki, lata, „pdf/chomikuj”, markę.
+3. **Strateg** – 6 strategii: pytania, luka w Google (poz. 5–20), rosnące, sezon, narzędziowe, pewniaki. W poniedziałki i czwartki
+   losuje strategię próbkowaniem Thompsona (skuteczne częściej, słabsze dalej testowane) i wstawia najlepsze hasło do kolejki bloga
+   (najwyżej 2 czekające). Magnes ruchu bierze z banku hasła do pinów (pasujące do treści strony i jej rodzaju).
+4. **Księgowy** – po 28 dniach ocenia (0–1) każde przydzielone hasło: artykuł – wyświetlenia i kliknięcia w Google, pin – wejścia
+   i zapisania z Pinteresta; aktualizuje skuteczność strategii.
+Raport: zakładka Google → „🏢 Biuro słów kluczowych”. Dane: data/biuro.json.

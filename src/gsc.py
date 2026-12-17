@@ -144,7 +144,8 @@ def run(day, force=False):
     pos = (sum(r["position"] * r["impressions"] for r in totals) / impr) if impr else 0
     top = sorted(({"query": r["keys"][1], "page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"],
                    "position": round(r["position"], 1)} for r in rows), key=lambda x: -x["impressions"])
-    state["last"] = {"date": day.isoformat(), "clicks": clicks, "impressions": impr, "position": round(pos, 1), "top": top[:15]}
+    state["last"] = {"date": day.isoformat(), "clicks": clicks, "impressions": impr, "position": round(pos, 1), "top": top[:15],
+                     "queries": top[:300]}  # wszystkie hasła – dla Biura słów kluczowych
     import google_boty
     state["last"]["pages"] = {u: {"impressions": v["impressions"], "clicks": v["clicks"], "position": round(v["position"], 1)}
                               for u, v in google_boty._page_stats(rows).items()}

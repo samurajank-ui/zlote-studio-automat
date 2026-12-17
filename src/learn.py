@@ -391,6 +391,15 @@ def _thumb(date):
     return f'<img src="../{src}" alt="">'
 
 
+def _biuro(now):
+    try:
+        import biuro
+        return biuro.section(now)
+    except Exception as e:  # sekcja biura nie może zatrzymać raportu
+        print("Biuro w raporcie:", e)
+        return ""
+
+
 def report(brand):
     now = today()
     posts = load(POSTS, [])
@@ -507,7 +516,7 @@ def report(brand):
 Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znaną godzinę, żeby się czegoś nauczyć.</small></p></section>"""
     import google_boty
     tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc),
-                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})))
+                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})) + _biuro(now))
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title>
 <style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px;background:#f6f3ec;color:#1d1d1d}}

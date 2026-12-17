@@ -164,6 +164,13 @@ def choose(cands, history, today, n=PER_DAY):
 def phrase(dest, history, suggest=None):
     """Hasło z podpowiedzi wyszukiwarki, którego ten cel jeszcze nie używał i które pasuje do treści strony."""
     used = {p.get("phrase", "").lower() for p in history if p["dest"] == dest["id"]}
+    try:  # najpierw hasło od Biura słów kluczowych (sprawdzone, z oceną popytu i strategią)
+        import biuro
+        got = biuro.for_magnes(dest, used | {p.get("phrase", "").lower() for p in history[-30:]})
+        if got:
+            return got[0], "biuro:" + got[1]
+    except Exception as e:
+        print("Magnes: biuro niedostępne:", e)
     if suggest is None:
         import blog
         suggest = blog.suggest

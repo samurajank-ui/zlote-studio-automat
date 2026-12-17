@@ -384,7 +384,7 @@ def tab(google_html, esc=html.escape):
                      + "</section>")
     q = load(QUEUE, [])
     if q:
-        src = {"google": "🔎 z Google", "sezon": "📅 sezon"}
+        src = {"google": "🔎 z Google", "sezon": "📅 sezon", "biuro": "🏢 biuro"}
         open_ = [x for x in q if not x.get("done")]
         done = [x for x in q if x.get("done")][-5:][::-1]
         def check(x):
@@ -405,7 +405,7 @@ def tab(google_html, esc=html.escape):
     pages = (g.get("last") or {}).get("pages") or {}
     arts = load(os.path.join(DATA, "blog.json"), [])
     if arts and pages:
-        names = {"sezon": "📅 sezon z wyprzedzeniem", "google": "🔎 tematy z Google", "rotacja": "zwykła rotacja"}
+        names = {"sezon": "📅 sezon z wyprzedzeniem", "google": "🔎 tematy z Google", "biuro": "🏢 biuro słów kluczowych", "rotacja": "zwykła rotacja"}
         groups = {}
         for a in arts:
             st = pages.get(f"{SITE}/blog/{a['slug']}/", {})
