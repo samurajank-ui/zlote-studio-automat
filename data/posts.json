@@ -313,5 +313,18 @@
     },
     "fetched": "2026-12-17",
     "final": false
+  },
+  {
+    "date": "2026-12-17",
+    "format": "carousel",
+    "ebook": "oszczedzanie",
+    "title": "Rok oszczędzania 2027",
+    "hook": "Noworoczne postanowienie: gdzie odkładać?",
+    "style": "bottom|light|none|tilt",
+    "hour": 15,
+    "source": "ai",
+    "published_at": "2026-12-17 15:30",
+    "instagram": "18126172847518493",
+    "facebook": "1492737597254837_122108475867575797"
   }
 ]
