@@ -101,3 +101,10 @@ Czterech agentów, którzy wybierają hasła dla bloga i Magnesu ruchu i uczą s
 4. **Księgowy** – po 28 dniach ocenia (0–1) każde przydzielone hasło: artykuł – wyświetlenia i kliknięcia w Google, pin – wejścia
    i zapisania z Pinteresta; aktualizuje skuteczność strategii.
 Raport: zakładka Google → „🏢 Biuro słów kluczowych”. Dane: data/biuro.json.
+
+**Wpływ biura na resztę automatu** (biuro.signals()):
+- codzienny post: AI dostaje 4 najlepsze hasła poradnika – pin_title i opis zaczynają się od hasła, jeśli pasuje do treści;
+  użyte hasło trafia do meta posta („biuro”) i do oceny księgowego (wynik posta względem przeciętnego),
+- plan postów: poradniki z większym popytem dostają mnożnik 0,85–1,25× (gdy bank ma ≥30 dobrych haseł); wyniki postów ważą więcej,
+- blog: w zwykłej rotacji hasła biura mają pierwszeństwo i są oceniane po 28 dniach,
+- testy tytułów w Google: pokrewne hasła do opisu; Magnes ruchu: hasła do pinów.

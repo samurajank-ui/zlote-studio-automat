@@ -328,7 +328,16 @@ def evaluate(state, today):
     for a in state["assigned"]:
         if "reward" in a:
             continue
-        if a["target"] == "blog":
+        if a["target"] == "post":
+            import learn
+            post = next((x for x in learn.rated(learn.load(learn.POSTS, []), today) if x["date"] == a["date"]), None)
+            if not post:
+                if (today - dt.date.fromisoformat(a["date"])).days > 30:
+                    a["reward"], a["note"] = None, "brak statystyk posta"
+                continue
+            r = min(1.0, max(0.0, (post["rel"] - 0.6) / 0.9))
+            a["result"] = f"post {post['rel']:.1f}× przeciętnego"
+        elif a["target"] == "blog":
             post = next((x for x in posts if x.get("seed") == a["phrase"] or x.get("keyword") == a["phrase"]), None)
             if not post:
                 if (today - dt.date.fromisoformat(a["date"])).days > 45:
@@ -376,7 +385,99 @@ def run(day, brand, suggest=suggest_raw):
     return state
 
 
+# ------------------------------------------------------------------ sygnały dla reszty automatu
+
+MIN_GOOD_FOR_BOOST = 30   # tyle dobrych haseł musi mieć bank, żeby biuro wpływało na plan postów
+BOOST_RANGE = (0.85, 1.25)
+
+
+def signals(state=None):
+    """Co biuro mówi reszcie automatu: najlepsze hasła każdego poradnika i siła popytu (mnożnik dla planu postów)."""
+    state = state if state is not None else load(STORE, None)
+    out = {}
+    if not state:
+        return out
+    by = {}
+    for ph, p in state["phrases"].items():
+        if p.get("rel", 0) >= MIN_REL and p.get("intent") != "zakup":
+            by.setdefault(p["ebook"], []).append((ph, p))
+    good = sum(len(v) for v in by.values())
+    power = {}
+    for eid, items in by.items():
+        items.sort(key=lambda x: -x[1]["score"])
+        power[eid] = sum(p["score"] for _, p in items[:8]) + 0.2 * sum(1 for _, p in items if {"rosnace", "sezon"} & set(p.get("strategies", [])))
+        out[eid] = {"phrases": [ph for ph, _ in items[:6]], "strategy": {ph: (p.get("strategies") or ["pewniaki"])[0] for ph, p in items[:6]},
+                    "boost": 1.0}
+    if good >= MIN_GOOD_FOR_BOOST and len(power) >= 2:
+        lo, hi = min(power.values()), max(power.values())
+        for eid in out:
+            out[eid]["boost"] = round(BOOST_RANGE[0] + (BOOST_RANGE[1] - BOOST_RANGE[0]) * ((power[eid] - lo) / (hi - lo) if hi > lo else 0.5), 2)
+    return out
+
+
+def boost(eid, sig=None):
+    sig = sig if sig is not None else signals()
+    return sig.get(eid, {}).get("boost", 1.0)
+
+
+def post_prompt(eid, sig=None):
+    """Dopisek do polecenia dla AI przy codziennym poście: hasła, które ludzie teraz wpisują."""
+    sig = sig if sig is not None else signals()
+    ph = sig.get(eid, {}).get("phrases", [])[:4]
+    if not ph:
+        return ""
+    return ("Biuro słów kluczowych – hasła, które ludzie teraz wpisują w wyszukiwarkę o tym temacie: "
+            + "; ".join(f"„{p}”" for p in ph) + ".\n- pin_title zacznij od jednego z tych haseł (może być lekko odmienione), "
+            "jeśli pasuje do treści posta; pin_description: to hasło w pierwszym zdaniu,\n"
+            "- w opisie posta użyj go raz, naturalnie; nie upychaj haseł na siłę, treść i fakty mają pierwszeństwo.")
+
+
+def used_phrase(eid, text, sig=None):
+    """Które hasło biura naprawdę trafiło do tekstu (None, jeśli żadne)."""
+    sig = sig if sig is not None else signals()
+    best = None
+    for ph in sig.get(eid, {}).get("phrases", []):
+        c = _cover(ph, text)
+        if c >= 0.75 and (not best or c > best[0]):
+            best = (c, ph)
+    return best[1] if best else None
+
+
+def record_use(target, phrase, eid, day, ref=None):
+    """Zapisuje, gdzie użyto hasła biura – księgowy oceni wynik i nauczy strategię."""
+    state = load(STORE, None)
+    if not state or not phrase:
+        return
+    p = state["phrases"].get(phrase, {})
+    item = {"date": day.isoformat(), "phrase": phrase, "strategy": (p.get("strategies") or ["pewniaki"])[0], "ebook": eid, "target": target}
+    if ref:
+        item["ref"] = ref
+    if not any(a["date"] == item["date"] and a["target"] == target and a["phrase"] == phrase for a in state["assigned"]):
+        state["assigned"].append(item)
+        save(state)
+
+
 # ------------------------------------------------------------------ raport
+
+TARGET_PL = {"blog": "artykuły", "pin": "piny (Magnes)", "post": "posty IG/FB", "tytul": "tytuły w Google"}
+
+
+def _impact(state, today):
+    month = (today - dt.timedelta(days=30)).isoformat()
+    cnt = {}
+    for a in state["assigned"]:
+        if a["date"] > month:
+            cnt[a["target"]] = cnt.get(a["target"], 0) + 1
+    sig = signals(state)
+    boosts = "".join(f"<tr><td>{eid}</td><td>{v['boost']:.2f}×</td><td>{html.escape(', '.join(v['phrases'][:3]))}</td></tr>"
+                     for eid, v in sorted(sig.items(), key=lambda x: -x[1]["boost"]))
+    uses = " · ".join(f"{TARGET_PL.get(k, k)}: <b>{v}</b>" for k, v in cnt.items()) or "jeszcze nigdzie"
+    return ("<h3>Wpływ na resztę automatu (30 dni)</h3>"
+            f"<p>Hasła biura użyte w: {uses}.</p>"
+            + (f"<div class=\"wrap\"><table><tr><th>Poradnik</th><th>Mnożnik w planie postów</th><th>Hasła podawane AI</th></tr>{boosts}</table></div>"
+               "<p><small>Mnożnik działa, gdy bank ma co najmniej 30 dobrych haseł: poradniki z większym popytem dostają nieco więcej "
+               "postów (0,85–1,25×), ale wyniki postów nadal ważą najwięcej.</small></p>" if boosts else ""))
+
 
 def section(today):
     state = load(STORE, None)
@@ -413,6 +514,7 @@ def section(today):
             "Na start wszystkie są równe – pierwsze oceny po ok. 4 tygodniach.</small></p>"
             + (f"<h3>Najlepsze wolne hasła</h3><div class=\"wrap\"><table><tr><th>Hasło</th><th>Poradnik</th><th>Intencja</th>"
                f"<th>Strategie</th><th>Treść</th><th>Ocena</th></tr>{trs}</table></div>" if trs else "")
+            + _impact(state, today)
             + (f"<h3>Przydzielone hasła</h3><div class=\"wrap\"><table><tr><th>Dzień</th><th>Gdzie</th><th>Hasło</th>"
                f"<th>Strategia</th><th>Wynik</th></tr>{asg}</table></div>" if asg else "")
             + "</section>")

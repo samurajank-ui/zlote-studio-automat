@@ -96,8 +96,18 @@ def generate(day):
         fragment = chunks[ci % len(chunks)]
         state["chunk_index"][eid] = ci + 1
     hooks = state.setdefault("hooks", {}).setdefault(eid, [])
+    import biuro
+    try:
+        sig = biuro.signals()
+    except Exception as e:  # biuro nie może zatrzymać posta
+        print("Biuro:", e)
+        sig = {}
     text = content.make(brand, ebook, tip, fmt, fragment, hooks, planned.get("moment"), examples=learn.examples(),
-                        extra=recykling.extra_prompt(orig, fmt) if orig else None)
+                        extra=recykling.extra_prompt(orig, fmt) if orig else None, keywords=biuro.post_prompt(eid, sig))
+    kw_used = biuro.used_phrase(eid, text["pin_title"] + " " + text["pin_description"][:200] + " " + text["caption"][:300], sig)
+    if kw_used:
+        print(f"Biuro słów kluczowych: post używa hasła „{kw_used}”")
+        biuro.record_use("post", kw_used, eid, day)
     hooks.append(text["hook"])
     line = narzedzia.caption_line(eid, day)
     if line:  # zdanie o darmowym narzędziu przed hashtagami
@@ -137,7 +147,7 @@ def generate(day):
     meta = {
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
         "hook": text["hook"], "caption": text["full_caption"], "source": text.get("source", "ai"),
-        "points": text.get("points"), "review": text.get("review"), "recykling": orig["date"] if orig else None, "pin_title": text["pin_title"], "pin_description": text["pin_description"],
+        "points": text.get("points"), "review": text.get("review"), "biuro": kw_used, "recykling": orig["date"] if orig else None, "pin_title": text["pin_title"], "pin_description": text["pin_description"],
         "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
         "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},

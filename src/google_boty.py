@@ -253,6 +253,17 @@ def _page_stats(rows):
     return out
 
 
+def _related(slug):
+    """Pokrewne hasła z Biura słów kluczowych dla poradnika tej strony (do opisu w Google)."""
+    try:
+        import biuro
+        post = next((p for p in load(os.path.join(DATA, "blog.json"), []) if p["slug"] == slug), None)
+        ph = biuro.signals().get(post["ebook"], {}).get("phrases", [])[:4] if post else []
+        return f"Pokrewne hasła, które ludzie wpisują (użyj jednego w opisie, jeśli pasuje do artykułu): {', '.join(ph)}\n" if ph else ""
+    except Exception:
+        return ""
+
+
 def tytuly(rows, day, state, gen=None):
     """Ocena wcześniejszych testów i nowe testy tytułów. `gen` – funkcja AI (domyślnie Gemini), podmieniana w testach."""
     import content
@@ -293,7 +304,7 @@ Strona pokazuje się w Google, ale prawie nikt jej nie klika.
 Obecny tytuł: {old_t}
 Obecny opis: {old_d}
 Hasła, na które Google ją pokazuje (od najczęstszego): {", ".join(s["queries"])}
-Zasady:
+{_related(slug)}Zasady:
 - "title": 40–60 znaków, zaczyna się od najczęstszego hasła (może być odmienione), konkretna korzyść, bez nazwy marki, bez wykrzykników i CAPS LOCK,
 - "description": 130–155 znaków, odpowiada wprost na hasło, zachęca do kliknięcia, bez obietnic efektów, bez wymyślonych liczb i statystyk,
 - treść musi zgadzać się z artykułem – nie obiecuj czegoś, czego tam nie ma."""

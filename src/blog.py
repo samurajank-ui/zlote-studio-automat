@@ -142,6 +142,13 @@ def choose(brand, posts, today=None):
         return _coverage(phrase, chunks)
 
     cands = []
+    try:  # hasła z Biura słów kluczowych – sprawdzone w wyszukiwarce, z oceną popytu – mają pierwszeństwo
+        import biuro
+        for ph in biuro.signals().get(ebook["id"], {}).get("phrases", []):
+            if 3 <= len(ph.split()) <= 8:
+                cands.append((ph, ph, -2))
+    except Exception as e:
+        print("Biuro:", e)
     for si, seed in enumerate(seeds):
         cands.append((seed, seed, si * 3))
         for pi, phrase in enumerate(suggest(seed)[:30]):
@@ -150,13 +157,14 @@ def choose(brand, posts, today=None):
                 continue
             cands.append((phrase, seed, si * 3 + pi * 0.1))
     best = None
+    rank_of = {p: r for p, _, r in cands}
     for phrase, seed, rank in cands:
         if any(_similar(phrase, u) for u in used):
             continue
         cov, ch = coverage(phrase)
         if cov < 0.6:  # ebook musi naprawdę mieć treść na ten temat
             continue
-        longtail = 1.0 if 3 <= len(phrase.split()) <= 6 and phrase != seed else 0.0
+        longtail = 1.0 if 3 <= len(phrase.split()) <= 6 and (phrase != seed or rank == -2) else 0.0
         score = cov * 2 + longtail - rank * 0.05
         if not best or score > best[0]:
             best = (score, phrase, seed, ch)
@@ -164,6 +172,10 @@ def choose(brand, posts, today=None):
         seed = seeds[0] if seeds else ebook["title"]
         best = (0, seed, seed, coverage(seed)[1])
     _, keyword, seed, chunk = best
+    if seed == keyword and rank_of.get(keyword) == -2:
+        import biuro
+        biuro.record_use("blog", keyword, ebook["id"], today)
+        print(f"Temat z Biura słów kluczowych: „{keyword}”")
     return ebook, keyword, seed, chunk, [p["title"] for p in posts if p["ebook"] == ebook["id"]]
 
 

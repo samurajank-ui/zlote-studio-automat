@@ -240,8 +240,9 @@ Jeśli wszystko w porządku: problems = [].""", schema=REVIEW_POST, temperature=
         check=lambda r: isinstance(r.get("problems"), list) and isinstance(r.get("score"), int))
 
 
-def make(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None, examples=None, extra=None):
-    prompt = build_prompt(brand, ebook, tip, fmt, fragment, avoid, moment) + (("\n" + extra) if extra else "")
+def make(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None, examples=None, extra=None, keywords=None):
+    prompt = (build_prompt(brand, ebook, tip, fmt, fragment, avoid, moment) + (("\n" + extra) if extra else "")
+              + (("\n" + keywords) if keywords else ""))
     out = from_gemini(prompt)
     if out:
         r = review_post(out, fmt, fragment, ebook, examples)

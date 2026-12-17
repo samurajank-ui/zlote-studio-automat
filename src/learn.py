@@ -296,7 +296,13 @@ def plan(brand):
     last_ebook = {p["ebook"]: p["date"] for p in posts}
     core = [e for e in CORE if e in ebook_ids]
     side = [e for e in ebook_ids if e not in core]
-    e_count = _allocate(1, 2, {e: e_stats[e]["mean"] ** 1.5 for e in core}, cap=3)
+    try:  # Biuro słów kluczowych: poradniki z większym popytem w wyszukiwarce dostają nieco więcej postów
+        import biuro
+        sig = biuro.signals()
+    except Exception as e:
+        print("Biuro:", e)
+        sig = {}
+    e_count = _allocate(1, 2, {e: e_stats[e]["mean"] ** 1.5 * sig.get(e, {}).get("boost", 1.0) for e in core}, cap=3)
     if side:  # jeden post tygodniowo dla pozostałych tematów – ten, który najdłużej czekał
         e_count[min(side, key=lambda e: (last_ebook.get(e, ""), e))] = 1
     prev_f = posts[-1]["format"] if posts else None
