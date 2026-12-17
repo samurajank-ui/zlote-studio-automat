@@ -108,3 +108,11 @@ Raport: zakładka Google → „🏢 Biuro słów kluczowych”. Dane: data/biur
 - plan postów: poradniki z większym popytem dostają mnożnik 0,85–1,25× (gdy bank ma ≥30 dobrych haseł); wyniki postów ważą więcej,
 - blog: w zwykłej rotacji hasła biura mają pierwszeństwo i są oceniane po 28 dniach,
 - testy tytułów w Google: pokrewne hasła do opisu; Magnes ruchu: hasła do pinów.
+
+## Raport: zakładka „🤖 Ekosystem” (src/ekosystem.py)
+
+Pierwsza zakładka raportu: animowane biuro – każdy robot to prawdziwy bot automatu, w 6 działach (Studio Social, Biuro słów
+kluczowych, Google i Blog, Pinterest, Sala raportów, Lejek i sklep). Roboty pracują przy biurkach, noszą sobie dane
+(hasła, szkice, wyniki) według prawdziwego przepływu w automacie i spotykają się przy stole narad. Lampka na antenie = stan
+(zielona działa, żółta do sprawdzenia, czerwona problem, szara czeka na dane). Kliknięcie robota pokazuje, co robi i jego liczby.
+Pod spodem karty działów i dziennik dnia. Wszystkie liczby są czytane z data/ i docs/.
