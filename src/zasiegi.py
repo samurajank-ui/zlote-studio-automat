@@ -188,8 +188,9 @@ def tab_pinterest(today, titles):
                      "zatwierdzenie dostępu (Trial). Pinterest odda statystyki zaraz po zatwierdzeniu – zwykle 1–3 dni, przyjdzie mail. "
                      "Jeśli po zatwierdzeniu ten komunikat zostanie, wygeneruj nowy token i podmień PINTEREST_TOKEN w GitHubie.</p>")
     elif any(" 401" in e for e in errs):
-        parts.append('<p class="note">⚠️ Pinterest odrzuca token (wygasł albo został cofnięty). Wygeneruj nowy na '
-                     "developers.pinterest.com → Moje aplikacje i podmień sekret PINTEREST_TOKEN w GitHubie.</p>")
+        parts.append('<p class="note">⏳ Token testowy Pinterest wygasa po 24 godzinach, więc nie ma sensu podmieniać go codziennie. '
+                     "Statystyki ruszą, gdy Pinterest zatwierdzi dostęp Trial aplikacji „Złote Studio raport” (przyjdzie mail) – wtedy "
+                     "automat dostanie stały token odnawiany sam. Piny i Magnes ruchu działają normalnie, bo idą przez kanały RSS.</p>")
     else:
         for e in errs:
             parts.append(f'<p class="note">⚠️ Pinterest: {html.escape(e)}</p>')
