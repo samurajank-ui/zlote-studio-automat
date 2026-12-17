@@ -8,6 +8,7 @@ python src/main.py lead       -> grafiki posta/pina z darmową checklistą (śr.
 python src/main.py replies    -> niedzielny post z checklistą (od 18:00) + linki w wiadomościach dla komentujących
 python src/main.py uprawnienia -> jakie uprawnienia ma token Meta
 python src/main.py gsc        -> bot „Google podpowiada” (wtorki): rozbudowa artykułów z 2. strony Google
+python src/main.py magnes     -> magnes ruchu: codziennie świeże piny do darmowych checklist, kalkulatorów i artykułów
 """
 import datetime as dt
 import html
@@ -258,6 +259,8 @@ def do_blog(day):
     blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
     pages.feeds(base, brand)
     print("Strony z przyciskami „Obserwuj”:", social.refresh())
+    import magnes
+    print("Ramki z checklistą na stronach:", magnes.boxes())
     import reviews
     reviews.landing(brand)
 
@@ -296,6 +299,11 @@ if __name__ == "__main__":
         import leadpost
         brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
         leadpost.make(day, brand)
+        pages.feeds(os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/"), brand)
+    elif cmd == "magnes":
+        import magnes
+        brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
+        magnes.run(day, brand)
         pages.feeds(os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/"), brand)
     elif cmd == "replies":
         import leadpost

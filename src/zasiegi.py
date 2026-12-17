@@ -203,6 +203,11 @@ def tab_pinterest(today, titles):
                      f"<th>Wszystkie piny</th><th>Ostatnie 7 dni</th><th>Ostatni pin</th></tr>{rows}</table></div>"
                      "<p><small>Liczone z kanałów RSS, które podpięte są pod tablice. Wejścia z Pinteresta mają w linku "
                      "oznaczenie utm_source=pinterest – sprzedaże z nich widać w panelu sklepu.</small></p></section>")
+    try:
+        import magnes
+        parts.append(magnes.section(today))
+    except Exception as e:  # sekcja magnesu nie może zatrzymać raportu
+        print("Magnes w raporcie:", e)
     return "".join(parts)
 
 

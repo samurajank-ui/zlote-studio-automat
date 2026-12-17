@@ -74,3 +74,15 @@ Porady, ceny i linki są w `data/ebooks.json`. Nowy ebook = nowy wpis + okładka
 - **Redaktor postów** (src/content.py `review_post`): ocenia hak i wartość do zapisania; poniżej 7/10 post jest pisany od nowa. Uczy się na najlepszych i najsłabszych hakach (`learn.examples`).
 - **Strażnik sklepu i linków** (src/straznik.py): codziennie linki na stronie (offline), strony poradników w sklepie i ceny, link w bio, najważniejsze strony. Wynik w raporcie („Sklep i linki”).
 - **Recykling hitów** (src/recykling.py): post z wynikiem ≥1,3× sprzed 3–17 tygodni wraca w weekend w innej formie i z nowym hakiem (najwyżej raz w tygodniu).
+
+## Magnes ruchu (src/magnes.py, codziennie)
+
+Bot, który napędza górę lejka: codziennie 3 świeże piny prowadzące do darmowych checklist, kalkulatorów,
+artykułów (starszych niż 25 dni) i stron „zajrzyj do środka”.
+- wybór celów: najpierw darmowe rzeczy (zapis na maila), poradniki główne, strony dawno nie pinowane i te, z których
+  Pinterest dał już wejścia; ta sama strona najwyżej raz na 5 dni, każdego dnia 3 różne poradniki,
+- hasło z prawdziwych podpowiedzi wyszukiwarki – każde słowo hasła musi występować na stronie docelowej,
+- tekst pina pisze AI wyłącznie z treści strony (bez wymyślonych liczb), bez AI – szablon,
+- grafika w wyglądzie, którego poradnik jeszcze nie miał; link z utm_campaign=magnes; grafiki starsze niż 60 dni są usuwane,
+- artykuły i kalkulatory dostają dopasowaną ramkę „🎁 Darmowa checklista”, która przewija do formularza zapisu,
+- wyniki: raport → zakładka Pinterest → „🧲 Magnes ruchu”. Dane: data/magnes.json.

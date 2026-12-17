@@ -95,6 +95,12 @@ jobs:
           GSC_KEY: ${{ secrets.GSC_KEY }}
         run: python src/main.py gsc
 
+      - name: Magnes ruchu (świeże piny do lejka)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python src/main.py magnes
+
       - name: Artykuł pod Google (pon., śr., pt.)
         continue-on-error: true
         env:
