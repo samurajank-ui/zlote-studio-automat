@@ -23,7 +23,7 @@
       "reactions": 1,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false,
     "published_at": "2026-12-06 12:40",
     "source": "ai"
@@ -52,7 +52,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false,
     "published_at": "2026-12-07 12:15",
     "source": "zapas"
@@ -82,7 +82,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -111,7 +111,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -140,7 +140,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -168,7 +168,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -197,7 +197,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -225,7 +225,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -254,7 +254,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -282,7 +282,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-16",
+    "fetched": "2026-12-17",
     "final": false
   },
   {
@@ -296,6 +296,22 @@
     "source": "ai",
     "published_at": "2026-12-16 13:30",
     "instagram": "17898396732438684",
-    "facebook": "1492737597254837_122107649103575797"
+    "facebook": "1492737597254837_122107649103575797",
+    "ig": {
+      "reach": 3,
+      "saved": 0,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 3
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-17",
+    "final": false
   }
 ]

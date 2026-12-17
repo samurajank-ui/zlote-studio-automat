@@ -4,7 +4,7 @@
     "budzet": 2,
     "nauka": 2,
     "bieganie": 1,
-    "oszczedzanie": 2,
+    "oszczedzanie": 3,
     "stewardessa": 1,
     "przemysliwanie": 1
   },
@@ -123,6 +123,13 @@
       "ebook": "oszczedzanie",
       "hook": "Kupujesz pod wpływem impulsu? Sprawdź to!",
       "style": "split|light|stripes|stack"
+    },
+    {
+      "date": "2026-12-17",
+      "format": "carousel",
+      "ebook": "oszczedzanie",
+      "hook": "Noworoczne postanowienie: gdzie odkładać?",
+      "style": "bottom|light|none|tilt"
     }
   ],
   "chunk_index": {
@@ -130,7 +137,7 @@
     "budzet": 2,
     "nauka": 2,
     "bieganie": 1,
-    "oszczedzanie": 2,
+    "oszczedzanie": 3,
     "stewardessa": 1,
     "przemysliwanie": 1
   },
@@ -154,7 +161,8 @@
     ],
     "oszczedzanie": [
       "Nowy rok, nowe oszczędności? Zrób to tak!",
-      "Kupujesz pod wpływem impulsu? Sprawdź to!"
+      "Kupujesz pod wpływem impulsu? Sprawdź to!",
+      "Noworoczne postanowienie: gdzie odkładać?"
     ],
     "stewardessa": [
       "Jak nie przegapić naboru na stewardessę?"
@@ -183,7 +191,8 @@
     ],
     "oszczedzanie": [
       "quote|accent|none|tablet",
-      "split|light|stripes|stack"
+      "split|light|stripes|stack",
+      "bottom|light|none|tilt"
     ],
     "stewardessa": [
       "quote|light|dots|tilt"
