@@ -271,6 +271,14 @@ def timeline(brand, today, bots):
     return [{"t": s[0].strftime("%H:%M"), "m": s[0].hour * 60 + s[0].minute, "e": s[1], "n": s[2], "done": s[3]} for s in steps]
 
 
+def _stamp():
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("Europe/Warsaw")).strftime("%d.%m, godz. %H:%M")
+    except Exception:
+        return dt.date.today().strftime("%d.%m")
+
+
 def tab(brand, today):
     bots = collect(brand, today)
     st = {b["id"]: dict(b["stats"]) for b in bots}
@@ -354,8 +362,9 @@ def tab(brand, today):
             f'<h2>{html.escape(finding)}</h2><div class="pills"><span class="p-ok">● {ok} pracuje</span>'
             f'<span class="p-warn">● {warn} do sprawdzenia</span><span class="p-wait">● {wait} czeka na dane</span></div></div>'
             f'<div class="kpirow">{tiles}</div></section>'
-            '<div class="stage"><div class="stage-top"><b>Biuro na żywo</b><span id="clock"></span></div>'
+            f'<div class="stage"><div class="stage-top"><b>Biuro · dane z {html.escape(_stamp())}</b><span id="clock"></span></div>'
             '<div class="svgwrap"><svg id="office" viewBox="0 0 1200 760" role="img" aria-label="Animowane biuro robotów Złote Studio"></svg></div>'
+            '<p class="small" style="margin:6px 8px 0">Liczby w dymkach i na ścianach to prawdziwe dane z ostatniego przebiegu automatu (raport odświeża się raz dziennie). Ruch robotów to animacja pokazująca, jak dane płyną między działami – nie zapis na żywo.</p>'
             '<div id="botcard" class="botcard"><p class="hint">Kliknij robota, żeby zobaczyć, co robi i jakie ma liczby. Kliknij pokój, żeby przejść do jego karty.</p></div></div>'
             f'<div class="two"><section class="panel2"><h2>Dzień automatu</h2><ol class="tl">{tl_html}</ol>'
             '<p class="small">Godziny są orientacyjne: GitHub uruchamia automat co 15 minut, publikacja czeka na swoją minutę.</p></section>'
@@ -383,7 +392,7 @@ color:var(--cream);border-radius:22px;padding:clamp(18px,3vw,30px);margin:14px 0
 .kpi .spark{display:block;width:100%;height:30px;margin-top:6px;color:var(--gold)}
 .stage{background:#fff;border-radius:22px;padding:12px;box-shadow:0 10px 30px #113d3414}
 .stage-top{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 10px;font-size:15px}
-.stage-top b:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e53935;margin-right:8px;animation:rec 1.6s infinite}
+.stage-top b:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#1b8a5a;margin-right:8px}
 @keyframes rec{50%{opacity:.25}}#clock{color:#666;font-variant-numeric:tabular-nums}
 .svgwrap{overflow-x:auto;border-radius:14px}#office{width:100%;min-width:760px;height:auto;display:block}
 #office .bot,#office .room{cursor:pointer}#office .bot:focus{outline:none}
