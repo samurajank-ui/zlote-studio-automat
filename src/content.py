@@ -96,6 +96,14 @@ SIDE_ANGLE = {
 }
 
 
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+for _k, _v in katalog.extra("core_tags").items():
+    CORE_TAGS.setdefault(_k, _v)
+for _k, _v in katalog.extra("angle").items():
+    if _k not in katalog.core([]):
+        SIDE_ANGLE.setdefault(_k, _v)
+
+
 def build_prompt(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None):
     return f"""Jesteś copywriterem marki "{brand['brand']}" sprzedającej poradniki PDF po polsku.
 Napisz treść na Instagram ({FORMAT_HINT[fmt]}) promującą ebook "{ebook['title']}" ({ebook['price']}).

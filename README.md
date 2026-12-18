@@ -155,6 +155,19 @@ albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję ter
    zaszyfrowany w `data/books/propozycje/` (klucz `public.pem`). Stan: `data/wydawca.json`, sekcja w raporcie i robot w Ekosystemie.
 Sekrety: `GEMINI_API_KEY`, `EBOOK_HASLO`, `BOOKS_KEY` (wzorzec), opcjonalnie `GSC_KEY`.
 
+## Katalogowy – nowy poradnik z samego linku (src/katalog.py)
+Workflow `.github/workflows/katalog.yml`. Właściciel repozytorium otwiera zgłoszenie z formularza **„Dodaj poradnik do automatu”**
+(Issues → New issue), wkleja link `https://zlote-studio-2.ecomfly.store/p/...` i zatwierdza. Zgłoszenia innych osób są ignorowane.
+1. Czyta stronę produktu: tytuł, cena (albo z pola „Cena”), opis, okładka. Odrzuca złe linki i duplikaty.
+2. Jeśli tytuł pasuje do propozycji Wydawcy, podpina jej treść (zaszyfrowaną, `data/books/<id>.enc`) – posty i blog mogą z niej cytować.
+3. Model przygotowuje dane: dla kogo, zawartość, zasady, hashtagi, 5 wskazówek do postów, pin, hasła do Google, kategorię, haczyki,
+   scenki do makiet, stronę tematu, hasła do Warsztatu i Wydawcy, darmową checklistę. Filtr zakazanych treści jak w innych botach.
+4. Zapis: `data/ebooks.json` (wpis z polem `"auto"`), `data/keywords.json`, `tools/checklists.json`, okładka w `assets/covers/` i `docs/img/`,
+   checklista `docs/free/<id>.pdf`, dziennik `data/katalog.json`. Potem `python src/main.py strona` (strony bez nowego artykułu),
+   commit i publikacja strony. Wynik bot opisuje w komentarzu do zgłoszenia i je zamyka.
+Pozostałe moduły czytają pole `"auto"` przez `katalog.extra()/core()/order()` – poradniki wpisane w kodzie się nie zmieniają.
+Kierunek główny: kategorie Pieniądze/Praca (albo wybór w formularzu), maks. 7 poradników głównych. Sekrety: `GEMINI_API_KEY`, `BOOKS_KEY`.
+
 ## Darmowe narzędzia (src/narzedzia.py → docs/narzedzia/)
 Sześć narzędzi liczonych w przeglądarce (bez logowania i bez wysyłania danych), każde z FAQ, danymi dla Google, pinami i ramką w artykułach:
 - finanse (`narzedzia.js`): plan oszczędzania / wyzwanie 52 tygodni, poduszka finansowa, plan spłaty długów, ile godzin pracy;

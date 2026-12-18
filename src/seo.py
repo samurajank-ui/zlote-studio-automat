@@ -70,6 +70,9 @@ TOPICS = {
                   "intro": ["Tanie gotowanie to nie wyrzeczenia, tylko system: plan tygodnia, jedne zakupy z listą, gotowanie na zapas i dzień resztek.",
                             "Tu zbieramy nasze poradniki o planowaniu posiłków, mądrych zakupach i prostych obiadach. Bez diet i liczenia kalorii – chodzi o portfel i brak marnowania."]},
 }
+import katalog  # noqa: E402 – strony tematów poradników dodanych przez Katalogowego
+for _k, _v in katalog.extra("topic").items():
+    TOPICS.setdefault(_k, _v)
 
 
 def nav():

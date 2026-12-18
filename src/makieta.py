@@ -87,6 +87,9 @@ EBOOK_PLACES = {  # miejsca pasujące do konkretnego poradnika (losowane częśc
     "rozmowa": [("przed-rozmowa", "at a small table in a bright cafe before a job interview, wearing a blazer sleeve", "a paper folder with a printed CV")],
     "gotowanie": [("kuchnia-obiad", "at a wooden kitchen table with fresh vegetables and a pot on the stove in the background", "a handwritten paper shopping list")],
 }
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+for _k, _v in katalog.extra("places").items():
+    EBOOK_PLACES.setdefault(_k, [tuple(x) for x in _v])
 POSES = {
     "tablet": ["both hands holding the tablet in front of the camera", "the tablet resting on the lap, both hands holding its sides",
                "one hand holding the tablet, the other hand's finger lightly touching the edge of the screen",

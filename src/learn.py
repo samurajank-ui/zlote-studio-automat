@@ -30,6 +30,8 @@ FORMATS = ["carousel", "reel", "post"]  # + "offer" (sprzedaż, realistyczna mak
 OFFERS_WEEK = 2  # postów-ofert z realistycznym zdjęciem tygodniowo
 # Kierunek 2027/28: „pieniądze i praca”. 6 z 7 postów tygodniowo to te poradniki, 1 – pozostałe (po kolei).
 CORE = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa"]
+import katalog  # noqa: E402
+CORE = katalog.core(CORE)  # + poradniki z kierunku głównego dodane przez Katalogowego
 MOMENTS = os.path.join(ROOT, "data", "na_czasie.json")
 MOMENT_DAY = 3  # czwartek: post „na czasie”
 

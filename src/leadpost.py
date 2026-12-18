@@ -52,6 +52,12 @@ HOOKS = {
                   ["Znowu wyrzucasz jedzenie z lodówki?", "Tydzień taniego gotowania – krok po kroku"]],
 }
 EMOJI = {"cv": "💼", "budzet": "💰", "nauka": "📚", "bieganie": "🏃", "stewardessa": "✈️", "oszczedzanie": "🐷", "przemysliwanie": "🌙", "rozmowa": "🤝", "gotowanie": "🍲"}
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+ORDER = katalog.order(ORDER)
+for _k, _v in katalog.extra("hooks").items():
+    HOOKS.setdefault(_k, _v)
+for _k, _v in katalog.extra("emoji").items():
+    EMOJI.setdefault(_k, _v)
 
 
 def load(path, default):

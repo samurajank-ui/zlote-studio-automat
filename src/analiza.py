@@ -17,6 +17,8 @@ INK, MUTED, GRID, SERIES = "#1d1d1d", "#666666", "#e6e1d6", "#1f6b57"
 STATUS = {"ok": ("✅", "#1b7a3d", "w porządku"), "warn": ("⚠️", "#a86400", "uwaga"),
           "bad": ("⛔", "#b3261e", "do naprawy"), "info": ("ℹ️", "#555555", "informacja")}
 EMOJI = {"cv": "💼", "budzet": "💰", "nauka": "📚", "bieganie": "🏃", "stewardessa": "✈️", "oszczedzanie": "🐷", "przemysliwanie": "🌙", "rozmowa": "🤝", "gotowanie": "🍲"}
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+EMOJI.update({k: v for k, v in katalog.extra("emoji").items() if k not in EMOJI})
 MONTHS = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"]
 
 CSS = """

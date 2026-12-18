@@ -32,6 +32,8 @@ GAP = 5              # ten sam cel najwcześniej po tylu dniach (zawsze z nową 
 BLOG_FRESH = 25      # nowy artykuł ma przez pierwsze tygodnie własne piny – magnes bierze go później
 KEEP_DAYS = 60       # grafiki starszych pinów usuwamy (Pinterest ma już swoją kopię)
 CORE = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa"]
+import katalog  # noqa: E402
+CORE = katalog.core(CORE)  # + poradniki z kierunku głównego dodane przez Katalogowego
 KIND_W = {"lista": 1.4, "druk": 1.4, "narzedzie": 1.3, "artykul": 1.0, "poradnik": 0.6}
 FOOTER = {"lista": "Darmowa checklista PDF · zlotestudio.pl", "druk": "Darmowe PDF do druku · zlotestudio.pl", "narzedzie": "Darmowy kalkulator · zlotestudio.pl",
           "artykul": "Poradnik na blogu · zlotestudio.pl", "poradnik": "Zajrzyj do środka · zlotestudio.pl"}
@@ -41,6 +43,9 @@ SEEDS = {"cv": "jak napisać cv", "budzet": "budżet domowy", "nauka": "jak się
          "plan-oszczedzania": "wyzwanie 52 tygodnie", "poduszka-finansowa": "poduszka finansowa",
          "plan-splaty-dlugow": "spłata długów", "ile-godzin-pracy": "ile godzin pracy",
          "obiady-na-tydzien": "obiady na cały tydzień", "pytania-na-rozmowie-kwalifikacyjnej": "pytania na rozmowie kwalifikacyjnej"}
+
+for _k, _v in katalog.extra("seed").items():
+    SEEDS.setdefault(_k, _v)
 
 PIN_SCHEMA = {"type": "OBJECT", "properties": {"title": {"type": "STRING"}, "description": {"type": "STRING"},
                                                 "hook": {"type": "STRING"}},

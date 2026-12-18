@@ -26,6 +26,8 @@ BLOG_DAYS = (0, 2, 4)  # pon., śr., pt.
 REJECTED = os.path.join(ROOT, "data", "blog_odrzucone.json")
 # kierunek „pieniądze i praca”: artykuły głównie o tych poradnikach, co 4. o pozostałych
 CORE = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa"]
+import katalog  # noqa: E402
+CORE = katalog.core(CORE)  # + poradniki z kierunku głównego dodane przez Katalogowego
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 
 SCHEMA = {
@@ -367,7 +369,7 @@ def sitemap(base, posts, extra=()):
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>\n')
 
 
-def run(day, brand, base, force=False):
+def run(day, brand, base, force=False, article=True):
     posts = load(STORE, [])
     os.makedirs(os.path.join(DOCS, "blog", "covers"), exist_ok=True)
     for e in brand["ebooks"]:
@@ -391,7 +393,7 @@ def run(day, brand, base, force=False):
             print("Nadzorca wymusza dziś artykuł:", nadzorca.flags()["force_blog"].get("why", ""))
     except Exception as e:
         print("Nadzorca:", e)
-    if (due or force) and not any(p["date"] == day.isoformat() for p in posts):
+    if article and (due or force) and not any(p["date"] == day.isoformat() for p in posts):
         ebook, keyword, seed, chunk, avoid = choose(brand, posts, day)
         print(f"Temat: {ebook['id']} · fraza: „{keyword}”")
         base_prompt = prompt(brand, ebook, keyword, chunk, avoid)

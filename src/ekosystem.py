@@ -266,6 +266,12 @@ def collect(brand, today):
         [f"Ostatnio: „{wp[-1]['title'][:40]}” ({wp[-1]['price']} zł)" if wp else "Pierwsza propozycja w najbliższy poniedziałek",
          f"Następna propozycja: {nxt}"],
         [("Propozycje", len(wp))], _ago(_d(wy.get("last")), today))
+    ka = load(os.path.join(DATA, "katalog.json"), {}).get("added", [])
+    bot("katalog", "lejek", "Katalogowy", "🗂️", "Wklejasz link do poradnika z EcomFly (zgłoszenie „Dodaj poradnik”) – dodaje go do strony, postów, pinów, bloga i reszty.",
+        "ok" if ka else "info",
+        [f"Ostatnio: „{ka[-1]['title'][:40]}” ({ka[-1]['price']})" if ka else "Czeka na link do nowego poradnika",
+         "Issues → New issue → Dodaj poradnik do automatu"],
+        [("Dodane", len(ka))], _ago(_d(ka[-1]["date"]) if ka else None, today))
     return bots
 
 
@@ -700,7 +706,7 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
  ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
  ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony'],
- ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja']];
+ ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja'],['wydawca','katalog','📘','nowy poradnik'],['katalog','magnes','🗂️','dane poradnika']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900;t.flash=380;burst(t.pos[0],t.pos[1],t.color)};say(b,'Niosę: '+f[3],2000)}

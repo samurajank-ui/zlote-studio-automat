@@ -31,6 +31,8 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 - Lejek: Opiekun checklist (`leadpost.py`), Linkownik, Listonosz (`mailer.py`, MailerLite), Strażnik sklepu.
 - Wydawca (`wydawca.py`, osobny workflow `wydawca.yml`, co 2 tygodnie): research tematu, cena, gotowy poradnik PDF + okładka +
   karta propozycji w paczce Artifacts (PDF-y na hasło z sekretu EBOOK_HASLO), powiadomienie jako Issue. Treść pisze model – właścicielka czyta przed sprzedażą.
+- Katalogowy (`katalog.py`, workflow `katalog.yml`): właścicielka wkleja link z EcomFly w zgłoszeniu „Dodaj poradnik do automatu”,
+  bot sam dodaje poradnik wszędzie (dane w polu `"auto"` w `data/ebooks.json`). Nowych poradników nie trzeba już wpisywać w kod.
 - Kontrola: Zbieracz statystyk, Reporter, Nadzorca (`nadzorca.py` – „umowy” i samonaprawa przez flagi w `data/nadzorca.json`).
 
 ## Zasady, których zawsze się trzymasz

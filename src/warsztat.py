@@ -91,6 +91,13 @@ SEED_IDEAS = [
     ("gotowanie", "spis zamrażarki do druku", "tabela"),
 ]
 HEALTH = {"bieganie": "Jeśli masz problemy zdrowotne albo długo nie ćwiczyłaś/eś, przed startem skonsultuj się z lekarzem."}
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+for _k, _v in katalog.extra("druk_topics").items():
+    TOPICS.setdefault(_k, _v)
+SEED_IDEAS += [(_k, p, f) for _k, _v in katalog.extra("druk_seeds").items() for p, f in _v]
+for _k, _v in katalog.extra("health").items():
+    HEALTH.setdefault(_k, _v)
+EXTRA_RULES = katalog.extra("extra_rules")
 FIN = {"budzet", "oszczedzanie"}
 
 SCHEMA = {
@@ -161,6 +168,8 @@ def fmt_of(phrase, default="lista"):
 DEFAULT_FMT = {"budzet": "tabela", "oszczedzanie": "tracker", "cv": "lista", "nauka": "plan", "bieganie": "plan",
                "stewardessa": "lista", "przemysliwanie": "karta",
                "rozmowa": "karta", "gotowanie": "plan"}
+for _k, _v in katalog.extra("druk_fmt").items():
+    DEFAULT_FMT.setdefault(_k, _v)
 
 
 # ------------------------------------------------------------------ 1. zwiadowca intencji
@@ -351,6 +360,8 @@ def prompt(idea, e, source):
     if e["id"] == "gotowanie":
         extra = ("Bez cen i kwot, bez nazw sklepów i marek; bez kalorii, diet i obietnic zdrowotnych. Przechowywanie jedzenia tylko ogólnie "
                  "(„kieruj się informacjami na opakowaniu”). ")
+    if e["id"] in EXTRA_RULES:
+        extra = EXTRA_RULES[e["id"]].strip() + " "
     if e["id"] == "bieganie":
         extra = ("Plan treningowy tylko w kształcie z poradnika (marszobieg → bieg, 3 treningi w tygodniu, stopniowo); "
                  "bez obietnic zdrowotnych, diet i odchudzania. ")

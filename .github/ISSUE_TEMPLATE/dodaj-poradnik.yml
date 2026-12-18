@@ -1,0 +1,36 @@
+name: "📘 Dodaj poradnik do automatu"
+description: "Wklej link do poradnika z EcomFly – Katalogowy sam doda go do strony, postów, pinów, bloga i reszty automatu."
+title: "Nowy poradnik"
+labels: ["nowy-poradnik"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Najpierw dodaj poradnik w sklepie EcomFly (z ceną i okładką). Potem wklej tu link do jego strony.
+        Bot działa tylko dla właściciela repozytorium. Wynik pojawi się tu w komentarzu za kilka minut.
+  - type: input
+    id: link
+    attributes:
+      label: Link do poradnika
+      description: "Np. https://zlote-studio-2.ecomfly.store/p/nazwa-poradnika"
+      placeholder: "https://zlote-studio-2.ecomfly.store/p/..."
+    validations:
+      required: true
+  - type: input
+    id: cena
+    attributes:
+      label: Cena (opcjonalnie)
+      description: "Tylko gdy bot nie odczyta ceny ze sklepu, np. 39 zł"
+    validations:
+      required: false
+  - type: dropdown
+    id: kierunek
+    attributes:
+      label: Kierunek główny
+      description: "Czy poradnik ma dostawać 1 post tygodniowo jak pieniądze i praca?"
+      options:
+        - "Sam zdecyduj"
+        - "Tak – kierunek główny"
+        - "Nie – poboczny"
+    validations:
+      required: false

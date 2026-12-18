@@ -265,13 +265,14 @@ def do_publish(day):
         sys.exit("Błędy publikacji:\n" + "\n".join(errors))
 
 
-def do_blog(day):
+def do_blog(day, article=True):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
-    blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
+    blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")), article=article)
     import odswiezacz
     try:
-        odswiezacz.run(day, force=bool(os.environ.get("FORCE_REFRESH")))
+        if article:  # przy samej przebudowie stron (Katalogowy) nie odświeżamy artykułów
+            odswiezacz.run(day, force=bool(os.environ.get("FORCE_REFRESH")))
     except Exception as e:  # odświeżanie nie może zatrzymać bloga
         print("Odświeżacz: błąd", e)
     pages.feeds(base, brand)
@@ -340,6 +341,8 @@ if __name__ == "__main__":
         do_publish(day)
     elif cmd == "blog":
         do_blog(day)
+    elif cmd == "strona":  # Katalogowy: przebudowa stron po dodaniu poradnika, bez nowego artykułu
+        do_blog(day, article=False)
     elif cmd == "indexnow":
         import seo
         seo.indexnow()

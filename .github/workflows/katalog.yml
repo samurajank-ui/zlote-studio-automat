@@ -1,0 +1,90 @@
+name: Katalogowy – dodanie poradnika z linku
+
+# Uruchamia się, gdy właściciel repozytorium utworzy zgłoszenie z formularza „Dodaj poradnik do automatu”
+# (etykieta nowy-poradnik) albo ręcznie z linkiem. Bot czyta stronę produktu w EcomFly, dopisuje poradnik
+# do data/ebooks.json (z polem "auto"), robi checklistę PDF, przebudowuje stronę i odpisuje w zgłoszeniu.
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Link do poradnika w EcomFly"
+        required: true
+      cena:
+        description: "Cena (opcjonalnie, np. 39 zł)"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: katalog
+  cancel-in-progress: false
+
+jobs:
+  dodaj:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'nowy-poradnik') &&
+       github.event.issue.user.login == github.repository_owner &&
+       github.event.sender.login == github.repository_owner &&
+       github.event.issue.state == 'open')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Narzędzia
+        run: |
+          pip install -q pillow numpy requests google-auth reportlab cryptography
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Przeglądarka do checklisty PDF
+        run: |
+          npm install --no-save --silent playwright
+          npx playwright install --with-deps chromium
+      - name: Dodanie poradnika
+        id: dodaj
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          LINK: ${{ inputs.link }}
+          PRICE: ${{ inputs.cena }}
+          REPORT: out/katalog.md
+        run: |
+          mkdir -p out
+          python src/katalog.py
+      - name: Przebudowa stron (bez nowego artykułu)
+        run: python src/main.py strona
+      - name: Zapis do repozytorium
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs data tools/checklists.json assets/covers
+          git commit -m "Katalogowy: nowy poradnik $(date +%F)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*10)); [ $i = 4 ] && exit 1; done
+      - name: Publikacja strony
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/strona.yml/dispatches" -f ref=main
+      - name: Odpowiedź w zgłoszeniu
+        if: always() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NR: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ ! -s out/katalog.md ]; then
+            printf 'Coś poszło nie tak i poradnik nie został dodany. Szczegóły: %s\n' "$RUN_URL" > out/katalog.md
+          fi
+          if [ "${{ job.status }}" = "success" ] && [ "${{ steps.dodaj.outcome }}" = "success" ]; then
+            gh issue comment "$NR" --body-file out/katalog.md
+            gh issue close "$NR"
+          else
+            printf '\n\nPrzebieg: %s\n' "$RUN_URL" >> out/katalog.md
+            gh issue comment "$NR" --body-file out/katalog.md
+          fi

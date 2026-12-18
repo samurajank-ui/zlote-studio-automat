@@ -65,6 +65,10 @@ NEAR_MIN = 6               # temat musi być blisko obecnych poradników (ocena 
 CATEGORIES = {"pieniądze": 39, "praca": 39, "dom": 35, "rozwój": 35}
 EBOOK_CAT = {"budzet": "pieniądze", "oszczedzanie": "pieniądze", "gotowanie": "pieniądze", "cv": "praca", "rozmowa": "praca",
              "stewardessa": "praca", "nauka": "rozwój", "przemysliwanie": "rozwój", "bieganie": "rozwój"}
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+for _k, _v in katalog.extra("wyd_cat").items():
+    EBOOK_CAT.setdefault(_k, _v)
+SEEDS += [(p, EBOOK_CAT[_k], _k) for _k, _v in katalog.extra("wyd_seeds").items() for p in _v]
 INTENT = re.compile(r"\b(pdf|plan|lista|wzór|wzory|szablon|checklist|krok po kroku|poradnik|do druku|planer|przykład|jak)\b")
 RISKY = re.compile(r"zdrow|lecz|diet|odchudz|ciąż|\blek|terapi|depres|chorob|inwest|giełd|krypto|bitcoin|forex|podat|prawn|rozwód|"
                    r"spadek|alimen|kredyt|pożyczk|chwilówk|kasyn|zakład|seks|broń|polityk|lokat|obligac|emerytur|akcj[ei]\b|fundusz inwest|ubezpiecz")

@@ -19,6 +19,12 @@ IMG = {"oszczedzanie": "rok-oszczedzania-2027", "budzet": "budzet-domowy", "cv":
 CAT = {"oszczedzanie": ("Pieniądze", "#1b7a52"), "budzet": ("Pieniądze", "#1b7a52"), "cv": ("Praca", "#2f5fb8"),
        "stewardessa": ("Praca", "#2f5fb8"), "przemysliwanie": ("Spokojna głowa", "#6b4bc4"), "nauka": ("Nauka", "#b5651d"),
        "bieganie": ("Ruch", "#c2416b"), "rozmowa": ("Praca", "#2f5fb8"), "gotowanie": ("Pieniądze", "#1b7a52")}
+import katalog  # noqa: E402 – poradniki dodane przez Katalogowego
+ORDER = katalog.order(ORDER)
+for _k, _v in katalog.extra("img").items():
+    IMG.setdefault(_k, _v)
+for _k, _v in katalog.extra("category").items():
+    CAT.setdefault(_k, (_v, katalog.CATS.get(_v, "#113d34")))
 TAGLINE = {"oszczedzanie": "Plan na cały rok: poduszka finansowa, wyzwania i nowe konta OKI od 2027"}
 
 CSS = """

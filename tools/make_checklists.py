@@ -14,6 +14,10 @@ os.makedirs(out, exist_ok=True)
 tmp = os.path.join(out, "_html")
 os.makedirs(tmp, exist_ok=True)
 
+only = [a for a in sys.argv[1:] if a in data]  # np. `make_checklists.py nowy` – tylko wybrane (bez przebudowy pozostałych PDF-ów)
+if only:
+    data = {k: data[k] for k in only}
+
 for eid, c in data.items():
     b = books[eid]
     cover = base64.b64encode(open(os.path.join(ROOT, b["cover"]), "rb").read()).decode()

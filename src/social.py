@@ -61,6 +61,8 @@ CHECKLISTS = [("cv", "Dopasuj CV do ogłoszenia w 20 minut"), ("budzet", "Pierws
               ("stewardessa", "Angielski na rekrutację do linii lotniczych"), ("oszczedzanie", "Start oszczędzania w 7 dni"),
               ("przemysliwanie", "Wieczór bez gonitwy myśli"), ("rozmowa", "Rozmowa kwalifikacyjna: plan na 48 godzin"),
               ("gotowanie", "Tydzień taniego gotowania")]
+import katalog  # noqa: E402 – checklisty poradników dodanych przez Katalogowego
+CHECKLISTS += [(k, v) for k, v in katalog.extra("checklist_name").items() if k not in dict(CHECKLISTS)]
 
 
 def lead():
