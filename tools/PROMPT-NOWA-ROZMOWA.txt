@@ -1,0 +1,10 @@
+Cześć Claude! Kontynuujemy mój projekt „Złote Studio” – sklep z poradnikami PDF (zlotestudio.pl) i automat z 25 botami
+na GitHubie: repozytorium samurajank-ui/zlote-studio-automat.
+
+Zanim cokolwiek zrobisz:
+1. Przeczytaj w repozytorium plik CLAUDE.md – są tam wszystkie ustalenia z naszych wcześniejszych rozmów
+   (zasady, stan projektu, co czeka na mnie). Potem README.md z opisem botów.
+2. Sprawdź ostatnie uruchomienia automatu w GitHub Actions i raport (zakładka Nadzorcy), czy wszystko działa.
+3. Napisz mi po polsku, prosto i krok po kroku, jaki jest stan i co proponujesz.
+
+Ważne: nie jestem programistką. Klucze i hasła trzymam tylko w GitHub Secrets – nigdy nie wklejam ich w czacie.
