@@ -20,6 +20,9 @@ Codziennie o godzinie z planu (na start pn–pt 11:30, sob–ndz 10:30 czasu pol
 | Variables | `IG_USER_ID` | opcjonalnie, ID konta Instagram (wykrywane automatycznie ze strony) |
 | Secrets | `PINTEREST_TOKEN` | token z developers.pinterest.com (opcjonalnie) |
 | Variables | `AUTO_PUBLISH` | `true`, gdy podgląd Ci się podoba |
+| Secrets | `MAILERLITE_KEY` | klucz API z MailerLite → Integrations → API (opcjonalnie; liczenie zapisów i szkice newslettera) |
+| Variables | `MAILER_FROM` | opcjonalnie: adres nadawcy zweryfikowany w MailerLite (bez niego newsletter czeka do skopiowania) |
+| Variables | `MAILER_AUTOSEND` | opcjonalnie `1` = newsletter wysyła się sam; domyślnie tylko szkic |
 | Variables | `PINTEREST_BOARDS` | np. `{"budzet":"ID","cv":"ID","nauka":"ID","bieganie":"ID","stewardessa":"ID"}` |
 
 ## Ręczne uruchomienie
@@ -116,3 +119,27 @@ kluczowych, Google i Blog, Pinterest, Sala raportów, Lejek i sklep). Roboty pra
 (hasła, szkice, wyniki) według prawdziwego przepływu w automacie i spotykają się przy stole narad. Lampka na antenie = stan
 (zielona działa, żółta do sprawdzenia, czerwona problem, szara czeka na dane). Kliknięcie robota pokazuje, co robi i jego liczby.
 Pod spodem karty działów i dziennik dnia. Wszystkie liczby są czytane z data/ i docs/.
+
+## Opiekunowie jakości (codziennie, same się pilnują)
+
+- **Nadzorca** (`src/nadzorca.py`, krok raportu): sprawdza wszystkie boty – posty, teksty AI, blog, kolejkę, biuro, magnes,
+  RSS, statystyki, Google, strażnika, maile i rozmiar strony. Proste awarie naprawia sam: wymusza artykuł, gdy blog stoi
+  6+ dni, usuwa przeterminowane tematy z kolejki, pauzuje biuro po 3 pustych dniach, skraca trzymanie grafik, gdy strona
+  rośnie. Flagi trzyma w `data/nadzorca.json` (wygasają same).
+- **Kalibracja redaktora** (`src/kalibracja.py`): od 8 ocenionych postów z wynikami porównuje oceny redaktora (hak,
+  wartość, ogólna) z prawdziwymi wynikami. Ocenę, która naprawdę przewiduje wynik, redaktor sprawdza najsurowiej, a
+  przykłady pomyłek trafiają do jego instrukcji (`data/redaktor.json`).
+- **Linkownik** (`src/linkownik.py`, po blogu): do 3 linków w zwykłym tekście artykułu (do innych artykułów,
+  kalkulatorów i stron tematycznych) i ramka „Przeczytaj też” na kalkulatorach. Przy każdym przebiegu odświeża swoje linki
+  (`class="ll"`), więc nowe artykuły od razu dostają linki ze starszych. `python src/main.py linki`.
+- **Odświeżacz** (`src/odswiezacz.py`, czwartki): 1 artykuł tygodniowo – spadek w Google (archiwizuje cotygodniowe
+  pozycje), nieaktualny rok w tytule albo 120+ dni bez zmian. Nowy wstęp, „W skrócie”, poprawki zdań, ewentualnie nowa
+  sekcja; data aktualizacji idzie w górę. `python src/main.py odswiez` wymusza.
+- **Listonosz – opiekun maili** (`src/mailer.py`, krok raportu): z kluczem `MAILERLITE_KEY` liczy subskrybentów i
+  skuteczność formularza (wyświetlenia → zapisy) – trafia to do lejka, Ekosystemu i Nadzorcy. W piątek przygotowuje
+  newsletter (nowe/odświeżone artykuły, porada tygodnia, kalkulator, poradnik z ceną – linki z `utm_source=newsletter`):
+  podgląd na `/maile/tydzien-RRRR-TT/`, a z `MAILER_FROM` także szkic kampanii w MailerLite (wysyłka sama tylko z
+  `MAILER_AUTOSEND=1`). Sekwencja powitalna 5 maili z instrukcją ustawienia: `/maile/powitanie/` (strony robocze,
+  `noindex`, zablokowane w robots.txt). Uwaga: formularz jest jeden na wielu stronach, więc MailerLite nie mówi, z której
+  strony przyszedł zapis.
+

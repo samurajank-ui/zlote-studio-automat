@@ -384,6 +384,13 @@ def run(day, brand, base, force=False):
         google_boty.sezon(day)  # tematy sezonowe z wyprzedzeniem trafiają do kolejki
     except Exception as e:
         print("Sezon: błąd", e)
+    try:  # nadzorca wymusza artykuł, gdy blog długo stoi
+        import nadzorca
+        if "force_blog" in nadzorca.flags():
+            force = True
+            print("Nadzorca wymusza dziś artykuł:", nadzorca.flags()["force_blog"].get("why", ""))
+    except Exception as e:
+        print("Nadzorca:", e)
     if (due or force) and not any(p["date"] == day.isoformat() for p in posts):
         ebook, keyword, seed, chunk, avoid = choose(brand, posts, day)
         print(f"Temat: {ebook['id']} · fraza: „{keyword}”")

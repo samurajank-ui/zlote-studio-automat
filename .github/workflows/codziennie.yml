@@ -71,6 +71,9 @@ jobs:
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+          MAILERLITE_KEY: ${{ secrets.MAILERLITE_KEY }}
+          MAILER_FROM: ${{ vars.MAILER_FROM }}
+          MAILER_AUTOSEND: ${{ vars.MAILER_AUTOSEND }}
         run: python src/main.py learn
 
       - name: Tworzenie posta (tekst AI + grafika/wideo)

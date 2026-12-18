@@ -268,10 +268,21 @@ def do_blog(day):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
     blog.run(day, brand, base, force=bool(os.environ.get("FORCE_BLOG")))
+    import odswiezacz
+    try:
+        odswiezacz.run(day, force=bool(os.environ.get("FORCE_REFRESH")))
+    except Exception as e:  # odświeżanie nie może zatrzymać bloga
+        print("Odświeżacz: błąd", e)
     pages.feeds(base, brand)
     print("Strony z przyciskami „Obserwuj”:", social.refresh())
     import magnes
     print("Ramki z checklistą na stronach:", magnes.boxes())
+    import linkownik
+    try:
+        st = linkownik.run(day, brand)
+        print("Linkownik: linki w treści", st["total"], "· artykuły bez linków przychodzących:", len(st["orphans"]))
+    except Exception as e:  # linki nie mogą zatrzymać bloga
+        print("Linkownik: błąd", e)
     import reviews
     reviews.landing(brand)
 
@@ -287,6 +298,22 @@ def do_learn():
         straznik.run(learn.today())
     except Exception as e:  # strażnik nie może zatrzymać raportu
         print("Strażnik:", e)
+    import mailer
+    try:  # zapisy z MailerLite, maile powitalne, newsletter w piątek
+        mailer.run(learn.today(), brand, force=bool(os.environ.get("FORCE_NEWS")))
+    except Exception as e:  # maile nie mogą zatrzymać raportu
+        print("Opiekun maili:", e)
+    import nadzorca
+    try:
+        nadzorca.run(learn.today())
+    except Exception as e:  # nadzorca nie może zatrzymać raportu
+        print("Nadzorca:", e)
+    import kalibracja
+    try:
+        k = kalibracja.run(learn.today())
+        print("Kalibracja redaktora:", k["status"], f"({k['n']} postów)")
+    except Exception as e:
+        print("Kalibracja:", e)
     learn.plan(brand)
     learn.report(brand)
     print("Raport i plan gotowe")
@@ -311,6 +338,15 @@ if __name__ == "__main__":
         brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
         leadpost.make(day, brand)
         pages.feeds(os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/"), brand)
+    elif cmd == "maile":
+        import mailer
+        mailer.run(day, load(os.path.join(ROOT, "data/ebooks.json"), None), force=bool(os.environ.get("FORCE_NEWS")))
+    elif cmd == "linki":
+        import linkownik
+        print(linkownik.run(day)["total"], "linków w treści")
+    elif cmd == "odswiez":
+        import odswiezacz
+        odswiezacz.run(day, force=True)
     elif cmd == "biuro":
         import biuro
         biuro.run(day, load(os.path.join(ROOT, "data/ebooks.json"), None))

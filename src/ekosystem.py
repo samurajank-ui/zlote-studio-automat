@@ -104,7 +104,8 @@ def collect(brand, today):
     bot("redaktor", "social", "Redaktor postów", "✍️", "Ocenia każdy post przed publikacją (hak, wartość) i poprawia słabe poniżej 7/10.",
         "ok" if scores else "wait",
         [f"Średnia ocena: {sum(scores) / len(scores):.1f}/10" if scores else "Czeka na pierwsze oceny",
-         f"Dzisiejszy post: {meta['review']['score']}/10" if (meta.get("review") or {}).get("score") else ""],
+         f"Dzisiejszy post: {meta['review']['score']}/10" if (meta.get("review") or {}).get("score") else "",
+         _kal_line()],
         [("Ocenionych (7 dni)", len(scores)), ("Poprawionych", sum(1 for m in metas if (m.get("review") or {}).get("rewritten")))])
     s1, t1 = _h(h, "Dzisiejszy post", ("info", ""))
     s2, t2 = _h(h, "Punktualność", ("info", ""))
@@ -167,6 +168,14 @@ def collect(brand, today):
     bot("indeks", "google", "Strażnik indeksowania", "🗂️", "Sprawdza, które strony Google już ma w indeksie.",
         "ok" if idx else "wait", [f"Sprawdzone strony: {len(idx)}" if idx else "Pierwszy przegląd we wtorek"], [("Sprawdzone", len(idx))])
 
+    od = load(os.path.join(DATA, "odswiezacz.json"), {})
+    oh, oq = od.get("history", []), od.get("queue", [])
+    bot("odswiezacz", "google", "Odświeżacz", "🔄", "Raz w tygodniu odświeża artykuł, który się starzeje albo spada w Google (nowy wstęp, poprawki, nowa sekcja).",
+        "ok" if od else "wait",
+        [f"Ostatnio: „{oh[-1]['title'][:34]}” ({oh[-1]['why']})" if oh else ("Wszystkie artykuły świeże" if od and not oq else "Pierwszy przegląd w czwartek"),
+         f"Następny: „{oq[0]['title'][:34]}” – {oq[0]['why']}" if oq else ""],
+        [("Odświeżone", len(oh)), ("W kolejce", len(oq))], _ago(_d(oh[-1]["date"]) if oh else None, today))
+
     # ---------------- Pinterest
     s, txt = _h(h, "Kanały Pinteresta", ("info", ""))
     feed = 0
@@ -191,6 +200,15 @@ def collect(brand, today):
     bot("raport", "raporty", "Reporter", "📰", "Składa ten raport i listę rzeczy do zrobienia.", "ok",
         [f"Raport z {today.strftime('%d.%m')} gotowy"], [("Zakładki", 5)], "dziś")
 
+    nz = load(os.path.join(DATA, "nadzorca.json"), {})
+    nch = nz.get("checks", [])
+    nbad = [c for c in nch if c.get("status") in ("bad", "warn")]
+    bot("nadzorca", "raporty", "Nadzorca", "🩺", "Codziennie sprawdza wszystkie boty i sam naprawia proste awarie (wymusza artykuł, pauzuje, sprząta).",
+        ("bad" if any(c.get("status") == "bad" for c in nch) else "warn" if nbad else "ok") if nz else "wait",
+        [(nbad[0].get("name", "") + ": " + nbad[0].get("msg", ""))[:70] if nbad else (f"Sprawdził {len(nch)} obszarów – wszystko gra" if nz else "Pierwsza kontrola przy najbliższym przebiegu"),
+         ("Naprawy dziś: " + nz["actions"][0][:60]) if nz.get("actions") else ""],
+        [("Kontrole", len(nch)), ("Naprawy dziś", len(nz.get("actions", [])))], _ago(_d(nz.get("date")), today))
+
     # ---------------- Lejek i sklep
     bot("checklisty", "lejek", "Opiekun checklist", "✉️", "Posty „napisz CHECKLISTA”, odpowiedzi z linkiem i ramki zapisu na maila.",
         "warn" if leads.get("errors") else "ok",
@@ -208,11 +226,38 @@ def collect(brand, today):
         [probs[0][1][:70] if probs else ("Wszystko działa ✅" if strz else "Pierwszy obchód przy najbliższym przebiegu"),
          f"Zepsute linki: {inner}" if inner is not None else ""],
         [("Problemy", len(probs))], _ago(_d(strz.get("date")), today))
+    lk = load(os.path.join(DATA, "linkownik.json"), {})
+    bot("linkownik", "lejek", "Linkownik", "🔗", "Wplata linki między artykułami, kalkulatorami i stronami tematycznymi – w zwykłym tekście.",
+        "ok" if lk.get("total") else "wait",
+        [f"{lk['total']} linków w treści na {len(lk.get('pages', {}))} stronach" if lk.get("total") else "Rusza przy najbliższym przebiegu bloga",
+         f"Bez linków przychodzących: {len(lk.get('orphans', []))} art." if lk else ""],
+        [("Linki", lk.get("total", 0)), ("Strony", len(lk.get("pages", {})))], _ago(_d(lk.get("date")), today))
+    try:
+        import mailer
+        ms = mailer.summary()
+    except Exception:
+        ms = {}
+    bot("maile", "lejek", "Listonosz (opiekun maili)", "📬", "Liczy zapisy w MailerLite, w piątek szykuje newsletter, trzyma 5 maili powitalnych.",
+        ("ok" if ms.get("key") and ms.get("total") is not None else "warn" if ms.get("key") else "info") if ms.get("welcome") else "wait",
+        [(f"{ms['total']} subskrybentów" + (f", +{ms['d7']} w 7 dni" if ms.get("d7") is not None else "")) if ms.get("total") is not None
+         else ("Brak klucza MailerLite – zapisy nie są liczone" if ms.get("welcome") else "Rusza przy najbliższym przebiegu"),
+         f"Newsletter {ms['news']['campaign']}: {ms['news']['status'][:50]}" if ms.get("news") else ""],
+        [("Subskrybenci", ms.get("total")), ("Zapis z formularza", f"{ms['rate']}%" if ms.get("rate") is not None else None)])
     return bots
 
 
+def _kal_line():
+    d = load(os.path.join(DATA, "redaktor.json"), {})
+    if not d:
+        return ""
+    if d.get("status") == "zbiera":
+        return f"Kalibracja: zbiera dane ({d['n']}/{d['need']} postów)"
+    return f"Kalibracja: oceny vs. wyniki – {d['status']} (korelacja {d.get('corr', {}).get('score')})"
+
+
 def journal(bots, today):
-    order = ["planista", "tworca", "redaktor", "publikator", "zwiadowca", "strateg", "magnes", "autor", "straznik", "statystyki"]
+    order = ["nadzorca", "planista", "tworca", "redaktor", "publikator", "zwiadowca", "strateg", "magnes", "autor", "odswiezacz",
+             "linkownik", "maile", "straznik", "statystyki"]
     by = {b["id"]: b for b in bots}
     return [(by[i]["emoji"], by[i]["name"], by[i]["lines"][0], by[i]["status"]) for i in order if i in by and by[i]["lines"]]
 
@@ -355,6 +400,14 @@ def tab(brand, today):
     funnel += (f'<div class="fs g"><span>Google: wyświetlenia → kliknięcia</span><div class="ft"><div style="width:100%"></div></div>'
                f'<b>{_num(g.get("impressions"))} → {_num(g.get("clicks"))}</b></div>' if g else "")
 
+    try:
+        import mailer
+        ms = mailer.summary()
+    except Exception:
+        ms = {}
+    if ms.get("form_opens"):
+        funnel += (f'<div class="fs g"><span>Formularz checklist: wyświetlenia → zapisy</span><div class="ft"><div style="width:100%"></div></div>'
+                   f'<b>{_num(ms["form_opens"])} → {_num(ms["form_signups"])}</b></div>')
     jr = "".join(f'<li class="s-{s}"><span>{e}</span><b>{html.escape(n)}</b><p>{html.escape(l)}</p></li>' for e, n, l, s in journal(bots, today))
     tl_html = "".join(f'<li class="{"done" if x["done"] else "todo"}" data-m="{x["m"]}"><time>{x["t"]}</time><span>{x["e"]}</span>'
                       f'<p>{html.escape(x["n"])}</p><b>{"✓" if x["done"] else "…"}</b></li>' for x in tl)
@@ -583,7 +636,10 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['statystyki','ksiegowy','📊','wyniki'],['ksiegowy','strateg','📒','skuteczność strategii'],['tworca','redaktor','📄','szkic posta'],
  ['redaktor','publikator','✅','gotowy post'],['autor','piny','📰','nowy artykuł'],['magnes','checklisty','🧲','ruch do zapisu'],
  ['straznik','raport','🛡️','wynik obchodu'],['podpowiada','autor','💡','rozbudowa'],['planista','tworca','🗓️','plan na jutro'],
- ['publikator','statystyki','🚀','nowy post'],['indeks','raport','🗂️','stan indeksu'],['tytuly','podpowiada','🏷️','nowy tytuł']];
+ ['publikator','statystyki','🚀','nowy post'],['indeks','raport','🗂️','stan indeksu'],['tytuly','podpowiada','🏷️','nowy tytuł'],
+ ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
+ ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
+ ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900};say(b,'Niosę: '+f[3],2000)}

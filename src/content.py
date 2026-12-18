@@ -210,6 +210,29 @@ REVIEW_POST = {
 POST_MIN_SCORE = 7  # poniżej – post jest pisany od nowa (raz)
 
 
+def _calibration():
+    """Lekcja z prawdziwych wyników: które oceny redaktora się sprawdzały (kalibracja.py)."""
+    try:
+        import kalibracja
+        n = kalibracja.note()
+        return ("\n\n" + n) if n else ""
+    except Exception:
+        return ""
+
+
+def _strict(r):
+    """Czy post trzeba poprawić – przy ocenie, która u nas naprawdę przewiduje wynik, wymagamy pełnego progu."""
+    try:
+        import kalibracja
+        f = kalibracja.focus()
+    except Exception:
+        f = None
+    need = {"hook": POST_MIN_SCORE - 1, "value": POST_MIN_SCORE - 1}
+    if f in need:
+        need[f] = POST_MIN_SCORE
+    return r["score"] < POST_MIN_SCORE or r["hook"] < need["hook"] or r["value"] < need["value"]
+
+
 def review_post(out, fmt, fragment, ebook, examples=None):
     """Redaktor postów: czy hak zatrzymuje przewijanie, czy post daje konkret wart zapisania, czy fakty zgadzają się ze źródłem."""
     ex = examples or {}
@@ -236,7 +259,7 @@ Oceń w skali 1–10:
 - "value": czy post daje konkret, który chce się ZAPISAĆ (lista, kroki, przykład, kwota z poradnika), a nie tylko zachętę do zakupu,
 - "score": ogólna ocena, czy wypuścić post.
 "problems": konkretne poprawki (max 5), np. słaby hak – zaproponuj lepszy kierunek; punkty zbyt ogólne; fakt, liczba lub obietnica, której nie ma w źródle (zawsze zgłoś!); powtórzenia; błędy językowe.
-Jeśli wszystko w porządku: problems = [].""", schema=REVIEW_POST, temperature=0.2,
+Jeśli wszystko w porządku: problems = [].""" + _calibration(), schema=REVIEW_POST, temperature=0.2,
         check=lambda r: isinstance(r.get("problems"), list) and isinstance(r.get("score"), int))
 
 
@@ -251,7 +274,7 @@ def make(brand, ebook, tip, fmt, fragment=None, avoid=(), moment=None, examples=
             for x in r["problems"]:
                 print("  –", x[:200])
             review = {"score": r["score"], "hook": r["hook"], "value": r["value"], "rewritten": False}
-            if r["score"] < POST_MIN_SCORE or r["hook"] < POST_MIN_SCORE - 1 or r["value"] < POST_MIN_SCORE - 1:
+            if _strict(r):
                 fixes = "\n".join(f"- {x}" for x in r["problems"]) or "- mocniejszy hak i więcej konkretu wartego zapisania"
                 b = from_gemini(prompt + f"\nPoprzednia wersja (JSON): {json.dumps(out, ensure_ascii=False)}\n"
                                          f"Redaktor ocenił ją na {r['score']}/10 i zgłosił – popraw wszystko, zostaw to, co dobre:\n{fixes}",

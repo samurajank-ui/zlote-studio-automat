@@ -3,4 +3,5 @@ Allow: /
 Disallow: /media/
 Disallow: /raport/
 Disallow: /podglad/
+Disallow: /maile/
 Sitemap: https://zlotestudio.pl/sitemap.xml

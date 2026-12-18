@@ -185,6 +185,21 @@ def health(d):
                           + (f", {n} stron poradników w sklepie odpowiada" if n else "")
                           + (", link w bio działa" if (st.get("bio") or {}).get("ok") else "") + "."))
 
+    try:  # 11. nadzorca – kontrola wszystkich botów
+        import nadzorca
+        it = nadzorca.health_item()
+        if it:
+            items.append(it)
+    except Exception as e:
+        print("Nadzorca w raporcie:", e)
+    for mod in ("kalibracja", "odswiezacz", "mailer"):  # kolejne boty z własnym wierszem zdrowia
+        try:
+            it = __import__(mod).health_item()
+            if it:
+                items.append(it)
+        except Exception as e:
+            print(mod, "w raporcie:", e)
+
     cards = "".join(f'<div class="st" style="--c:{STATUS[s][1]}"><span aria-hidden="true">{STATUS[s][0]}</span><div>'
                     f'<span class="l">{STATUS[s][2]}</span><b>{esc(t)}</b>{esc(x)}</div></div>' for s, t, x in items)
     return items, f'<section><h2>Stan automatu</h2><div class="status">{cards}</div></section>'
@@ -234,6 +249,18 @@ def funnel(d):
     g = d["gsc"].get("last") or {}
     extra = (f'<p style="font-size:14px;margin:10px 0 0">Dodatkowo z Google (28 dni): <b>{n(g.get("impressions"))}</b> wyświetleń w wynikach, '
              f'<b>{n(g.get("clicks"))}</b> wejść na stronę.</p>') if g else ""
+    try:
+        import mailer
+        ms = mailer.summary()
+    except Exception:
+        ms = {}
+    if ms.get("total") is not None:
+        extra += (f'<p style="font-size:14px;margin:6px 0 0">Zapisy na maila (MailerLite): <b>{n(ms["total"])}</b> subskrybentów'
+                  + (f', <b>+{n(ms["d7"])}</b> w 7 dni' if ms.get("d7") is not None else "")
+                  + (f'; formularz: <b>{n(ms["form_signups"])}</b> zapisów z <b>{n(ms["form_opens"])}</b> wyświetleń ({ms["rate"]}%)' if ms.get("rate") is not None else "")
+                  + '. Formularz jest jeden na wielu stronach, więc MailerLite nie pokazuje, z której strony był zapis.</p>')
+    elif ms.get("welcome"):
+        extra += '<p style="font-size:14px;margin:6px 0 0">Zapisy na maila: brak klucza MailerLite (sekret MAILERLITE_KEY) – liczba zapisów pojawi się po jego dodaniu.</p>'
     return (f'<section class="funnel"><h2>Lejek: od zasięgu do sklepu</h2>{out}{extra}'
             '<p><small>Sprzedaże sprawdzisz w panelu EcomFly – linki mają oznaczenie źródła (utm_source: instagram, facebook, pinterest, blog), '
             'więc widać, skąd przyszedł kupujący.</small></p></section>')

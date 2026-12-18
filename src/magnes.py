@@ -324,7 +324,13 @@ def boxes():
 # ------------------------------------------------------------------ przebieg dzienny
 
 def cleanup(state, today):
-    limit = (today - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    keep = KEEP_DAYS
+    try:  # nadzorca skraca czas trzymania grafik, gdy strona rośnie
+        import nadzorca
+        keep = nadzorca.flags().get("magnes_keep", {}).get("days", KEEP_DAYS)
+    except Exception:
+        pass
+    limit = (today - dt.timedelta(days=keep)).isoformat()
     for d in glob.glob(os.path.join(DOCS, "magnes", "*")):
         if os.path.basename(d) < limit:
             shutil.rmtree(d, ignore_errors=True)

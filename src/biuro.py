@@ -372,7 +372,14 @@ def run(day, brand, suggest=suggest_raw):
     state = load(STORE, None) or empty()
     for k in STRATEGIES:
         state["strategies"].setdefault(k, {"a": 1.0, "b": 1.0, "n": 0})
-    n = scout(state, brand, day, suggest)
+    try:  # nadzorca daje zwiadowcy przerwę, gdy wyszukiwarka przestała odpowiadać
+        import nadzorca
+        pause = "biuro_pause" in nadzorca.flags() and suggest is suggest_raw
+    except Exception:
+        pause = False
+    n = 0 if pause else scout(state, brand, day, suggest)
+    if pause:
+        print("Zwiadowca: przerwa zlecona przez nadzorcę")
     from_gsc(state, brand, day)
     analyze(state, brand, day)
     evaluate(state, day)
