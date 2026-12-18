@@ -5,8 +5,11 @@
 /narzedzia/poduszka-finansowa/    – kalkulator poduszki finansowej z planem dojścia
 /narzedzia/plan-splaty-dlugow/    – plan spłaty długów (lawina / kula śnieżna) z tabelą do druku
 /narzedzia/ile-godzin-pracy/      – ile godzin pracy kosztuje zakup (realna stawka godzinowa) + grafika do udostępnienia
+/narzedzia/obiady-na-tydzien/     – planer tanich obiadów na tydzień z listą zakupów według działów sklepu (poradnik gotowanie)
+/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/ – pytania dopasowane do ogłoszenia, bank historii STAR, „opowiedz o sobie”, tryb ćwiczeń (poradnik rozmowa)
 
 Logika i interfejs: docs/narzedzia/narzedzia.js (+ narzedzia.css), testy: node tools/test_narzedzia.js
+Dwa planery (obiady, rozmowa): docs/narzedzia/planery.js, testy: node tools/test_planery.js (+ tools/test_planery_e2e.js w przeglądarce)
 build(base) – strony, grafiki pinów (gdy ich brak), sekcja na stronie głównej; zwraca adresy do sitemap.xml
 pins(base, today) – piny narzędzi do kanałów RSS (pages.feeds), wychodzą stopniowo co kilka dni
 box(ebook_id) – ramka z linkiem do narzędzia (artykuły i strony tematyczne)
@@ -20,8 +23,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
-VERSION = "5"  # zmiana wymusza odświeżenie JS/CSS w przeglądarkach
-UPDATED = "2026-12-09"  # data ostatniej zmiany treści (dla Google i wyszukiwarek AI)
+VERSION = "6"  # zmiana wymusza odświeżenie JS/CSS w przeglądarkach
+UPDATED = "2026-12-18"  # data ostatniej zmiany treści (dla Google i wyszukiwarek AI)
 
 
 def _year():
@@ -74,10 +77,31 @@ TOOLS = {
                 "z dojazdami i udostępnij wynik jako grafikę.",
         "h1": "Ile godzin pracy kosztuje ta rzecz?",
     },
+    "obiady-na-tydzien": {
+        "ebook": "gotowanie",
+        "name": "Planer tanich obiadów na tydzień",
+        "card": "Obiady na cały tydzień w minutę: gotujesz co drugi dzień, a lista zakupów jest już podzielona na działy sklepu.",
+        "title": "Tanie obiady na cały tydzień – planer z listą zakupów",
+        "desc": "Darmowy planer obiadów: wybierz liczbę osób i dni, zaznacz, czego nie jecie, a dostaniesz plan tanich obiadów (gotujesz raz, jesz dwa razy) "
+                "i listę zakupów według działów sklepu. Z kosztem obiadu i wersją do druku.",
+        "h1": "Tanie obiady na cały tydzień – planer z listą zakupów",
+        "category": "LifestyleApplication",
+    },
+    "pytania-na-rozmowie-kwalifikacyjnej": {
+        "ebook": "rozmowa",
+        "name": "Przygotowanie do rozmowy kwalifikacyjnej",
+        "card": "Pytania dopasowane do Twojego ogłoszenia, ściąga z metodą STAR, „opowiedz o sobie” na 60–90 sekund i tryb ćwiczeń z zegarem.",
+        "title": "Pytania na rozmowie kwalifikacyjnej – przygotuj się z metodą STAR",
+        "desc": "Darmowe narzędzie: wklej ogłoszenie, a dostaniesz pytania, które najpewniej usłyszysz, z podpowiedziami, co sprawdza rekruter. "
+                "Ułóż odpowiedzi metodą STAR, „opowiedz o sobie” i przećwicz je z zegarem.",
+        "h1": "Pytania na rozmowie kwalifikacyjnej – przygotowanie krok po kroku",
+        "category": "EducationalApplication",
+    },
 }
 # narzędzia polecane przy artykułach i stronach tematycznych danego poradnika (pierwsze – główne)
 TOOL_FOR = {"oszczedzanie": ["plan-oszczedzania", "poduszka-finansowa"],
-            "budzet": ["plan-splaty-dlugow", "ile-godzin-pracy", "poduszka-finansowa"]}
+            "budzet": ["plan-splaty-dlugow", "ile-godzin-pracy", "poduszka-finansowa"],
+            "gotowanie": ["obiady-na-tydzien"], "rozmowa": ["pytania-na-rozmowie-kwalifikacyjnej"]}
 
 
 # ---------------- formularze ----------------
@@ -289,6 +313,80 @@ HOURS_FAQ = [
 ]
 
 
+def meals_form():
+    osoby = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i} {"osoba" if i == 1 else "osoby" if i < 5 else "osób"}</option>' for i in range(1, 9))
+    dni = "".join(f'<option value="{i}">{d}</option>' for i, d in enumerate(["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]))
+    bez = "".join(f'<label class="zs-check"><input type="checkbox" name="bez" value="{v}" data-multi><span>{t}</span></label>' for v, t in [
+        ("grzyby", "grzyby"), ("kapusta", "kapusta"), ("ostre", "ostre"), ("straczki", "strączki (soczewica, fasola, ciecierzyca)"), ("nabial", "nabiał (mleko, ser, śmietana)")])
+    return f"""<div class="zs-tool" data-planer="obiady"><form novalidate>
+<div class="zs-row">
+<div><label class="zs-l" for="f-osoby">Dla ilu osób?</label><select id="f-osoby" name="osoby">{osoby}</select></div>
+<div><label class="zs-l" for="f-start">Od jakiego dnia?</label><select id="f-start" name="start">{dni}</select></div>
+</div>
+<fieldset style="margin-top:14px"><legend>Na ile dni?</legend>{_seg("dni", [("7", "cały tydzień (7 dni)"), ("5", "5 dni (dni robocze)")], "7")}</fieldset>
+<fieldset><legend>Jak gotujesz?</legend>{_seg("tryb", [("co2", "co drugi dzień – obiad na 2 dni"), ("codziennie", "codziennie coś innego")], "co2")}
+<p class="zs-hint">„Gotuj raz, jedz dwa razy”: mniej gotowania, mniej zmywania i mniej marnowania jedzenia. Na dwa dni planer wybiera tylko dania, które dobrze znoszą odgrzewanie.</p></fieldset>
+<fieldset><legend>Mięso</legend>{_seg("mieso", [("tak", "może być"), ("malo", "mało (najwyżej 2 dania)"), ("nie", "bez mięsa")], "malo")}</fieldset>
+<fieldset><legend>Czego nie jecie? <small style="font-weight:400">(opcjonalnie)</small></legend><div class="zs-checks">{bez}</div>
+<label class="zs-check"><input type="checkbox" name="resztki"><span>Ostatni dzień: obiad z resztek (nie gotuję nic nowego)</span></label></fieldset>
+<input type="hidden" name="seed"><input type="hidden" name="zamiany">
+<button type="submit" class="zs-btn">Pokaż plan i listę zakupów</button>
+<p class="zs-hint">Planer nie jest dla osób z alergiami pokarmowymi – składniki zawsze sprawdzaj na etykietach.</p>
+</form><div id="wynik" aria-live="polite"></div><div id="arkusz" hidden></div></div>"""
+
+
+def interview_form():
+    role = "".join(f'<option value="{v}">{t}</option>' for v, t in [
+        ("biuro", "Biuro i administracja"), ("klient", "Obsługa klienta i sprzedaż"), ("magazyn", "Magazyn, produkcja, logistyka"),
+        ("gastro", "Gastronomia i hotelarstwo"), ("opieka", "Opieka i edukacja"), ("kierownik", "Kierowanie zespołem"), ("inne", "Inne stanowisko")])
+    sit = "".join(f'<label class="zs-check"><input type="checkbox" name="{k}"><span>{t}</span></label>' for k, t in [
+        ("odejscie", "Teraz pracuję albo niedawno odeszłam / odszedłem z pracy"), ("przerwa", "Mam dłuższą przerwę w CV"), ("zmiana", "Zmieniam branżę")])
+    return f"""<div class="zs-tool" data-planer="rozmowa"><form novalidate>
+<div class="zs-row">
+<div><label class="zs-l" for="f-rola">Na jakie stanowisko?</label><select id="f-rola" name="rola">{role}</select></div>
+</div>
+<fieldset style="margin-top:14px"><legend>Twoje doświadczenie w podobnej pracy</legend>{_seg("staz", [("brak", "brak – to mój start"), ("mlody", "do 3 lat"), ("dosw", "ponad 3 lata")], "mlody")}</fieldset>
+<fieldset><legend>Jak odbędzie się rozmowa?</legend>{_seg("forma", [("stacjonarna", "na miejscu"), ("online", "online (wideo)"), ("telefon", "przez telefon")], "stacjonarna")}</fieldset>
+<fieldset><legend>Co Cię dotyczy? <small style="font-weight:400">(opcjonalnie)</small></legend>{sit}</fieldset>
+<label class="zs-l" for="f-ogl">Wklej treść ogłoszenia <small style="font-weight:400">(opcjonalnie – dobierzemy pytania do wymagań)</small></label>
+<textarea id="f-ogl" name="ogloszenie" rows="5" maxlength="8000" placeholder="np. Wymagania: komunikatywność, praca w zespole, dokładność, obsługa komputera…"></textarea>
+<button type="submit" class="zs-btn" style="margin-top:12px">Pokaż moje pytania</button>
+</form><div id="wynik" aria-live="polite"></div><div id="arkusz" class="zs-print-only"></div></div>"""
+
+
+MEALS_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li><b>Gotuj raz, jedz dwa razy:</b> przy gotowaniu co drugi dzień 4 gotowania wystarczą na 7 obiadów.</li><li><b>Najpierw plan, potem zakupy:</b> sprawdź, co masz w domu, rozpisz obiady i zrób jedną listę według działów sklepu – jedne duże zakupy zamiast kilku małych.</li><li><b>Bezpiecznie:</b> ugotowane danie ostudź, schowaj do lodówki i zjedz w ciągu 2–3 dni. Ryż najlepiej gotować na świeżo.</li></ul></div>
+<h2>Jak działa planer tanich obiadów?</h2>
+<p>Planer wybiera dania z prostej, domowej kuchni: zupy, dania jednogarnkowe, makarony, kasze i dania z piekarnika. Pilnuje, żeby zupy nie było dzień po dniu, żeby nie powtarzała się ta sama baza (np. dwa makarony z rzędu) i żeby przy gotowaniu „na dwa dni” trafiały tylko dania, które dobrze znoszą odgrzewanie. Placki czy naleśniki wybiera tylko na jeden dzień.</p>
+<p>Ilości na liście zakupów są przeliczone na Twoją liczbę osób i zaokrąglone w górę (np. do 50 g), żeby niczego nie zabrakło. Przy produktach sprzedawanych w opakowaniach, takich jak makaron, jajka czy mleko, planer podpowiada, ile opakowań wziąć. Przyprawy i olej są osobno, w części „Sprawdź w szafce”.</p>
+<h2>Jak policzyć koszt obiadu?</h2>
+<p>Ceny w sklepach się różnią, dlatego planer nie zgaduje cen. Wpisz je przy produktach (ze sklepu, z gazetki albo z paragonu), a policzy koszt całego tygodnia i jednego obiadu. Zaznacz też, co już masz w domu – zniknie z listy i z kosztu. Jeśli podasz budżet, zobaczysz, czy się w nim mieścisz.</p>"""
+
+MEALS_FAQ = [
+    ("Jak zaplanować tanie obiady na cały tydzień?", "Sprawdź, co masz w domu, rozpisz obiady na tydzień, zrób jedną listę zakupów według działów sklepu i gotuj na dwa dni. Planer robi plan i listę automatycznie."),
+    ("Ile porcji ma jedno danie?", "Ilości na liście są przeliczone na wybraną liczbę osób: jedna porcja obiadowa na osobę na dzień. Przy gotowaniu co drugi dzień jedno gotowanie wystarcza na dwa obiady."),
+    ("Jak długo można trzymać ugotowany obiad w lodówce?", "Większość ugotowanych dań: 2–3 dni w lodówce, po ostudzeniu. Jeśli plan się przesunie, zamroź porcję od razu po ostudzeniu. Ugotowany ryż zjedz w ciągu doby, a rozmrożonego jedzenia nie zamrażaj ponownie."),
+    ("Czy mogę zmienić danie, które mi nie pasuje?", "Tak. Kliknij 🔄 przy obiedzie – planer podmieni je na inne, zgodne z Twoimi ustawieniami. Przycisk „Inny zestaw dań” losuje cały tydzień od nowa."),
+    ("Czy planer zna ceny w sklepach?", "Nie, i celowo ich nie zgaduje – ceny różnią się między sklepami i miastami. Wpisz własne ceny przy produktach, a planer policzy koszt tygodnia i jednego obiadu."),
+    ("Czy planer jest dla osób na diecie lub z alergią?", "Nie. To planer tanich, domowych obiadów, a nie dieta. Przy alergiach zawsze sprawdzaj składniki na etykietach i radź się lekarza lub dietetyka."),
+]
+
+INTERVIEW_TEXT = """<div class="zs-skrot"><strong>W skrócie</strong><ul><li><b>„Opowiedz o sobie”</b> pada zwykle na początku. Formuła: teraz – wcześniej – dlaczego tu, w 60–90 sekund.</li><li><b>Pytania o sytuacje</b> („Proszę opowiedzieć o sytuacji, gdy…”) najlepiej odpowiadać metodą STAR: Sytuacja, Zadanie, Działanie, Rezultat.</li><li><b>Sześć historii wystarczy</b> na większość takich pytań: sukces, problem, błąd, współpraca, presja i nauka.</li></ul></div>
+<h2>Jak działa to narzędzie?</h2>
+<p>Wybierz rodzaj stanowiska i – jeśli chcesz – wklej treść ogłoszenia. Narzędzie wyszuka w nim wymagania (np. praca w zespole, odporność na stres, dokładność, obsługa klienta) i dobierze do nich pytania o sytuacje z pracy. Przy każdym pytaniu zobaczysz, co sprawdza rekruter, jak ułożyć odpowiedź i którą historię z banku wykorzystać.</p>
+<p>Twoje odpowiedzi zapisują się tylko w tej przeglądarce – nic nie jest wysyłane. Na koniec wydrukuj ściągę albo przećwicz odpowiedzi na głos w trybie ćwiczeń z zegarem.</p>
+<h2>Metoda STAR – przykład</h2>
+<p><b>Sytuacja:</b> sklep przed świętami, długa kolejka. <b>Zadanie:</b> skrócić czas czekania. <b>Działanie:</b> otworzyłam drugą kasę, poprosiłam kolegę o pomoc przy pakowaniu i ustawiłam osoby z małymi zakupami osobno. <b>Rezultat:</b> kolejka szybko się skróciła, a kierowniczka wprowadziła ten sposób na stałe w szczycie. To przykład – w swojej historii opisz prawdziwą sytuację.</p>"""
+
+INTERVIEW_FAQ = [
+    ("Jakie pytania padają na rozmowie kwalifikacyjnej najczęściej?", "Najczęściej: „Proszę opowiedzieć o sobie”, „Dlaczego chce Pan/Pani u nas pracować?”, pytania o mocne i słabe strony, o oczekiwania finansowe oraz pytania o konkretne sytuacje z pracy – współpracę, problem, błąd, pracę pod presją."),
+    ("Czym jest metoda STAR?", "To sposób układania odpowiedzi na pytania o sytuacje: Sytuacja (gdzie i kiedy), Zadanie (co było do zrobienia), Działanie (co TY zrobiłaś lub zrobiłeś) i Rezultat (jak się skończyło). Najdłuższą częścią powinno być działanie."),
+    ("Ile powinna trwać odpowiedź na „Proszę opowiedzieć o sobie”?", "Około 60–90 sekund. Narzędzie liczy słowa i szacuje czas mówienia (ok. 130 słów na minutę), więc od razu widać, czy odpowiedź nie jest za krótka albo za długa."),
+    ("Co odpowiedzieć na pytanie o oczekiwania finansowe?", "Sprawdź wcześniej stawki w podobnych ogłoszeniach, podaj widełki i ustal, czy rozmawiacie o kwocie brutto, czy netto. Zapytaj też o pozostałe elementy oferty."),
+    ("Czy moje odpowiedzi są gdzieś wysyłane?", "Nie. Wszystko, co wpiszesz, zostaje w Twojej przeglądarce na tym urządzeniu. Możesz je wydrukować jako ściągę."),
+    ("Czy dostanę dokładnie te pytania?", "Nie ma takiej gwarancji – każdy rekruter pyta po swojemu. Narzędzie pokazuje typowe pytania dla stanowiska i wymagań z ogłoszenia. Dobrze przygotowane historie przydadzą się nawet przy innych pytaniach."),
+]
+
+
 def _faq_html(faq):
     return "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
 
@@ -297,7 +395,7 @@ def _ld(slug, t, faq, year):
     url = f"{SITE}/narzedzia/{slug}/"
     return [
         {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": url, "description": t["desc"],
-         "applicationCategory": "FinanceApplication", "operatingSystem": "Każda przeglądarka", "inLanguage": "pl", "isAccessibleForFree": True,
+         "applicationCategory": t.get("category", "FinanceApplication"), "operatingSystem": "Każda przeglądarka", "inLanguage": "pl", "isAccessibleForFree": True,
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "publisher": {"@type": "Organization", "name": "Złote Studio", "url": f"{SITE}/"},
          "image": f"{url}pin-1.jpg", "dateModified": UPDATED},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -387,16 +485,40 @@ def pages():
     _write(f"narzedzia/{slug}", blog._page(t["title"] + " | Złote Studio", t["desc"], f"{SITE}/narzedzia/{slug}/", body, _head(slug, _ld(slug, t, HOURS_FAQ, year))))
     out.append((f"{SITE}/narzedzia/{slug}/", None))
 
+    # planer obiadów
+    script2 = f'<script src="/narzedzia/planery.js?v={VERSION}" defer></script>'
+    slug, t = "obiady-na-tydzien", TOOLS["obiady-na-tydzien"]
+    g = books["gotowanie"]
+    body = (crumbs(t["name"]) + f'<h1>{t["h1"]}</h1><p class="lead">Wybierz, dla ilu osób gotujesz i czego nie jecie. Dostaniesz plan obiadów na tydzień '
+            f'i gotową listę zakupów według działów sklepu – z ilościami. Za darmo, bez logowania.</p>'
+            + meals_form() + _cta(g, slug, "Cały system taniego gotowania: plan tygodnia, lista zakupów, jak gotować z wyprzedzeniem i wykorzystać resztki – z przepisami.")
+            + MEALS_TEXT + f'<section class="faq"><h2>Najczęstsze pytania</h2>{_faq_html(MEALS_FAQ)}</section>'
+            + f'<p>Chcesz, żeby zaoszczędzone na jedzeniu pieniądze nie rozeszły się na drobne? Rozpisz je w <a href="{SITE}/narzedzia/plan-oszczedzania/" style="color:#113d34;font-weight:700">generatorze planu oszczędzania</a>.</p>'
+            + script2)
+    _write(f"narzedzia/{slug}", blog._page(t["title"] + " | Złote Studio", t["desc"], f"{SITE}/narzedzia/{slug}/", body, _head(slug, _ld(slug, t, MEALS_FAQ, year))))
+    out.append((f"{SITE}/narzedzia/{slug}/", None))
+
+    # przygotowanie do rozmowy
+    slug, t = "pytania-na-rozmowie-kwalifikacyjnej", TOOLS["pytania-na-rozmowie-kwalifikacyjnej"]
+    r = books["rozmowa"]
+    body = (crumbs(t["name"]) + f'<h1>{t["h1"]}</h1><p class="lead">Wybierz stanowisko i wklej ogłoszenie. Zobaczysz pytania, które najpewniej padną, '
+            f'z podpowiedzią, co sprawdza rekruter. Ułożysz odpowiedzi metodą STAR i przećwiczysz je z zegarem. Bez logowania – nic nie wysyłamy.</p>'
+            + interview_form() + _cta(r, slug, "Pełne przygotowanie: odpowiedzi na trudne pytania, rozmowa o pieniądzach, rozmowa online i plan na 48 godzin przed spotkaniem.")
+            + INTERVIEW_TEXT + f'<section class="faq"><h2>Najczęstsze pytania</h2>{_faq_html(INTERVIEW_FAQ)}</section>'
+            + _cta(books["cv"], slug, "Żeby zaproszeń na rozmowy było więcej – CV, które dostaje odpowiedź.") + script2)
+    _write(f"narzedzia/{slug}", blog._page(t["title"] + " | Złote Studio", t["desc"], f"{SITE}/narzedzia/{slug}/", body, _head(slug, _ld(slug, t, INTERVIEW_FAQ, year))))
+    out.append((f"{SITE}/narzedzia/{slug}/", None))
+
     # lista narzędzi
     cards = "".join(f'<a href="{SITE}/narzedzia/{s}/"><span>🧮 Darmowe narzędzie</span><b>{html.escape(x["name"])}</b><span>{html.escape(x["card"])}</span><br><em>Otwórz →</em></a>'
                     for s, x in TOOLS.items())
-    body = (f'<h1>Darmowe narzędzia: oszczędzanie, długi, budżet</h1><p class="lead">Proste kalkulatory i generatory, które od razu dają konkretny plan – często z tabelą do wydruku. '
+    body = (f'<h1>Darmowe narzędzia: oszczędzanie, budżet, obiady i rozmowa o pracę</h1><p class="lead">Proste kalkulatory i planery, które od razu dają konkretny plan – często z tabelą do wydruku. '
             f'Bez logowania i bez wysyłania danych: wszystko liczy się w Twojej przeglądarce.</p><div class="zs-cards">{cards}</div>')
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Darmowe narzędzia finansowe", "url": f"{SITE}/narzedzia/", "inLanguage": "pl",
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Darmowe narzędzia Złotego Studia", "url": f"{SITE}/narzedzia/", "inLanguage": "pl",
            "mainEntity": {"@type": "ItemList", "itemListElement": [
                {"@type": "ListItem", "position": i, "url": f"{SITE}/narzedzia/{s}/", "name": x["name"]} for i, (s, x) in enumerate(TOOLS.items(), 1)]}}]
-    _write("narzedzia", blog._page("Darmowe kalkulatory finansowe – Złote Studio", "Darmowe narzędzia: plan oszczędzania (wyzwanie 52 tygodni), poduszka finansowa, "
-                                   "plan spłaty długów i ile godzin pracy kosztuje zakup. Bez logowania.", f"{SITE}/narzedzia/", body, _head("", ld)))
+    _write("narzedzia", blog._page("Darmowe narzędzia: kalkulatory i planery – Złote Studio", "Darmowe narzędzia: plan oszczędzania (wyzwanie 52 tygodni), poduszka finansowa, "
+                                   "plan spłaty długów, ile godzin pracy kosztuje zakup, planer tanich obiadów z listą zakupów i przygotowanie do rozmowy kwalifikacyjnej. Bez logowania.", f"{SITE}/narzedzia/", body, _head("", ld)))
     out.append((f"{SITE}/narzedzia/", None))
     return out
 
@@ -447,21 +569,39 @@ PINS = [  # (narzędzie, tytuł pina, opis, tablica = poradnik, wariant grafiki)
     ("plan-oszczedzania", "Jak uzbierać 10 000 zł w rok – plan do wydruku",
      "Rozpisz 10 000 zł na 52 tygodnie i odhaczaj wpłaty. Generator policzy kwoty co do złotówki – za darmo, bez logowania.", "oszczedzanie",
      {"tytul": "Jak uzbierać 10 000 zł w rok", "cel": 10000, "wariant": "rowno"}),
+    ("obiady-na-tydzien", "Tanie obiady na cały tydzień + lista zakupów – darmowy planer",
+     "Wybierz liczbę osób i czego nie jecie – planer rozpisze obiady na 7 dni i zrobi listę zakupów według działów sklepu. Za darmo, bez logowania.", "gotowanie",
+     {"tytul": "Obiady na cały tydzień + lista zakupów", "dania": ["Zupa z czerwonej soczewicy", "Leczo z kiełbasą i pieczywem", "Pierogi leniwe", "Udka z blachy z ziemniakami i warzywami"]}),
     ("poduszka-finansowa", "Poduszka finansowa: 3, 6 czy 12 miesięcy?",
      "Sprawdź, ile miesięcy wydatków potrzebujesz przy Twojej umowie, i rozpisz drogę do celu na kamienie milowe.", "oszczedzanie",
      {"tytul": "Poduszka finansowa: 3, 6 czy 12 miesięcy?", "wyd": 3500, "mies": 9, "ma": 2000, "co": 600}),
+    ("pytania-na-rozmowie-kwalifikacyjnej", "Pytania na rozmowie kwalifikacyjnej – dopasowane do Twojego ogłoszenia",
+     "Wklej ogłoszenie, a zobaczysz pytania, które najpewniej padną, i co sprawdza rekruter. Darmowe narzędzie z metodą STAR i ściągą do druku.", "rozmowa",
+     {"tytul": "Jakie pytania usłyszysz na rozmowie?", "pytania": ["Proszę opowiedzieć coś o sobie.", "Dlaczego chce Pan/Pani u nas pracować?", "Proszę opisać sytuację, gdy pracował(a) Pan/Pani pod presją czasu.", "Jakie są Pana/Pani oczekiwania finansowe?"]}),
     ("plan-oszczedzania", "Wyzwanie 52 tygodni od tyłu – łatwiejsze w grudniu",
      "Wersja malejąca: najwięcej odkładasz na początku roku, a przed świętami wpłaty są małe. Wygeneruj tabelę na swoją kwotę.", "oszczedzanie",
      {"tytul": "Wyzwanie 52 tygodni od tyłu", "cel": 3000, "wariant": "malejaco"}),
+    ("obiady-na-tydzien", "Gotuj co drugi dzień: 4 gotowania = 7 obiadów",
+     "Gotuj raz, jedz dwa razy. Darmowy planer dobiera dania, które dobrze znoszą odgrzewanie, i liczy zakupy na Twoją liczbę osób.", "gotowanie",
+     {"tytul": "Gotuj co drugi dzień: 4 gotowania = 7 obiadów", "dania": ["Kurczak curry z warzywami i ryżem", "Krupnik", "Makaron z warzywami w sosie pomidorowym", "Pulpety w sosie pomidorowym z ziemniakami"]}),
     ("poduszka-finansowa", "Ile miesięcy wytrzymasz bez pensji? Darmowy kalkulator",
      "Wpisz niezbędne wydatki i oszczędności – zobaczysz, na jak długo starczy Ci zapas i jak go powiększyć.", "budzet",
      {"tytul": "Ile miesięcy wytrzymasz bez pensji?", "wyd": 5000, "mies": 6, "ma": 9000, "co": 1000}),
+    ("pytania-na-rozmowie-kwalifikacyjnej", "Metoda STAR: jak odpowiadać na pytania o sytuacje z pracy",
+     "Sytuacja, Zadanie, Działanie, Rezultat. Przygotuj 6 historii, które odpowiedzą na większość pytań – narzędzie podpowie, czego brakuje.", "rozmowa",
+     {"tytul": "Metoda STAR: 6 historii na każdą rozmowę", "star": True}),
     ("plan-oszczedzania", "Oszczędzanie na wakacje: plan wpłat do lipca",
      "Wpisz kwotę i termin wyjazdu – generator rozpisze wpłaty po każdej wypłacie i przygotuje tabelę do wydruku.", "oszczedzanie",
      {"tytul": "Wakacje bez długów: plan wpłat", "cel": 4000, "wariant": "rowno", "mies": 7}),
+    ("obiady-na-tydzien", "Tydzień obiadów bez mięsa – plan i lista zakupów do druku",
+     "Tanie obiady bez mięsa na 7 dni: zupy, kasze, makarony i dania z piekarnika. Planer liczy zakupy i koszt jednego obiadu.", "gotowanie",
+     {"tytul": "Tydzień tanich obiadów bez mięsa", "dania": ["Chili z fasolą i ryżem", "Zupa ogórkowa", "Kasza gryczana z sosem pieczarkowym", "Pieczone warzywa z ciecierzycą i sosem jogurtowym"]}),
     ("poduszka-finansowa", "Pierwszy próg bezpieczeństwa: 1 miesiąc wydatków",
      "Nie musisz mieć całej poduszki od razu. Kalkulator dzieli drogę na progi i pokazuje, kiedy osiągniesz każdy z nich.", "oszczedzanie",
      {"tytul": "Poduszka krok po kroku: progi bezpieczeństwa", "wyd": 3800, "mies": 6, "ma": 0, "co": 500}),
+    ("pytania-na-rozmowie-kwalifikacyjnej", "„Opowiedz coś o sobie” – odpowiedź na 60–90 sekund",
+     "Teraz – wcześniej – dlaczego tu. Ułóż odpowiedź w darmowym narzędziu: policzy czas mówienia i podpowie, co poprawić.", "rozmowa",
+     {"tytul": "„Opowiedz coś o sobie” w 60–90 sekund", "pitch": True}),
     ("plan-oszczedzania", "Wyzwanie oszczędzania w losowej kolejności – tabela do skreślania",
      "Co tydzień skreślasz dowolne pole, na które Cię stać. Wygeneruj tabelę na swoją kwotę i wydrukuj.", "oszczedzanie",
      {"tytul": "Skreślaj pola, na które Cię stać", "cel": 2000, "wariant": "losowo"}),
@@ -585,6 +725,40 @@ def _pin_html(slug, v):
                   f'<div style="font:900 280px/1 Fraunces;color:{g};margin:20px 0 0">{hrs}</div>'
                   f'<div style="font:800 64px Inter;color:{g}">godzin pracy</div>'
                   f'<div style="font:400 30px/1.5 Inter;color:#555;margin-top:26px">przy {_zl(v["pensja"])} na rękę i dojazdach<br>realna stawka: {f"{rate:.2f}".replace(".", ",")} zł/h</div></div>')
+    elif slug == "obiady-na-tydzien":
+        days = ["Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Nd"]
+        rows = ""
+        for i, d in enumerate(days):
+            dish = v["dania"][min(i // 2, len(v["dania"]) - 1)]
+            cook = i % 2 == 0
+            rows += (f'<div style="display:flex;align-items:center;gap:16px;padding:19px 0;border-bottom:1px dashed #d9d2c3;font:400 29px Inter">'
+                     f'<b style="width:80px;color:{g}">{d}</b><span style="flex:1;{"" if cook else "color:#888"}">{html.escape(dish)}</span>'
+                     f'<span style="font:700 17px Inter;padding:6px 12px;border-radius:20px;background:{"#113d34;color:#f6f1e4" if cook else "#efe9dc;color:#776"}">{"gotujesz" if cook else "z wczoraj"}</span></div>')
+        shop = "".join(f'<span style="display:inline-block;margin:8px 8px 0 0;padding:8px 14px;border-radius:8px;background:#efe9dc;font:400 23px Inter">☐ {x}</span>'
+                       for x in ["Warzywa", "Nabiał", "Kasze i makaron", "Puszki"] + ([] if "bez mięsa" in v["tytul"] else ["Mięso"]))
+        visual = (f'<div style="background:#fffdf8;border-radius:18px;padding:30px 34px;box-shadow:0 20px 50px #0006;transform:rotate(-2deg)">'
+                  f'<div style="font:700 18px Inter;letter-spacing:3px;color:#a07d2c">OBIADY NA 7 DNI · 4 GOTOWANIA</div>{rows}'
+                  f'<div style="font:800 28px Inter;color:{g};margin-top:24px">Lista zakupów według działów sklepu</div><div>{shop}</div></div>')
+    elif slug == "pytania-na-rozmowie-kwalifikacyjnej":
+        if v.get("star"):
+            items = [("S", "Sytuacja", "Gdzie i kiedy? 1–2 zdania."), ("T", "Zadanie", "Co było do zrobienia?"),
+                     ("A", "Działanie", "Co TY zrobiłaś / zrobiłeś – krok po kroku."), ("R", "Rezultat", "Efekt: liczba, reakcja albo wniosek.")]
+            inner = "".join(f'<div style="display:flex;gap:22px;align-items:center;padding:24px 0;border-bottom:1px dashed #d9d2c3">'
+                            f'<b style="font:900 76px Fraunces;color:{gold};width:70px;text-align:center">{a}</b><div><b style="font:800 38px Inter;color:{g}">{b}</b>'
+                            f'<div style="font:400 26px Inter;color:#555">{c}</div></div></div>' for a, b, c in items)
+            foot = "Sukces · Problem · Błąd · Współpraca · Presja · Nauka"
+        elif v.get("pitch"):
+            items = [("1", "Teraz", "czym się zajmujesz – 1–2 zdania"), ("2", "Wcześniej", "doświadczenie pasujące do tej pracy"), ("3", "Dlaczego tu", "czego szukasz i dlaczego ta firma")]
+            inner = "".join(f'<div style="display:flex;gap:22px;align-items:center;padding:36px 0;border-bottom:1px dashed #d9d2c3">'
+                            f'<b style="font:900 84px Fraunces;color:{gold};width:70px;text-align:center">{a}</b><div><b style="font:800 42px Inter;color:{g}">{b}</b>'
+                            f'<div style="font:400 28px Inter;color:#555">{c}</div></div></div>' for a, b, c in items)
+            foot = "⏱ 60–90 sekund · ok. 130–200 słów"
+        else:
+            inner = "".join(f'<div style="display:flex;gap:18px;padding:26px 0;border-bottom:1px dashed #d9d2c3;font:400 31px/1.35 Inter">'
+                            f'<b style="font:900 42px Fraunces;color:{gold};min-width:44px">{i + 1}</b><span>{html.escape(q)}</span></div>' for i, q in enumerate(v["pytania"]))
+            foot = "+ co sprawdza rekruter i jak odpowiedzieć"
+        visual = (f'<div style="background:#fffdf8;border-radius:18px;padding:32px 36px;box-shadow:0 20px 50px #0006;transform:rotate(-2deg)">{inner}'
+                  f'<div style="font:700 26px Inter;color:{g};margin-top:24px">{foot}</div></div>')
     else:
         target = v["wyd"] * v["mies"]
         gap = max(0, target - v["ma"])
@@ -598,6 +772,8 @@ def _pin_html(slug, v):
                   f'<div style="font:400 21px Inter;color:#555">{v["mies"]} × {_zl(v["wyd"])} niezbędnych wydatków</div>'
                   f'<div style="height:16px;background:#e6dfcf;border-radius:9px;margin:18px 0;overflow:hidden"><div style="height:100%;width:{max(4, round(100 * v["ma"] / target))}%;background:{g}"></div></div>'
                   f'<div style="font:400 21px Inter;color:#333;margin-bottom:8px">Przy {_zl(v["co"])} miesięcznie: gotowe za <b>{mt} mies.</b></div>{rows}</div>')
+    foot_note = {"ile-godzin-pracy": "Bez logowania · grafika do udostępnienia", "obiady-na-tydzien": "Bez logowania · lista zakupów do druku",
+                 "pytania-na-rozmowie-kwalifikacyjnej": "Bez logowania · ściąga do druku"}.get(slug, "Bez logowania · tabela do druku")
     return f"""<div style="width:1000px;height:1500px;background:{g};position:relative;overflow:hidden">
 <div style="position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:#1b5246"></div>
 <div style="position:absolute;left:70px;right:70px;top:80px;color:{cream}">
@@ -605,7 +781,7 @@ def _pin_html(slug, v):
 <div style="font:900 76px/1.04 Fraunces;margin-top:18px">{html.escape(v["tytul"])}</div></div>
 <div style="position:absolute;left:70px;right:70px;top:560px">{visual}</div>
 <div style="position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;align-items:center;color:{cream}">
-<div style="font:400 26px Inter;opacity:.9">{"Bez logowania · grafika do udostępnienia" if slug == "ile-godzin-pracy" else "Bez logowania · tabela do druku"}</div>
+<div style="font:400 26px Inter;opacity:.9">{foot_note}</div>
 <div style="font:700 28px Inter;color:{gold}">zlotestudio.pl</div></div></div>"""
 
 
@@ -640,7 +816,9 @@ def pins(base, today):
                     "link": f"{base}/narzedzia/{slug}/?utm_source=pinterest&utm_medium=pin&utm_content=narzedzie{count[slug]}",
                     "img": f"{base}/narzedzia/{slug}/pin-{count[slug]}.jpg",
                     "hashtags": {"plan-splaty-dlugow": ["#spłatadługów", "#długi", "#budżetdomowy", "#finanseosobiste", "#złotestudio"],
-                                 "ile-godzin-pracy": ["#oszczędzanie", "#budżetdomowy", "#świadomezakupy", "#finanseosobiste", "#złotestudio"]}.get(
+                                 "ile-godzin-pracy": ["#oszczędzanie", "#budżetdomowy", "#świadomezakupy", "#finanseosobiste", "#złotestudio"],
+                                 "obiady-na-tydzien": ["#tanieobiady", "#obiadynatydzień", "#listazakupów", "#taniegotowanie", "#złotestudio"],
+                                 "pytania-na-rozmowie-kwalifikacyjnej": ["#rozmowakwalifikacyjna", "#szukampracy", "#metodaSTAR", "#praca", "#złotestudio"]}.get(
                         slug, ["#oszczędzanie", "#poduszkafinansowa", "#wyzwanie52tygodnie", "#finanseosobiste", "#złotestudio"])})
     return out
 
@@ -654,7 +832,9 @@ def caption_line(ebook_id, day):
     return {"plan-oszczedzania": "\n\n🧮 Darmowy generator planu oszczędzania (też wyzwanie 52 tygodni na Twoją kwotę): link w bio → Narzędzia.",
             "poduszka-finansowa": "\n\n🧮 Policz swoją poduszkę finansową w darmowym kalkulatorze: link w bio → Narzędzia.",
             "plan-splaty-dlugow": "\n\n🧮 Darmowy plan spłaty długów – zobacz datę, kiedy będziesz wolny/wolna od długów: link w bio → Narzędzia.",
-            "ile-godzin-pracy": "\n\n🧮 Ile godzin pracy kosztuje to, co chcesz kupić? Policz w darmowym kalkulatorze: link w bio → Narzędzia."}[slug]
+            "ile-godzin-pracy": "\n\n🧮 Ile godzin pracy kosztuje to, co chcesz kupić? Policz w darmowym kalkulatorze: link w bio → Narzędzia.",
+            "obiady-na-tydzien": "\n\n🍲 Darmowy planer obiadów na tydzień z listą zakupów według działów sklepu: link w bio → Narzędzia.",
+            "pytania-na-rozmowie-kwalifikacyjnej": "\n\n🎤 Wklej ogłoszenie i zobacz pytania, które najpewniej padną na rozmowie – darmowe narzędzie: link w bio → Narzędzia."}[slug]
 
 
 def build(base=SITE):

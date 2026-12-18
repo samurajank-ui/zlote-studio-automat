@@ -157,10 +157,11 @@ def _card(e):
 
 def tools_block():
     import narzedzia
-    icons = {"plan-oszczedzania": "🐷", "poduszka-finansowa": "🛟", "plan-splaty-dlugow": "⛓️", "ile-godzin-pracy": "⏱️"}
+    icons = {"plan-oszczedzania": "🐷", "poduszka-finansowa": "🛟", "plan-splaty-dlugow": "⛓️", "ile-godzin-pracy": "⏱️", "obiady-na-tydzien": "🍲",
+             "pytania-na-rozmowie-kwalifikacyjnej": "🎤"}
     items = "".join(f'<a class="tool" href="/narzedzia/{s}/"><i>{icons.get(s, "🧮")}</i><h3>{_e(x["name"])}</h3><p>{_e(x["card"])}</p>'
                     f'<span>Otwórz za darmo →</span></a>' for s, x in narzedzia.TOOLS.items())
-    return (f'<!--NARZEDZIA--><section class="block" id="narzedzia"><div class="wrap"><div class="head"><div><h2>Darmowe kalkulatory</h2>'
+    return (f'<!--NARZEDZIA--><section class="block" id="narzedzia"><div class="wrap"><div class="head"><div><h2>Darmowe narzędzia</h2>'
             f'<p>Policz to w 2 minuty – bez logowania, nic nie wysyłasz.</p></div><a href="/narzedzia/">Wszystkie narzędzia →</a></div>'
             f'<div class="tools">{items}</div></div></section><!--/NARZEDZIA-->')
 

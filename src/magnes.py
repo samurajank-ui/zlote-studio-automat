@@ -39,7 +39,8 @@ SEEDS = {"cv": "jak napisać cv", "budzet": "budżet domowy", "nauka": "jak się
          "stewardessa": "rekrutacja na stewardessę", "oszczedzanie": "jak oszczędzać pieniądze", "przemysliwanie": "jak przestać myśleć",
          "rozmowa": "rozmowa kwalifikacyjna", "gotowanie": "tanie obiady",
          "plan-oszczedzania": "wyzwanie 52 tygodnie", "poduszka-finansowa": "poduszka finansowa",
-         "plan-splaty-dlugow": "spłata długów", "ile-godzin-pracy": "ile godzin pracy"}
+         "plan-splaty-dlugow": "spłata długów", "ile-godzin-pracy": "ile godzin pracy",
+         "obiady-na-tydzien": "obiady na cały tydzień", "pytania-na-rozmowie-kwalifikacyjnej": "pytania na rozmowie kwalifikacyjnej"}
 
 PIN_SCHEMA = {"type": "OBJECT", "properties": {"title": {"type": "STRING"}, "description": {"type": "STRING"},
                                                 "hook": {"type": "STRING"}},

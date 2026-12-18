@@ -5,6 +5,7 @@ on:
     paths:
       - "docs/narzedzia/**"
       - "tools/test_narzedzia.js"
+      - "tools/test_planery.js"
   workflow_dispatch:
 
 jobs:
@@ -16,3 +17,4 @@ jobs:
         with:
           node-version: 20
       - run: node tools/test_narzedzia.js
+      - run: node tools/test_planery.js

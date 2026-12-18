@@ -54,6 +54,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   W `tools/maile-seria.html` jest starsza seria 8 maili – jeśli jest już w MailerLite, nie dublować 5 nowych powitalnych.
 - Potwierdzić, że EcomFly wysyła PDF od razu po zakupie (tak mówi FAQ na stronie głównej).
 - Odłożone na później na jej prośbę: 3 darmowe narzędzia dla CV, biegania i nauki.
+  (18.12.2026 dodane: planer tanich obiadów + przygotowanie do rozmowy – `docs/narzedzia/planery.js`, testy `tools/test_planery*.js`.)
 - Utworzyć sekret **EBOOK_HASLO** (hasło do PDF-ów od Wydawcy).
 - Przed przerwą: odnowić META_TOKEN (wygasa po ok. 60 dniach).
 

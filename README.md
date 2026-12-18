@@ -155,6 +155,19 @@ albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję ter
    zaszyfrowany w `data/books/propozycje/` (klucz `public.pem`). Stan: `data/wydawca.json`, sekcja w raporcie i robot w Ekosystemie.
 Sekrety: `GEMINI_API_KEY`, `EBOOK_HASLO`, `BOOKS_KEY` (wzorzec), opcjonalnie `GSC_KEY`.
 
+## Darmowe narzędzia (src/narzedzia.py → docs/narzedzia/)
+Sześć narzędzi liczonych w przeglądarce (bez logowania i bez wysyłania danych), każde z FAQ, danymi dla Google, pinami i ramką w artykułach:
+- finanse (`narzedzia.js`): plan oszczędzania / wyzwanie 52 tygodni, poduszka finansowa, plan spłaty długów, ile godzin pracy;
+- `planery.js`: **planer tanich obiadów na tydzień** (`/narzedzia/obiady-na-tydzien/`, poradnik gotowanie) – 29 dań na 4 porcje,
+  gotowanie co drugi dzień tylko daniami, które znoszą odgrzewanie, limity zup i mięsa, wykluczenia, lista zakupów według działów sklepu
+  z zaokrągleniem i opakowaniami, „mam w domu”, własne ceny i budżet (planer nie zgaduje cen), druk, link do planu;
+  **przygotowanie do rozmowy** (`/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/`, poradnik rozmowa) – pytania wg etapów rozmowy
+  dobrane do stanowiska i wymagań wykrytych w ogłoszeniu, bank 6 historii STAR z podpowiedziami, „opowiedz o sobie” z licznikiem
+  czasu (60–90 s), tryb ćwiczeń z zegarem, ściąga do druku; notatki tylko w localStorage.
+- Testy: `node tools/test_narzedzia.js`, `node tools/test_planery.js` (wszystkie kombinacje ustawień planera, ok. 0,5 mln sprawdzeń;
+  oba w workflow „Testy narzędzi”) oraz test przeglądarkowy jak użytkownik na telefonie i komputerze: `tools/test_planery_e2e.js`
+  (instrukcja na górze pliku).
+
 ## Raport: zakładka „🤖 Ekosystem” (src/ekosystem.py)
 
 Pierwsza zakładka raportu: animowane biuro – każdy robot to prawdziwy bot automatu, w 6 działach (Studio Social, Biuro słów

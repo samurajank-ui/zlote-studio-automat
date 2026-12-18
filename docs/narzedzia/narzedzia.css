@@ -97,3 +97,65 @@
 .zs-habits{display:grid;gap:8px}.zs-habits div{display:flex;justify-content:space-between;gap:12px;background:#f6f3ec;border-radius:10px;padding:10px 12px;font-size:16px}
 .zs-habits small{display:block;font-size:13px;color:#777;font-weight:400}.zs-habits b{text-align:right;color:#113d34;white-space:nowrap}
 @media print{.zs-tag{color:#000}.zs-cell.zs-mark{background:#fff}}
+/* planery: obiady na tydzień i rozmowa kwalifikacyjna (planery.js) */
+.zs-tool textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:2px solid #d9d2c3;border-radius:10px;background:#fffdf8;color:#1d1d1d;resize:vertical;min-height:64px}
+.zs-tool textarea:focus{outline:none;border-color:#113d34;box-shadow:0 0 0 3px #113d3426}
+.zs-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 14px}
+.zs-week{width:100%;border-collapse:collapse;margin:6px 0 4px}
+.zs-week th{text-align:left;font-size:15px;color:#113d34;padding:10px 8px 10px 0;width:96px;vertical-align:top;text-transform:capitalize}
+.zs-week td{padding:9px 0;border-bottom:1px dashed #d9d2c3;font-size:16px;line-height:1.4;vertical-align:top}
+.zs-week td:last-child{width:46px;text-align:right}
+.zs-week b{display:block}.zs-week small{display:block;color:#666;font-size:13px}
+.zs-r-z-wczoraj b{color:#666;font-weight:600}.zs-r-resztki b{color:#6d5520;font-weight:600}
+.zs-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:#efe9dc;color:#776;margin-bottom:3px}
+.zs-b-cook{background:#113d34;color:#f7f1e2}.zs-b-left{background:#fbf3dc;color:#6d5520}
+.zs-swap{width:42px;height:42px;border-radius:10px;border:1.5px solid #d9d2c3;background:#fff;font-size:18px;cursor:pointer}
+.zs-swap:hover{border-color:#113d34}
+.zs-shop-h{margin-top:26px!important}
+.zs-shop{columns:2 300px;column-gap:22px}
+.zs-shop-g{break-inside:avoid;margin:0 0 14px}
+.zs-shop-g h4{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#8a6a1f}
+.zs-item{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee7d8;padding:2px 0}
+.zs-item label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer;padding:7px 0;font-size:16px;line-height:1.35}
+.zs-item input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:#113d34}
+.zs-item small{color:#777;font-size:13px}
+.zs-have .zs-in{text-decoration:line-through;color:#999}
+.zs-price{flex:none;width:92px}.zs-price input{min-height:38px!important;padding:6px 8px!important;font-size:15px!important;text-align:right}
+.zs-pantry{background:#f6f3ec;border-radius:10px;padding:10px 12px;font-size:15px}
+.zs-costbox{margin-top:16px;background:#f6f3ec;border-radius:14px;padding:14px 16px}
+.zs-costbox p{margin:6px 0}
+.zs-storage{margin-top:14px;font-size:14px;line-height:1.5;color:#444;border-left:4px solid #113d34;padding:6px 12px}
+.zs-pill{display:inline-block;background:#e4f1e8;color:#113d34;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin:2px 2px 2px 0}
+.zs-pill-s{background:#fbf3dc;color:#6d5520;font-size:11px;vertical-align:middle}
+.zs-qs h4{margin:18px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#8a6a1f}
+.zs-q,.zs-story{border:1.5px solid #e6dfcf;border-radius:12px;background:#fff;margin:0 0 8px;padding:0 14px}
+.zs-q summary,.zs-story summary{cursor:pointer;padding:12px 0;font-size:16px;line-height:1.4;list-style-position:outside}
+.zs-q[open],.zs-story[open]{border-color:#113d34;padding-bottom:12px}
+.zs-q p{font-size:15px;line-height:1.5;margin:4px 0}
+.zs-qn{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#113d34;color:#f7f1e2;font-size:13px;font-weight:700;margin-right:8px}
+.zs-ok-tick{color:#2f7a4b;font-weight:700}
+.zs-link{color:#113d34;font-weight:700}
+.zs-st{color:#2f7a4b;font-weight:700;font-size:14px}
+.zs-story .zs-l{margin-top:10px}.zs-story .zs-l small,.zs-tool .zs-l small{font-weight:400;color:#666}
+.zs-feedback{margin-top:8px}
+.zs-tips{margin:8px 0 0;padding-left:20px;font-size:15px;color:#6d5520}.zs-tips li{margin:3px 0}
+.zs-pitch{margin-top:10px}.zs-pitch>p:first-child{font-size:16px!important;font-style:italic}
+.zs-list li{font-size:16px;margin:5px 0}
+.zs-train{background:#113d34;color:#f7f1e2;border-radius:16px;padding:18px;margin:16px 0}
+.zs-train .zs-label{color:#e6c36a}.zs-train-q{font-family:Georgia,serif;font-size:23px;line-height:1.35;margin:8px 0}
+.zs-timer{font-family:Georgia,serif;font-size:46px;font-weight:700;color:#e6c36a;margin:6px 0}.zs-timer.zs-late{color:#f39a7f}
+.zs-train .zs-ghost{background:transparent;color:#f7f1e2;border-color:#f7f1e2}
+.zs-train .zs-ok,.zs-train .zs-warn{color:#1d1d1d}.zs-train .zs-small{color:#cfe3d7}
+.zs-print-only{display:none}
+.zs-print-story{margin:4px 0;font-size:11pt}.zs-print-story i{font-style:normal;font-weight:700;color:#8a6a1f}
+@media(max-width:560px){.zs-price{width:76px}.zs-week th{width:74px;font-size:14px}.zs-shop{columns:1}}
+@media print{
+  .zs-print-only{display:block!important}
+  .zs-noprint{display:none!important}
+  .zs-week td,.zs-item{border-color:#bbb}
+  .zs-shop{columns:2}
+  .zs-item label{padding:2px 0;font-size:11pt}
+  .zs-have{display:none!important}
+  .zs-print-q li,.zs-print-c li{font-size:11pt;margin:2px 0}
+  #arkusz h4{margin:10px 0 4px;font-size:12pt}
+}

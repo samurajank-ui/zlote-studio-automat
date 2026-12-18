@@ -29,6 +29,8 @@ TOOLS = {
     "plan-oszczedzania": ["wyzwanie 52 tygodni", "wyzwanie 52 tygodnie", "plan oszczędzania"],
     "plan-splaty-dlugow": ["plan spłaty długów", "spłata długów", "metoda kuli śnieżnej", "metoda lawiny"],
     "ile-godzin-pracy": ["godzin pracy", "realna stawka godzinowa"],
+    "obiady-na-tydzien": ["obiady na cały tydzień", "obiady na tydzień", "lista zakupów", "plan obiadów", "jadłospis na tydzień"],
+    "pytania-na-rozmowie-kwalifikacyjnej": ["pytania na rozmowie kwalifikacyjnej", "metoda STAR", "metodą STAR", "opowiedz coś o sobie", "opowiedz o sobie"],
 }
 STOP = {"jak", "co", "czy", "ile", "na", "w", "we", "z", "ze", "do", "dla", "i", "o", "od", "po", "się", "to", "a",
         "zrobić", "napisać", "który", "które", "która", "jest", "są", "bez", "przez", "za", "u", "oraz"}
