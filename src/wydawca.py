@@ -35,6 +35,7 @@ EVERY_DAYS = 14
 REPEAT_DAYS = 365          # ten sam temat najwcześniej po roku
 JUDGE_TOP = 12             # tyle najpopularniejszych tematów ocenia analityk
 MIN_WORDS = 380            # rozdział krótszy – pisany jeszcze raz
+GOOD = 8                   # ocena korektora, od której rozdział uznajemy za gotowy
 PRICES = [29, 35, 39, 45]
 
 # Lista startowa – praktyczne tematy w kierunku marki: pieniądze, praca, dom i codzienność.
@@ -301,7 +302,7 @@ def price_for(c, pages):
 STYLE = """STYL MARKI: po polsku, prosto i ciepło, w drugiej osobie („Ty”), formy żeńskie i męskie („zrobiłaś / zrobiłeś”) albo bezosobowo.
 Konkret zamiast ogólników: kroki, przykłady z życia (różne zawody i sytuacje), checklisty, tabele, ćwiczenia. Krótkie akapity.
 ZAKAZY: żadnych statystyk, procentów, „badania pokazują”, cytatów ekspertów ani liczb, których nie da się sprawdzić; żadnych nazw
-firm, sklepów, banków, marek i aplikacji; żadnych cen w złotówkach (zamiast tego sposób liczenia i miejsce „wpisz swoje”);
+firm, sklepów, banków, marek i aplikacji; kwoty w złotówkach tylko jako wyraźnie oznaczony rachunek („Liczby przykładowe – sposób liczenia: …”) i zawsze z miejscem „wpisz swoje”;
 żadnych porad medycznych, dietetycznych, prawnych, podatkowych i inwestycyjnych; żadnych obietnic efektów („gwarantuję”).
 Przykładowe liczby tylko jako wyraźnie oznaczona ilustracja rachunku."""
 
@@ -330,15 +331,75 @@ Zwróć:
 - "audience": dla kogo (jedno zdanie), "promise": główna obietnica (jedno zdanie, bez gwarancji),
 - "chapters": 13–16 rozdziałów. Pierwszy to „Wstęp: …”, przedostatni „Pytania i odpowiedzi”, ostatni „Szablony do wypełnienia”.
   Każdy: "title" (do 50 znaków), "goal" (co czytelnik umie po rozdziale), "points" (4–7 konkretnych zagadnień),
-  "elements" (np. tabela, checklista, ramka Przykład, zadanie, linie do pisania).""",
+  "elements" (np. tabela, checklista, ramka Przykład, zadanie, linie do pisania),
+  "examples" (2–3 konkretne sytuacje z życia do pokazania: kto, w jakiej sytuacji, co robi – różne osoby i zawody),
+  "tool" (jedno narzędzie, które czytelnik dostaje w tym rozdziale: np. tabela do wypełnienia, checklista, plan tygodnia).
+Plan ma prowadzić od zrozumienia problemu, przez przygotowanie i konkretne działania, do utrzymania efektów. Żadne dwa rozdziały
+nie mogą omawiać tego samego.""",
             {"type": "OBJECT", "properties": {
                 "title": S_STR, "subtitle": S_STR, "cover_footer": S_LIST, "audience": S_STR, "promise": S_STR,
                 "chapters": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-                    "title": S_STR, "goal": S_STR, "points": S_LIST, "elements": S_LIST}, "required": ["title", "goal", "points", "elements"]}}},
+                    "title": S_STR, "goal": S_STR, "points": S_LIST, "elements": S_LIST, "examples": S_LIST, "tool": S_STR},
+                    "required": ["title", "goal", "points", "elements"]}}},
                 "required": ["title", "subtitle", "cover_footer", "audience", "promise", "chapters"]}, temperature=0.6)
     if not r or not 10 <= len(r.get("chapters", [])) <= 18:
         return None
+    return outline_review(r, c) or r
+
+
+
+def _plan_ok(p):
+    ch = (p or {}).get("chapters") or []
+    return (10 <= len(ch) <= 18 and ch[0]["title"].lower().startswith("wstęp") and ch[-1]["title"].lower().startswith("szablony")
+            and all(x.get("title") and x.get("points") for x in ch))
+
+
+def outline_review(plan, c):
+    """Druga redakcja planu: dziury, powtórzenia, kolejność, wartość za te pieniądze."""
+    r = ask(f"""Jesteś wydawcą, który decyduje, czy ten plan płatnego poradnika („{c['seed']}”) jest wart ceny 35–45 zł.
+Plan (JSON): {json.dumps(plan, ensure_ascii=False)[:12000]}
+
+Sprawdź: czy czegoś ważnego dla czytelnika brakuje; czy rozdziały się nie powtarzają; czy kolejność jest logiczna (od problemu do
+działania i utrzymania efektów); czy każdy rozdział daje konkretne narzędzie i sytuacje z życia; czy tytuły są konkretne i zachęcające.
+{STYLE}
+Zwróć poprawiony plan w tym samym formacie (pierwszy rozdział „Wstęp: …”, przedostatni „Pytania i odpowiedzi”, ostatni
+„Szablony do wypełnienia”) oraz "changes" – krótka lista wprowadzonych zmian.""",
+            {"type": "OBJECT", "properties": {
+                "title": S_STR, "subtitle": S_STR, "cover_footer": S_LIST, "audience": S_STR, "promise": S_STR, "changes": S_LIST,
+                "chapters": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+                    "title": S_STR, "goal": S_STR, "points": S_LIST, "elements": S_LIST, "examples": S_LIST, "tool": S_STR},
+                    "required": ["title", "goal", "points", "elements"]}}},
+                "required": ["title", "subtitle", "cover_footer", "audience", "promise", "chapters"]}, temperature=0.4)
+    if not _plan_ok(r):
+        return None
+    print(f"Wydawca: redakcja planu – {'; '.join(r.get('changes', []))[:300]}")
     return r
+
+
+_WZOR = None
+
+
+def wzor():
+    """Fragmenty ręcznie dopracowanych poradników jako wzorzec poziomu (odszyfrowane w pamięci, sekret BOOKS_KEY)."""
+    global _WZOR
+    if _WZOR is None:
+        best = []
+        try:
+            import content
+            for eid in ("rozmowa", "gotowanie"):
+                for ch in content.book_chunks(eid):
+                    rich = sum(ch.count(x) for x in ("\n> ", "\n|", "\n- ", "\n[ ]", "\n1. ", "\n## "))
+                    best.append((rich, eid, ch))
+        except Exception as e:
+            print("Wydawca: wzorzec niedostępny:", e)
+        picked, seen = [], set()
+        for rich, eid, ch in sorted(best, key=lambda x: -x[0]):
+            if eid not in seen:
+                picked.append(ch)
+                seen.add(eid)
+        _WZOR = "\n\n[…]\n\n".join(x[:4500] for x in picked)
+        print(f"Wydawca: wzorzec jakości – {len(picked)} fragmenty")
+    return _WZOR
 
 
 def clean(text):
@@ -375,8 +436,12 @@ def check(text, final=False):
     return sorted(set(probs))[:8]
 
 
-def write_chapter(plan, k, c, prev_titles, fix=None, prev=None):
+def write_chapter(plan, k, c, prev_titles, fix=None, prev=None, done=None):
     ch = plan["chapters"][k]
+    sample = wzor()
+    model = (f"\nWZORZEC POZIOMU – fragmenty innych poradników marki (NIE kopiuj treści ani tematu; naśladuj gęstość konkretu, "
+             f"długość akapitów, ramki, tabele i ton):\n<<<\n{sample}\n>>>\n") if sample else ""
+    ctx = ("\nCo już jest w poprzednich rozdziałach (nie powtarzaj, możesz odesłać: „wróć do rozdziału N”):\n" + "\n".join(done[-14:])) if done else ""
     special = ""
     if k == 0:
         special = "To wstęp: pokaż problem czytelnika, co znajdzie w środku (lista), jak korzystać z poradnika. Bez obietnic efektów."
@@ -394,7 +459,13 @@ Wcześniejsze rozdziały już omówiły: {", ".join(prev_titles) or "nic – to 
 
 ROZDZIAŁ: „{ch['title']}”. Cel: {ch['goal']}.
 Zagadnienia: {"; ".join(ch['points'])}. Elementy do użycia: {", ".join(ch['elements'])}.
+Sytuacje z życia do pokazania: {"; ".join(ch.get('examples') or []) or "wymyśl 2 różne, konkretne"}.
+Narzędzie dla czytelnika w tym rozdziale: {ch.get('tool') or "tabela lub checklista do wypełnienia"}.{ctx}
 {special}
+JAK PISAĆ, ŻEBY BYŁO WARTE ZAPŁATY: każdy podrozdział kończy się czymś do zrobienia (krok, lista, tabela, zadanie); zamiast „warto
+zaplanować” pokaż JAK – krok po kroku, z przykładem osoby; podawaj gotowe zdania, wzory i przykładowe wpisy; tłumacz „dlaczego”
+jednym zdaniem; porady praktyczne muszą być bezpieczne i prawdziwe (np. przechowywanie jedzenia, terminy, BHP – w razie wątpliwości
+ostrożniej); nie lej wody, nie powtarzaj wstępu w każdym rozdziale, nie kończ morałem.{model}
 Długość: 700–1000 słów (rozdział z szablonami może być krótszy). Pisz pełnymi zdaniami, z konkretnymi przykładami.
 {STYLE}
 {MARKUP}
@@ -405,22 +476,30 @@ Zwróć JSON z polem "text" – treść rozdziału w znacznikach (bez tytułu ro
 
 def review(plan, k, text):
     r = ask(f"""Jesteś surowym korektorem płatnego poradnika PDF „{plan['title']}”. Oceń rozdział „{plan['chapters'][k]['title']}”.
-Sprawdź: zmyślone fakty, statystyki lub liczby; nazwy firm i marek; porady medyczne, prawne, podatkowe, inwestycyjne; obietnice efektów;
-ogólniki bez przykładów; powtórzenia; błędy językowe; czy jest wartość warta zapłaty (konkretne kroki, przykłady, ćwiczenia);
-poprawność znaczników (ramki „> Przykład:”, tabele z „|”, FAQ „P:”).
+Sprawdź jak wydawca przed drukiem:
+1. Prawdziwość i bezpieczeństwo: czy porada praktyczna może komuś zaszkodzić albo jest nieprawdziwa (np. jak długo trzymać jedzenie,
+   co wolno w pracy, terminy, pieniądze)? Zmyślone fakty, statystyki, liczby, cytaty?
+2. Zakazy marki: nazwy firm i marek; porady medyczne, prawne, podatkowe, inwestycyjne; obietnice efektów.
+3. Wartość: czy każdy podrozdział daje coś do zrobienia (krok, lista, tabela, gotowe zdania)? Czy przykłady są konkretne (osoba, sytuacja)?
+   Ogólniki typu „warto zadbać” bez pokazania jak = problem.
+4. Spójność: odwołania do innych rozdziałów zgodne ze spisem treści; brak powtórzeń z poprzednimi rozdziałami.
+5. Język: poprawna polszczyzna, formy żeńskie i męskie, krótkie akapity, bez lania wody.
+6. Znaczniki: ramki „> Przykład:”, tabele z „|” (co najmniej 2 kolumny), FAQ „P:”.
+Spis treści: {" | ".join(f"{i + 1}. {x['title']}" for i, x in enumerate(plan['chapters']))}.
 Rozdział:
 {text[:14000]}
 
-Zwróć "score" (1–10) i "problems" – lista konkretnych problemów do poprawy (pusta, jeśli rozdział jest dobry).""",
+Zwróć "score" (1–10; 8 = gotowe do sprzedaży) i "problems" – lista konkretnych problemów do poprawy (z cytatem fragmentu),
+pusta, jeśli rozdział jest dobry.""",
             {"type": "OBJECT", "properties": {"score": S_INT, "problems": S_LIST}, "required": ["score", "problems"]}, temperature=0.2)
     return r or {"score": 7, "problems": []}
 
 
 def write_book(plan, c):
-    chapters, report = [], []
+    chapters, report, done = [], [], []
     for k, ch in enumerate(plan["chapters"]):
         final = ch["title"].lower().startswith(("szablony", "pytania i odpowiedzi"))
-        text = write_chapter(plan, k, c, [x["title"] for x in plan["chapters"][:k]])
+        text = write_chapter(plan, k, c, [x["title"] for x in plan["chapters"][:k]], done=done)
         tries = 0
         while True:
             if not text:
@@ -428,19 +507,58 @@ def write_book(plan, c):
             hard = check(text, final)
             rv = review(plan, k, text)
             problems = hard + rv.get("problems", [])[:6]
-            if (rv.get("score", 0) >= 7 and not hard) or tries >= 2:
+            if (rv.get("score", 0) >= GOOD and not hard) or tries >= 2:
                 break
             tries += 1
             print(f"Wydawca: rozdział {k + 1} – poprawka {tries} ({rv.get('score')}/10): {'; '.join(problems)[:200]}")
-            text = write_chapter(plan, k, c, [x["title"] for x in plan["chapters"][:k]], fix=problems, prev=text) or text
+            text = write_chapter(plan, k, c, [x["title"] for x in plan["chapters"][:k]], fix=problems, prev=text, done=done) or text
         text = scrub(text)
         report.append({"chapter": ch["title"], "score": rv.get("score"), "fixes": tries, "left": problems if tries >= 2 else []})
         chapters.append(f"# {ch['title']}\n\n{text}\n")
+        heads = [h[3:].strip() for h in text.split("\n") if h.startswith("## ")]
+        done.append(f"{k + 1}. {ch['title']}: " + ("; ".join(heads)[:220] or ch.get("goal", "")))
         print(f"Wydawca: rozdział {k + 1}/{len(plan['chapters'])} gotowy ({rv.get('score')}/10, poprawki: {tries})")
+    body = redakcja(plan, "\n".join(chapters), report)
     note = {"pieniądze": "Poradnik ma charakter edukacyjny i nie stanowi porady finansowej, prawnej ani podatkowej.",
             "praca": "Poradnik ma charakter edukacyjny i nie stanowi porady prawnej.",
             }.get(c["category"], "Poradnik ma charakter edukacyjny.")
-    return "\n".join(chapters) + f"\n*Złote Studio*\n\n{note} Przykłady są ilustracjami – dostosuj je do swojej sytuacji.\n", report
+    return body + f"\n*Złote Studio*\n\n{note} Przykłady są ilustracjami – dostosuj je do swojej sytuacji.\n", report
+
+
+EDITS = {"type": "OBJECT", "properties": {"edits": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+    "find": S_STR, "replace": S_STR, "why": S_STR}, "required": ["find", "replace"]}}}, "required": ["edits"]}
+
+
+def redakcja(plan, text, report):
+    """Redakcja całej książki naraz (jak ostatnie czytanie przed drukiem): bezpieczeństwo porad, spójność, powtórzenia."""
+    passes = [
+        ("bezpieczeństwo i prawdziwość", "porady, które mogą zaszkodzić albo są nieprawdziwe (jedzenie, zdrowie, praca, pieniądze, terminy), "
+         "sprzeczności między rozdziałami (np. inna liczba dni, inna kolejność kroków), zmyślone fakty, nazwy firm i marek"),
+        ("spójność i język", "błędne odwołania do numerów rozdziałów (sprawdź ze spisem treści), te same akapity lub rady powtórzone "
+         "w kilku rozdziałach, błędy językowe i literówki, brak form żeńskich lub męskich, zdania-ogólniki bez treści"),
+    ]
+    toc = " | ".join(f"{i + 1}. {x['title']}" for i, x in enumerate(plan["chapters"]))
+    applied = 0
+    for name, what in passes:
+        r = ask(f"""Jesteś redaktorem prowadzącym płatnego poradnika „{plan['title']}”. To ostatnie czytanie całości przed sprzedażą.
+Szukaj: {what}.
+Spis treści: {toc}.
+Zwróć "edits": lista poprawek (maks. 25). "find" = DOKŁADNY fragment z tekstu (skopiowany znak w znak, 1–3 zdania, unikalny),
+"replace" = poprawiony fragment w tych samych znacznikach (może być pusty, gdy fragment trzeba usunąć), "why" = krótko dlaczego.
+Nie poprawiaj stylu dla samej zmiany – tylko realne problemy.
+{STYLE}
+TEKST:
+{text[:400000]}""", EDITS, temperature=0.2)
+        n = 0
+        for e in (r or {}).get("edits", [])[:25]:
+            f, rp = e.get("find", ""), e.get("replace", "")
+            if len(f) >= 15 and text.count(f) == 1 and not f.lstrip().startswith("# ") and not BANNED.search(rp) and "\n# " not in rp:
+                text = text.replace(f, rp)
+                n += 1
+        applied += n
+        print(f"Wydawca: redakcja całości ({name}) – {n} poprawek")
+    report.append({"chapter": "Redakcja całości", "score": None, "fixes": applied, "left": []})
+    return text
 
 
 def descriptions(plan, c, price):
@@ -535,7 +653,7 @@ def card_html(p):
     e = html.escape
     alt = "".join(f"<tr><td>{e(a['title'] or a['seed'])}</td><td>{e(a['seed'])}</td><td>{a['n']}/{a['intent']}</td><td>{a.get('pay', '–')}</td>"
                   f"<td>{a.get('score', '–')}</td></tr>" for a in p["alternatives"][:6])
-    ch = "".join(f"<li>{e(x['chapter'])} <small>({x['score']}/10, poprawki: {x['fixes']}{'; do sprawdzenia: ' + e('; '.join(x['left'])[:160]) if x['left'] else ''})</small></li>"
+    ch = "".join(f"<li>{e(x['chapter'])} <small>({str(x['score']) + '/10, poprawki' if x['score'] is not None else 'poprawek w tekście'}: {x['fixes']}{'; do sprawdzenia: ' + e('; '.join(x['left'])[:160]) if x['left'] else ''})</small></li>"
                  for x in p["quality"])
     tips = "".join(f"<li><b>{e(t['hook'])}</b>: {e(' · '.join(t['points']))}</li>" for t in p["desc"].get("tips", []))
     return f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><style>
@@ -699,7 +817,12 @@ def issue(p, files):
           f"PDF-y otwierasz hasłem z sekretu `EBOOK_HASLO`. Paczka jest dostępna przez 90 dni."
           if files else "**Pliki PDF nie zostały dołączone** – dodaj w GitHubie sekret `EBOOK_HASLO` (Settings → Secrets and variables → Actions), "
           "a następna propozycja przyjdzie z plikami.")
-    body = (f"## 📚 {p['title']}\n{p['subtitle']}\n\n"
+    sc = [q["score"] for q in p.get("quality", []) if q.get("score") is not None]
+    weak = [q["chapter"] for q in p.get("quality", []) if q.get("left")]
+    avg = round(sum(sc) / len(sc), 1) if sc else None
+    verdict = (f"**Ocena korektora:** średnio {avg}/10. " + ("Wszystkie rozdziały przeszły kontrolę – przeczytaj całość przed sprzedażą."
+               if not weak else f"Do sprawdzenia w pierwszej kolejności: {', '.join(weak[:6])} (szczegóły w karcie propozycji).")) if avg else ""
+    body = (f"## 📚 {p['title']}\n{p['subtitle']}\n\n{verdict}\n\n"
             f"**Cena:** {p['price']} zł – {p['price_why']}\n**Kategoria:** {p['category']} · **Stron:** {p['pages']} · **Dla kogo:** {p['audience']}\n\n"
             f"### Dlaczego ten temat\n{p['why']}\n\nHasło „{p['seed']}”: {p['n']} podpowiedzi w wyszukiwarce (w tym {p['intent']} typu „plan / lista / pdf”). "
             f"Ocena: zapłacą {p['pay']}/10, pasuje do marki {p['fit']}/10, ponadczasowość {p['evergreen']}/10.\n\n"

@@ -140,13 +140,16 @@ albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję ter
    i zbyt podobne do istniejących poradników lub ostatnich propozycji.
 2. **Analityk** – ocena: czy zapłacą, dopasowanie do marki, ponadczasowość, nasycenie; wynik mnożony przez to, jak sprzedają się
    kategorie (statystyki z planu). **Cena** z cennika marki (29/35/39/45 zł).
-3. **Autor + korektor** – plan 13–16 rozdziałów, każdy rozdział pisany osobno i oceniany przez drugi model (do 2 poprawek),
-   filtr zakazanych treści (statystyki, procenty, „badania”, nazwy banków i sklepów…), uwaga w kategorii.
+3. **Redaktor, autor, korektor** – plan 13–16 rozdziałów (z sytuacjami z życia i narzędziem w każdym rozdziale), sprawdzany
+   przez drugiego „wydawcę”. Autor dostaje wzorzec poziomu: fragmenty ręcznie dopracowanych poradników (rozmowa, gotowanie –
+   odszyfrowane w pamięci sekretem `BOOKS_KEY`) i skrót poprzednich rozdziałów. Korektor ocenia każdy rozdział (prawdziwość
+   i bezpieczeństwo porad, wartość, spójność, język, znaczniki); poniżej 8/10 – do 2 poprawek. Na koniec redakcja całej książki
+   w 2 przebiegach (bezpieczeństwo/sprzeczności oraz odwołania/powtórzenia/język) i filtr zakazanych treści.
 4. **Skład** – `src/sklad.py` + `src/sklad_pdf.js` (Playwright): PDF A5 ze spisem treści, okładka PNG, karta propozycji (A4).
 5. **Dostawa** – PDF-y zabezpieczone hasłem z sekretu `EBOOK_HASLO` (bez sekretu PDF-y nie powstają – repo jest publiczne),
    paczka „propozycja-ebooka” w Artifacts na 90 dni, powiadomienie jako zgłoszenie (Issue). Tekst źródłowy zapisywany tylko
    zaszyfrowany w `data/books/propozycje/` (klucz `public.pem`). Stan: `data/wydawca.json`, sekcja w raporcie i robot w Ekosystemie.
-Sekrety: `GEMINI_API_KEY`, `EBOOK_HASLO` (opcjonalnie `GSC_KEY`).
+Sekrety: `GEMINI_API_KEY`, `EBOOK_HASLO`, `BOOKS_KEY` (wzorzec), opcjonalnie `GSC_KEY`.
 
 ## Raport: zakładka „🤖 Ekosystem” (src/ekosystem.py)
 

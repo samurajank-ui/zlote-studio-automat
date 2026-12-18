@@ -62,6 +62,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EBOOK_HASLO: ${{ secrets.EBOOK_HASLO }}
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
           GSC_KEY: ${{ secrets.GSC_KEY }}
           FORCE_WYDAWCA: ${{ inputs.force && '1' || '' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
