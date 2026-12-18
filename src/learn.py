@@ -589,7 +589,7 @@ def report(brand):
     import zasiegi
     top_html, middle_html = analiza.sections(brand, now, r)
 
-    main_html = f"""{top_html}<div class="tiles">{tiles_html}</div>{best_html}{middle_html}{notes_html}
+    main_html = f"""{top_html}<div class="tiles">{tiles_html}</div>{best_html}{_wydawca(now)}{middle_html}{notes_html}
 <section><h2>Posty z ostatnich 2 tygodni</h2><div class="wrap">{table}</div>
 <p><small>Wynik = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tego samego okresu (1,0× = przeciętny).</small></p></section>
 <h2>Czego automat się nauczył</h2><p><small>Średni wynik (1,0 = przeciętny post). Im dłuższy pasek, tym lepiej.</small></p>
@@ -599,7 +599,7 @@ def report(brand):
 Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znaną godzinę, żeby się czegoś nauczyć.</small></p></section>"""
     import google_boty
     tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc),
-                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})) + _biuro(now) + _warsztat(now) + _wydawca(now),
+                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})) + _biuro(now) + _warsztat(now),
                              _eko(brand, now))
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
