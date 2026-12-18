@@ -38,29 +38,36 @@ MIN_WORDS = 380            # rozdział krótszy – pisany jeszcze raz
 GOOD = 8                   # ocena korektora, od której rozdział uznajemy za gotowy
 PRICES = [29, 35, 39, 45]
 
-# Lista startowa – praktyczne tematy w kierunku marki: pieniądze, praca, dom i codzienność.
+# Lista startowa – każdy temat to „rodzeństwo” obecnego poradnika (uzupełnia go, nie dubluje), żeby sklep był spójny
+# i żeby nowy poradnik można było polecać razem z obecnym. (hasło, kategoria, poradnik-rodzic)
 SEEDS = [
-    ("jak negocjować podwyżkę", "praca"), ("list motywacyjny", "praca"), ("profil linkedin", "praca"),
-    ("praca zdalna organizacja", "praca"), ("pierwsza praca bez doświadczenia", "praca"), ("zmiana branży", "praca"),
-    ("asertywność w pracy", "praca"), ("zarządzanie czasem w pracy", "praca"), ("wystąpienia publiczne", "praca"),
-    ("pierwsze 90 dni w nowej pracy", "praca"), ("praca za granicą przygotowanie", "praca"), ("jak pisać maile w pracy", "praca"),
-    ("wirtualna asystentka jak zacząć", "praca"), ("dodatkowa praca po godzinach", "praca"),
-    ("jak oszczędzać na rachunkach", "pieniądze"), ("budżet na święta", "pieniądze"), ("jak spłacić długi", "pieniądze"),
-    ("wyprawka szkolna tanio", "pieniądze"), ("budżet na wesele", "pieniądze"), ("pierwsze mieszkanie wynajem", "pieniądze"),
-    ("jak przestać kupować impulsywnie", "pieniądze"), ("budżet studenta", "pieniądze"), ("kieszonkowe dla dziecka", "pieniądze"),
-    ("tanie wakacje planowanie", "pieniądze"), ("finanse w związku", "pieniądze"), ("sprzedaż rzeczy używanych", "pieniądze"),
-    ("organizacja domu", "dom"), ("plan sprzątania", "dom"), ("przeprowadzka lista", "dom"), ("minimalizm w domu", "dom"),
-    ("planer domowy", "dom"), ("organizacja szafy", "dom"), ("porządki przed świętami", "dom"), ("organizacja dnia z dziećmi", "dom"),
-    ("poranna rutyna", "rozwój"), ("jak wyrobić nawyk", "rozwój"), ("prokrastynacja jak przestać", "rozwój"),
-    ("nauka angielskiego samemu", "rozwój"), ("jak czytać więcej książek", "rozwój"), ("pewność siebie w rozmowie", "rozwój"),
-    ("planowanie celów na rok", "rozwój"), ("jak zorganizować dzień", "rozwój"),
+    ("budżet na święta", "pieniądze", "budzet"), ("jak spłacić długi", "pieniądze", "budzet"), ("budżet studenta", "pieniądze", "budzet"),
+    ("finanse w związku", "pieniądze", "budzet"), ("jak przestać kupować impulsywnie", "pieniądze", "budzet"),
+    ("pierwsze mieszkanie wynajem koszty", "pieniądze", "budzet"), ("wyprawka szkolna tanio", "pieniądze", "budzet"),
+    ("budżet na wesele", "pieniądze", "budzet"), ("kieszonkowe dla dziecka", "pieniądze", "oszczedzanie"),
+    ("jak oszczędzać na rachunkach", "pieniądze", "oszczedzanie"), ("tanie wakacje planowanie", "pieniądze", "oszczedzanie"),
+    ("sprzedaż rzeczy używanych", "pieniądze", "oszczedzanie"), ("wyzwanie bez wydawania", "pieniądze", "oszczedzanie"),
+    ("lunchbox do pracy", "pieniądze", "gotowanie"), ("meal prep na tydzień", "pieniądze", "gotowanie"),
+    ("tanie zakupy spożywcze lista", "pieniądze", "gotowanie"), ("gotowanie dla jednej osoby", "pieniądze", "gotowanie"),
+    ("obiady z jednego garnka", "pieniądze", "gotowanie"),
+    ("list motywacyjny", "praca", "cv"), ("profil linkedin", "praca", "cv"), ("pierwsza praca bez doświadczenia", "praca", "cv"),
+    ("zmiana branży", "praca", "cv"), ("jak negocjować podwyżkę", "praca", "rozmowa"), ("pierwsze 90 dni w nowej pracy", "praca", "rozmowa"),
+    ("rozmowa kwalifikacyjna po angielsku", "praca", "rozmowa"), ("rozmowa rekrutacyjna online", "praca", "rozmowa"),
+    ("praca za granicą przygotowanie", "praca", "stewardessa"), ("praca w obsłudze klienta", "praca", "stewardessa"),
+    ("praca w hotelu bez doświadczenia", "praca", "stewardessa"),
+    ("nauka angielskiego samemu", "rozwój", "nauka"), ("jak zdać egzamin", "rozwój", "nauka"), ("nauka do sesji plan", "rozwój", "nauka"),
+    ("jak czytać więcej książek", "rozwój", "nauka"), ("jak zorganizować dzień", "rozwój", "nauka"),
+    ("prokrastynacja jak przestać", "rozwój", "przemysliwanie"), ("jak wyrobić nawyk", "rozwój", "przemysliwanie"),
+    ("poranna rutyna", "rozwój", "przemysliwanie"), ("planowanie celów na rok", "rozwój", "przemysliwanie"),
+    ("pewność siebie w rozmowie", "rozwój", "przemysliwanie"),
 ]
+NEAR_MIN = 6               # temat musi być blisko obecnych poradników (ocena 1–10)
 CATEGORIES = {"pieniądze": 39, "praca": 39, "dom": 35, "rozwój": 35}
 EBOOK_CAT = {"budzet": "pieniądze", "oszczedzanie": "pieniądze", "gotowanie": "pieniądze", "cv": "praca", "rozmowa": "praca",
              "stewardessa": "praca", "nauka": "rozwój", "przemysliwanie": "rozwój", "bieganie": "rozwój"}
 INTENT = re.compile(r"\b(pdf|plan|lista|wzór|wzory|szablon|checklist|krok po kroku|poradnik|do druku|planer|przykład|jak)\b")
 RISKY = re.compile(r"zdrow|lecz|diet|odchudz|ciąż|\blek|terapi|depres|chorob|inwest|giełd|krypto|bitcoin|forex|podat|prawn|rozwód|"
-                   r"spadek|alimen|kredyt|pożyczk|chwilówk|kasyn|zakład|seks|broń|polityk")
+                   r"spadek|alimen|kredyt|pożyczk|chwilówk|kasyn|zakład|seks|broń|polityk|lokat|obligac|emerytur|akcj[ei]\b|fundusz inwest|ubezpiecz")
 BANNED = re.compile(r"\d+([,.]\d+)?\s?%|\bproc(ent|\.)|badani[aue]|statystyk|naukowc|według danych|gwarant|100\s?% skuteczn|"
                     r"\bPKO\b|mBank|\bING\b|Santander|Pekao|Millennium|Alior|Revolut|Allegro|OLX|Biedronk|Lidl|Kaufland|Auchan|Żabk|"
                     r"Rossmann|Excel|Canva|ChatGPT|suplement|lekarstw|kalori|odchudz", re.I)
@@ -155,6 +162,91 @@ S_INT = {"type": "INTEGER"}
 S_LIST = {"type": "ARRAY", "items": S_STR}
 
 
+# ------------------------------------------------------------------ 0. co mówią inne boty
+
+def _ebook_of_link(link, brand):
+    try:
+        import google_boty
+        return google_boty._ebook_for("", brand, link)
+    except Exception:
+        return None
+
+
+def signals(brand):
+    """Zbiera wnioski innych botów: które poradniki „ciągną” (posty, Google, Pinterest, druki, biuro haseł)
+    i jakie hasła krążą wokół nich, ale żaden poradnik ich nie pokrywa. Wynik: siła poradników-rodziców i podpowiedzi tematów."""
+    ids = [e["id"] for e in brand["ebooks"]]
+    raw = {i: {} for i in ids}
+    # Planista / Statystyki: zaangażowanie postów z danego poradnika (1,0 = przeciętnie)
+    for eid, st in load(os.path.join(DATA, "plan.json"), {}).get("stats", {}).get("ebook", {}).items():
+        if eid in raw and st.get("n"):
+            raw[eid]["posty"] = st.get("mean", 1.0)
+    # Google (Search Console): wyświetlenia stron danego poradnika
+    try:
+        import google_boty
+        for r in load(os.path.join(DATA, "gsc.json"), {}).get("last", {}).get("top", []):
+            eid = google_boty._ebook_for(r.get("query", ""), brand, r.get("page", ""))
+            if eid in raw:
+                raw[eid]["google"] = raw[eid].get("google", 0) + r.get("impressions", 0) + 5 * r.get("clicks", 0)
+    except Exception as e:
+        print("Wydawca: sygnały Google:", e)
+    # Pinterest: wejścia i zapisania najlepszych pinów
+    pin = load(os.path.join(DATA, "pinterest.json"), {})
+    for t in pin.get("top", []) if not pin.get("errors") else []:
+        eid = _ebook_of_link(t.get("link", ""), brand)
+        m = t.get("metrics", {})
+        if eid in raw:
+            raw[eid]["pinterest"] = raw[eid].get("pinterest", 0) + m.get("OUTBOUND_CLICK", 0) + m.get("SAVE", 0)
+    # Warsztat: jak radzą sobie darmowe druki z danego poradnika (nauka bandyty: a/(a+b))
+    for eid, st in load(os.path.join(DATA, "warsztat.json"), {}).get("book", {}).items():
+        if eid in raw and st.get("n"):
+            raw[eid]["druki"] = st["a"] / (st["a"] + st["b"]) * 2
+    # Biuro słów kluczowych: popyt na hasła wokół poradnika + hasła, które pasują tylko częściowo (luka obok poradnika)
+    biuro = load(os.path.join(DATA, "biuro.json"), {})
+    hints = []
+    for ph, v in biuro.get("phrases", {}).items():
+        eid = v.get("ebook")
+        if eid in raw:
+            raw[eid].setdefault("_biuro", []).append(v.get("score", 0))
+            if v.get("rel", 1) < 0.85 and v.get("demand", 0) > 0 and not RISKY.search(ph):
+                hints.append((v.get("score", 0), ph, eid, "biuro"))
+    for a in biuro.get("assigned", []):
+        if a.get("reward") is not None and a.get("ebook") in raw:
+            raw[a["ebook"]].setdefault("wyniki", []).append(a["reward"])
+    # Warsztat: hasła „do druku” z Google wokół poradników (popyt na narzędzia)
+    for ph, v in load(os.path.join(DATA, "warsztat.json"), {}).get("ideas", {}).items():
+        if v.get("src") == "google" and v.get("ebook") in raw and not RISKY.search(ph):
+            hints.append((0.3 + 0.1 * v.get("seen", 0), ph, v["ebook"], "druki"))
+    for i in ids:  # średnia 5 najlepszych haseł – sama liczba zebranych haseł nie może zawyżać wyniku
+        b = sorted(raw[i].pop("_biuro", []), reverse=True)[:5]
+        if b:
+            raw[i]["biuro"] = round(sum(b) / len(b), 3)
+    # składanie w jedną siłę 0,85–1,2: każdy sygnał względem średniej z poradników, które go mają
+    comp = {}
+    for key in ("posty", "google", "pinterest", "druki", "biuro"):
+        vals = [raw[i][key] for i in ids if key in raw[i]]
+        if len(vals) >= 2 and sum(vals) > 0:
+            avg = sum(vals) / len(vals)
+            for i in ids:
+                if key in raw[i]:
+                    comp.setdefault(i, []).append(raw[i][key] / avg)
+    for i in ids:
+        w = raw[i].get("wyniki")
+        if w:
+            comp.setdefault(i, []).append(0.5 + sum(w) / len(w))
+    strength = {i: round(max(0.85, min(1.2, 0.5 + 0.5 * sum(v) / len(v))), 3) for i, v in comp.items()}
+    hints.sort(reverse=True)
+    seen, uniq = set(), []
+    for sc, ph, eid, src in hints:
+        if ph not in seen:
+            seen.add(ph)
+            uniq.append({"phrase": ph, "ebook": eid, "src": src})
+    names = {e["id"]: e["title"] for e in brand["ebooks"]}
+    notes = [f"{names.get(i, i)}: " + ", ".join(f"{k} {round(v, 2) if isinstance(v, float) else v}" for k, v in raw[i].items() if k != "wyniki")
+             + f" → siła {strength[i]}" for i in sorted(strength, key=lambda x: -strength[x])]
+    return {"strength": strength, "hints": uniq[:20], "notes": notes, "raw": raw}
+
+
 # ------------------------------------------------------------------ 1. zwiadowca tematów
 
 def existing(brand):
@@ -178,17 +270,32 @@ def gsc_gaps(brand):
     return out[:10]
 
 
-def brainstorm(brand, store):
-    titles = "; ".join(e["title"] for e in brand["ebooks"])
+def _shelf(brand):
+    return "\n".join(f"- {e['id']}: „{e['title']}” ({e.get('price', '')} zł) – {e.get('audience', '')}" for e in brand["ebooks"])
+
+
+def brainstorm(brand, store, sig):
     old = "; ".join(p["title"] for p in store.get("proposals", []))
-    r = ask(f"""Jesteś wydawcą polskiej marki „Złote Studio”, która sprzedaje praktyczne poradniki PDF (29–45 zł) w kierunku
-„pieniądze, praca i codzienność”. Obecne poradniki: {titles}. Wcześniejsze propozycje: {old or "brak"}.
-Podaj 12 NOWYCH tematów poradników, za które Polacy realnie zapłacą (konkretny problem, gotowy plan, szablony).
-Każdy jako krótkie hasło, które ludzie wpisują w Google (2–5 słów, małe litery), plus kategoria: pieniądze, praca, dom albo rozwój.
-Bez tematów medycznych, dietetycznych, psychoterapii, prawnych, podatkowych, inwestycyjnych i kredytowych. Bez dublowania obecnych.""",
+    strong = ", ".join(f"{i} ({v})" for i, v in sorted(sig["strength"].items(), key=lambda x: -x[1])[:4]) or "brak danych"
+    hints = "; ".join(f"„{h['phrase']}” (obok: {h['ebook']})" for h in sig["hints"][:12]) or "brak"
+    r = ask(f"""Jesteś wydawcą polskiej marki „Złote Studio” (praktyczne poradniki PDF 29–45 zł: pieniądze, praca, codzienność).
+Obecne poradniki (id: tytuł – dla kogo):
+{_shelf(brand)}
+Wcześniejsze propozycje: {old or "brak"}.
+Co mówią nasze boty – poradniki, które najlepiej ciągną ruch: {strong}.
+Hasła, których ludzie szukają obok naszych poradników, a żaden ich nie pokrywa: {hints}.
+
+Podaj 12 NOWYCH tematów, które są „rodzeństwem” obecnych poradników: ten sam czytelnik, ten sam styl (konkretny plan, listy,
+szablony), naturalne polecenie „kupiłaś X – przyda Ci się też Y”. NIE wychodź poza ten świat (żadnych nowych dziedzin).
+Wybieraj tematy z popytem (hasła wyżej) i takie, za które ktoś zapłaci zamiast czytać darmowy artykuł.
+Każdy: "phrase" – hasło wpisywane w Google (2–5 słów, małe litery), "category" (pieniądze, praca, dom, rozwój),
+"parent" – id poradnika, który uzupełnia. Bez tematów medycznych, dietetycznych, psychoterapii, prawnych, podatkowych,
+inwestycyjnych i kredytowych. Bez dublowania obecnych.""",
             {"type": "OBJECT", "properties": {"ideas": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-                "phrase": S_STR, "category": S_STR}, "required": ["phrase", "category"]}}}, "required": ["ideas"]}, temperature=1.0)
-    return [(i["phrase"].lower().strip(), i["category"].strip().lower()) for i in (r or {}).get("ideas", [])]
+                "phrase": S_STR, "category": S_STR, "parent": S_STR}, "required": ["phrase", "category"]}}}, "required": ["ideas"]}, temperature=0.9)
+    ids = {e["id"] for e in brand["ebooks"]}
+    return [(i["phrase"].lower().strip(), i["category"].strip().lower(), i.get("parent", "") if i.get("parent") in ids else "")
+            for i in (r or {}).get("ideas", [])]
 
 
 def demand(seed, suggest):
@@ -203,15 +310,18 @@ def demand(seed, suggest):
     return {"n": len(got), "intent": sum(1 for s in got if INTENT.search(s)), "examples": sorted(got)[:8]}
 
 
-def research(brand, store, today, suggest=None):
+def research(brand, store, today, suggest=None, sig=None):
     import biuro
     suggest = suggest or biuro.suggest_raw
+    sig = sig or signals(brand)
     taken = existing(brand)
     recent = [p["seed"] for p in store.get("proposals", []) if (today - dt.date.fromisoformat(p["date"])).days < REPEAT_DAYS]
-    pool = [(s, c, "lista") for s, c in SEEDS] + [(s, c, "model") for s, c in brainstorm(brand, store)] + \
-           [(q, "", src) for q, src in gsc_gaps(brand)]
+    cat_of = {e: c for e, c in EBOOK_CAT.items()}
+    pool = ([(s, c, "lista", par) for s, c, par in SEEDS] + [(s, c, "model", par) for s, c, par in brainstorm(brand, store, sig)]
+            + [(h["phrase"], cat_of.get(h["ebook"], ""), h["src"], h["ebook"]) for h in sig["hints"][:8]]
+            + [(q, "", src, "") for q, src in gsc_gaps(brand)])
     seen, cands, offline = set(), [], 0
-    for seed, cat, src in pool:
+    for seed, cat, src, par in pool:
         if seed in seen or RISKY.search(seed) or any(similar(seed, r) >= 0.6 for r in recent):
             continue
         seen.add(seed)
@@ -221,10 +331,13 @@ def research(brand, store, today, suggest=None):
         if d is None:
             offline += 1
             d = {"n": 0, "intent": 0, "examples": []}
-        cands.append({"seed": seed, "category": cat if cat in CATEGORIES else "", "src": src, **d})
+        cands.append({"seed": seed, "category": cat if cat in CATEGORIES else "", "src": src, "parent": par, **d})
     if offline:
         print(f"Wydawca: brak podpowiedzi dla {offline} tematów (sieć) – popyt liczony jako 0")
-    cands.sort(key=lambda c: (c["n"] + 1.5 * c["intent"]), reverse=True)
+    # popyt z wyszukiwarki, lekko wzmocniony siłą poradnika-rodzica (co już u nas działa) i hasłami od innych botów
+    for c in cands:
+        c["pre"] = (c["n"] + 1.5 * c["intent"]) * sig["strength"].get(c["parent"], 1.0) + (2 if c["src"] in ("biuro", "druki", "gsc") else 0)
+    cands.sort(key=lambda c: c["pre"], reverse=True)
     return cands
 
 
@@ -240,13 +353,16 @@ def category_strength():
     return {c: max(0.85, min(1.15, sum(v) / len(v))) for c, v in by.items() if c}
 
 
-def judge(cands, brand):
+def judge(cands, brand, sig=None):
+    sig = sig or {"strength": {}, "notes": []}
     top = cands[:JUDGE_TOP]
     if not top:
         return []
-    lines = "\n".join(f'{i}. „{c["seed"]}” – podpowiedzi Google: {", ".join(c["examples"][:6]) or "brak danych"}' for i, c in enumerate(top))
+    lines = "\n".join(f'{i}. „{c["seed"]}” – podpowiedzi Google: {", ".join(c["examples"][:6]) or "brak danych"}'
+                      + (f' (źródło: {c["src"]}, obok poradnika {c["parent"]})' if c.get("parent") else "") for i, c in enumerate(top))
     r = ask(f"""Oceniasz tematy na płatny poradnik PDF (29–45 zł) dla polskiej marki „Złote Studio” (pieniądze, praca, codzienność).
-Obecne poradniki: {"; ".join(e["title"] for e in brand["ebooks"])}.
+Obecne poradniki (id: tytuł – dla kogo):
+{_shelf(brand)}
 Tematy:
 {lines}
 
@@ -255,27 +371,36 @@ Dla KAŻDEGO tematu (po numerze) oceń w skali 1–10:
 - "fit": dopasowanie do marki i obecnych poradników (bez dublowania),
 - "evergreen": czy temat będzie aktualny za 2 lata,
 - "saturation": jak dobrze darmowe treści już ten problem rozwiązują (10 = bardzo dobrze, czyli gorzej dla nas),
+- "near": jak blisko obecnych poradników (10 = ten sam czytelnik i naturalne polecenie razem z obecnym; 1 = zupełnie inny świat),
+"parent": id obecnego poradnika, który ten temat najlepiej uzupełnia,
 oraz "risk": true, jeśli temat wymaga porad medycznych, prawnych, podatkowych, inwestycyjnych albo jest drażliwy;
 "category": pieniądze, praca, dom albo rozwój; "title": chwytliwy tytuł poradnika (do 45 znaków, obietnica efektu);
 "why": jedno zdanie uzasadnienia.""",
             {"type": "OBJECT", "properties": {"items": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-                "i": S_INT, "pay": S_INT, "fit": S_INT, "evergreen": S_INT, "saturation": S_INT, "risk": {"type": "BOOLEAN"},
-                "category": S_STR, "title": S_STR, "why": S_STR},
+                "i": S_INT, "pay": S_INT, "fit": S_INT, "evergreen": S_INT, "saturation": S_INT, "near": S_INT, "parent": S_STR,
+                "risk": {"type": "BOOLEAN"}, "category": S_STR, "title": S_STR, "why": S_STR},
                 "required": ["i", "pay", "fit", "evergreen", "saturation", "risk", "category", "title", "why"]}}}, "required": ["items"]},
             temperature=0.3)
     strength = category_strength()
+    ids = {e["id"] for e in brand["ebooks"]}
     maxn = max(c["n"] + 1.5 * c["intent"] for c in top) or 1
     out = []
     for it in (r or {}).get("items", []):
         if not 0 <= it["i"] < len(top) or it["risk"]:
             continue
         c = dict(top[it["i"]])
+        near = it.get("near", 7)
+        if near < NEAR_MIN:
+            print(f"Wydawca: „{c['seed']}” za daleko od obecnych poradników ({near}/10) – odrzucony")
+            continue
+        par = it.get("parent") if it.get("parent") in ids else c.get("parent", "")
         cat = it["category"].strip().lower()
         c.update(category=cat if cat in CATEGORIES else (c["category"] or "rozwój"), title=it["title"].strip(), why=it["why"].strip(),
-                 pay=it["pay"], fit=it["fit"], evergreen=it["evergreen"], saturation=it["saturation"])
+                 pay=it["pay"], fit=it["fit"], evergreen=it["evergreen"], saturation=it["saturation"], near=near, parent=par)
         dem = (c["n"] + 1.5 * c["intent"]) / maxn
-        c["score"] = round((0.35 * dem + 0.25 * c["pay"] / 10 + 0.2 * c["fit"] / 10 + 0.1 * c["evergreen"] / 10
-                            + 0.1 * (11 - c["saturation"]) / 10) * strength.get(c["category"], 1.0), 3)
+        c["score"] = round((0.3 * dem + 0.2 * c["pay"] / 10 + 0.15 * c["fit"] / 10 + 0.15 * near / 10 + 0.1 * c["evergreen"] / 10
+                            + 0.1 * (11 - c["saturation"]) / 10) * strength.get(c["category"], 1.0)
+                           * sig["strength"].get(par, 1.0), 3)
         out.append(c)
     out.sort(key=lambda c: c["score"], reverse=True)
     return out
@@ -323,6 +448,7 @@ def outline(c, brand):
 na temat: „{c['seed']}” (roboczy tytuł: „{c['title']}”, kategoria: {c['category']}).
 Co ludzie wpisują w Google: {", ".join(c.get("examples", [])) or "brak danych"}.
 Obecne poradniki marki (nie dubluj ich treści): {"; ".join(e["title"] for e in brand["ebooks"])}.
+{f'Ten poradnik uzupełnia obecny „{next((e["title"] for e in brand["ebooks"] if e["id"] == c.get("parent")), "")}” – ten sam czytelnik i styl; ma być naturalnym „następnym krokiem” po nim, bez powtarzania jego treści.' if c.get("parent") else ""}
 {STYLE}
 
 Zwróć:
@@ -669,6 +795,9 @@ table{{border-collapse:collapse;width:100%;font-size:9pt}}td,th{{border-bottom:1
 <p>Hasło: „{e(p['seed'])}” · podpowiedzi wyszukiwarki: {p['n']} (w tym „chcę gotowego planu”: {p['intent']}) · ocena analityka: zapłacą {p['pay']}/10,
 pasuje do marki {p['fit']}/10, ponadczasowość {p['evergreen']}/10, nasycenie darmowymi treściami {p['saturation']}/10 · wynik {p['score']}</p>
 <p><small>Przykładowe podpowiedzi: {e(', '.join(p['examples']))}</small></p>
+{f"<p><b>Uzupełnia poradnik:</b> „{e(p['parent_title'])}” · bliskość do obecnych poradników {p.get('near')}/10 · źródło tematu: {e(p.get('src', ''))}</p>" if p.get('parent_title') else ""}
+<h2>Co mówią inne boty</h2><p><small>Siła poradników w naszych danych (posty, Google, Pinterest, druki, biuro haseł; 1,0 = przeciętnie) – nowy temat dostaje premię, gdy uzupełnia poradnik, który już ciągnie ruch.</small></p>
+<ul>{"".join(f"<li><small>{e(n)}</small></li>" for n in p.get("signals", [])) or "<li><small>Jeszcze za mało danych – decydował popyt z wyszukiwarki i ocena analityka.</small></li>"}</ul>
 <h2>Inne mocne tematy (na następne razy)</h2><table><tr><th>Tytuł</th><th>Hasło</th><th>Podpowiedzi / intencja</th><th>Zapłacą</th><th>Wynik</th></tr>{alt}</table>
 <h2>Krótki opis do sklepu</h2><p>{e(p['desc'].get('short', ''))}</p>
 <h2>Długi opis do sklepu</h2><pre>{e(p['desc'].get('long', ''))}</pre>
@@ -731,8 +860,11 @@ def run(brand, today, force=False, suggest=None):
         print("Wydawca:", msg)
         store["log"] = (store.get("log", []) + [{"date": today.isoformat(), "msg": msg}])[-30:]
 
-    cands = research(brand, store, today, suggest)
-    ranked = judge(cands, brand)
+    sig = signals(brand)
+    for n in sig["notes"]:
+        print("Wydawca: sygnał –", n)
+    cands = research(brand, store, today, suggest, sig)
+    ranked = judge(cands, brand, sig)
     if not ranked:
         log("analityk nie wybrał tematu (brak odpowiedzi modelu) – spróbuję w następnym tygodniu")
         save(STORE, store)
@@ -778,7 +910,10 @@ def run(brand, today, force=False, suggest=None):
          "why": best["why"], "score": best["score"], "n": best["n"], "intent": best["intent"], "examples": best["examples"],
          "pay": best["pay"], "fit": best["fit"], "evergreen": best["evergreen"], "saturation": best["saturation"],
          "chapters": [x["title"] for x in plan["chapters"]], "quality": quality, "desc": desc,
-         "alternatives": [{k: a.get(k) for k in ("seed", "title", "n", "intent", "pay", "score")} for a in ranked[1:7]]}
+         "alternatives": [{k: a.get(k) for k in ("seed", "title", "n", "intent", "pay", "score")} for a in ranked[1:7]],
+         "near": best.get("near"), "parent": best.get("parent", ""), "src": best.get("src", ""),
+         "parent_title": next((e["title"] for e in brand["ebooks"] if e["id"] == best.get("parent")), ""),
+         "signals": sig["notes"][:9]}
     card = os.path.join(work, "karta.html")
     open(card, "w", encoding="utf-8").write(card_html(p))
     _pdf(card, os.path.join(work, "karta.pdf"))
@@ -798,7 +933,7 @@ def run(brand, today, force=False, suggest=None):
     shutil.rmtree(work, ignore_errors=True)
     seal_source(json.dumps({"plan": plan, "text": text, "desc": desc, "proposal": {k: v for k, v in p.items() if k != "desc"}},
                            ensure_ascii=False), f"{today.isoformat()}-{slug}")
-    pub = {k: p[k] for k in ("date", "seed", "slug", "title", "category", "price", "pages", "score", "n", "intent", "pay")}
+    pub = {k: p.get(k) for k in ("date", "seed", "slug", "title", "category", "price", "pages", "score", "n", "intent", "pay", "parent")}
     pub.update(status="propozycja", files=bool(files), run=os.environ.get("RUN_URL", ""))
     store["proposals"] = store.get("proposals", []) + [pub]
     store["last"] = today.isoformat()
@@ -824,7 +959,9 @@ def issue(p, files):
                if not weak else f"Do sprawdzenia w pierwszej kolejności: {', '.join(weak[:6])} (szczegóły w karcie propozycji).")) if avg else ""
     body = (f"## 📚 {p['title']}\n{p['subtitle']}\n\n{verdict}\n\n"
             f"**Cena:** {p['price']} zł – {p['price_why']}\n**Kategoria:** {p['category']} · **Stron:** {p['pages']} · **Dla kogo:** {p['audience']}\n\n"
-            f"### Dlaczego ten temat\n{p['why']}\n\nHasło „{p['seed']}”: {p['n']} podpowiedzi w wyszukiwarce (w tym {p['intent']} typu „plan / lista / pdf”). "
+            f"### Dlaczego ten temat\n{p['why']}\n\n"
+            + (f"**Uzupełnia poradnik:** „{p['parent_title']}” (bliskość {p.get('near')}/10) – możesz go polecać razem z nim.\n\n" if p.get("parent_title") else "")
+            + f"Hasło „{p['seed']}”: {p['n']} podpowiedzi w wyszukiwarce (w tym {p['intent']} typu „plan / lista / pdf”). "
             f"Ocena: zapłacą {p['pay']}/10, pasuje do marki {p['fit']}/10, ponadczasowość {p['evergreen']}/10.\n\n"
             f"### Spis treści\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(p["chapters"], 1)) +
             f"\n\n### Krótki opis do sklepu\n{d.get('short', '')}\n\n### Długi opis do sklepu\n{d.get('long', '')}\n\n"

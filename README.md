@@ -135,8 +135,12 @@ Warsztat robi takie rzeczy dla wszystkich 9 poradników.
 ## Wydawca – propozycja nowego poradnika (src/wydawca.py, co 2 tygodnie)
 Osobny workflow `.github/workflows/wydawca.yml` (poniedziałki 07:17 UTC; działa, gdy od ostatniej propozycji minęło 14 dni,
 albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję teraz”).
-1. **Research** – pomysły z bazy tematów, z modelu i z Search Console (zapytania bez pasującego poradnika); popyt z podpowiedzi
-   wyszukiwarki (liczba i intencja „plan / lista / pdf”). Odrzuca tematy ryzykowne (zdrowie, prawo, podatki, inwestycje, kredyty)
+1. **Research** – tylko „rodzeństwo” obecnych poradników (ten sam czytelnik, naturalne polecenie razem z obecnym; bliskość
+   oceniana 1–10, poniżej 6 odrzucane). Pomysły z bazy tematów (każdy z poradnikiem-rodzicem), z modelu i z sygnałów innych botów
+   (`signals()`): zaangażowanie postów z planu, wyświetlenia w Search Console, piny z Pinteresta, wyniki darmowych druków
+   z Warsztatu, popyt i wyniki haseł z Biura, hasła wokół poradników, których żaden nie pokrywa (Biuro, Warsztat, GSC).
+   Siła poradnika-rodzica (0,85–1,2) wzmacnia temat, który uzupełnia to, co już ciągnie ruch. Popyt z podpowiedzi wyszukiwarki
+   (liczba i intencja „plan / lista / pdf”). Odrzuca tematy ryzykowne (zdrowie, prawo, podatki, inwestycje, kredyty, lokaty)
    i zbyt podobne do istniejących poradników lub ostatnich propozycji.
 2. **Analityk** – ocena: czy zapłacą, dopasowanie do marki, ponadczasowość, nasycenie; wynik mnożony przez to, jak sprzedają się
    kategorie (statystyki z planu). **Cena** z cennika marki (29/35/39/45 zł).
