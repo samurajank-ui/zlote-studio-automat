@@ -32,8 +32,8 @@ GAP = 5              # ten sam cel najwcześniej po tylu dniach (zawsze z nową 
 BLOG_FRESH = 25      # nowy artykuł ma przez pierwsze tygodnie własne piny – magnes bierze go później
 KEEP_DAYS = 60       # grafiki starszych pinów usuwamy (Pinterest ma już swoją kopię)
 CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
-KIND_W = {"lista": 1.4, "narzedzie": 1.3, "artykul": 1.0, "poradnik": 0.6}
-FOOTER = {"lista": "Darmowa checklista PDF · zlotestudio.pl", "narzedzie": "Darmowy kalkulator · zlotestudio.pl",
+KIND_W = {"lista": 1.4, "druk": 1.4, "narzedzie": 1.3, "artykul": 1.0, "poradnik": 0.6}
+FOOTER = {"lista": "Darmowa checklista PDF · zlotestudio.pl", "druk": "Darmowe PDF do druku · zlotestudio.pl", "narzedzie": "Darmowy kalkulator · zlotestudio.pl",
           "artykul": "Poradnik na blogu · zlotestudio.pl", "poradnik": "Zajrzyj do środka · zlotestudio.pl"}
 SEEDS = {"cv": "jak napisać cv", "budzet": "budżet domowy", "nauka": "jak się uczyć", "bieganie": "bieganie dla początkujących",
          "stewardessa": "rekrutacja na stewardessę", "oszczedzanie": "jak oszczędzać pieniądze", "przemysliwanie": "jak przestać myśleć",
@@ -99,6 +99,13 @@ def catalog(brand, today):
             continue
         out.append({"id": f"narzedzie:{slug}", "kind": "narzedzie", "ebook": board, "url": f"{SITE}/narzedzia/{slug}/",
                     "title": title, "seed": SEEDS.get(slug, title), "text": f"{desc} {_text(page)}"[:3000]})
+    import warsztat  # materiały do druku – po swoich dwóch pinach (dzień 0 i 10) magnes daje im kolejne
+    for i in warsztat.items():
+        page = os.path.join(DOCS, warsztat.OUT, i["slug"], "index.html")
+        if i["ebook"] not in books or not os.path.exists(page) or (today - dt.date.fromisoformat(i["date"])).days < BLOG_FRESH:
+            continue
+        out.append({"id": f"druk:{i['slug']}", "kind": "druk", "ebook": i["ebook"], "url": f"{SITE}/{warsztat.OUT}/{i['slug']}/",
+                    "title": i["title"], "seed": i["phrase"], "text": f"Darmowy PDF do druku: {i['title']}. {_text(page)}"[:3000]})
     for b in load(os.path.join(ROOT, "data", "blog.json"), []):
         if b["ebook"] not in books or (today - dt.date.fromisoformat(b["date"])).days < BLOG_FRESH:
             continue
@@ -201,7 +208,8 @@ def _clean(s, limit):
 
 def write_text(dest, ph, ebook, gen=None):
     kind = {"lista": "darmowa checklista PDF do wydruku (zapis na e-mail)", "narzedzie": "darmowy kalkulator online bez logowania",
-            "artykul": "darmowy artykuł poradnikowy na blogu", "poradnik": "strona z podglądem płatnego poradnika PDF"}[dest["kind"]]
+            "artykul": "darmowy artykuł poradnikowy na blogu", "poradnik": "strona z podglądem płatnego poradnika PDF",
+            "druk": "darmowy PDF do wydruku do pobrania od razu, bez zapisu"}[dest["kind"]]
     prompt = f"""Napisz tekst pina na Pinterest po polsku. Pin prowadzi do: {kind} – „{dest['title']}”.
 Hasło, które ludzie wpisują w wyszukiwarkę: „{ph}”.
 
@@ -233,18 +241,19 @@ Zasady:
         return {"title": _clean(out["title"], 100), "description": _clean(out["description"], 480), "hook": _clean(out["hook"], 60), "ai": True}
     head = ph[:1].upper() + ph[1:]
     tail = {"lista": "darmowa checklista PDF", "narzedzie": "darmowy kalkulator", "artykul": "poradnik krok po kroku",
-            "poradnik": "zajrzyj do środka"}[dest["kind"]]
+            "poradnik": "zajrzyj do środka", "druk": "darmowe PDF do druku"}[dest["kind"]]
     desc = {"lista": f"{head}? Pobierz darmową checklistę „{dest['title']}” – krótka lista do wydruku i odhaczania, wyślemy ją na Twój e-mail.",
             "narzedzie": f"{head}? Policz to w darmowym kalkulatorze Złote Studio: {dest['title']}. Bez logowania, wynik od razu, z tabelą do wydruku.",
             "artykul": f"{head} – praktyczny poradnik krok po kroku: {dest['title']}. Konkretne kroki i przykłady, bez lania wody.",
-            "poradnik": f"{head} – zajrzyj do środka poradnika PDF „{ebook['title']}”: spis treści i fragment, zanim zdecydujesz."}[dest["kind"]]
+            "poradnik": f"{head} – zajrzyj do środka poradnika PDF „{ebook['title']}”: spis treści i fragment, zanim zdecydujesz.",
+            "druk": f"{head}? Pobierz za darmo „{dest['title']}” – gotowy PDF do wydrukowania i wypełnienia, bez zakładania konta."}[dest["kind"]]
     return {"title": _clean(f"{head} – {tail}", 100), "description": _clean(desc + " Zapisz pina na później.", 480),
             "hook": _clean(dest["title"], 60), "ai": False}
 
 
 def _tags(dest, ebook):
     base = [t for t in ebook.get("hashtags", []) if t.lower() != "#złotestudio"][:3]
-    extra = {"lista": ["#darmowepdf"], "narzedzie": ["#kalkulator"]}.get(dest["kind"], [])
+    extra = {"lista": ["#darmowepdf"], "druk": ["#doDruku"], "narzedzie": ["#kalkulator"]}.get(dest["kind"], [])
     return (extra + base)[:4] + ["#złotestudio"]
 
 
@@ -380,7 +389,7 @@ def pins(base, today):
 
 # ------------------------------------------------------------------ raport
 
-KIND_PL = {"lista": "checklista", "narzedzie": "kalkulator", "artykul": "artykuł", "poradnik": "poradnik"}
+KIND_PL = {"lista": "checklista", "druk": "do druku", "narzedzie": "kalkulator", "artykul": "artykuł", "poradnik": "poradnik"}
 
 
 def section(today):

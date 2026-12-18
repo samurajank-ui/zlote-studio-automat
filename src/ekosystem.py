@@ -149,6 +149,14 @@ def collect(brand, today):
     bot("ksiegowy", "biuro", "Księgowy", "📒", "Po czasie sprawdza wyniki haseł (posty, Google, Pinterest) i uczy strategie.",
         "ok" if rated else "wait", [f"Ocenił {len(rated)} haseł" if rated else "Pierwsze oceny po kilku dniach (posty) i 28 dniach (Google)"],
         [("Ocenione", len(rated))])
+    ws = load(os.path.join(DATA, "warsztat.json"), {})
+    wi = ws.get("items", [])
+    wq = ws.get("queue", [])
+    bot("warsztat", "biuro", "Warsztat do druku", "🛠️", "Szuka haseł „do druku” i 2× w tygodniu robi darmowy PDF (plan, tabela, tracker) ze stroną i pinami.",
+        ("ok" if wi else "info") if ws else "wait",
+        [f"Ostatnio: „{wi[-1]['title'][:40]}”" if wi else ("Pierwszy PDF przy najbliższym przebiegu" if ws else "Rusza przy najbliższym przebiegu"),
+         f"Następne: „{wq[0]['phrase'][:36]}”" if wq else ""],
+        [("Do druku", len(wi)), ("Pomysły", len(ws.get("ideas", {})))], _ago(_d(max((i["date"] for i in wi), default=None)), today))
 
     # ---------------- Google i Blog
     s, txt = _h(h, "Blog", ("info", ""))
@@ -263,7 +271,7 @@ def _kal_line():
 
 
 def journal(bots, today):
-    order = ["nadzorca", "planista", "tworca", "redaktor", "publikator", "zwiadowca", "strateg", "magnes", "autor", "odswiezacz",
+    order = ["nadzorca", "planista", "tworca", "redaktor", "publikator", "zwiadowca", "strateg", "warsztat", "magnes", "autor", "odswiezacz",
              "linkownik", "maile", "straznik", "statystyki"]
     by = {b["id"]: b for b in bots}
     return [(by[i]["emoji"], by[i]["name"], by[i]["lines"][0], by[i]["status"]) for i in order if i in by and by[i]["lines"]]
@@ -646,7 +654,8 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['publikator','statystyki','🚀','nowy post'],['indeks','raport','🗂️','stan indeksu'],['tytuly','podpowiada','🏷️','nowy tytuł'],
  ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
  ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
- ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony']];
+ ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony'],
+ ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900};say(b,'Niosę: '+f[3],2000)}

@@ -72,6 +72,11 @@ def destinations(posts, brand=None):
     for slug, phrases in TOOLS.items():
         if os.path.exists(os.path.join(DOCS, "narzedzia", slug, "index.html")):
             cands += [(1, f"{SITE}/narzedzia/{slug}/", ph, "t:" + slug) for ph in phrases]
+    import warsztat  # darmowe materiały do druku – kotwica od AI (np. „tabela wydatków do druku”)
+    for i in warsztat.items():
+        anchor = " ".join(re.findall(r"\w+", (i.get("anchor") or "").lower()))
+        if 2 <= len(anchor.split()) <= 6 and os.path.exists(os.path.join(DOCS, warsztat.OUT, i["slug"], "index.html")):
+            cands.append((1, f"{SITE}/{warsztat.OUT}/{i['slug']}/", anchor, "d:" + i["slug"]))
     for p in posts:
         kw = p.get("keyword", "")
         words = [w for w in re.findall(r"\w+", kw.lower())]

@@ -112,6 +112,26 @@ Raport: zakładka Google → „🏢 Biuro słów kluczowych”. Dane: data/biur
 - blog: w zwykłej rotacji hasła biura mają pierwszeństwo i są oceniane po 28 dniach,
 - testy tytułów w Google: pokrewne hasła do opisu; Magnes ruchu: hasła do pinów.
 
+## Warsztat – darmowe materiały do druku (src/warsztat.py, codziennie)
+
+Szczyt lejka: ludzie wpisują w Google i Pinterest „plan … do druku”, „tabela …”, „tracker …” i chcą gotowej rzeczy.
+Warsztat robi takie rzeczy dla wszystkich 7 poradników.
+
+- **Research (codziennie):** startowe pomysły + podpowiedzi wyszukiwarki dla 2 poradników dziennie (rotacja tematów i dopisków
+  „do druku”, „pdf”, „szablon”…), hasła z Biura (z markerem typu „plan”, „tabela”) i zapytania z Google Search Console.
+  Odpada wszystko ryzykowne (banki, krypto, leki, diety) i to, czego nie ma w treści poradnika.
+- **Ranking:** popyt × dopasowanie do treści ebooka × luka (poradniki bez darmowych materiałów mają pierwszeństwo) ×
+  nauka (próbkowanie Thompsona po formacie i poradniku). Kolejka i odrzucone hasła są w raporcie (zakładka Google).
+- **Majster (pon. i czw., 1 materiał):** AI pisze treść wyłącznie na podstawie fragmentów poradnika, kontroler ocenia (min. 7/10),
+  słabe idzie do poprawki, a jeśli dalej słabe – odpada. Powstaje: PDF (plan, tabela, lista, tracker 31 dni, karta pracy),
+  podgląd, strona `/do-druku/<slug>/` (FAQ, dane strukturalne, link do poradnika, przy bieganiu uwaga o lekarzu) i 2 piny
+  (drugi po 10 dniach). Bez `GEMINI_API_KEY` Warsztat tylko zbiera hasła.
+- **Księgowy (po 28 dniach):** wyświetlenia i kliknięcia w Google + wejścia z Pinteresta → uczy, które formaty i tematy działają;
+  hasła od Biura wracają do Biura jako wynik (cel „materiały do druku”).
+- **Wpływ na resztę:** piny w RSS, Magnes daje starszym materiałom kolejne piny, Linkownik linkuje do nich z artykułów,
+  mapa strony, sekcja „Darmowe do druku” na stronie głównej, newsletter w piątki, Nadzorca pilnuje, czy coś powstaje.
+- Ręcznie: `python src/main.py warsztat` (z `FORCE_DRUK=1` robi materiał od razu).
+
 ## Raport: zakładka „🤖 Ekosystem” (src/ekosystem.py)
 
 Pierwsza zakładka raportu: animowane biuro – każdy robot to prawdziwy bot automatu, w 6 działach (Studio Social, Biuro słów

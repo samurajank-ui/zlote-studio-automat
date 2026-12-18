@@ -414,6 +414,15 @@ def _eko(brand, now):
         return '<p class="note">Zakładka Ekosystem chwilowo niedostępna – szczegóły w logach automatu.</p>'
 
 
+def _warsztat(now):
+    try:
+        import warsztat
+        return warsztat.section(now.date() if hasattr(now, "date") else now)
+    except Exception as e:
+        print("Warsztat w raporcie:", e)
+        return ""
+
+
 def _biuro(now):
     try:
         import biuro
@@ -539,7 +548,7 @@ def report(brand):
 Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znaną godzinę, żeby się czegoś nauczyć.</small></p></section>"""
     import google_boty
     tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc),
-                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})) + _biuro(now),
+                             google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})) + _biuro(now) + _warsztat(now),
                              _eko(brand, now))
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">

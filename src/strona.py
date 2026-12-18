@@ -87,6 +87,7 @@ main#poradniki{padding-top:46px}
 .post:hover{border-color:var(--gold2)}.post small{color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .post h3{font-size:20px;line-height:1.25;margin:8px 0;font-weight:600;color:var(--ink)}.post p{margin:0 0 12px;color:var(--mut);font-size:15px}
 .post span{margin-top:auto;font-weight:700;color:var(--g);font-size:14px}
+.druk{padding:0;overflow:hidden}.druk img{width:100%;height:190px;object-fit:cover;object-position:top;background:#f3efe6;border-bottom:1px solid var(--line);display:block}.druk div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
 .leadwrap{padding:20px 0 10px}
 .leadwrap #checklisty{background:radial-gradient(600px 300px at 100% 0%,#2c6b5a,transparent 70%),var(--g)!important;border-radius:28px!important;padding:40px!important;margin:0!important;font-family:Inter,system-ui,sans-serif!important}
 .leadwrap #checklisty h2{font:600 clamp(26px,3vw,36px) Fraunces,Georgia,serif!important;margin-bottom:10px!important}
@@ -163,6 +164,22 @@ def tools_block():
             f'<div class="tools">{items}</div></div></section><!--/NARZEDZIA-->')
 
 
+def druk_block():
+    """Najnowsze darmowe materiały do druku z Warsztatu (sekcja pojawia się, gdy jest pierwszy)."""
+    import warsztat
+    its = [i for i in reversed(warsztat.items()) if os.path.exists(os.path.join(DOCS, warsztat.OUT, i["slug"], "index.html"))][:3]
+    if not its:
+        return ""
+    cards = "".join(
+        f'<a class="post druk" href="/{warsztat.OUT}/{i["slug"]}/">'
+        + (f'<img src="/{warsztat.OUT}/{i["slug"]}/podglad.jpg" alt="Podgląd: {_e(i["title"])}" loading="lazy">' if i.get("preview") else "")
+        + f'<div><small>{_e(warsztat.FORMAT_PL.get(i["format"], "PDF"))} · PDF</small><h3>{_e(i["title"])}</h3>'
+          f'<p>{_e(i.get("description", ""))}</p><span>Pobierz za darmo →</span></div></a>' for i in its)
+    return (f'<section class="block" id="do-druku" style="padding-top:10px"><div class="wrap"><div class="head"><div><h2>Darmowe do druku</h2>'
+            f'<p>Gotowe plany, tabele i trackery PDF – pobierasz od razu, bez zapisu.</p></div><a href="/{warsztat.OUT}/">Wszystkie →</a></div>'
+            f'<div class="posts">{cards}</div></div></section>')
+
+
 def build(brand):
     import seo
     import social
@@ -192,6 +209,8 @@ def build(brand):
     keep_social = _re.search(r"<!--SOCIAL-->.*?<!--/SOCIAL-->", old, _re.S)
     social_html = keep_social.group(0) if keep_social else social.block()
     year = dt.date.today().year
+    druk_html = druk_block()
+    druk_link = '<a href="/do-druku/">Darmowe do druku</a>' if druk_html else ""
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {verify}
 <title>Złote Studio – poradniki PDF o pieniądzach i pracy</title>
@@ -222,13 +241,14 @@ def build(brand):
 <div class="step"><b>2</b><h3>Kup w sklepie</h3><p>Płacisz raz – bez abonamentu. Linki prowadzą prosto do naszego sklepu.</p></div>
 <div class="step"><b>3</b><h3>Działaj od dziś</h3><p>PDF od razu po zakupie: czytaj na telefonie albo wydrukuj i odhaczaj.</p></div></div></div></section>
 {tools_block()}
+{druk_html}
 <section class="block" style="padding-top:10px"><div class="wrap"><div class="head"><div><h2>Najnowsze na blogu</h2><p>Darmowe porady – krótko i konkretnie.</p></div><a href="/blog/">Wszystkie artykuły →</a></div>
 <div class="posts">{post_html}</div></div></section>
 <div class="leadwrap"><div class="wrap">{social.lead()}</div></div>
 <section class="block"><div class="wrap faq"><div class="head"><div><h2>Pytania</h2></div></div>{faq_html}</div></section>
 <div class="socialwrap"><div class="wrap">{social_html}</div></div>
 <footer><div class="wrap"><div><a class="logo" href="/" style="color:#fff"><i>ZS</i>Złote Studio</a><p style="margin:12px 0 0;max-width:340px">Praktyczne poradniki PDF po polsku – o pieniądzach, pracy i codziennych nawykach.</p></div>
-<div><h4>Na skróty</h4><a href="{brand.get('shop', '')}">Sklep</a><a href="/blog/">Blog</a><a href="/narzedzia/">Darmowe kalkulatory</a><a href="/checklisty/">Darmowe checklisty</a></div>
+<div><h4>Na skróty</h4><a href="{brand.get('shop', '')}">Sklep</a><a href="/blog/">Blog</a><a href="/narzedzia/">Darmowe kalkulatory</a><a href="/checklisty/">Darmowe checklisty</a>{druk_link}</div>
 <div><h4>Kontakt</h4><a href="mailto:zlotestudio52@gmail.com">zlotestudio52@gmail.com</a><a href="/kontakt/">O nas i kontakt</a><a href="/polityka-prywatnosci/">Polityka prywatności</a></div>
 <div class="copy">© {year} Złote Studio</div></div></footer>
 </body></html>"""

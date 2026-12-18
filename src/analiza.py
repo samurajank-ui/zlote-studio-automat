@@ -192,7 +192,7 @@ def health(d):
             items.append(it)
     except Exception as e:
         print("Nadzorca w raporcie:", e)
-    for mod in ("kalibracja", "odswiezacz", "mailer"):  # kolejne boty z własnym wierszem zdrowia
+    for mod in ("kalibracja", "odswiezacz", "mailer", "warsztat"):  # kolejne boty z własnym wierszem zdrowia
         try:
             it = __import__(mod).health_item()
             if it:

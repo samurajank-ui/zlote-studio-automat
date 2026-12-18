@@ -349,6 +349,12 @@ def evaluate(state, today):
             st = pages.get(f"{SITE}/blog/{post['slug']}/", {"impressions": 0, "clicks": 0})
             r = min(1.0, st["impressions"] / 30 + st["clicks"] / 2)
             a["result"] = f"{st['impressions']} wyświetleń, {st['clicks']} kliknięć"
+        elif a["target"] == "druk":  # materiał do druku z Warsztatu – Google po 28 dniach
+            if (dt.date.fromisoformat(gdate) - dt.date.fromisoformat(a["date"])).days < EVAL_DAYS:
+                continue
+            st = pages.get(f"{SITE}/do-druku/{a.get('ref', '')}/", {"impressions": 0, "clicks": 0})
+            r = min(1.0, st["impressions"] / 40 + st["clicks"] / 3)
+            a["result"] = f"{st['impressions']} wyświetleń, {st['clicks']} kliknięć"
         else:
             if (today - dt.date.fromisoformat(a["date"])).days < EVAL_DAYS or not pin.get("days") or pin.get("errors"):
                 continue
@@ -466,7 +472,7 @@ def record_use(target, phrase, eid, day, ref=None):
 
 # ------------------------------------------------------------------ raport
 
-TARGET_PL = {"blog": "artykuły", "pin": "piny (Magnes)", "post": "posty IG/FB", "tytul": "tytuły w Google"}
+TARGET_PL = {"blog": "artykuły", "pin": "piny (Magnes)", "post": "posty IG/FB", "tytul": "tytuły w Google", "druk": "materiały do druku"}
 
 
 def _impact(state, today):

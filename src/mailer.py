@@ -176,6 +176,17 @@ def newsletter(brand, day):
             parts.append(f'<p style="margin:0 0 14px"><a href="{u}" style="color:#113d34;font-weight:700">{html.escape(p["title"])}</a> '
                          f'<span style="color:#777;font-size:13px">({tag})</span><br>{html.escape(p.get("description", ""))}</p>')
             text.append(f"- {p['title']} ({tag}): {u}")
+    import warsztat  # nowe darmowe materiały do druku z tego tygodnia
+    druk = [i for i in warsztat.items() if i["date"] > since]
+    if druk:
+        parts.append('<h3 style="margin:22px 0 8px;color:#113d34">Nowe do druku (za darmo)</h3>')
+        for i in druk:
+            u = _utm(f"{SITE}/{warsztat.OUT}/{i['slug']}/", camp)
+            parts.append(f'<p style="margin:0 0 12px"><a href="{u}" style="color:#113d34;font-weight:700">{html.escape(i["title"])}</a>'
+                         f'<br>{html.escape(i.get("description", ""))}</p>')
+            text.append(f"- Do druku: {i['title']}: {u}")
+        if not fresh:  # bez nowego artykułu temat maila mówi o darmowym PDF
+            subject, pre = f"Za darmo do druku: {druk[-1]['title']}"[:90], druk[-1].get("description", pre)[:140]
     if tip:
         parts.append('<h3 style="margin:22px 0 8px;color:#113d34">Porada tygodnia</h3>' + _tip_html(tip))
         text.append(f"\nPorada tygodnia: {tip['hook']}\n" + "\n".join("- " + x for x in tip.get("points", [])))

@@ -456,6 +456,8 @@ def run(day, brand, base, force=False):
         hubs += narzedzia.build(base)
     except Exception as e:  # narzędzia nie mogą zatrzymać bloga
         print("Narzędzia: błąd", e)
+    import warsztat
+    hubs += warsztat.urls()  # darmowe materiały do druku
     sitemap(base, posts, hubs)
     try:
         import llms

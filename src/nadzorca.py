@@ -171,6 +171,17 @@ def run(today, planned_passed=None):
             check("zapisy", "Zapisy na maila", "warn", "Brak nowych zapisów od 14 dni.",
                   "Ruch nie zamienia się w zapisy – warto sprawdzić, czy formularz na stronie działa.")
 
+    ws = load(os.path.join(DATA, "warsztat.json"), None)
+    if ws:
+        last = max((i["date"] for i in ws.get("items", [])), default=None)
+        a = _age(_d(last), today) if last else None
+        if a is None or a > 10:
+            check("warsztat", "Warsztat (do druku)", "warn",
+                  f"Ostatni materiał do druku {a} dni temu." if a is not None else "Jeszcze żadnego materiału do druku.",
+                  "Sprawdź krok „Warsztat” w GitHub Actions – zwykle brak GEMINI_API_KEY albo kontroler odrzucił wszystkie pomysły.")
+        else:
+            check("warsztat", "Warsztat (do druku)", "ok", f"{len(ws['items'])} materiałów do druku, ostatni {a} dni temu.")
+
     # 8. rozmiar strony (GitHub Pages ma limit 1 GB)
     mb = _size_mb(DOCS)
     if mb > PAGES_WARN_MB:

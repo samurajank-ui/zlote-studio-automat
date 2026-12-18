@@ -364,6 +364,9 @@ if __name__ == "__main__":
     elif cmd == "biuro":
         import biuro
         biuro.run(day, load(os.path.join(ROOT, "data/ebooks.json"), None))
+    elif cmd == "warsztat":
+        import warsztat
+        warsztat.run(day, load(os.path.join(ROOT, "data/ebooks.json"), None), force=bool(os.environ.get("FORCE_DRUK")))
     elif cmd == "magnes":
         import magnes
         brand = load(os.path.join(ROOT, "data/ebooks.json"), None)

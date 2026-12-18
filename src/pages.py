@@ -116,6 +116,8 @@ def feeds(base, brand):
     posts += narzedzia.pins(base, dt.date.today().isoformat())
     import magnes  # świeże piny do darmowych checklist, kalkulatorów i artykułów
     posts += magnes.pins(base, dt.date.today().isoformat())
+    import warsztat  # piny darmowych materiałów do druku (plany, tabele, trackery)
+    posts += warsztat.pins(base, dt.date.today().isoformat())
     posts.sort(key=lambda m: (m["date"], "link" in m), reverse=True)
 
     def write(name, items, title):
