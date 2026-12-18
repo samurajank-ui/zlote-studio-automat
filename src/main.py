@@ -274,6 +274,11 @@ def do_blog(day):
     except Exception as e:  # odświeżanie nie może zatrzymać bloga
         print("Odświeżacz: błąd", e)
     pages.feeds(base, brand)
+    import strona
+    try:  # strona główna składana z aktualnych danych (poradniki, narzędzia, najnowsze artykuły)
+        strona.build(brand)
+    except Exception as e:
+        print("Strona główna: błąd", e)
     print("Strony z przyciskami „Obserwuj”:", social.refresh())
     import magnes
     print("Ramki z checklistą na stronach:", magnes.boxes())
