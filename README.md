@@ -132,6 +132,22 @@ Warsztat robi takie rzeczy dla wszystkich 9 poradników.
   mapa strony, sekcja „Darmowe do druku” na stronie głównej, newsletter w piątki, Nadzorca pilnuje, czy coś powstaje.
 - Ręcznie: `python src/main.py warsztat` (z `FORCE_DRUK=1` robi materiał od razu).
 
+## Wydawca – propozycja nowego poradnika (src/wydawca.py, co 2 tygodnie)
+Osobny workflow `.github/workflows/wydawca.yml` (poniedziałki 07:17 UTC; działa, gdy od ostatniej propozycji minęło 14 dni,
+albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję teraz”).
+1. **Research** – pomysły z bazy tematów, z modelu i z Search Console (zapytania bez pasującego poradnika); popyt z podpowiedzi
+   wyszukiwarki (liczba i intencja „plan / lista / pdf”). Odrzuca tematy ryzykowne (zdrowie, prawo, podatki, inwestycje, kredyty)
+   i zbyt podobne do istniejących poradników lub ostatnich propozycji.
+2. **Analityk** – ocena: czy zapłacą, dopasowanie do marki, ponadczasowość, nasycenie; wynik mnożony przez to, jak sprzedają się
+   kategorie (statystyki z planu). **Cena** z cennika marki (29/35/39/45 zł).
+3. **Autor + korektor** – plan 13–16 rozdziałów, każdy rozdział pisany osobno i oceniany przez drugi model (do 2 poprawek),
+   filtr zakazanych treści (statystyki, procenty, „badania”, nazwy banków i sklepów…), uwaga w kategorii.
+4. **Skład** – `src/sklad.py` + `src/sklad_pdf.js` (Playwright): PDF A5 ze spisem treści, okładka PNG, karta propozycji (A4).
+5. **Dostawa** – PDF-y zabezpieczone hasłem z sekretu `EBOOK_HASLO` (bez sekretu PDF-y nie powstają – repo jest publiczne),
+   paczka „propozycja-ebooka” w Artifacts na 90 dni, powiadomienie jako zgłoszenie (Issue). Tekst źródłowy zapisywany tylko
+   zaszyfrowany w `data/books/propozycje/` (klucz `public.pem`). Stan: `data/wydawca.json`, sekcja w raporcie i robot w Ekosystemie.
+Sekrety: `GEMINI_API_KEY`, `EBOOK_HASLO` (opcjonalnie `GSC_KEY`).
+
 ## Raport: zakładka „🤖 Ekosystem” (src/ekosystem.py)
 
 Pierwsza zakładka raportu: animowane biuro – każdy robot to prawdziwy bot automatu, w 6 działach (Studio Social, Biuro słów

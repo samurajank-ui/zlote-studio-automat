@@ -258,6 +258,14 @@ def collect(brand, today):
          else ("Brak klucza MailerLite – zapisy nie są liczone" if ms.get("welcome") else "Rusza przy najbliższym przebiegu"),
          f"Newsletter {ms['news']['campaign']}: {ms['news']['status'][:50]}" if ms.get("news") else ""],
         [("Subskrybenci", ms.get("total")), ("Zapis z formularza", f"{ms['rate']}%" if ms.get("rate") is not None else None)])
+    wy = load(os.path.join(DATA, "wydawca.json"), {})
+    wp = wy.get("proposals", [])
+    nxt = (_d(wy["last"]) + dt.timedelta(days=14)).strftime("%d.%m") if wy.get("last") else "najbliższy poniedziałek"
+    bot("wydawca", "lejek", "Wydawca", "📚", "Co 2 tygodnie: research tematów, cena i gotowy poradnik PDF do przeczytania i wystawienia w sklepie.",
+        "ok" if wp else "wait",
+        [f"Ostatnio: „{wp[-1]['title'][:40]}” ({wp[-1]['price']} zł)" if wp else "Pierwsza propozycja w najbliższy poniedziałek",
+         f"Następna propozycja: {nxt}"],
+        [("Propozycje", len(wp))], _ago(_d(wy.get("last")), today))
     return bots
 
 
@@ -692,7 +700,7 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
  ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
  ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony'],
- ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera']];
+ ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900;t.flash=380;burst(t.pos[0],t.pos[1],t.color)};say(b,'Niosę: '+f[3],2000)}

@@ -10,6 +10,7 @@ python src/main.py uprawnienia -> jakie uprawnienia ma token Meta
 python src/main.py gsc        -> bot „Google podpowiada” (wtorki): rozbudowa artykułów z 2. strony Google
 python src/main.py biuro      -> biuro słów kluczowych: zwiadowca, analityk, strateg, księgowy
 python src/main.py magnes     -> magnes ruchu: codziennie świeże piny do darmowych checklist, kalkulatorów i artykułów
+python src/main.py wydawca    -> wydawca: co 2 tygodnie propozycja nowego poradnika (research, cena, gotowy PDF)
 """
 import datetime as dt
 import html
@@ -367,6 +368,9 @@ if __name__ == "__main__":
     elif cmd == "warsztat":
         import warsztat
         warsztat.run(day, load(os.path.join(ROOT, "data/ebooks.json"), None), force=bool(os.environ.get("FORCE_DRUK")))
+    elif cmd == "wydawca":
+        import wydawca
+        wydawca.run(load(os.path.join(ROOT, "data/ebooks.json"), None), day, force=bool(os.environ.get("FORCE_WYDAWCA")))
     elif cmd == "magnes":
         import magnes
         brand = load(os.path.join(ROOT, "data/ebooks.json"), None)

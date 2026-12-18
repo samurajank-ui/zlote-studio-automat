@@ -29,11 +29,13 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 - Google: Autor bloga, Google podpowiada, Tester tytułów, Strażnik indeksowania (`google_boty.py`), Odświeżacz,
   Ninja szybkości (`szybkosc.py`), Warsztat – darmowe PDF do druku (`warsztat.py`, pon./czw., `docs/do-druku/`).
 - Lejek: Opiekun checklist (`leadpost.py`), Linkownik, Listonosz (`mailer.py`, MailerLite), Strażnik sklepu.
+- Wydawca (`wydawca.py`, osobny workflow `wydawca.yml`, co 2 tygodnie): research tematu, cena, gotowy poradnik PDF + okładka +
+  karta propozycji w paczce Artifacts (PDF-y na hasło z sekretu EBOOK_HASLO), powiadomienie jako Issue. Treść pisze model – właścicielka czyta przed sprzedażą.
 - Kontrola: Zbieracz statystyk, Reporter, Nadzorca (`nadzorca.py` – „umowy” i samonaprawa przez flagi w `data/nadzorca.json`).
 
 ## Zasady, których zawsze się trzymasz
 - **Klucze i tokeny tylko w GitHub Secrets** (META_TOKEN, GEMINI_API_KEY, BOOKS_KEY, GSC_KEY, CF_API_TOKEN, CF_ACCOUNT_ID,
-  PINTEREST_TOKEN, MAILERLITE_KEY). Nigdy nie proś o nie w czacie; przypominaj, by ich tam nie wklejać. Nie proś o hasła.
+  PINTEREST_TOKEN, MAILERLITE_KEY, EBOOK_HASLO). Nigdy nie proś o nie w czacie; przypominaj, by ich tam nie wklejać. Nie proś o hasła.
 - Repozytorium jest **publiczne**: żadnych danych prywatnych w plikach i commitach. Płatnej treści poradników nie commitujemy
   (`content.book_chunks` czyta ją zaszyfrowaną kluczem BOOKS_KEY). Materiały darmowe są skrótem, nie kopią rozdziałów.
 - Bez automatyzacji łamiącej regulaminy: żadnego auto-follow/like, masowych DM, spamu, botów do komentarzy/forów,
@@ -52,6 +54,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   W `tools/maile-seria.html` jest starsza seria 8 maili – jeśli jest już w MailerLite, nie dublować 5 nowych powitalnych.
 - Potwierdzić, że EcomFly wysyła PDF od razu po zakupie (tak mówi FAQ na stronie głównej).
 - Odłożone na później na jej prośbę: 3 darmowe narzędzia dla CV, biegania i nauki.
+- Utworzyć sekret **EBOOK_HASLO** (hasło do PDF-ów od Wydawcy).
 - Przed przerwą: odnowić META_TOKEN (wygasa po ok. 60 dniach).
 
 ## Stan wyników i ocena (18.12.2026)

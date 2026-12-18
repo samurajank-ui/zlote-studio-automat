@@ -1,0 +1,93 @@
+name: Wydawca – propozycja nowego poradnika (co 2 tygodnie)
+
+# W poniedziałki sprawdza, czy minęło 14 dni od ostatniej propozycji. Jeśli tak:
+# research tematów → wybór i cena → napisanie poradnika → skład PDF + okładka + karta propozycji.
+# Pliki PDF są zabezpieczone hasłem z sekretu EBOOK_HASLO (repozytorium jest publiczne) i trafiają
+# do paczki „propozycja-ebooka” (Artifacts) na 90 dni. Powiadomienie przychodzi jako zgłoszenie (Issue).
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Zrób propozycję teraz (bez czekania 14 dni)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: wydawca
+  cancel-in-progress: false
+
+jobs:
+  wydawca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Czy już pora?
+        id: pora
+        env:
+          FORCE_WYDAWCA: ${{ inputs.force && '1' || '' }}
+        run: |
+          python - <<'EOF'
+          import datetime as dt, json, os
+          try:
+              last = json.load(open("data/wydawca.json")).get("last")
+          except Exception:
+              last = None
+          due = bool(os.environ.get("FORCE_WYDAWCA")) or not last or (dt.date.today() - dt.date.fromisoformat(last)).days >= 14
+          print("Pora na propozycję:", due, "(ostatnia:", last, ")")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"due={'true' if due else 'false'}\n")
+          EOF
+      - name: Narzędzia do składu PDF
+        if: steps.pora.outputs.due == 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+          pip install -q pypdf cryptography pillow requests google-auth
+      - uses: actions/setup-node@v4
+        if: steps.pora.outputs.due == 'true'
+        with:
+          node-version: 20
+      - name: Przeglądarka do składu
+        if: steps.pora.outputs.due == 'true'
+        run: |
+          npm install --no-save --silent playwright
+          npx playwright install --with-deps chromium
+      - name: Research i poradnik
+        if: steps.pora.outputs.due == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EBOOK_HASLO: ${{ secrets.EBOOK_HASLO }}
+          GSC_KEY: ${{ secrets.GSC_KEY }}
+          FORCE_WYDAWCA: ${{ inputs.force && '1' || '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python src/wydawca.py
+      - name: Paczka do pobrania
+        if: steps.pora.outputs.due == 'true' && hashFiles('out/wydawca/issue.md') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: propozycja-ebooka
+          path: |
+            out/wydawca/*.pdf
+            out/wydawca/okladka.png
+            out/wydawca/opis-do-sklepu.txt
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Powiadomienie (zgłoszenie)
+        if: steps.pora.outputs.due == 'true' && hashFiles('out/wydawca/issue.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "$(cat out/wydawca/issue_title.txt)" --body-file out/wydawca/issue.md
+      - name: Zapis
+        if: steps.pora.outputs.due == 'true'
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wydawca.json data/books/propozycje 2>/dev/null || true
+          git commit -m "Wydawca: propozycja poradnika $(date +%F)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*10)); done
+          exit 1
