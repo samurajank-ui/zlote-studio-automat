@@ -285,6 +285,12 @@ def do_blog(day):
         print("Linkownik: błąd", e)
     import reviews
     reviews.landing(brand)
+    import szybkosc
+    try:  # na końcu – obrabia wszystkie strony, także te zbudowane wyżej
+        st = szybkosc.run()
+        print(f"Ninja szybkości: {st['webp']} obrazków w WebP (nowe {st['new_webp']}), lżej o {st['saved_mb']} MB")
+    except Exception as e:  # przyspieszanie nie może zatrzymać bloga
+        print("Ninja szybkości: błąd", e)
 
 
 def do_learn():
@@ -341,6 +347,9 @@ if __name__ == "__main__":
     elif cmd == "maile":
         import mailer
         mailer.run(day, load(os.path.join(ROOT, "data/ebooks.json"), None), force=bool(os.environ.get("FORCE_NEWS")))
+    elif cmd == "szybkosc":
+        import szybkosc
+        print(szybkosc.run())
     elif cmd == "linki":
         import linkownik
         print(linkownik.run(day)["total"], "linków w treści")

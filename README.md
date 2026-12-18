@@ -142,4 +142,6 @@ Pod spodem karty działów i dziennik dnia. Wszystkie liczby są czytane z data/
   `MAILER_AUTOSEND=1`). Sekwencja powitalna 5 maili z instrukcją ustawienia: `/maile/powitanie/` (strony robocze,
   `noindex`, zablokowane w robots.txt). Uwaga: formularz jest jeden na wielu stronach, więc MailerLite nie mówi, z której
   strony przyszedł zapis.
-
+- **Ninja szybkości** (`src/szybkosc.py`, na końcu kroku bloga): każdy obrazek JPG/PNG na stronach dostaje lżejszą wersję
+  WebP w `<picture>` (oryginał zostaje dla Pinteresta i starych przeglądarek), pierwszy obrazek ładuje się priorytetowo,
+  reszta przy przewijaniu. Układ stron się nie zmienia (`picture{display:contents}`). `python src/main.py szybkosc`.

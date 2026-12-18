@@ -209,6 +209,13 @@ def collect(brand, today):
          ("Naprawy dziś: " + nz["actions"][0][:60]) if nz.get("actions") else ""],
         [("Kontrole", len(nch)), ("Naprawy dziś", len(nz.get("actions", [])))], _ago(_d(nz.get("date")), today))
 
+    sz = load(os.path.join(DATA, "szybkosc.json"), {})
+    bot("ninja", "raporty", "Ninja szybkości", "🥷", "Codziennie odchudza obrazki (WebP), ładuje je dopiero przy przewijaniu i przyspiesza strony – Google to lubi.",
+        "ok" if sz else "wait",
+        [f"{sz['webp']} obrazków w lekkim WebP – lżej o {sz['saved_mb']} MB" if sz else "Rusza przy najbliższym przebiegu bloga",
+         f"Obsłużone strony: {sz['pages']}" if sz else ""],
+        [("WebP", sz.get("webp", 0)), ("Lżej (MB)", sz.get("saved_mb", 0))], _ago(_d(sz.get("date")), today))
+
     # ---------------- Lejek i sklep
     bot("checklisty", "lejek", "Opiekun checklist", "✉️", "Posty „napisz CHECKLISTA”, odpowiedzi z linkiem i ramki zapisu na maila.",
         "warn" if leads.get("errors") else "ok",
@@ -639,7 +646,7 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['publikator','statystyki','🚀','nowy post'],['indeks','raport','🗂️','stan indeksu'],['tytuly','podpowiada','🏷️','nowy tytuł'],
  ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
  ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
- ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów']];
+ ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900};say(b,'Niosę: '+f[3],2000)}
