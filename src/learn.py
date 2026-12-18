@@ -26,7 +26,8 @@ ACCOUNT = os.path.join(DATA, "account.json")
 PLAN = os.path.join(DATA, "plan.json")
 TZ = ZoneInfo("Europe/Warsaw")
 
-FORMATS = ["carousel", "reel", "post"]  # + "offer" raz w tygodniu (sprzedaż)
+FORMATS = ["carousel", "reel", "post"]  # + "offer" (sprzedaż, realistyczna makieta)
+OFFERS_WEEK = 2  # postów-ofert z realistycznym zdjęciem tygodniowo
 # Kierunek 2027/28: „pieniądze i praca”. 6 z 7 postów tygodniowo to te poradniki, 1 – pozostałe (po kolei).
 CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
 MOMENTS = os.path.join(ROOT, "data", "na_czasie.json")
@@ -291,8 +292,8 @@ def plan(brand):
     h_stats = {k: means([p for p in r if kind(dt.date.fromisoformat(p["date"])) == k], lambda p: p.get("hour"), hrs,
                         prior={DEFAULT_HOUR[k]: 1.05}) for k, hrs in HOURS.items()}
 
-    f_count = _allocate(1, 3, {f: f_stats[f]["mean"] ** 3 for f in FORMATS})
-    f_count["offer"] = 1
+    f_count = _allocate(1, 7 - 3 - OFFERS_WEEK, {f: f_stats[f]["mean"] ** 3 for f in FORMATS})
+    f_count["offer"] = OFFERS_WEEK
     last_ebook = {p["ebook"]: p["date"] for p in posts}
     core = [e for e in CORE if e in ebook_ids]
     side = [e for e in ebook_ids if e not in core]
@@ -313,12 +314,18 @@ def plan(brand):
     least_h = {k: min(HOURS[k], key=lambda h: (h_stats[k][h]["n"], h != DEFAULT_HOUR[k], h)) for k in HOURS}
     tested = set()
 
-    # oferta (makieta / realistyczne zdjęcie) ma stały termin: 7 dni po poprzedniej, a pierwsza – jak najszybciej.
+    # oferta (makieta / realistyczne zdjęcie) ma stały termin: 2× w tygodniu, na zmianę co 3 i co 4 dni, a pierwsza – jak najszybciej.
     # Bez tego plan przeliczany codziennie wciąż odsuwał ją na ostatni dzień okna i nigdy nie wychodziła.
-    last_off = max((p["date"] for p in posts if p.get("format") == "offer"), default=None)
-    offer_due = dt.date.fromisoformat(last_off) + dt.timedelta(days=7) if last_off else now
-    last_fmt = {p["format"]: p["date"] for p in posts}
-    last_offer_e = {p["ebook"]: p["date"] for p in posts if p.get("format") == "offer"}  # oferta za każdym razem dla innego poradnika  # żaden format nie czeka dłużej niż 6 dni (to samo zjawisko co z ofertą)
+    offs = sorted(p["date"] for p in posts if p.get("format") == "offer")
+    gap = 4 if len(offs) >= 2 and (dt.date.fromisoformat(offs[-1]) - dt.date.fromisoformat(offs[-2])).days == 3 else 3
+    offer_due = dt.date.fromisoformat(offs[-1]) + dt.timedelta(days=gap) if offs else now
+
+    def placed_offer(day):
+        nonlocal offer_due, gap
+        offer_due = day + dt.timedelta(days=gap)
+        gap = 7 - gap
+    last_fmt = {p["format"]: p["date"] for p in posts}  # żaden format nie czeka dłużej niż 6 dni (to samo zjawisko co z ofertą)
+    last_offer_e = {p["ebook"]: p["date"] for p in posts if p.get("format") == "offer"}  # oferta za każdym razem dla innego poradnika
     days = {}
     # dzisiejszy wpis się nie zmienia – automat już według niego przygotowuje i publikuje post
     kept = load(PLAN, {}).get("days", {}).get(now.isoformat())
@@ -339,6 +346,8 @@ def plan(brand):
                 for e in side:
                     e_count.pop(e, None)
             prev_f, prev_e, last_ebook[eid], last_fmt[fmt] = fmt, eid, d.isoformat(), d.isoformat()
+            if fmt == "offer":
+                placed_offer(d)
             days[d.isoformat()] = kept
             continue
         if m and m["ebook"] in ebook_ids:
@@ -359,6 +368,8 @@ def plan(brand):
                 last_offer_e[eid] = d.isoformat()
         f_count[fmt] -= 1
         e_count[eid] -= 1
+        if fmt == "offer":
+            placed_offer(d)
         prev_f, prev_e, last_ebook[eid], last_fmt[fmt] = fmt, eid, d.isoformat(), d.isoformat()
 
         k = kind(d)
