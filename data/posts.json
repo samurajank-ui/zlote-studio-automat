@@ -402,5 +402,30 @@
     },
     "fetched": "2026-12-18",
     "final": false
+  },
+  {
+    "date": "2026-12-18",
+    "format": "reel",
+    "ebook": "bieganie",
+    "title": "Zacznij biegać",
+    "hook": "Siedzisz 8h przy biurku i padasz w biegu?",
+    "style": "split|cover|circles|tablet",
+    "hour": 15,
+    "source": "ai",
+    "points": [
+      "5 min marszu na start i na koniec",
+      "7 serii: 1 min biegu i 2 min marszu",
+      "Biegnij wyłącznie w tempie rozmowy"
+    ],
+    "review": {
+      "score": 6,
+      "hook": 7,
+      "value": 8,
+      "rewritten": true
+    },
+    "recykling": null,
+    "published_at": "2026-12-18 15:30",
+    "instagram": "17884995873554509",
+    "facebook": "1503556251873971"
   }
 ]
