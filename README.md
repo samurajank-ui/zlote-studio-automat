@@ -146,6 +146,10 @@ Pod spodem karty działów i dziennik dnia. Wszystkie liczby są czytane z data/
   RSS, statystyki, Google, strażnika, maile i rozmiar strony. Proste awarie naprawia sam: wymusza artykuł, gdy blog stoi
   6+ dni, usuwa przeterminowane tematy z kolejki, pauzuje biuro po 3 pustych dniach, skraca trzymanie grafik, gdy strona
   rośnie. Flagi trzyma w `data/nadzorca.json` (wygasają same).
+  **Umowy:** pilnuje, jak często co ma się dziać, i sam naprawia odchylenia – realistyczna makieta najpóźniej co 5 dni,
+  każdy rodzaj posta co 8 dni, każdy poradnik co 21 dni (wymusza je na jutro w planie), materiał do druku co 7 dni
+  (Warsztat robi go od razu). Wykrywa „odsuwanie w planie” (coś stoi w planie, ale z dnia na dzień przesuwa się dalej)
+  i sprawdza ślady pracy kroków (Linkownik, Ninja, Warsztat). Naprawa powtarzana 3× w 14 dni bez skutku = czerwony alarm.
 - **Kalibracja redaktora** (`src/kalibracja.py`): od 8 ocenionych postów z wynikami porównuje oceny redaktora (hak,
   wartość, ogólna) z prawdziwymi wynikami. Ocenę, która naprawdę przewiduje wynik, redaktor sprawdza najsurowiej, a
   przykłady pomyłek trafiają do jego instrukcji (`data/redaktor.json`).

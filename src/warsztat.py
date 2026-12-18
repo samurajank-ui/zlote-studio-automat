@@ -878,6 +878,11 @@ def run(day, brand, suggest=None, gen=None, rev=None, force=False):
     ranked = rank(state, brand, day)
     state["queue"] = ranked[:12]
     made = None
+    try:  # Nadzorca wymusza materiał, gdy od tygodnia nic nie powstało
+        import nadzorca
+        force = force or "force_druk" in nadzorca.flags()
+    except Exception:
+        pass
     due = day.weekday() in MAKE_DAYS or not state["items"] or force
     if due and not any(i["date"] == day.isoformat() for i in state["items"]):
         if not os.environ.get("GEMINI_API_KEY") and gen is None:

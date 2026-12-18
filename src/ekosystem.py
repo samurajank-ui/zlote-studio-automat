@@ -211,7 +211,7 @@ def collect(brand, today):
     nz = load(os.path.join(DATA, "nadzorca.json"), {})
     nch = nz.get("checks", [])
     nbad = [c for c in nch if c.get("status") in ("bad", "warn")]
-    bot("nadzorca", "raporty", "Nadzorca", "🩺", "Codziennie sprawdza wszystkie boty i sam naprawia proste awarie (wymusza artykuł, pauzuje, sprząta).",
+    bot("nadzorca", "raporty", "Nadzorca", "🩺", "Codziennie sprawdza wszystkie boty i umowy (np. makieta 2× w tygodniu) i sam naprawia awarie: wymusza brakujące posty, artykuły i PDF-y, wykrywa rzeczy odsuwane w planie.",
         ("bad" if any(c.get("status") == "bad" for c in nch) else "warn" if nbad else "ok") if nz else "wait",
         [(nbad[0].get("name", "") + ": " + nbad[0].get("msg", ""))[:70] if nbad else (f"Sprawdził {len(nch)} obszarów – wszystko gra" if nz else "Pierwsza kontrola przy najbliższym przebiegu"),
          ("Naprawy dziś: " + nz["actions"][0][:60]) if nz.get("actions") else ""],

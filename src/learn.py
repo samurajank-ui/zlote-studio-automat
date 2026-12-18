@@ -324,6 +324,17 @@ def plan(brand):
         nonlocal offer_due, gap
         offer_due = day + dt.timedelta(days=gap)
         gap = 7 - gap
+    try:  # naprawy Nadzorcy: wymuszony rodzaj posta / poradnik na najbliższy wolny dzień
+        import nadzorca
+        nf = nadzorca.flags()
+    except Exception:
+        nf = {}
+    want_f = "offer" if "force_offer" in nf else nf.get("force_format", {}).get("format")
+    want_e = nf.get("force_ebook", {}).get("ebook")
+    if want_f and want_f not in f_count:
+        want_f = None
+    if want_e not in ebook_ids:
+        want_e = None
     last_fmt = {p["format"]: p["date"] for p in posts}  # żaden format nie czeka dłużej niż 6 dni (to samo zjawisko co z ofertą)
     last_offer_e = {p["ebook"]: p["date"] for p in posts if p.get("format") == "offer"}  # oferta za każdym razem dla innego poradnika
     days = {}
@@ -336,6 +347,10 @@ def plan(brand):
         fmt = min(starving, key=lambda f: last_fmt.get(f, "")) if starving else max(fs, key=lambda f: (f_count[f], f_stats[f]["mean"]))
         if f_count.get("offer", 0) > 0 and d >= offer_due and not (i == 0 and kept):
             fmt = "offer"
+        forced = False
+        if want_f and not (i == 0 and kept):
+            fmt, want_f, forced = want_f, None, True
+            f_count[fmt] = max(f_count[fmt], 1)
         m = moment(d)
         if i == 0 and kept and kept.get("format") in f_count and kept.get("ebook") in ebook_ids:
             fmt, eid = kept["format"], kept["ebook"]
@@ -351,7 +366,7 @@ def plan(brand):
             days[d.isoformat()] = kept
             continue
         if m and m["ebook"] in ebook_ids:
-            if f_count.get("carousel", 0) > 0 and fmt != "offer":
+            if f_count.get("carousel", 0) > 0 and fmt != "offer" and not forced:
                 fmt = "carousel"  # karuzele najczęściej się zapisuje i udostępnia
             eid = m["ebook"]
             if e_count.get(eid, 0) <= 0:  # zabieramy slot temu poradnikowi, który ma ich najwięcej
@@ -366,6 +381,9 @@ def plan(brand):
                 pool = [e for e in e_count if e_count[e] > 0] or es
                 eid = min(pool, key=lambda e: (last_offer_e.get(e, ""), last_ebook.get(e, "")))
                 last_offer_e[eid] = d.isoformat()
+        if want_e and not (i == 0 and kept) and not (m and m["ebook"] == eid):
+            eid, want_e, forced = want_e, None, True
+            e_count[eid] = max(e_count.get(eid, 0), 1)
         f_count[fmt] -= 1
         e_count[eid] -= 1
         if fmt == "offer":
@@ -379,7 +397,7 @@ def plan(brand):
         if explore and k not in tested and least_h[k] != best_h[k]:
             hour, why = least_h[k], "test godziny"
             tested.add(k)
-        days[d.isoformat()] = {"format": fmt, "ebook": eid, "hour": hour, "note": why}
+        days[d.isoformat()] = {"format": fmt, "ebook": eid, "hour": hour, "note": why + (", " if why and forced else "") + ("naprawa Nadzorcy" if forced else "")}
         if m and m["ebook"] == eid:
             days[d.isoformat()].update(moment=m["temat"], note=(why + ", " if why else "") + "na czasie")
 

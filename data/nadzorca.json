@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-18",
+ "checks": [
+  {
+   "id": "posty",
+   "name": "Publikacja postów",
+   "status": "ok",
+   "msg": "Posty z ostatnich 3 dni wyszły.",
+   "how": ""
+  },
+  {
+   "id": "ai",
+   "name": "Teksty AI (Gemini)",
+   "status": "ok",
+   "msg": "AI pisze posty normalnie.",
+   "how": ""
+  },
+  {
+   "id": "blog",
+   "name": "Blog",
+   "status": "ok",
+   "msg": "Ostatni artykuł 2 dni temu.",
+   "how": ""
+  },
+  {
+   "id": "biuro",
+   "name": "Biuro słów kluczowych",
+   "status": "info",
+   "msg": "Jeszcze nie ruszyło.",
+   "how": ""
+  },
+  {
+   "id": "rss",
+   "name": "Kanały Pinteresta",
+   "status": "ok",
+   "msg": "Kanały mają świeże piny.",
+   "how": ""
+  },
+  {
+   "id": "stat",
+   "name": "Statystyki Instagram/Facebook",
+   "status": "ok",
+   "msg": "Statystyki aktualne.",
+   "how": ""
+  },
+  {
+   "id": "gsc",
+   "name": "Dane z Google",
+   "status": "ok",
+   "msg": "Ostatnie dane z Google 3 dni temu.",
+   "how": ""
+  },
+  {
+   "id": "u_oferta",
+   "name": "Realistyczna makieta",
+   "status": "warn",
+   "msg": "Brak makiety od 12 dni – wymuszono realistyczną makietę na jutro (19.12).",
+   "how": ""
+  },
+  {
+   "id": "rozmiar",
+   "name": "Rozmiar strony",
+   "status": "ok",
+   "msg": "21 MB z limitu 1000 MB.",
+   "how": ""
+  }
+ ],
+ "actions": [
+  "Wymuszono realistyczną makietę na jutro (19.12)."
+ ],
+ "flags": {
+  "force_offer": {
+   "until": "2026-12-19",
+   "why": "Brak makiety od 12 dni"
+  }
+ },
+ "tries": {
+  "u_oferta": [
+   "2026-12-18"
+  ]
+ },
+ "plan_seen": [
+  {
+   "date": "2026-12-18",
+   "next": {
+    "f:reel": "2026-12-18",
+    "e:bieganie": "2026-12-18",
+    "f:offer": "2026-12-19",
+    "e:stewardessa": "2026-12-19",
+    "f:carousel": "2026-12-20",
+    "e:cv": "2026-12-20",
+    "e:budzet": "2026-12-21",
+    "e:oszczedzanie": "2026-12-22",
+    "f:post": "2026-12-23"
+   }
+  }
+ ],
+ "missing_since": {
+  "hb_linkownik": "2026-12-18",
+  "hb_ninja": "2026-12-18",
+  "hb_warsztat": "2026-12-18"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "actions": [
+    "Wymuszono realistyczną makietę na jutro (19.12)."
+   ]
+  }
+ ]
+}

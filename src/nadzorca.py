@@ -7,6 +7,16 @@ Naprawy automatyczne:
 - zwiadowca 3 dni bez podpowiedzi         → przerwa 3 dni (pewnie limit wyszukiwarki), potem sam wraca,
 - tematy w kolejce bloga starsze niż 30 dni → pomija je (przeterminowane), żeby nie blokowały nowych,
 - rośnie rozmiar strony (limit GitHub Pages 1 GB) → skraca czas trzymania grafik Magnesu.
+
+Umowy (kontrakty) – co ma się dziać i jak często; złamana umowa = naprawa bez udziału człowieka:
+- realistyczna makieta (oferta) co najmniej co 5 dni → wymusza ją jutro (flaga force_offer, czyta ją plan),
+- każdy rodzaj posta (karuzela, Reels, post) co najmniej co 8 dni → wymusza go jutro (force_format),
+- każdy poradnik w postach co najmniej co 21 dni → wymusza go jutro (force_ebook),
+- materiał do druku co najmniej co 7 dni → Warsztat robi go dziś (force_druk),
+- „odsuwanie w planie”: coś stoi w planie, ale z dnia na dzień przesuwa się dalej i nie wychodzi (tak zginęła
+  oferta w grudniu) → wykrywa po 3 przesunięciach i wymusza na jutro,
+- „bicie serca” kroków (Linkownik, Ninja szybkości, Warsztat): brak śladu pracy → ostrzeżenie,
+- naprawa ponowiona 3× w 14 dni bez skutku → czerwony alarm „naprawa nie pomaga” na górze raportu.
 """
 import datetime as dt
 import email.utils
@@ -20,6 +30,18 @@ DOCS = os.path.join(ROOT, "docs")
 STORE = os.path.join(DATA, "nadzorca.json")
 PAGES_WARN_MB = 700
 PAGES_BAD_MB = 900
+OFFER_MAX_GAP = 5     # dni bez realistycznej makiety (plan: co 3–4 dni)
+FORMAT_MAX_GAP = 8    # dni bez danego rodzaju posta
+EBOOK_MAX_GAP = 21    # dni bez posta o danym poradniku (poboczne poradniki mają z założenia ok. 1 post na 3 tygodnie)
+DRUK_MAX_GAP = 7      # dni bez nowego materiału do druku (plan: 2× w tygodniu)
+DRIFT_STEPS = 3       # tyle razy z rzędu odsunięte w planie = „odsuwanie”
+HEARTBEATS = [  # (id, nazwa, plik, skąd data, ile dni bez pracy to awaria)
+    ("hb_linkownik", "Linkownik", "linkownik.json", lambda d: d.get("date"), 2),
+    ("hb_ninja", "Ninja szybkości", "szybkosc.json", lambda d: d.get("date"), 2),
+    ("hb_warsztat", "Warsztat (research)", "warsztat.json", lambda d: (d.get("log") or [{}])[-1].get("date"), 2),
+]
+CONTRACT_FLAGS = ("force_offer", "force_format", "force_ebook", "force_druk")
+FMT_PL = {"carousel": "karuzela", "reel": "Reels", "post": "post", "offer": "realistyczna makieta"}
 
 
 def load(path, default):
@@ -171,16 +193,9 @@ def run(today, planned_passed=None):
             check("zapisy", "Zapisy na maila", "warn", "Brak nowych zapisów od 14 dni.",
                   "Ruch nie zamienia się w zapisy – warto sprawdzić, czy formularz na stronie działa.")
 
-    ws = load(os.path.join(DATA, "warsztat.json"), None)
-    if ws:
-        last = max((i["date"] for i in ws.get("items", [])), default=None)
-        a = _age(_d(last), today) if last else None
-        if a is None or a > 10:
-            check("warsztat", "Warsztat (do druku)", "warn",
-                  f"Ostatni materiał do druku {a} dni temu." if a is not None else "Jeszcze żadnego materiału do druku.",
-                  "Sprawdź krok „Warsztat” w GitHub Actions – zwykle brak GEMINI_API_KEY albo kontroler odrzucił wszystkie pomysły.")
-        else:
-            check("warsztat", "Warsztat (do druku)", "ok", f"{len(ws['items'])} materiałów do druku, ostatni {a} dni temu.")
+    # 9. umowy – co ma się dziać i jak często; złamana umowa = naprawa bez udziału człowieka
+    out_state = {}
+    contracts(today, posts, prev, fl, check, actions, out_state)
 
     # 8. rozmiar strony (GitHub Pages ma limit 1 GB)
     mb = _size_mb(DOCS)
@@ -190,7 +205,7 @@ def run(today, planned_passed=None):
     check("rozmiar", "Rozmiar strony", "bad" if mb > PAGES_BAD_MB else "warn" if mb > PAGES_WARN_MB else "ok",
           f"{mb:.0f} MB z limitu 1000 MB.", "Trzeba usunąć stare grafiki z docs/media." if mb > PAGES_BAD_MB else "")
 
-    out = {"date": today.isoformat(), "checks": checks, "actions": actions, "flags": fl,
+    out = {"date": today.isoformat(), "checks": checks, "actions": actions, "flags": fl, **out_state,
            "history": (prev.get("history", []) + ([{"date": today.isoformat(), "actions": actions}] if actions else []))[-30:]}
     with open(STORE, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
@@ -201,6 +216,120 @@ def run(today, planned_passed=None):
     for a in actions:
         print("  naprawa:", a)
     return out
+
+
+def _last(posts, pred, today):
+    ds = [p["date"] for p in posts if pred(p) and p["date"] < today.isoformat()]
+    return _d(max(ds)) if ds else None
+
+
+def contracts(today, posts, prev, fl, check, actions, out_state):
+    """Umowy z opisu modułu. Zapisuje w out_state: tries (historia napraw), plan_seen (migawki planu), missing_since."""
+    tries = {k: [d for d in v if _age(_d(d), today) <= 14] for k, v in prev.get("tries", {}).items()}
+    for k in CONTRACT_FLAGS:  # flagi umów liczone codziennie od nowa – gdy naprawa zadziałała, znikają
+        fl.pop(k, None)
+    until = (today + dt.timedelta(days=1)).isoformat()
+    tomorrow = today + dt.timedelta(days=1)
+
+    def remedy(key, flag, val, msg, name, why):
+        """Ustawia flagę naprawczą; po 3 nieudanych naprawach w 14 dni – czerwony alarm."""
+        t = tries.setdefault(key, [])
+        if today.isoformat() not in t:
+            t.append(today.isoformat())
+        fl[flag] = dict(val, until=until, why=why)
+        actions.append(msg)
+        if len(t) >= 3:
+            check(key, name, "bad", f"{why} – naprawa ponawiana {len(t)}× w 14 dni i nie pomaga.",
+                  "Automat sam tego nie naprawi – zajrzyj do logów kroku w GitHub Actions albo napisz do Claude.")
+        else:
+            check(key, name, "warn", f"{why} – {msg[0].lower() + msg[1:]}")
+
+    first = _d(min((p["date"] for p in posts), default=today.isoformat()))
+    plan = load(os.path.join(DATA, "plan.json"), {}).get("days", {})
+    tp = plan.get(today.isoformat()) or {}  # dzisiejszy post (powstaje w tym samym przebiegu) też się liczy
+    if tp:
+        posts = posts + [{"date": (today - dt.timedelta(days=1)).isoformat(), "format": tp.get("format"), "ebook": tp.get("ebook"), "planned": True}]
+    # a) realistyczna makieta (oferta)
+    lo = _last(posts, lambda p: p.get("format") == "offer", today)
+    gap = _age(lo or first, today)
+    if gap >= OFFER_MAX_GAP:
+        remedy("u_oferta", "force_offer", {}, f"Wymuszono realistyczną makietę na jutro ({tomorrow.strftime('%d.%m')}).",
+               "Realistyczna makieta", f"Brak makiety od {gap} dni")
+    else:
+        tries.pop("u_oferta", None)
+        offers = [p for p in posts if p.get("format") == "offer" and not p.get("planned")][-2:]
+        drawn = [p for p in offers if str(p.get("style", "")).startswith("makieta|")]
+        if len(offers) == 2 and len(drawn) == 2:
+            check("u_oferta", "Realistyczna makieta", "warn", "Dwie ostatnie makiety bez zdjęcia AI (rysowana scena zastępcza).",
+                  "Zdjęcia AI robi Cloudflare – sprawdź sekrety CF_API_TOKEN i CF_ACCOUNT_ID (może wygasły).")
+        else:
+            check("u_oferta", "Realistyczna makieta", "ok", f"Ostatnia {gap} dni temu (plan: 2× w tygodniu).")
+    # b) rodzaje postów
+    for f in ("carousel", "reel", "post"):
+        g = _age(_last(posts, lambda p, f=f: p.get("format") == f, today) or first, today)
+        if g >= FORMAT_MAX_GAP and "force_format" not in fl:
+            remedy("u_f_" + f, "force_format", {"format": f}, f"Wymuszono {FMT_PL[f]} na jutro.", f"Rodzaj posta: {FMT_PL[f]}", f"Brak: {FMT_PL[f]} od {g} dni")
+        elif g < FORMAT_MAX_GAP:
+            tries.pop("u_f_" + f, None)
+    # c) poradniki
+    try:
+        ebooks = [e["id"] for e in load(os.path.join(DATA, "ebooks.json"), {"ebooks": []})["ebooks"]]
+    except Exception:
+        ebooks = []
+    late = sorted(((_age(_last(posts, lambda p, e=e: p.get("ebook") == e, today) or first, today), e) for e in ebooks), reverse=True)
+    if late and late[0][0] >= EBOOK_MAX_GAP:
+        g, e = late[0]
+        remedy("u_e_" + e, "force_ebook", {"ebook": e}, f"Wymuszono jutro post o poradniku „{e}”.", f"Poradnik w postach: {e}", f"Brak posta o „{e}” od {g} dni")
+    for g, e in late:
+        if g < EBOOK_MAX_GAP:
+            tries.pop("u_e_" + e, None)
+    # d) odsuwanie w planie – migawki: najbliższa zaplanowana data każdego rodzaju posta i poradnika
+    snap = {"date": today.isoformat(), "next": {}}
+    for d, v in sorted(plan.items()):
+        if d >= today.isoformat():
+            for k in ("f:" + v.get("format", ""), "e:" + v.get("ebook", "")):
+                snap["next"].setdefault(k, d)
+    seen = [x for x in prev.get("plan_seen", []) if x["date"] < today.isoformat()][-(DRIFT_STEPS + 2):] + [snap]
+    for k in snap["next"]:
+        hist = [x["next"].get(k) for x in seen[-(DRIFT_STEPS + 1):]]
+        if len(hist) == DRIFT_STEPS + 1 and all(hist) and all(hist[i] < hist[i + 1] for i in range(DRIFT_STEPS)):
+            kind, val = k.split(":", 1)
+            done = _last(posts, (lambda p: p.get("format") == val) if kind == "f" else (lambda p: p.get("ebook") == val), today)
+            if _age(done, today) >= 7:
+                name = FMT_PL.get(val, val) if kind == "f" else f"poradnik „{val}”"
+                why = f"{name} w planie odsuwa się z dnia na dzień ({', '.join(h[8:] + '.' + h[5:7] for h in hist)})"
+                if kind == "f" and val == "offer":
+                    remedy("u_drift_" + k, "force_offer", {}, "Wymuszono na jutro.", "Odsuwanie w planie", why)
+                elif kind == "f" and "force_format" not in fl:
+                    remedy("u_drift_" + k, "force_format", {"format": val}, "Wymuszono na jutro.", "Odsuwanie w planie", why)
+                elif kind == "e" and "force_ebook" not in fl:
+                    remedy("u_drift_" + k, "force_ebook", {"ebook": val}, "Wymuszono na jutro.", "Odsuwanie w planie", why)
+    # e) materiały do druku
+    ws = load(os.path.join(DATA, "warsztat.json"), None)
+    if ws is not None:
+        last = max((i["date"] for i in ws.get("items", [])), default=None)
+        g = _age(_d(last), today) if last else _age(_d((ws.get("log") or [{"date": today.isoformat()}])[0]["date"]), today) + DRUK_MAX_GAP
+        if g >= DRUK_MAX_GAP:
+            remedy("u_druk", "force_druk", {}, "Warsztat zrobi materiał do druku przy dzisiejszym przebiegu.", "Warsztat (do druku)",
+                   f"Brak nowego materiału do druku od {g} dni" if last else "Jeszcze żadnego materiału do druku")
+        else:
+            tries.pop("u_druk", None)
+            check("u_druk", "Warsztat (do druku)", "ok", f"{len(ws['items'])} materiałów, ostatni {g} dni temu.")
+    # f) bicie serca kroków, które zostawiają ślad pracy
+    missing = dict(prev.get("missing_since", {}))
+    for id_, name, fn, get, max_age in HEARTBEATS:
+        d = load(os.path.join(DATA, fn), None)
+        if d is None:
+            since = missing.setdefault(id_, today.isoformat())
+            if _age(_d(since), today) >= 3:
+                check(id_, name, "warn", f"Brak śladu pracy od {_age(_d(since), today)} dni (plik {fn} nie powstał).",
+                      "Krok najpewniej kończy się błędem – zajrzyj do logów w GitHub Actions.")
+            continue
+        missing.pop(id_, None)
+        a = _age(_d(get(d)), today)
+        if a > max_age:
+            check(id_, name, "warn", f"Ostatnia praca {a} dni temu.", "Krok najpewniej kończy się błędem – zajrzyj do logów w GitHub Actions.")
+    out_state.update(tries={k: v for k, v in tries.items() if v}, plan_seen=seen, missing_since=missing)
 
 
 def health_item():
