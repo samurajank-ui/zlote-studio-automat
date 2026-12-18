@@ -214,11 +214,11 @@ def welcome(brand):
     camp = "powitanie"
     pdfs = "".join(f'<li><a href="{_utm(f"{SITE}/free/{cid}.pdf", camp)}" style="color:#113d34">{html.escape(c["title"])}</a></li>'
                    for cid, c in cl.items() if os.path.exists(os.path.join(DOCS, "free", f"{cid}.pdf")))
-    m1 = ("Twoje darmowe checklisty są tutaj", "7 checklist do wydruku – zacznij od jednej",
+    m1 = ("Twoje darmowe checklisty są tutaj", f"{pdfs.count('<li>')} checklist do wydruku – zacznij od jednej",
           "<p>Cześć! Dziękujemy za zapis. Oto wszystkie checklisty do pobrania i wydruku:</p>"
           f'<ul style="padding-left:20px">{pdfs}</ul>'
           "<p>Rada na start: wybierz <strong>jedną</strong> checklistę, która dotyczy tego, co jest u Ciebie teraz najpilniejsze, "
-          "i przejdź ją w tym tygodniu. Jedna odhaczona lista daje więcej niż siedem zapisanych na później.</p>"
+          "i przejdź ją w tym tygodniu. Jedna odhaczona lista daje więcej niż kilka zapisanych na później.</p>"
           "<p>Przez najbliższe dni wyślemy Ci jeszcze kilka krótkich maili z konkretami. Zero spamu – możesz wypisać się jednym kliknięciem.</p>")
     tip_parts = []
     for bid in ("budzet", "cv", "oszczedzanie"):

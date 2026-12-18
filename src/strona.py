@@ -12,12 +12,13 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
-ORDER = ["oszczedzanie", "budzet", "cv", "stewardessa", "przemysliwanie", "nauka", "bieganie"]
+ORDER = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa", "przemysliwanie", "nauka", "bieganie"]
 IMG = {"oszczedzanie": "rok-oszczedzania-2027", "budzet": "budzet-domowy", "cv": "cv-ktore-dostaje-odpowiedz", "stewardessa": "stewardessa",
-       "przemysliwanie": "przestan-przemysliwac", "nauka": "ucz-sie-skuteczniej", "bieganie": "zacznij-biegac"}
+       "przemysliwanie": "przestan-przemysliwac", "nauka": "ucz-sie-skuteczniej", "bieganie": "zacznij-biegac",
+       "rozmowa": "rozmowa-kwalifikacyjna", "gotowanie": "tanie-gotowanie"}
 CAT = {"oszczedzanie": ("Pieniądze", "#1b7a52"), "budzet": ("Pieniądze", "#1b7a52"), "cv": ("Praca", "#2f5fb8"),
        "stewardessa": ("Praca", "#2f5fb8"), "przemysliwanie": ("Spokojna głowa", "#6b4bc4"), "nauka": ("Nauka", "#b5651d"),
-       "bieganie": ("Ruch", "#c2416b")}
+       "bieganie": ("Ruch", "#c2416b"), "rozmowa": ("Praca", "#2f5fb8"), "gotowanie": ("Pieniądze", "#1b7a52")}
 TAGLINE = {"oszczedzanie": "Plan na cały rok: poduszka finansowa, wyzwania i nowe konta OKI od 2027"}
 
 CSS = """
@@ -228,7 +229,7 @@ def build(brand):
 <section class="hero"><div class="wrap"><div>
 <span class="eyebrow">Poradniki PDF po polsku</span>
 <h1>Konkretne plany na <em>pieniądze</em>, pracę i&nbsp;codzienność</h1>
-<p class="lead">Bez lania wody: kroki, przykłady i checklisty do odhaczania. Budżet, oszczędzanie, CV, nauka, bieganie i spokojna głowa.</p>
+<p class="lead">Bez lania wody: kroki, przykłady i checklisty do odhaczania. Budżet, oszczędzanie, tanie gotowanie, CV, rozmowa o pracę, nauka, bieganie i spokojna głowa.</p>
 <div class="ctas"><a class="btn gold" href="#poradniki">Zobacz poradniki</a><a class="btn ghost" href="#checklisty">🎁 Darmowe checklisty</a></div>
 <div class="trust"><span>✓ <b>PDF od razu</b> po zakupie</span><span>✓ od <b>{prices[0] if prices else 29} zł</b></span><span>✓ <b>{len(order)} poradników</b> · podgląd przed zakupem</span></div>
 </div><div class="fan" aria-hidden="true">{fan}</div></div></section>

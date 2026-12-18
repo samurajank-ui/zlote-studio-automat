@@ -25,7 +25,7 @@ KEYWORDS = os.path.join(ROOT, "data", "keywords.json")
 BLOG_DAYS = (0, 2, 4)  # pon., śr., pt.
 REJECTED = os.path.join(ROOT, "data", "blog_odrzucone.json")
 # kierunek „pieniądze i praca”: artykuły głównie o tych poradnikach, co 4. o pozostałych
-CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
+CORE = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa"]
 SITE = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
 
 SCHEMA = {

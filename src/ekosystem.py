@@ -228,7 +228,7 @@ def collect(brand, today):
     bot("checklisty", "lejek", "Opiekun checklist", "✉️", "Posty „napisz CHECKLISTA”, odpowiedzi z linkiem i ramki zapisu na maila.",
         "warn" if leads.get("errors") else "ok",
         [f"Postów z checklistą: {len(leads.get('posts', []))}", f"Odpowiedzi wysłane: {leads.get('replied', 0) if isinstance(leads.get('replied'), int) else len(leads.get('replied', []))}"],
-        [("Posty", len(leads.get("posts", []))), ("Darmowe checklisty", 7)])
+        [("Posty", len(leads.get("posts", []))), ("Darmowe checklisty", len(json.load(open(os.path.join(ROOT, "tools", "checklists.json"), encoding="utf-8"))))])
     probs = []
     try:
         import straznik

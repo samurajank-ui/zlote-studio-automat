@@ -84,6 +84,8 @@ CORE_TAGS = {
     "stewardessa": ["#praca", "#kariera"],
     "nauka": ["#kariera"],
     "przemysliwanie": ["#praca"],
+    "rozmowa": ["#praca", "#kariera", "#rekrutacja"],
+    "gotowanie": ["#oszczędzanie", "#pieniądze", "#budżetdomowy"],
 }
 MAX_TAGS = 8
 # Poradniki spoza głównego kierunku pokazujemy w kontekście pracy i pieniędzy.

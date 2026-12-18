@@ -31,12 +31,13 @@ PER_DAY = 3          # nowe piny dziennie (razem z pozostałymi to ok. 5 dzienni
 GAP = 5              # ten sam cel najwcześniej po tylu dniach (zawsze z nową grafiką i tekstem)
 BLOG_FRESH = 25      # nowy artykuł ma przez pierwsze tygodnie własne piny – magnes bierze go później
 KEEP_DAYS = 60       # grafiki starszych pinów usuwamy (Pinterest ma już swoją kopię)
-CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
+CORE = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa"]
 KIND_W = {"lista": 1.4, "druk": 1.4, "narzedzie": 1.3, "artykul": 1.0, "poradnik": 0.6}
 FOOTER = {"lista": "Darmowa checklista PDF · zlotestudio.pl", "druk": "Darmowe PDF do druku · zlotestudio.pl", "narzedzie": "Darmowy kalkulator · zlotestudio.pl",
           "artykul": "Poradnik na blogu · zlotestudio.pl", "poradnik": "Zajrzyj do środka · zlotestudio.pl"}
 SEEDS = {"cv": "jak napisać cv", "budzet": "budżet domowy", "nauka": "jak się uczyć", "bieganie": "bieganie dla początkujących",
          "stewardessa": "rekrutacja na stewardessę", "oszczedzanie": "jak oszczędzać pieniądze", "przemysliwanie": "jak przestać myśleć",
+         "rozmowa": "rozmowa kwalifikacyjna", "gotowanie": "tanie obiady",
          "plan-oszczedzania": "wyzwanie 52 tygodnie", "poduszka-finansowa": "poduszka finansowa",
          "plan-splaty-dlugow": "spłata długów", "ile-godzin-pracy": "ile godzin pracy"}
 

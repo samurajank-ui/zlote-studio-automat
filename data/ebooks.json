@@ -472,6 +472,146 @@
    "added": "2026-12-08",
    "pin_title": "Jak przestać przemyśliwać – techniki na gonitwę myśli",
    "pin_description": "Jak przestać myśleć w kółko: techniki na gonitwę myśli przed snem, czas na zmartwienia, decyzje metodą 10/10/10 i sposoby na rozmowy odtwarzane w głowie. Poradnik PDF z 6 szablonami do wydruku i planem na 4 tygodnie. Zapisz pina na później."
+  },
+  {
+   "id": "rozmowa",
+   "title": "Rozmowa kwalifikacyjna, po której dzwonią",
+   "price": "39 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/rozmowa-kwalifikacyjna-po-ktorej-dzwonia",
+   "cover": "assets/covers/rozmowa-kwalifikacyjna.png",
+   "audience": "osoby przed rozmową o pracę: szukające pierwszej pracy, zmieniające branżę, wracające po przerwie i wszyscy, których stresują rozmowy kwalifikacyjne",
+   "contents": "60 pytań z przykładowymi odpowiedziami, „opowiedz o sobie” w 90 sekund, metoda STAR i bank 6 historii, co naprawdę ocenia rekruter, mapa wymagań z ogłoszenia, research firmy w 30 minut, trudne pytania: słabe strony / przerwa w CV / zwolnienie / oczekiwania finansowe brutto i netto, 16 pytań do rekrutera, rozmowa online i telefoniczna, zadania i rozmowy grupowe, głos i stres, plan na 48 godzin przed rozmową, mail z podziękowaniem, odmowa, oferta i negocjacja, najczęstsze błędy, 5 szablonów",
+   "rules": "to treści edukacyjne; bez porad prawnych i podatkowych (umowy, podatki, prawa pracownika – odsyłaj do oficjalnych źródeł); nie obiecuj otrzymania pracy; nie podawaj konkretnych kwot wynagrodzeń ani nazw firm",
+   "hashtags": [
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#szukampracy",
+    "#kariera",
+    "#rozwójzawodowy",
+    "#poradnik",
+    "#ebook"
+   ],
+   "tips": [
+    {
+     "hook": "Opowiedz o sobie w 90 sekund",
+     "points": [
+      "Teraz: czym zajmujesz się obecnie",
+      "Wcześniej: jedno doświadczenie z konkretem",
+      "Dlaczego tu: czego szukasz i czemu ta praca"
+     ],
+     "insight": "Rekruter ma Twoje CV przed sobą. Chce usłyszeć, dlaczego właśnie Ty siedzisz na tej rozmowie."
+    },
+    {
+     "hook": "Metoda STAR na każde pytanie o doświadczenie",
+     "points": [
+      "Sytuacja i zadanie: krótko, w 2 zdaniach",
+      "Działanie: co zrobiłaś Ty, nie zespół",
+      "Rezultat: efekt, najlepiej z liczbą"
+     ],
+     "insight": "Zdania „jestem komunikatywna” nikt nie zapamięta. Konkretną historię – tak."
+    },
+    {
+     "hook": "Słabe strony bez wpadki",
+     "points": [
+      "Nie mów „jestem perfekcjonistką”",
+      "Wybierz prawdziwą, ale niekluczową słabość",
+      "Dodaj, co z nią robisz"
+     ],
+     "insight": "Rekruter nie szuka ideału. Sprawdza, czy znasz siebie i pracujesz nad sobą."
+    },
+    {
+     "hook": "Pytanie o pieniądze bez stresu",
+     "points": [
+      "Sprawdź widełki przed rozmową",
+      "Ustal, czy mówicie o brutto, czy o netto",
+      "Podaj widełki spokojnie i zamilknij"
+     ],
+     "insight": "Dolna granica Twoich widełek to kwota, którą naprawdę zaakceptujesz."
+    },
+    {
+     "hook": "„Czy ma Pani jakieś pytania?”",
+     "points": [
+      "Nigdy: „nie mam pytań”",
+      "Zapytaj o zadania na pierwsze 3 miesiące",
+      "Zawsze zapytaj o kolejne kroki"
+     ],
+     "insight": "Dobre pytanie na koniec pokazuje, że myślisz o tej pracy na serio."
+    }
+   ],
+   "added": "2026-12-18",
+   "pin_title": "Rozmowa kwalifikacyjna – 60 pytań z przykładowymi odpowiedziami",
+   "pin_description": "Jak się przygotować do rozmowy kwalifikacyjnej: 60 pytań z przykładowymi odpowiedziami, „opowiedz o sobie” w 90 sekund, metoda STAR, trudne pytania o słabe strony i pieniądze, plan na 48 godzin. Poradnik PDF z szablonami. Zapisz pina na później."
+  },
+  {
+   "id": "gotowanie",
+   "title": "Tanie gotowanie na cały tydzień",
+   "price": "39 zł",
+   "url": "https://zlote-studio-2.ecomfly.store/p/tanie-gotowanie-na-caly-tydzien",
+   "cover": "assets/covers/tanie-gotowanie.png",
+   "audience": "rodziny, pary, studenci i osoby mieszkające samotnie, które gotują w domu i chcą wydawać mniej na jedzenie oraz mniej wyrzucać",
+   "contents": "4 gotowe plany tygodniowe z listami zakupów, 30 przepisów na 4 porcje: śniadania / zupy / dania główne / z blachy, gotowanie na zapas w 2 godziny w niedzielę, metoda w 5 krokach, spiżarnia podstawowa, plan tygodnia i zasada „jeden składnik – trzy dania”, mądre zakupy: cena za kilogram / sezonowość / mrożonki / promocje bez pułapek, przechowywanie i mrożenie, 15 pomysłów na resztki, gdzie uciekają pieniądze na jedzenie, szablony: plan tygodnia / lista zakupów / spis zamrażarki / koszt porcji",
+   "rules": "to treści edukacyjne; bez porad dietetycznych i zdrowotnych, bez kalorii, odchudzania i obietnic zdrowotnych; nie podawaj cen ani kwot (zależą od sklepu) – najwyżej sposób liczenia; bez nazw sklepów i marek; przechowywanie tylko ogólnie, z radą „kieruj się opakowaniem”; przy przepisach pamiętaj o alergenach",
+   "hashtags": [
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#planposiłków",
+    "#mealprep",
+    "#gotowanie",
+    "#poradnik",
+    "#ebook"
+   ],
+   "tips": [
+    {
+     "hook": "Plan obiadów w 20 minut",
+     "points": [
+      "Sprawdź lodówkę i zamrażarkę",
+      "Rozpisz obiady, zaczynając od tego, co masz",
+      "Dopiero potem zrób listę zakupów"
+     ],
+     "insight": "Plan zaczynasz od tego, co już masz, a nie od tego, na co masz ochotę."
+    },
+    {
+     "hook": "Jeden składnik, trzy dania",
+     "points": [
+      "Rosół → pomidorowa → ryż smażony z mięsem",
+      "Kapusta → leniwe gołąbki → surówka",
+      "Twaróg → pierogi leniwe → twarożek"
+     ],
+     "insight": "Najwięcej marnujemy, gdy kupujemy składnik tylko do jednego dania."
+    },
+    {
+     "hook": "Patrz na cenę za kilogram",
+     "points": [
+      "Cena za opakowanie potrafi mylić",
+      "Porównuj cenę za kg albo za litr",
+      "Większe opakowanie – tylko gdy zużyjesz całość"
+     ],
+     "insight": "Duże opakowanie nie zawsze jest tańsze w przeliczeniu. Sprawdzaj za każdym razem."
+    },
+    {
+     "hook": "Dwie godziny w niedzielę",
+     "points": [
+      "Piekarnik, kuchenka i blat pracują naraz",
+      "Zupa, jedno duże danie i kasza",
+      "Część porcji od razu do zamrażarki"
+     ],
+     "insight": "Najdroższy obiad to ten kupiony, bo po pracy nie było siły gotować."
+    },
+    {
+     "hook": "Dzień resztek raz w tygodniu",
+     "points": [
+      "Tego dnia nie kupujesz nic na obiad",
+      "Frittata, ryż smażony, zupa z lodówki",
+      "Półka „zjedz mnie najpierw” w lodówce"
+     ],
+     "insight": "Resztki to nie kara, tylko gotowy półprodukt."
+    }
+   ],
+   "added": "2026-12-18",
+   "pin_title": "Tanie gotowanie – plan obiadów na cały tydzień i lista zakupów",
+   "pin_description": "Jak gotować taniej: plan obiadów na tydzień w 20 minut, lista zakupów, gotowanie na zapas w 2 godziny i 30 prostych przepisów na 4 porcje. Poradnik PDF z 4 gotowymi planami tygodniowymi i szablonami. Zapisz pina na później."
   }
  ]
 }

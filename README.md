@@ -115,7 +115,7 @@ Raport: zakładka Google → „🏢 Biuro słów kluczowych”. Dane: data/biur
 ## Warsztat – darmowe materiały do druku (src/warsztat.py, codziennie)
 
 Szczyt lejka: ludzie wpisują w Google i Pinterest „plan … do druku”, „tabela …”, „tracker …” i chcą gotowej rzeczy.
-Warsztat robi takie rzeczy dla wszystkich 7 poradników.
+Warsztat robi takie rzeczy dla wszystkich 9 poradników.
 
 - **Research (codziennie):** startowe pomysły + podpowiedzi wyszukiwarki dla 2 poradników dziennie (rotacja tematów i dopisków
   „do druku”, „pdf”, „szablon”…), hasła z Biura (z markerem typu „plan”, „tabela”) i zapytania z Google Search Console.

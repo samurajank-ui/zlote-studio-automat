@@ -59,7 +59,8 @@ ML_SCRIPT = ("<!--MLHEAD--><script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(
 CHECKLISTS = [("cv", "Dopasuj CV do ogłoszenia w 20 minut"), ("budzet", "Pierwszy tydzień z budżetem"),
               ("nauka", "Sesja nauki, która działa"), ("bieganie", "Przed pierwszym treningiem"),
               ("stewardessa", "Angielski na rekrutację do linii lotniczych"), ("oszczedzanie", "Start oszczędzania w 7 dni"),
-              ("przemysliwanie", "Wieczór bez gonitwy myśli")]
+              ("przemysliwanie", "Wieczór bez gonitwy myśli"), ("rozmowa", "Rozmowa kwalifikacyjna: plan na 48 godzin"),
+              ("gotowanie", "Tydzień taniego gotowania")]
 
 
 def lead():
@@ -101,7 +102,7 @@ def landing(base):
     os.makedirs(folder, exist_ok=True)
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{len(CHECKLISTS)} darmowych checklist PDF – Złote Studio</title>
-<meta name="description" content="Pobierz za darmo {len(CHECKLISTS)} praktycznych checklist PDF: CV, budżet domowy, oszczędzanie, skuteczna nauka, bieganie od zera, spokojny wieczór i angielski na rekrutację.">
+<meta name="description" content="Pobierz za darmo {len(CHECKLISTS)} praktycznych checklist PDF: CV, rozmowa kwalifikacyjna, budżet domowy, oszczędzanie, tanie gotowanie, skuteczna nauka, bieganie od zera, spokojny wieczór i angielski na rekrutację.">
 <link rel="canonical" href="{base}/checklisty/"><meta property="og:title" content="{len(CHECKLISTS)} darmowych checklist PDF – Złote Studio">
 <meta property="og:image" content="{base}/free/preview.png"><style>body{{margin:0;font-family:system-ui,sans-serif;background:#f6f3ec;color:#1d1d1d}}
 main{{max-width:640px;margin:auto;padding:28px 18px}}h1{{font-size:32px;line-height:1.2}}p{{font-size:18px;line-height:1.6}}

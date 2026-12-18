@@ -64,11 +64,13 @@ BAD = re.compile(r"\b(19|20)\d\d\b|chomik|allegro|olx|forum|wikipedia|youtube|ti
 TOPICS = {
     "budzet": ["budżet domowy", "wydatki", "plan finansowy"],
     "oszczedzanie": ["oszczędzanie", "cele oszczędnościowe", "wyzwanie oszczędzania"],
-    "cv": ["cv", "rozmowa kwalifikacyjna", "szukanie pracy"],
+    "cv": ["cv", "list motywacyjny", "szukanie pracy"],
     "nauka": ["plan nauki", "powtórki", "nauka do egzaminu"],
     "bieganie": ["plan biegowy", "bieganie dla początkujących", "dziennik treningowy"],
     "stewardessa": ["rekrutacja stewardessa", "stewardessa", "assessment day"],
     "przemysliwanie": ["notes zmartwień", "dziennik myśli", "nadmierne myślenie"],
+    "rozmowa": ["rozmowa kwalifikacyjna", "pytania rekrutacyjne", "metoda star"],
+    "gotowanie": ["plan obiadów", "lista zakupów", "tanie obiady"],
 }
 MODS = ["do druku", "pdf", "tabela", "plan", "lista", "szablon", "dziennik", "planer"]
 # Pomysły startowe – Warsztat działa od pierwszego dnia, zanim zwiadowca zbierze dane
@@ -76,14 +78,17 @@ SEED_IDEAS = [
     ("budzet", "tabela wydatków do druku", "tabela"), ("budzet", "plan budżetu na pierwsze 30 dni", "plan"),
     ("budzet", "lista wydatków nieregularnych", "lista"),
     ("oszczedzanie", "tracker oszczędzania do druku", "tracker"), ("oszczedzanie", "tabela celów oszczędnościowych", "tabela"),
-    ("cv", "lista pytań na rozmowę kwalifikacyjną", "lista"), ("cv", "tabela aplikacji o pracę do druku", "tabela"),
+    ("rozmowa", "lista pytań na rozmowę kwalifikacyjną", "lista"), ("cv", "tabela aplikacji o pracę do druku", "tabela"),
     ("cv", "szablon podsumowania zawodowego w cv", "karta"),
     ("nauka", "plan nauki do egzaminu do druku", "plan"), ("nauka", "tabela powtórek do druku", "tabela"),
     ("nauka", "tracker nauki na miesiąc", "tracker"),
     ("bieganie", "plan biegowy dla początkujących do druku", "plan"), ("bieganie", "dziennik treningowy do druku", "tracker"),
     ("stewardessa", "plan przygotowań do rekrutacji na stewardessę", "plan"),
-    ("stewardessa", "lista rzeczy na assessment day", "lista"), ("stewardessa", "pytania na rozmowę metoda star", "karta"),
+    ("stewardessa", "lista rzeczy na assessment day", "lista"), ("rozmowa", "pytania na rozmowę metoda star", "karta"),
     ("przemysliwanie", "notes zmartwień do druku", "karta"), ("przemysliwanie", "tracker spokojnego wieczoru", "tracker"),
+    ("rozmowa", "ściąga na rozmowę kwalifikacyjną do druku", "karta"), ("rozmowa", "dziennik rekrutacji do druku", "tabela"),
+    ("gotowanie", "plan obiadów na tydzień do druku", "plan"), ("gotowanie", "lista zakupów na tydzień do druku", "lista"),
+    ("gotowanie", "spis zamrażarki do druku", "tabela"),
 ]
 HEALTH = {"bieganie": "Jeśli masz problemy zdrowotne albo długo nie ćwiczyłaś/eś, przed startem skonsultuj się z lekarzem."}
 FIN = {"budzet", "oszczedzanie"}
@@ -154,7 +159,8 @@ def fmt_of(phrase, default="lista"):
 
 
 DEFAULT_FMT = {"budzet": "tabela", "oszczedzanie": "tracker", "cv": "lista", "nauka": "plan", "bieganie": "plan",
-               "stewardessa": "lista", "przemysliwanie": "karta"}
+               "stewardessa": "lista", "przemysliwanie": "karta",
+               "rozmowa": "karta", "gotowanie": "plan"}
 
 
 # ------------------------------------------------------------------ 1. zwiadowca intencji
@@ -340,6 +346,11 @@ def prompt(idea, e, source):
     extra = ""
     if e["id"] in FIN:
         extra = "Finanse wyłącznie edukacyjnie: bez nazw banków, produktów, kursów, oprocentowań i porad podatkowych czy prawnych. "
+    if e["id"] == "rozmowa":
+        extra = "Bez porad prawnych i podatkowych, bez konkretnych kwot wynagrodzeń i nazw firm; nie obiecuj otrzymania pracy. "
+    if e["id"] == "gotowanie":
+        extra = ("Bez cen i kwot, bez nazw sklepów i marek; bez kalorii, diet i obietnic zdrowotnych. Przechowywanie jedzenia tylko ogólnie "
+                 "(„kieruj się informacjami na opakowaniu”). ")
     if e["id"] == "bieganie":
         extra = ("Plan treningowy tylko w kształcie z poradnika (marszobieg → bieg, 3 treningi w tygodniu, stopniowo); "
                  "bez obietnic zdrowotnych, diet i odchudzania. ")

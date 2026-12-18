@@ -29,7 +29,7 @@ TZ = ZoneInfo("Europe/Warsaw")
 FORMATS = ["carousel", "reel", "post"]  # + "offer" (sprzedaż, realistyczna makieta)
 OFFERS_WEEK = 2  # postów-ofert z realistycznym zdjęciem tygodniowo
 # Kierunek 2027/28: „pieniądze i praca”. 6 z 7 postów tygodniowo to te poradniki, 1 – pozostałe (po kolei).
-CORE = ["oszczedzanie", "budzet", "cv", "stewardessa"]
+CORE = ["oszczedzanie", "budzet", "gotowanie", "cv", "rozmowa", "stewardessa"]
 MOMENTS = os.path.join(ROOT, "data", "na_czasie.json")
 MOMENT_DAY = 3  # czwartek: post „na czasie”
 
@@ -303,7 +303,7 @@ def plan(brand):
     except Exception as e:
         print("Biuro:", e)
         sig = {}
-    e_count = _allocate(1, 2, {e: e_stats[e]["mean"] ** 1.5 * sig.get(e, {}).get("boost", 1.0) for e in core}, cap=3)
+    e_count = _allocate(1, max(0, 6 - len(core)), {e: e_stats[e]["mean"] ** 1.5 * sig.get(e, {}).get("boost", 1.0) for e in core}, cap=3)
     if side:  # jeden post tygodniowo dla pozostałych tematów – ten, który najdłużej czekał
         e_count[min(side, key=lambda e: (last_ebook.get(e, ""), e))] = 1
     prev_f = posts[-1]["format"] if posts else None

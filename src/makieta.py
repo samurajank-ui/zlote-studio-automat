@@ -84,6 +84,8 @@ EBOOK_PLACES = {  # miejsca pasujące do konkretnego poradnika (losowane częśc
     "budzet": [("zakupy", "at a kitchen table with paper grocery bags", "a paper receipt and a jar of coins")],
     "oszczedzanie": [("skarbonka", "at a desk next to a glass jar of coins", "a ceramic piggy bank")],
     "przemysliwanie": [("wieczor", "sitting on a sofa in a calm, dim evening room with candles", "a cup of chamomile tea")],
+    "rozmowa": [("przed-rozmowa", "at a small table in a bright cafe before a job interview, wearing a blazer sleeve", "a paper folder with a printed CV")],
+    "gotowanie": [("kuchnia-obiad", "at a wooden kitchen table with fresh vegetables and a pot on the stove in the background", "a handwritten paper shopping list")],
 }
 POSES = {
     "tablet": ["both hands holding the tablet in front of the camera", "the tablet resting on the lap, both hands holding its sides",

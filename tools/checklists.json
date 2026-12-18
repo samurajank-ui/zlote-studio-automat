@@ -191,5 +191,57 @@
     ]
    ]
   ]
+ },
+ "rozmowa": {
+  "title": "Rozmowa kwalifikacyjna: plan na 48 godzin",
+  "sub": "Checklista przed rozmową o pracę",
+  "groups": [
+   [
+    "Dwa dni przed",
+    [
+     "Wypisałam/em z ogłoszenia 5 najważniejszych wymagań i do każdego dowód z mojego doświadczenia.",
+     "Wiem, czym zajmuje się firma, i znam jedną świeżą informację o niej.",
+     "Mam 3 krótkie historie: sukces, problem i błąd, z którego wyciągnęłam/em wnioski.",
+     "Przećwiczyłam/em na głos „opowiedz o sobie” – do 90 sekund.",
+     "Znam swoje widełki wynagrodzenia i wiem, czy to brutto, czy netto."
+    ]
+   ],
+   [
+    "Dzień rozmowy",
+    [
+     "Mam 3 pytania do rekrutera, w tym o kolejne kroki.",
+     "Sprawdziłam/em dojazd albo link i sprzęt do rozmowy online.",
+     "Mam CV, długopis, notes i wodę.",
+     "Jestem na miejscu 10–15 minut wcześniej, telefon wyciszony.",
+     "Po rozmowie zapisuję wnioski i wysyłam krótki mail z podziękowaniem."
+    ]
+   ]
+  ]
+ },
+ "gotowanie": {
+  "title": "Tydzień taniego gotowania",
+  "sub": "Checklista: plan, zakupy i obiady na zapas",
+  "groups": [
+   [
+    "Przed zakupami",
+    [
+     "Sprawdziłam/em lodówkę i zamrażarkę – wiem, co trzeba zjeść najpierw.",
+     "Rozpisałam/em obiady na 7 dni, w tym jeden szybki i jeden „dzień resztek”.",
+     "Każdy większy składnik wykorzystuję w co najmniej dwóch daniach.",
+     "Lista zakupów jest ułożona według działów sklepu.",
+     "Nie idę na zakupy głodna/y, porównuję cenę za kilogram."
+    ]
+   ],
+   [
+    "W tygodniu",
+    [
+     "W niedzielę gotuję zupę i jedno duże danie na kilka dni.",
+     "Porcje na dalsze dni od razu zamrażam i opisuję: co to, data, ile porcji.",
+     "Ugotowane jedzenie szybko studzę i chowam do lodówki.",
+     "Produkty do szybkiego zużycia trzymam na półce „zjedz mnie najpierw”.",
+     "Raz w tygodniu gotuję tylko z tego, co zostało."
+    ]
+   ]
+  ]
  }
 }

@@ -59,6 +59,16 @@ TOPICS = {
                        "desc": "Jak zatrzymać krążące myśli, przestać zamartwiać się na zapas, spokojniej podejmować decyzje i wyciszyć głowę przed snem. Praktyczne techniki.",
                        "intro": ["Myśli, które krążą w kółko, zabierają sen i energię, ale rzadko prowadzą do rozwiązania. Dobra wiadomość: z tym nawykiem można pracować.",
                                  "Tu zbieramy nasze poradniki z prostymi technikami na co dzień. Nie zastępują one pomocy specjalisty – jeśli trudności trwają długo, porozmawiaj z psychologiem lub lekarzem."]},
+    "rozmowa": {"slug": "rozmowa-kwalifikacyjna", "name": "Rozmowa o pracę",
+                "h1": "Rozmowa kwalifikacyjna – pytania, odpowiedzi i przygotowanie",
+                "desc": "Najczęstsze pytania na rozmowie kwalifikacyjnej z przykładowymi odpowiedziami, „opowiedz o sobie”, metoda STAR, pytanie o pieniądze i plan przygotowania.",
+                "intro": ["Na rozmowie kwalifikacyjnej wygrywa nie ten, kto jest najlepszy, tylko ten, kto najlepiej pokaże, że pasuje do konkretnej pracy. Tego da się nauczyć.",
+                          "Tu zbieramy nasze poradniki o przygotowaniu do rozmowy: pytania rekrutacyjne, trudne odpowiedzi, rozmowy online i to, co zrobić po rozmowie."]},
+    "gotowanie": {"slug": "tanie-gotowanie", "name": "Tanie gotowanie",
+                  "h1": "Tanie gotowanie – plan obiadów, zakupy i przepisy na cały tydzień",
+                  "desc": "Jak gotować taniej: plan obiadów na tydzień, lista zakupów, gotowanie na zapas, resztki i proste przepisy, które nie marnują jedzenia ani pieniędzy.",
+                  "intro": ["Tanie gotowanie to nie wyrzeczenia, tylko system: plan tygodnia, jedne zakupy z listą, gotowanie na zapas i dzień resztek.",
+                            "Tu zbieramy nasze poradniki o planowaniu posiłków, mądrych zakupach i prostych obiadach. Bez diet i liczenia kalorii – chodzi o portfel i brak marnowania."]},
 }
 
 
