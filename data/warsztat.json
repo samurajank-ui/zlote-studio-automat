@@ -1,0 +1,514 @@
+{
+ "ideas": {
+  "tabela wydatków do druku": {
+   "ebook": "budzet",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tabela"
+  },
+  "plan budżetu na pierwsze 30 dni": {
+   "ebook": "budzet",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "plan"
+  },
+  "lista wydatków nieregularnych": {
+   "ebook": "budzet",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "lista"
+  },
+  "tracker oszczędzania do druku": {
+   "ebook": "oszczedzanie",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tracker"
+  },
+  "tabela celów oszczędnościowych": {
+   "ebook": "oszczedzanie",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tabela"
+  },
+  "lista pytań na rozmowę kwalifikacyjną": {
+   "ebook": "cv",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "lista"
+  },
+  "tabela aplikacji o pracę do druku": {
+   "ebook": "cv",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tabela"
+  },
+  "szablon podsumowania zawodowego w cv": {
+   "ebook": "cv",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "karta"
+  },
+  "plan nauki do egzaminu do druku": {
+   "ebook": "nauka",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "plan"
+  },
+  "tabela powtórek do druku": {
+   "ebook": "nauka",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tabela"
+  },
+  "tracker nauki na miesiąc": {
+   "ebook": "nauka",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tracker"
+  },
+  "plan biegowy dla początkujących do druku": {
+   "ebook": "bieganie",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "plan"
+  },
+  "dziennik treningowy do druku": {
+   "ebook": "bieganie",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tracker"
+  },
+  "plan przygotowań do rekrutacji na stewardessę": {
+   "ebook": "stewardessa",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "plan"
+  },
+  "lista rzeczy na assessment day": {
+   "ebook": "stewardessa",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "lista"
+  },
+  "pytania na rozmowę metoda star": {
+   "ebook": "stewardessa",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "karta"
+  },
+  "notes zmartwień do druku": {
+   "ebook": "przemysliwanie",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "karta"
+  },
+  "tracker spokojnego wieczoru": {
+   "ebook": "przemysliwanie",
+   "src": "seed",
+   "first": "2026-12-18",
+   "seen": 0,
+   "last": "2026-12-18",
+   "fmt": "tracker"
+  },
+  "oszczędzanie do druku": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 0
+  },
+  "wyzwanie oszczędzanie do druku za darmo": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 1
+  },
+  "wyzwanie oszczędzanie do druku": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 2
+  },
+  "oszczędzanie kopertowe do druku": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 3
+  },
+  "oszczędzanie pieniędzy do druku": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 4
+  },
+  "oszczędzanie wody do druku": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 5
+  },
+  "pdf wyzwanie oszczędzanie do druku za darmo": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 6
+  },
+  "oszczędzanie pdf": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 0
+  },
+  "wyzwanie oszczędzanie pdf": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 1
+  },
+  "wyzwanie oszczędzanie pdf za darmo": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 2
+  },
+  "oszczędzanie tabela": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 0
+  },
+  "oszczędzanie planer": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 0
+  },
+  "oszczędzanie planowanie wydatków": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 1
+  },
+  "planna oszczedzanie pl": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 2
+  },
+  "plane oszczedzanie": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 3
+  },
+  "plan oszczędzanie": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 4
+  },
+  "plan oszczędzanie pl": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 5
+  },
+  "planowanie oszczędzania": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 6
+  },
+  "planowane oszczędzanie": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 7
+  },
+  "oszczędzanie pieniędzy plan": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 8
+  },
+  "oszczędzanie mamy w planie": {
+   "ebook": "oszczedzanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 9
+  },
+  "dziennik myśli pdf": {
+   "ebook": "przemysliwanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 0
+  },
+  "dziennik pozytywnych myśli pdf": {
+   "ebook": "przemysliwanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 1,
+   "done": "2026-12-18"
+  },
+  "dziennik myśli i emocji pdf": {
+   "ebook": "przemysliwanie",
+   "src": "google",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "rank": 2
+  },
+  "jak oszczędzać pieniądze szablon": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "demand": 0.567
+  },
+  "jak zaplanować wydatki domowe": {
+   "ebook": "budzet",
+   "src": "biuro",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "demand": 0.489
+  },
+  "jak zaplanować wydatki na jedzenie": {
+   "ebook": "budzet",
+   "src": "biuro",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "demand": 0.733
+  },
+  "jak zaplanować wydatki miesięczne": {
+   "ebook": "budzet",
+   "src": "biuro",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "demand": 0.733
+  },
+  "plan biegowy dla początkujących": {
+   "ebook": "bieganie",
+   "src": "biuro",
+   "first": "2026-12-18",
+   "seen": 1,
+   "last": "2026-12-18",
+   "demand": 0.573
+  }
+ },
+ "items": [
+  {
+   "date": "2026-12-18",
+   "slug": "dziennik-pozytywnych-mysli-tracker-pdf",
+   "ebook": "przemysliwanie",
+   "format": "tracker",
+   "phrase": "dziennik pozytywnych myśli pdf",
+   "src": "google",
+   "score": 1.329,
+   "title": "Dziennik pozytywnych myśli – tracker PDF",
+   "anchor": "dziennik pozytywnych myśli",
+   "pin_title": "Dziennik pozytywnych myśli PDF – miesięczny tracker do druku",
+   "pin_title_alt": "Uporządkuj myśli i zredukuj zamartwianie: darmowy tracker PDF",
+   "pin_description": "Pobierz darmowy dziennik pozytywnych myśli w PDF i zacznij odhaczać codzienne wyważone myśli. Prosty tracker pomoże Ci zatrzymać gonitwę myśli i spokojnie zakończyć każdy dzień.",
+   "description": "Pobierz darmowy dziennik pozytywnych myśli w PDF. Miesięczny tracker pomoże Ci budować wyważone myśli, wyciszyć gonitwę w głowie i spokojnie zasnąć.",
+   "review": {
+    "score": 8,
+    "useful": 8
+   },
+   "preview": true
+  }
+ ],
+ "rejected": [],
+ "fmt": {},
+ "book": {},
+ "log": [
+  {
+   "date": "2026-12-18",
+   "asked": 16,
+   "ideas": 47,
+   "biuro": 5,
+   "gsc": 0,
+   "made": "dziennik-pozytywnych-mysli-tracker-pdf"
+  }
+ ],
+ "queue": [
+  {
+   "phrase": "dziennik pozytywnych myśli pdf",
+   "ebook": "przemysliwanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 1.329,
+   "fit": 0.5
+  },
+  {
+   "phrase": "plan biegowy dla początkujących",
+   "ebook": "bieganie",
+   "fmt": "plan",
+   "src": "biuro",
+   "score": 1.006,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie pieniędzy do druku",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 0.962,
+   "fit": 1.0
+  },
+  {
+   "phrase": "dziennik myśli pdf",
+   "ebook": "przemysliwanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 0.935,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie pdf",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 0.928,
+   "fit": 1.0
+  },
+  {
+   "phrase": "jak zaplanować wydatki miesięczne",
+   "ebook": "budzet",
+   "fmt": "tracker",
+   "src": "biuro",
+   "score": 0.838,
+   "fit": 1.0
+  },
+  {
+   "phrase": "plan nauki do egzaminu do druku",
+   "ebook": "nauka",
+   "fmt": "plan",
+   "src": "seed",
+   "score": 0.834,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie do druku",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 0.833,
+   "fit": 1.0
+  },
+  {
+   "phrase": "planowane oszczędzanie",
+   "ebook": "oszczedzanie",
+   "fmt": "plan",
+   "src": "google",
+   "score": 0.763,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie tabela",
+   "ebook": "oszczedzanie",
+   "fmt": "tabela",
+   "src": "google",
+   "score": 0.756,
+   "fit": 1.0
+  },
+  {
+   "phrase": "wyzwanie oszczędzanie do druku za darmo",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 0.75,
+   "fit": 1.0
+  },
+  {
+   "phrase": "tabela aplikacji o pracę do druku",
+   "ebook": "cv",
+   "fmt": "tabela",
+   "src": "seed",
+   "score": 0.745,
+   "fit": 1.0
+  }
+ ]
+}

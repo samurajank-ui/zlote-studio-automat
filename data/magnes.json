@@ -1,0 +1,79 @@
+{
+ "pins": [
+  {
+   "date": "2026-12-18",
+   "n": 1,
+   "dest": "narzedzie:ile-godzin-pracy",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "ile godzin pracy",
+   "phrase_source": "google",
+   "title": "Ile godzin pracy kosztuje nowy telefon? Przelicz cenę razem z dojazdami",
+   "description": "Sprawdź, ile godzin pracy kosztuje nowy telefon lub dowolna rzecz. Darmowy kalkulator online pozwala przeliczyć cenę na czas Twojego życia, uwzględniając zarobki na rękę, godziny pracy oraz czas i koszty dojazdu. Oblicz swoją realną stawkę godzinową, oceń zakup bez poczucia winy i udostępnij wynik jako grafikę. Zapisz pina na później.",
+   "hook": "Ile godzin Twojego życia kosztuje ten telefon?",
+   "ai": true,
+   "img": "magnes/2026-12-18/1.jpg",
+   "style": "split|light|none|straight",
+   "link": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-18-1",
+   "dest_title": "Ile godzin pracy kosztuje nowy telefon? Policz swoje",
+   "url": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "n": 2,
+   "dest": "narzedzie:plan-oszczedzania",
+   "kind": "narzedzie",
+   "ebook": "oszczedzanie",
+   "phrase": "jak oszczędzać pieniądze szablon",
+   "phrase_source": "biuro:sezon",
+   "title": "Jak oszczędzać pieniądze? Szablon i darmowy generator tabeli do druku na 52 tygodnie",
+   "description": "Zastanawiasz się, jak oszczędzać pieniądze? Szablon do druku wygenerujesz zupełnie za darmo i bez logowania. Wpisz swoją kwotę, a darmowy generator przygotuje plan oszczędzania z datami oraz gotową tabelę A4 do odhaczania wpłat. Wybierz wyzwanie 52 tygodni i rozłóż kwoty rosnąco, malejąco lub równo. Zapisz pina na później.",
+   "hook": "Wpisz swoją kwotę i wydrukuj plan na 52 tygodnie",
+   "ai": true,
+   "img": "magnes/2026-12-18/2.jpg",
+   "style": "quote|light|dots|tilt",
+   "link": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-18-2",
+   "dest_title": "Wyzwanie 52 tygodni na Twoją kwotę – tabela do druku",
+   "url": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+   "hashtags": [
+    "#kalkulator",
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "n": 3,
+   "dest": "lista:cv",
+   "kind": "lista",
+   "ebook": "cv",
+   "phrase": "jak napisać cv",
+   "phrase_source": "temat",
+   "title": "Jak napisać CV dopasowane do ogłoszenia w 20 minut? Pobierz checklistę",
+   "description": "Zastanawiasz się, jak napisać CV, które idealnie pasuje do oferty pracy? Pobierz darmową checklistę PDF do wydruku „Dopasuj CV do ogłoszenia w 20 minut”. Dowiesz się, jak wybrać słowa kluczowe, uporządkować umiejętności i przesunąć najważniejsze doświadczenie na górę bez dopisywania zmyślonych rzeczy. Sprawdź listę przed każdym wysłaniem CV. Zapisz pina na później.",
+   "hook": "Sprawdź tę checklistę przed wysłaniem CV",
+   "ai": true,
+   "img": "magnes/2026-12-18/3.jpg",
+   "style": "split|accent|circles|straight",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-18-3&utm_term=cv",
+   "dest_title": "Dopasuj CV do ogłoszenia w 20 minut",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#cv",
+    "#szukaniepracy",
+    "#praca",
+    "#złotestudio"
+   ]
+  }
+ ]
+}

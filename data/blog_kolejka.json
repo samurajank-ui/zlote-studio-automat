@@ -1,0 +1,30 @@
+[
+  {
+    "ebook": "oszczedzanie",
+    "keyword": "jak zacząć oszczędzać pieniądze",
+    "source": "sezon",
+    "added": "2026-12-18",
+    "due": "2026-12-18",
+    "reason": "sezon od 2027-01-01: start nowego roku: pierwszy tydzień oszczędzania i wytrwanie w postanowieniu",
+    "phrase": "jak zacząć oszczędzać pieniądze",
+    "validated": true,
+    "done": "2026-12-18",
+    "slug": "jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027"
+  },
+  {
+    "ebook": "budzet",
+    "keyword": "jak przetrwać do wypłaty",
+    "source": "sezon",
+    "added": "2026-12-18",
+    "due": "2026-12-18",
+    "reason": "sezon od 2027-01-15: styczeń po świętach: rachunki, chudy portfel i budżet na nowy rok"
+  },
+  {
+    "ebook": "budzet",
+    "keyword": "jak zaplanować wydatki na ferie",
+    "source": "sezon",
+    "added": "2026-12-18",
+    "due": "2026-12-18",
+    "reason": "sezon od 2027-02-01: ferie i zimowe wyjazdy bez debetu: zaplanuj wydatki z wyprzedzeniem"
+  }
+]

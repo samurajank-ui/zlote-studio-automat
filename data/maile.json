@@ -1,0 +1,23 @@
+{
+  "days": {},
+  "errors": [],
+  "campaigns": {},
+  "news": [
+    {
+      "date": "2026-12-18",
+      "campaign": "tydzien-2026-51",
+      "subject": "Nowy poradnik: Wyzwanie oszczędzanie 52 tygodnie – plan na oszczędzanie",
+      "articles": [
+        "wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie"
+      ],
+      "status": "Brak klucza MailerLite – mail czeka tutaj do skopiowania.",
+      "url": "https://zlotestudio.pl/maile/tydzien-2026-51/"
+    }
+  ],
+  "key": false,
+  "welcome": {
+    "date": "2026-12-18",
+    "mails": 5,
+    "url": "https://zlotestudio.pl/maile/powitanie/"
+  }
+}

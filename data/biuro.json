@@ -1,0 +1,938 @@
+{
+ "phrases": {
+  "jak zacząć oszczędzać pieniądze": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 3.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon",
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.4
+  },
+  "jak zacząć oszczędzać pieniądze zapytaj": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 2.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon",
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.067
+  },
+  "jak oszczędzać pieniądze blog": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.489
+  },
+  "jak oszczedzac pieniadze budzet": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.378
+  },
+  "jak oszczędzać pieniądze budżet domowy": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.383
+  },
+  "jak oszczedzac pieniadze blog budżet domowy": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.6,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.28
+  },
+  "jak oszczędzać pieniądze budżet domowy excel": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.6,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.269
+  },
+  "jak oszczędzać pieniądze dla dziecka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.733
+  },
+  "jak oszczędzać pieniądze dla wnuka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.378
+  },
+  "jak oszczędzać pieniądze jako nastolatek": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.55
+  },
+  "jak oszczedzac pieniadze kalkulator kredytowy": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.55
+  },
+  "jak oszczędzać pieniądze kalkulator kredytu hipotecznego": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.8,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.453
+  },
+  "jak oszczędzać pieniądze kalkulator": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.341
+  },
+  "jak oszczędzać pieniądze książka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.322
+  },
+  "jak oszczędzać pieniądze kiedy podróżujesz po angielsku": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.6,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.28
+  },
+  "jak oszczędzać pieniądze konta oszczędnościowe": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.456
+  },
+  "jak oszczędzać pieniądze kredyt hipoteczny": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.448
+  },
+  "jak oszczedzac pieniadze kalkulator kredytu": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.331
+  },
+  "jak oszczedzac pieniadze kalkulator kredyt hipoteczny": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.8,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.35
+  },
+  "jak oszczedzac pieniadze kalkulator nadpłaty": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.217
+  },
+  "jak oszczędzać pieniądze michał szafrański": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.367
+  },
+  "jak oszczędzać pieniądze metoda 10 20 50": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.378
+  },
+  "jak oszczędzać pieniądze na emeryturę": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.733
+  },
+  "jak oszczędzić pieniadze na jedzeniu": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak oszczędzać pieniądze na zakupach": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.511
+  },
+  "jak oszczędzać pieniądze na koncie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.483
+  },
+  "jak oszczędzać pieniądze na mieszkanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.467
+  },
+  "jak oszczędzać pieniądze nadpłata kredytu": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.342
+  },
+  "jak oszczędzać pieniądze na co dzień": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.448
+  },
+  "jak oszczędzać pieniądze na przyszłość dziecka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.442
+  },
+  "jak oszczędzać pieniądze przy małych zarobkach": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.8,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.587
+  },
+  "jak oszczędzać pieniądze ppk": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak oszczędzać pieniądze podcast": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.322
+  },
+  "jak oszczedzac pieniadze pstryk": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.311
+  },
+  "jak oszczędzać pieniądze po angielsku": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak oszczędzać pieniądze plakat": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.298
+  },
+  "jak oszczędzać pieniądze ranking lokat": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.55
+  },
+  "jak oszczędzać pieniądze ranking kont oszczędnościowych": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.425
+  },
+  "jak oszczedzac pieniadze ranking": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.341
+  },
+  "jak oszczedzac pieniadze ranking kont": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.362
+  },
+  "jak oszczędzać pieniądze szafrański": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.489
+  },
+  "jak oszczędzać pieniądze szablon": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak oszczedzac pieniadze sposoby": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.511
+  },
+  "jak zaplanować wydatki domowe": {
+   "ebook": "budzet",
+   "first": "2026-12-18",
+   "seed": "jak zaplanować wydatki na ferie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.489
+  },
+  "jak zaplanować wydatki na jedzenie": {
+   "ebook": "budzet",
+   "first": "2026-12-18",
+   "seed": "jak zaplanować wydatki na ferie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.733
+  },
+  "jak zaplanować wydatki miesięczne": {
+   "ebook": "budzet",
+   "first": "2026-12-18",
+   "seed": "jak zaplanować wydatki na ferie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-18"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.733
+  },
+  "początki biegania": {
+   "ebook": "bieganie",
+   "first": "2026-12-18",
+   "seed": "początki biegania",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 3,
+    "clicks": 0,
+    "position": 26,
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "date": "2026-12-15"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.747
+  },
+  "początki biegania jak zacząć": {
+   "ebook": "bieganie",
+   "first": "2026-12-18",
+   "seed": "początki biegania jak zacząć",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 2,
+    "clicks": 0,
+    "position": 11,
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "date": "2026-12-15"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "luka"
+   ],
+   "covered": false,
+   "score": 0.877
+  },
+  "bieganie początkujący": {
+   "ebook": "bieganie",
+   "first": "2026-12-18",
+   "seed": "bieganie początkujący",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 11,
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "date": "2026-12-15"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.573
+  },
+  "plan biegowy dla początkujących": {
+   "ebook": "bieganie",
+   "first": "2026-12-18",
+   "seed": "plan biegowy dla początkujących",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 45,
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "date": "2026-12-15"
+   },
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.573
+  },
+  "trening biegacza poczatkujacy": {
+   "ebook": "bieganie",
+   "first": "2026-12-18",
+   "seed": "trening biegacza poczatkujacy",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 8,
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "date": "2026-12-15"
+   },
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.382
+  }
+ },
+ "strategies": {
+  "pytania": {
+   "a": 1.0,
+   "b": 1.0,
+   "n": 0
+  },
+  "luka": {
+   "a": 1.0,
+   "b": 1.0,
+   "n": 0
+  },
+  "rosnace": {
+   "a": 1.0,
+   "b": 1.0,
+   "n": 0
+  },
+  "sezon": {
+   "a": 1.0,
+   "b": 1.0,
+   "n": 0
+  },
+  "narzedziowe": {
+   "a": 1.0,
+   "b": 1.0,
+   "n": 0
+  },
+  "pewniaki": {
+   "a": 1.0,
+   "b": 1.0,
+   "n": 0
+  }
+ },
+ "assigned": [],
+ "scouted": {
+  "jak zacząć oszczędzać pieniądze": "2026-12-18",
+  "jak przetrwać do wypłaty": "2026-12-18",
+  "jak zaplanować wydatki na ferie": "2026-12-18"
+ },
+ "first_scout": {
+  "jak zacząć oszczędzać pieniądze": "2026-12-18",
+  "jak przetrwać do wypłaty": "2026-12-18",
+  "jak zaplanować wydatki na ferie": "2026-12-18"
+ },
+ "log": [
+  {
+   "date": "2026-12-18",
+   "scouted": 3,
+   "phrases": 51,
+   "blog": null
+  }
+ ]
+}

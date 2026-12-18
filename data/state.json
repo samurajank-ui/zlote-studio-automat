@@ -3,7 +3,7 @@
     "cv": 8,
     "budzet": 2,
     "nauka": 2,
-    "bieganie": 1,
+    "bieganie": 2,
     "oszczedzanie": 3,
     "stewardessa": 1,
     "przemysliwanie": 1
@@ -130,13 +130,20 @@
       "ebook": "oszczedzanie",
       "hook": "Noworoczne postanowienie: gdzie odkładać?",
       "style": "bottom|light|none|tilt"
+    },
+    {
+      "date": "2026-12-18",
+      "format": "reel",
+      "ebook": "bieganie",
+      "hook": "Siedzisz 8h przy biurku i padasz w biegu?",
+      "style": "split|cover|circles|tablet"
     }
   ],
   "chunk_index": {
     "cv": 4,
     "budzet": 2,
     "nauka": 2,
-    "bieganie": 1,
+    "bieganie": 2,
     "oszczedzanie": 3,
     "stewardessa": 1,
     "przemysliwanie": 1
@@ -157,7 +164,8 @@
       "Zamknij książkę i sprawdź się"
     ],
     "bieganie": [
-      "Jak wybrać pierwsze buty do biegania?"
+      "Jak wybrać pierwsze buty do biegania?",
+      "Siedzisz 8h przy biurku i padasz w biegu?"
     ],
     "oszczedzanie": [
       "Nowy rok, nowe oszczędności? Zrób to tak!",
@@ -187,7 +195,8 @@
       "split|gradient|dots|tablet"
     ],
     "bieganie": [
-      "top|light|stripes|straight"
+      "top|light|stripes|straight",
+      "split|cover|circles|tablet"
     ],
     "oszczedzanie": [
       "quote|accent|none|tablet",

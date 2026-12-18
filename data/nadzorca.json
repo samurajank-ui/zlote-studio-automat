@@ -51,6 +51,13 @@
    "how": ""
   },
   {
+   "id": "straznik",
+   "name": "Strażnik sklepu",
+   "status": "ok",
+   "msg": "Strażnik pracuje.",
+   "how": ""
+  },
+  {
    "id": "u_oferta",
    "name": "Realistyczna makieta",
    "status": "warn",
@@ -101,6 +108,12 @@
   "hb_warsztat": "2026-12-18"
  },
  "history": [
+  {
+   "date": "2026-12-18",
+   "actions": [
+    "Wymuszono realistyczną makietę na jutro (19.12)."
+   ]
+  },
   {
    "date": "2026-12-18",
    "actions": [

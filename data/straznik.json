@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-18",
+  "internal": [],
+  "shop": [
+    {
+      "ebook": "budzet",
+      "title": "Budżet domowy, który działa",
+      "url": "https://zlote-studio-2.ecomfly.store/p/budzet-domowy-ktory-dziala",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "39 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "cv",
+      "title": "CV, które dostaje odpowiedź",
+      "url": "https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "39 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "nauka",
+      "title": "Ucz się skuteczniej",
+      "url": "https://zlote-studio-2.ecomfly.store/p/ucz-sie-skuteczniej",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "29 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "bieganie",
+      "title": "Zacznij biegać",
+      "url": "https://zlote-studio-2.ecomfly.store/p/zacznij-biegac",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "29 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "stewardessa",
+      "title": "Jak przejść rekrutację na stewardessę i stewarda",
+      "url": "https://zlote-studio-2.ecomfly.store/p/jak-przejsc-rekrutacje-na-stewardese-i-stewarda",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "39 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "oszczedzanie",
+      "title": "Rok oszczędzania 2027",
+      "url": "https://zlote-studio-2.ecomfly.store/p/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "45 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "przemysliwanie",
+      "title": "Przestań przemyśliwać",
+      "url": "https://zlote-studio-2.ecomfly.store/p/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "39 zł",
+      "unknown_days": 0
+    }
+  ],
+  "bio": {
+    "ok": true,
+    "url": "https://zlotestudio.pl/",
+    "code": 200,
+    "note": ""
+  },
+  "pages": [
+    {
+      "path": "/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/kontakt/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/checklisty/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/blog/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/plan-splaty-dlugow/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/ile-godzin-pracy/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/poduszka-finansowa/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/plan-oszczedzania/",
+      "code": 200,
+      "ok": true
+    }
+  ]
+}
