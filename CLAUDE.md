@@ -11,7 +11,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 ## Czym jest projekt
 - Sklep z poradnikami PDF: https://zlote-studio-2.ecomfly.store/ (EcomFly), strona: https://zlotestudio.pl (GitHub Pages z katalogu `docs/`).
 - 9 poradników (`data/ebooks.json`): budzet 39 zł, cv 39 zł, nauka 29 zł, bieganie 29 zł, stewardessa 39 zł, oszczedzanie 45 zł, przemysliwanie 39 zł,
-  rozmowa 39 zł (Rozmowa kwalifikacyjna, po której dzwonią) i gotowanie 39 zł (Tanie gotowanie na cały tydzień) – dwa ostatnie dodane 18.12.2026.
+  rozmowa 39 zł (Rozmowa kwalifikacyjna, po której dzwonią) i gotowanie 35 zł (Tanie gotowanie na cały tydzień) – dwa ostatnie dodane 18.12.2026.
   Kierunek główny (CORE w learn/blog/magnes): oszczedzanie, budzet, gotowanie, cv, rozmowa, stewardessa – po 1 poście tygodniowo,
   plus 1 post tygodniowo dla pobocznych (nauka, bieganie, przemysliwanie). Właścicielka planuje teraz 2–3 miesiące obserwacji bez nowych poradników.
   Źródła treści nowych poradników (płatne) NIE są w repo – tylko zaszyfrowane `data/books/<id>.enc` + `.key` (klucz publiczny `public.pem`).
@@ -52,7 +52,6 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   W `tools/maile-seria.html` jest starsza seria 8 maili – jeśli jest już w MailerLite, nie dublować 5 nowych powitalnych.
 - Potwierdzić, że EcomFly wysyła PDF od razu po zakupie (tak mówi FAQ na stronie głównej).
 - Odłożone na później na jej prośbę: 3 darmowe narzędzia dla CV, biegania i nauki.
-- Ceny nowych poradników (rozmowa, gotowanie) wpisane jako 39 zł – jeśli w sklepie są inne, popraw `price` w `data/ebooks.json` i `tools/maile.html`.
 - Przed przerwą: odnowić META_TOKEN (wygasa po ok. 60 dniach).
 
 ## Stan wyników i ocena (18.12.2026)
