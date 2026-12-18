@@ -260,11 +260,12 @@ def collect(brand, today):
         [("Subskrybenci", ms.get("total")), ("Zapis z formularza", f"{ms['rate']}%" if ms.get("rate") is not None else None)])
     wy = load(os.path.join(DATA, "wydawca.json"), {})
     wp = wy.get("proposals", [])
-    nxt = (_d(wy["last"]) + dt.timedelta(days=14)).strftime("%d.%m") if wy.get("last") else "najbliższy poniedziałek"
+    nxt = (_d(wy["last"]) + dt.timedelta(days=14)).strftime("%d.%m") if wy.get("last") else "jutro rano"
     bot("wydawca", "lejek", "Wydawca", "📚", "Co 2 tygodnie: research tematów, cena i gotowy poradnik PDF do przeczytania i wystawienia w sklepie.",
-        "ok" if wp else "wait",
-        [f"Ostatnio: „{wp[-1]['title'][:40]}” ({wp[-1]['price']} zł)" if wp else "Pierwsza propozycja w najbliższy poniedziałek",
-         f"Następna propozycja: {nxt}"],
+        "ok" if wp or wy.get("draft") else "wait",
+        [f"Ostatnio: „{wp[-1]['title'][:40]}” ({wp[-1]['price']} zł)" if wp else "Pierwsza propozycja wkrótce",
+         (f"Pisze „{wy['draft']['title'][:36]}”: {wy['draft']['done']}/{wy['draft']['total']} rozdziałów" if wy.get("draft")
+          else f"Następna propozycja: {nxt}")],
         [("Propozycje", len(wp))], _ago(_d(wy.get("last")), today))
     ka = load(os.path.join(DATA, "katalog.json"), {}).get("added", [])
     bot("katalog", "lejek", "Katalogowy", "🗂️", "Wklejasz link do poradnika z EcomFly (zgłoszenie „Dodaj poradnik”) – dodaje go do strony, postów, pinów, bloga i reszty.",

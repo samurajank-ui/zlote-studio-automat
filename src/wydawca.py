@@ -37,6 +37,8 @@ JUDGE_TOP = 12             # tyle najpopularniejszych tematów ocenia analityk
 MIN_WORDS = 380            # rozdział krótszy – pisany jeszcze raz
 GOOD = 8                   # ocena korektora, od której rozdział uznajemy za gotowy
 PRICES = [29, 35, 39, 45]
+CHAPTERS_PER_RUN = int(os.environ.get("WYDAWCA_ROZDZIALY", "4"))  # darmowy dzienny limit modelu dzielimy z resztą automatu
+DRAFT = "_szkic"           # niedokończony poradnik: data/books/propozycje/_szkic.enc/.key (zaszyfrowany), dokańczany w kolejne dni
 
 # Lista startowa – każdy temat to „rodzeństwo” obecnego poradnika (uzupełnia go, nie dubluje), żeby sklep był spójny
 # i żeby nowy poradnik można było polecać razem z obecnym. (hasło, kategoria, poradnik-rodzic)
@@ -625,15 +627,23 @@ pusta, jeśli rozdział jest dobry.""",
     return r or {"score": 7, "problems": []}
 
 
-def write_book(plan, c):
-    chapters, report, done = [], [], []
+def write_book(plan, c, state=None, limit=None):
+    """Pisze rozdziały od miejsca zapisanego w state. Zwraca (tekst albo None, raport, state) – None, gdy poradnik jeszcze
+    niedokończony (limit modelu albo dzienny przydział rozdziałów); state pozwala dokończyć go w kolejnym przebiegu."""
+    state = state or {"chapters": [], "report": [], "done": []}
+    chapters, report, done = state["chapters"], state["report"], state["done"]
+    written = 0
     for k, ch in enumerate(plan["chapters"]):
+        if k < len(chapters):
+            continue
+        if limit is not None and written >= limit:
+            return None, report, state
         final = ch["title"].lower().startswith(("szablony", "pytania i odpowiedzi"))
         text = write_chapter(plan, k, c, [x["title"] for x in plan["chapters"][:k]], done=done)
         tries = 0
         while True:
             if not text:
-                return None, report
+                return None, report, state
             hard = check(text, final)
             rv = review(plan, k, text)
             problems = hard + rv.get("problems", [])[:6]
@@ -647,12 +657,13 @@ def write_book(plan, c):
         chapters.append(f"# {ch['title']}\n\n{text}\n")
         heads = [h[3:].strip() for h in text.split("\n") if h.startswith("## ")]
         done.append(f"{k + 1}. {ch['title']}: " + ("; ".join(heads)[:220] or ch.get("goal", "")))
+        written += 1
         print(f"Wydawca: rozdział {k + 1}/{len(plan['chapters'])} gotowy ({rv.get('score')}/10, poprawki: {tries})")
     body = redakcja(plan, "\n".join(chapters), report)
     note = {"pieniądze": "Poradnik ma charakter edukacyjny i nie stanowi porady finansowej, prawnej ani podatkowej.",
             "praca": "Poradnik ma charakter edukacyjny i nie stanowi porady prawnej.",
             }.get(c["category"], "Poradnik ma charakter edukacyjny.")
-    return body + f"\n*Złote Studio*\n\n{note} Przykłady są ilustracjami – dostosuj je do swojej sytuacji.\n", report
+    return body + f"\n*Złote Studio*\n\n{note} Przykłady są ilustracjami – dostosuj je do swojej sytuacji.\n", report, state
 
 
 EDITS = {"type": "OBJECT", "properties": {"edits": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
@@ -846,7 +857,34 @@ def seal_source(text, slug):
 
 # ------------------------------------------------------------------ całość
 
+def _draft_paths():
+    folder = os.path.join(DATA, "books", "propozycje")
+    return os.path.join(folder, DRAFT + ".enc"), os.path.join(folder, DRAFT + ".key")
+
+
+def load_draft():
+    """Odszyfrowany szkic (plan, temat i gotowe rozdziały) – potrzebny sekret BOOKS_KEY."""
+    enc, key = _draft_paths()
+    if not (os.environ.get("BOOKS_KEY") and os.path.exists(enc) and os.path.exists(key)):
+        return None
+    import content
+    try:
+        return json.loads(content._open_wrapped(enc, key))
+    except Exception as e:
+        print("Wydawca: nie udało się odczytać szkicu:", e)
+        return None
+
+
+def drop_draft(store):
+    for p in _draft_paths():
+        if os.path.exists(p):
+            os.remove(p)
+    store.pop("draft", None)
+
+
 def due(store, today):
+    if store.get("draft"):
+        return True  # niedokończony poradnik – piszemy dalej codziennie
     last = store.get("last")
     return not last or (today - dt.date.fromisoformat(last)).days >= EVERY_DAYS
 
@@ -864,29 +902,42 @@ def run(brand, today, force=False, suggest=None):
         print("Wydawca:", msg)
         store["log"] = (store.get("log", []) + [{"date": today.isoformat(), "msg": msg}])[-30:]
 
-    sig = signals(brand)
-    for n in sig["notes"]:
-        print("Wydawca: sygnał –", n)
-    cands = research(brand, store, today, suggest, sig)
-    ranked = judge(cands, brand, sig)
-    if not ranked:
-        log("analityk nie wybrał tematu (brak odpowiedzi modelu) – spróbuję w następnym tygodniu")
-        save(STORE, store)
-        return None
-    best, plan = None, None
-    for c in ranked[:3]:  # gdy plan się nie uda, bierzemy kolejny temat
-        plan = outline(c, brand)
-        if plan:
-            best = c
-            break
-    if not plan:
-        log("nie udało się ułożyć planu poradnika")
-        save(STORE, store)
-        return None
-    print(f"Wydawca: temat „{best['seed']}” → „{plan['title']}” ({len(plan['chapters'])} rozdziałów)")
-    text, quality = write_book(plan, best)
+    draft = load_draft() if store.get("draft") else None
+    if store.get("draft") and not draft:
+        log("szkic niedostępny (brak BOOKS_KEY albo uszkodzony) – zaczynam nowy temat")
+        drop_draft(store)
+    if draft:
+        sig, ranked, best, plan, state = draft["sig"], draft["ranked"], draft["best"], draft["plan"], draft["state"]
+        print(f"Wydawca: dokańczam „{plan['title']}” – gotowe {len(state['chapters'])}/{len(plan['chapters'])} rozdziałów")
+    else:
+        sig = signals(brand)
+        for n in sig["notes"]:
+            print("Wydawca: sygnał –", n)
+        cands = research(brand, store, today, suggest, sig)
+        ranked = judge(cands, brand, sig)
+        if not ranked:
+            log("analityk nie wybrał tematu (brak odpowiedzi modelu) – spróbuję jutro")
+            save(STORE, store)
+            return None
+        best, plan = None, None
+        for c in ranked[:3]:  # gdy plan się nie uda, bierzemy kolejny temat
+            plan = outline(c, brand)
+            if plan:
+                best = c
+                break
+        if not plan:
+            log("nie udało się ułożyć planu poradnika – spróbuję jutro")
+            save(STORE, store)
+            return None
+        state = None
+        print(f"Wydawca: temat „{best['seed']}” → „{plan['title']}” ({len(plan['chapters'])} rozdziałów)")
+    text, quality, state = write_book(plan, best, state, limit=CHAPTERS_PER_RUN)
     if not text:
-        log(f"nie udało się napisać poradnika „{plan['title']}” (limit modelu) – spróbuję w następnym tygodniu")
+        n, total = len(state["chapters"]), len(plan["chapters"])
+        seal_source(json.dumps({"sig": sig, "ranked": ranked[:7], "best": best, "plan": plan, "state": state}, ensure_ascii=False), DRAFT)
+        started = (store.get("draft") or {}).get("started", today.isoformat())
+        store["draft"] = {"title": plan["title"], "started": started, "done": n, "total": total, "updated": today.isoformat()}
+        log(f"„{plan['title']}”: gotowe {n}/{total} rozdziałów – dokończę w kolejnych dniach (darmowy limit modelu)")
         save(STORE, store)
         return None
 
@@ -941,6 +992,7 @@ def run(brand, today, force=False, suggest=None):
     pub.update(status="propozycja", files=bool(files), run=os.environ.get("RUN_URL", ""))
     store["proposals"] = store.get("proposals", []) + [pub]
     store["last"] = today.isoformat()
+    drop_draft(store)
     log(f"propozycja „{plan['title']}” – {price} zł, {pages} stron")
     save(STORE, store)
     issue(p, files)
@@ -985,11 +1037,14 @@ def _files_link(p):
 
 def section(today):
     st = load(STORE, {})
-    nxt = (dt.date.fromisoformat(st["last"]) + dt.timedelta(days=EVERY_DAYS)).isoformat() if st.get("last") else "najbliższy poniedziałek"
+    nxt = (dt.date.fromisoformat(st["last"]) + dt.timedelta(days=EVERY_DAYS)).isoformat() if st.get("last") else "jutro rano"
     rows = "".join(f'<tr><td>{p["date"][8:]}.{p["date"][5:7]}</td><td>{html.escape(p["title"])}</td><td>{p["price"]} zł</td><td>{p["pages"]}</td>'
                    f'<td>„{html.escape(p["seed"])}” · {p["n"]} podp.</td><td>{_files_link(p)}</td></tr>'
                    for p in reversed(st.get("proposals", [])[-8:]))
     last_log = st.get("log", [])[-1:]
+    dr = st.get("draft")
+    if dr:
+        nxt = f"w trakcie pisania – „{html.escape(dr['title'])}”, gotowe {dr['done']}/{dr['total']} rozdziałów (kilka rozdziałów dziennie)"
     return (f'<section><h2>📚 Wydawca – propozycje nowych poradników</h2><p class="note">Co 2 tygodnie: research tematów (podpowiedzi wyszukiwarki, '
             f'Search Console, ocena analityka), cena wg cennika marki i gotowy poradnik PDF do przeczytania i poprawienia. Następna propozycja: {nxt}.</p>'
             + (f'<table><tr><th>Data</th><th>Poradnik</th><th>Cena</th><th>Stron</th><th>Hasło</th><th>Pliki</th></tr>{rows}</table>' if rows else "")

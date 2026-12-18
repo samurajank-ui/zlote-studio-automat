@@ -133,7 +133,7 @@ Warsztat robi takie rzeczy dla wszystkich 9 poradników.
 - Ręcznie: `python src/main.py warsztat` (z `FORCE_DRUK=1` robi materiał od razu).
 
 ## Wydawca – propozycja nowego poradnika (src/wydawca.py, co 2 tygodnie)
-Osobny workflow `.github/workflows/wydawca.yml` (poniedziałki 07:17 UTC; działa, gdy od ostatniej propozycji minęło 14 dni,
+Osobny workflow `.github/workflows/wydawca.yml` (codziennie 09:17 UTC; działa, gdy od ostatniej propozycji minęło 14 dni lub jest niedokończony szkic,
 albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję teraz”).
 1. **Research** – tylko „rodzeństwo” obecnych poradników (ten sam czytelnik, naturalne polecenie razem z obecnym; bliskość
    oceniana 1–10, poniżej 6 odrzucane). Pomysły z bazy tematów (każdy z poradnikiem-rodzicem), z modelu i z sygnałów innych botów
@@ -149,6 +149,9 @@ albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję ter
    odszyfrowane w pamięci sekretem `BOOKS_KEY`) i skrót poprzednich rozdziałów. Korektor ocenia każdy rozdział (prawdziwość
    i bezpieczeństwo porad, wartość, spójność, język, znaczniki); poniżej 8/10 – do 2 poprawek. Na koniec redakcja całej książki
    w 2 przebiegach (bezpieczeństwo/sprzeczności oraz odwołania/powtórzenia/język) i filtr zakazanych treści.
+   Darmowy dzienny limit modelu nie wystarcza na cały poradnik naraz: Wydawca pisze najwyżej 4 rozdziały dziennie
+   (`WYDAWCA_ROZDZIALY`), szkic (plan + gotowe rozdziały) trzyma zaszyfrowany w `data/books/propozycje/_szkic.enc`
+   i dokańcza go w kolejne dni. Postęp widać w raporcie i w Ekosystemie.
 4. **Skład** – `src/sklad.py` + `src/sklad_pdf.js` (Playwright): PDF A5 ze spisem treści, okładka PNG, karta propozycji (A4).
 5. **Dostawa** – PDF-y zabezpieczone hasłem z sekretu `EBOOK_HASLO` (bez sekretu PDF-y nie powstają – repo jest publiczne),
    paczka „propozycja-ebooka” w Artifacts na 90 dni, powiadomienie jako zgłoszenie (Issue). Tekst źródłowy zapisywany tylko
