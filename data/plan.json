@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-17",
-  "rated_posts": 10,
+  "updated": "2026-12-18",
+  "rated_posts": 11,
   "days": {
-    "2026-12-17": {
-      "format": "carousel",
-      "ebook": "oszczedzanie",
-      "hour": 15,
-      "note": "test godziny, na czasie",
-      "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
-    },
     "2026-12-18": {
       "format": "reel",
       "ebook": "bieganie",
@@ -16,7 +9,7 @@
       "note": "test godziny"
     },
     "2026-12-19": {
-      "format": "post",
+      "format": "offer",
       "ebook": "stewardessa",
       "hour": 12,
       "note": ""
@@ -28,40 +21,47 @@
       "note": ""
     },
     "2026-12-21": {
-      "format": "offer",
+      "format": "carousel",
       "ebook": "budzet",
+      "hour": 15,
+      "note": "test godziny"
+    },
+    "2026-12-22": {
+      "format": "post",
+      "ebook": "oszczedzanie",
       "hour": 9,
       "note": ""
     },
-    "2026-12-22": {
+    "2026-12-23": {
       "format": "reel",
       "ebook": "stewardessa",
       "hour": 9,
       "note": ""
     },
-    "2026-12-23": {
-      "format": "post",
-      "ebook": "cv",
+    "2026-12-24": {
+      "format": "carousel",
+      "ebook": "oszczedzanie",
       "hour": 9,
-      "note": ""
+      "note": "na czasie",
+      "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
     }
   },
   "stats": {
     "format": {
       "carousel": {
-        "mean": 0.8412280701754385,
+        "mean": 0.8685185185185186,
         "n": 4,
-        "raw": 0.7368421052631579
+        "raw": 0.7777777777777778
       },
       "reel": {
-        "mean": 1.2766917293233082,
+        "mean": 1.33015873015873,
         "n": 5,
-        "raw": 1.3473684210526315
+        "raw": 1.4222222222222223
       },
       "post": {
-        "mean": 0.912280701754386,
-        "n": 1,
-        "raw": 0.7368421052631579
+        "mean": 0.8333333333333334,
+        "n": 2,
+        "raw": 0.6666666666666667
       },
       "offer": {
         "mean": 1.0,
@@ -71,57 +71,57 @@
     },
     "ebook": {
       "budzet": {
-        "mean": 0.8947368421052632,
+        "mean": 0.9166666666666667,
         "n": 2,
-        "raw": 0.7894736842105263
+        "raw": 0.8333333333333334
       },
       "cv": {
-        "mean": 1.3157894736842106,
+        "mean": 1.3611111111111112,
         "n": 2,
-        "raw": 1.631578947368421
+        "raw": 1.7222222222222223
       },
       "nauka": {
-        "mean": 1.0,
+        "mean": 1.0277777777777777,
         "n": 2,
-        "raw": 1.0
+        "raw": 1.0555555555555556
       },
       "bieganie": {
-        "mean": 0.912280701754386,
+        "mean": 0.9259259259259259,
         "n": 1,
-        "raw": 0.7368421052631579
+        "raw": 0.7777777777777778
       },
       "stewardessa": {
-        "mean": 1.1578947368421053,
+        "mean": 1.1851851851851851,
         "n": 1,
-        "raw": 1.4736842105263157
+        "raw": 1.5555555555555556
       },
       "oszczedzanie": {
-        "mean": 0.8771929824561404,
-        "n": 1,
-        "raw": 0.631578947368421
+        "mean": 0.8055555555555556,
+        "n": 2,
+        "raw": 0.6111111111111112
       },
       "przemysliwanie": {
-        "mean": 0.912280701754386,
+        "mean": 0.9259259259259259,
         "n": 1,
-        "raw": 0.7368421052631579
+        "raw": 0.7777777777777778
       }
     },
     "hour": {
       "weekday": {
         "9": {
-          "mean": 1.1578947368421053,
+          "mean": 1.1851851851851851,
           "n": 1,
-          "raw": 1.4736842105263157
+          "raw": 1.5555555555555556
         },
         "11": {
-          "mean": 0.883157894736842,
+          "mean": 0.9088888888888889,
           "n": 3,
-          "raw": 0.7719298245614035
+          "raw": 0.8148148148148148
         },
         "13": {
-          "mean": 0.8421052631578947,
-          "n": 1,
-          "raw": 0.5263157894736842
+          "mean": 0.7777777777777778,
+          "n": 2,
+          "raw": 0.5555555555555556
         },
         "15": {
           "mean": 1.0,
@@ -141,9 +141,9 @@
           "raw": null
         },
         "12": {
-          "mean": 1.3157894736842106,
+          "mean": 1.3611111111111112,
           "n": 2,
-          "raw": 1.631578947368421
+          "raw": 1.7222222222222223
         }
       }
     }

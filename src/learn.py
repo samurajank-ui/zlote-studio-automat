@@ -313,13 +313,22 @@ def plan(brand):
     least_h = {k: min(HOURS[k], key=lambda h: (h_stats[k][h]["n"], h != DEFAULT_HOUR[k], h)) for k in HOURS}
     tested = set()
 
+    # oferta (makieta / realistyczne zdjęcie) ma stały termin: 7 dni po poprzedniej, a pierwsza – jak najszybciej.
+    # Bez tego plan przeliczany codziennie wciąż odsuwał ją na ostatni dzień okna i nigdy nie wychodziła.
+    last_off = max((p["date"] for p in posts if p.get("format") == "offer"), default=None)
+    offer_due = dt.date.fromisoformat(last_off) + dt.timedelta(days=7) if last_off else now
+    last_fmt = {p["format"]: p["date"] for p in posts}
+    last_offer_e = {p["ebook"]: p["date"] for p in posts if p.get("format") == "offer"}  # oferta za każdym razem dla innego poradnika  # żaden format nie czeka dłużej niż 6 dni (to samo zjawisko co z ofertą)
     days = {}
     # dzisiejszy wpis się nie zmienia – automat już według niego przygotowuje i publikuje post
     kept = load(PLAN, {}).get("days", {}).get(now.isoformat())
     for i in range(7):
         d = now + dt.timedelta(days=i)
-        fs = [f for f in f_count if f_count[f] > 0 and f != prev_f] or [f for f in f_count if f_count[f] > 0]
-        fmt = max(fs, key=lambda f: (f_count[f], f_stats[f]["mean"]))
+        fs = [f for f in f_count if f_count[f] > 0 and f != prev_f and f != "offer"] or [f for f in f_count if f_count[f] > 0]
+        starving = [f for f in fs if f != "offer" and (d - dt.date.fromisoformat(last_fmt.get(f, "2000-01-01"))).days >= 6]
+        fmt = min(starving, key=lambda f: last_fmt.get(f, "")) if starving else max(fs, key=lambda f: (f_count[f], f_stats[f]["mean"]))
+        if f_count.get("offer", 0) > 0 and d >= offer_due and not (i == 0 and kept):
+            fmt = "offer"
         m = moment(d)
         if i == 0 and kept and kept.get("format") in f_count and kept.get("ebook") in ebook_ids:
             fmt, eid = kept["format"], kept["ebook"]
@@ -329,7 +338,7 @@ def plan(brand):
             elif eid in side:  # dzisiejszy post zajął już tygodniowe miejsce pozostałych poradników
                 for e in side:
                     e_count.pop(e, None)
-            prev_f, prev_e, last_ebook[eid] = fmt, eid, d.isoformat()
+            prev_f, prev_e, last_ebook[eid], last_fmt[fmt] = fmt, eid, d.isoformat(), d.isoformat()
             days[d.isoformat()] = kept
             continue
         if m and m["ebook"] in ebook_ids:
@@ -344,9 +353,13 @@ def plan(brand):
         else:
             es = [e for e in e_count if e_count[e] > 0 and e != prev_e] or [e for e in e_count if e_count[e] > 0]
             eid = min(es, key=lambda e: (last_ebook.get(e, ""), -e_stats[e]["mean"]))
+            if fmt == "offer":
+                pool = [e for e in e_count if e_count[e] > 0] or es
+                eid = min(pool, key=lambda e: (last_offer_e.get(e, ""), last_ebook.get(e, "")))
+                last_offer_e[eid] = d.isoformat()
         f_count[fmt] -= 1
         e_count[eid] -= 1
-        prev_f, prev_e, last_ebook[eid] = fmt, eid, d.isoformat()
+        prev_f, prev_e, last_ebook[eid], last_fmt[fmt] = fmt, eid, d.isoformat(), d.isoformat()
 
         k = kind(d)
         hour, why = best_h[k], ""

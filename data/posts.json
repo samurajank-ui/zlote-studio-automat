@@ -26,7 +26,12 @@
     "fetched": "2026-12-17",
     "final": false,
     "published_at": "2026-12-06 12:40",
-    "source": "ai"
+    "source": "ai",
+    "points": [
+      "Skopiuj cały tekst z gotowego pliku PDF.",
+      "Wklej treść do zwykłego Notatnika.",
+      "Sprawdź, czy tekst jest kompletny i w sensownej kolejności."
+    ]
   },
   {
     "date": "2026-12-07",
@@ -55,7 +60,12 @@
     "fetched": "2026-12-17",
     "final": false,
     "published_at": "2026-12-07 12:15",
-    "source": "zapas"
+    "source": "zapas",
+    "points": [
+      "Spisz dochód faktycznie na rękę",
+      "Wypisz wszystkie wydatki stałe",
+      "Przez miesiąc zapisuj każdy wydatek"
+    ]
   },
   {
     "date": "2026-12-08",
@@ -83,7 +93,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Dziel czas: 1/3 na czytanie, 2/3 na przypominanie.",
+      "Przy godzinie nauki to 20 min czytania i 40 min testowania.",
+      "Wyjmowanie wiedzy z głowy najlepiej utrwala materiał."
+    ]
   },
   {
     "date": "2026-12-09",
@@ -112,7 +127,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Mierz buty po południu, gdy stopy puchną",
+      "Zostaw z przodu luz na szerokość kciuka",
+      "Pamiętaj: butów biegowych się nie rozchodzi"
+    ]
   },
   {
     "date": "2026-12-10",
@@ -141,7 +161,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Zapisz konkretny cel z nazwą, kwotą i terminem.",
+      "Wybierz na początek maksymalnie 1-2 cele naraz.",
+      "Najpierw zbuduj mini-poduszkę 1 000 zł na awarie."
+    ]
   },
   {
     "date": "2026-12-11",
@@ -169,7 +194,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Ustaw alerty e-mail na oficjalnych stronach kariery linii.",
+      "Sprawdzaj zakładki z ofertami raz w tygodniu w stały dzień.",
+      "Trzymaj w pogotowiu gotowe CV i zdjęcie, by wysłać je od razu."
+    ]
   },
   {
     "date": "2026-12-12",
@@ -198,7 +228,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Nazwij to w myślach: to tylko pętla.",
+      "Zapytaj: czy to prowadzi do działania?",
+      "Zrób wydech dłuższy niż wdech."
+    ]
   },
   {
     "date": "2026-12-13",
@@ -226,7 +261,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Lepiej wyślij 3 dopasowane zgłoszenia niż 30 identycznych.",
+      "Nie dopisuj kłamstw – zmień tylko wybór i kolejność swoich zadań.",
+      "Pokaż na początku to, co dla danej firmy jest najważniejsze."
+    ]
   },
   {
     "date": "2026-12-14",
@@ -255,7 +295,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Wypisz opłaty płacone rzadziej niż co miesiąc",
+      "Zsumuj kwoty z całego roku i podziel przez 12",
+      "Odkładaj tę kwotę co miesiąc na osobne konto"
+    ]
   },
   {
     "date": "2026-12-15",
@@ -283,7 +328,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Przeczytaj fragment",
+      "Zamknij książkę",
+      "Zapisz z pamięci wszystko, co wiesz"
+    ]
   },
   {
     "date": "2026-12-16",
@@ -312,7 +362,12 @@
       "comments": 0
     },
     "fetched": "2026-12-17",
-    "final": false
+    "final": false,
+    "points": [
+      "Odczekaj dobę przy zakupie ponad 150 zł",
+      "Włóż produkt do koszyka i zamknij stronę",
+      "Przemyśl zakup po 24 godzinach"
+    ]
   },
   {
     "date": "2026-12-17",
@@ -325,6 +380,11 @@
     "source": "ai",
     "published_at": "2026-12-17 15:30",
     "instagram": "18126172847518493",
-    "facebook": "1492737597254837_122108475867575797"
+    "facebook": "1492737597254837_122108475867575797",
+    "points": [
+      "Cele do 6 miesięcy: konto oszczędnościowe",
+      "Konkretna data: lokata na dany okres",
+      "Cele na 2–5 lat: obligacje albo OKI"
+    ]
   }
 ]
