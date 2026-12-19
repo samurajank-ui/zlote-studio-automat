@@ -545,9 +545,11 @@ def section():
     fl = "".join(f'<p class="note">Ustawienie naprawcze: {html.escape(k)} = {html.escape(str(v.get("val")))} do {v.get("until")} – {html.escape(v.get("why", ""))}</p>'
                  for k, v in s["flags"].items())
     return (f'<section><h2>🔧 Mechanik – usterki i naprawy</h2><p class="note">Co godzinę sprawdza wszystkie zadania automatu '
-            f'(ostatnio {html.escape(str(s["checked_at"] or "")).replace("T", " ")} UTC). {head}</p>{fl}'
-            + (f'<table><tr><th>Kiedy</th><th>Gdzie</th><th>Co się stało</th><th>Co zrobił</th><th>Stan</th></tr>{rows}</table>'
-               if rows else '<p class="note">Brak usterek – wszystko działa. ✅</p>') + "</section>")
+            f'(ostatnio {html.escape(str(s["checked_at"] or "")[:16]).replace("T", " ")} UTC). {head}</p>{fl}'
+            + f'<table><tr><th>Kiedy</th><th>Gdzie</th><th>Co się stało</th><th>Co zrobił</th><th>Stan</th></tr>'
+            + (rows or f'<tr><td>{html.escape(str(s["checked_at"] or "")[:16]).replace("T", " ")}</td><td>Wszystkie zadania</td>'
+                       f'<td>Brak usterek w ostatnich 7 dniach</td><td>–</td><td style="color:#1b7a52;font-weight:600">wszystko działa ✅</td></tr>')
+            + "</table></section>")
 
 
 if __name__ == "__main__":
