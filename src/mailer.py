@@ -200,6 +200,12 @@ def newsletter(brand, day):
                  f'<p style="margin:0">Porada pochodzi z poradnika <strong>„{html.escape(book["title"])}”</strong> – w środku: '
                  f'{html.escape(book["contents"].strip().rstrip(","))}. PDF od razu po zakupie, {html.escape(book["price"])}.</p>' + _btn(bu, "Zobacz poradnik"))
     text.append(f"\nPoradnik „{book['title']}” ({book['price']}): {bu}")
+    import pakiet  # pakiet „Domowe finanse”: przy poradniku z pakietu albo co 3. tydzień
+    ph, pt = pakiet.mail_html(camp, _utm)
+    b = pakiet.bundle()
+    if ph and (book["id"] in b["ebooks"] or week % 3 == 0):
+        parts.append(ph)
+        text.append(pt)
     parts.append('<p style="margin:18px 0 0">Do przeczytania za tydzień,<br>Złote Studio</p>')
     text.append("\nDo przeczytania za tydzień,\nZłote Studio\n\nWypisz się: {$unsubscribe}")
     return {"campaign": camp, "subject": subject, "preheader": pre,
@@ -209,6 +215,7 @@ def newsletter(brand, day):
 def welcome(brand):
     """5 maili sekwencji powitalnej – na podstawie poradników, checklist i narzędzi (bez wymyślonych faktów)."""
     import magnes
+    import pakiet
     books = {e["id"]: e for e in brand["ebooks"]}
     cl = magnes.checklists()
     camp = "powitanie"
@@ -241,7 +248,7 @@ def welcome(brand):
                     f'{html.escape(e["price"])}<br><span style="font-size:15px">Dla: {html.escape(e["audience"])}</span></li>' for e in brand["ebooks"])
     m5 = ("Który poradnik jest dla Ciebie?", "Krótka ściąga – każdy PDF od razu po zakupie",
           "<p>Ostatni mail z serii powitalnej. Jeśli któraś checklista się przydała, poradnik rozwija ją krok po kroku – z przykładami i planem działania.</p>"
-          f'<ul style="padding-left:20px">{offer}</ul>'
+          f'<ul style="padding-left:20px">{offer}</ul>' + pakiet.mail_html(camp, _utm)[0] +
           "<p>Płacisz raz, PDF dostajesz od razu na maila. Masz pytanie, który wybrać? Odpisz na tę wiadomość.</p>"
           "<p>Od teraz będziemy pisać raz w tygodniu – z nowymi poradnikami z bloga.</p>")
     out = []

@@ -46,7 +46,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 - Kierunek główny od 19.12.2026: „pieniądze w domu” (budżet, oszczędzanie, gotowanie) + drabinka: darmowe narzędzia → arkusze → poradniki →
   **pakiet „Domowe finanse” 69 zł** = jeden PDF (172 s.: okładka, spis, „Zacznij tutaj” 4 s., budżet, rok oszczędzania, gotowanie; osobno 119 zł).
   PDF złożony poza repo (płatna treść). `src/pakiet.py`: strona /pakiet-domowe-finanse/,
-  ramki (strona główna, poradniki z pakietu, kalkulatory), 2 piny – wszystko dopiero, gdy wpis "pakiet" w `data/arkusze.json` ma url
+  ramki (strona główna, poradniki z pakietu, kalkulatory, artykuły bloga), linijka i link w postach IG/FB, newsletter, 5. mail powitalny, llms.txt, 2 piny – wszystko dopiero, gdy wpis "pakiet" w `data/arkusze.json` ma url
   (zgłoszenie „📦 Podłącz pakiet”). Grafiki: `node tools/pakiet_grafiki.js`. Nowych poradników w tematach pobocznych nie dokładamy.
 - Po teście: wpisać prawdziwe liczby do `tools/symulacja_sciezek.py` i przeliczyć.
 

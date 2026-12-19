@@ -121,3 +121,79 @@ def pins(base, today):
                         "link": f"{base}/{SLUG}/?utm_source=pinterest&utm_medium=pin&utm_campaign=pakiet&utm_content=pin{n}",
                         "img": f"{base}/{SLUG}/pin-{n}.jpg"})
     return out
+
+
+# ---------------- pozostałe kanały: blog, posty IG/FB, maile, llms.txt ----------------
+
+MARK = re.compile(r"<!--pakiet-->.*?<!--/pakiet-->", re.S)
+
+
+def inject_articles():
+    """Ramka pakietu pod przyciskiem poradnika w artykułach z tematów pakietu (także starszych). Zwraca liczbę artykułów."""
+    b = bundle()
+    try:
+        posts = json.load(open(os.path.join(ROOT, "data", "blog.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    n = 0
+    for p in posts:
+        path = os.path.join(DOCS, "blog", p.get("slug", ""), "index.html")
+        if not p.get("slug") or not os.path.exists(path):
+            continue
+        page = open(path, encoding="utf-8").read()
+        new = MARK.sub("", page)
+        if b and p.get("ebook") in b["ebooks"]:
+            i = new.find('<div class="cta">')
+            j = new.find("</div></div>", i) if i >= 0 else -1
+            if j >= 0:
+                j += len("</div></div>")
+                new = new[:j] + "<!--pakiet-->" + box("blog", p["ebook"]) + "<!--/pakiet-->" + new[j:]
+                n += 1
+        if new != page:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+    return n
+
+
+def caption_line(ebook_id, day, fmt):
+    """Zdanie o pakiecie w podpisie posta IG/FB: zawsze w poście „oferta”, w pozostałych co 4. dzień."""
+    b = bundle()
+    if not b or ebook_id not in b["ebooks"] or (fmt != "offer" and day.toordinal() % 4):
+        return ""
+    return (f"\n\n📦 Ten poradnik jest też w pakiecie „Domowe finanse”: budżet + oszczędzanie + tanie gotowanie w jednym PDF "
+            f"za {b['price']} (osobno {b['old']} zł). Link w bio.")
+
+
+def post_link(ebook_id, day, fmt):
+    """Co drugi tydzień post „oferta” z tematu pakietu prowadzi (Facebook, Pinterest) na stronę pakietu."""
+    b = bundle()
+    if b and fmt == "offer" and ebook_id in b["ebooks"] and day.isocalendar()[1] % 2:
+        return f"{SITE}/{SLUG}/"
+    return None
+
+
+def mail_html(camp, utm):
+    """Akapit z przyciskiem do maili (newsletter i seria powitalna)."""
+    b = bundle()
+    if not b:
+        return "", ""
+    u = utm(f"{SITE}/{SLUG}/", camp)
+    titles = ", ".join(f"„{e['title']}”" for e in b["books"])
+    h = (f'<div style="background:#113d34;color:#f7f1e2;border-radius:14px;padding:16px 18px;margin:20px 0">'
+         f'<p style="margin:0 0 6px;color:#e6c36a;font-size:12px;letter-spacing:2px;font-weight:700">TANIEJ W PAKIECIE</p>'
+         f'<p style="margin:0 0 8px;font-size:17px"><strong>{html.escape(b["name"])}</strong> – <s style="opacity:.7">{b["old"]} zł</s> '
+         f'<strong style="color:#e6c36a">{html.escape(b["price"])}</strong> (−{b["pct"]}%)</p>'
+         f'<p style="margin:0 0 12px;font-size:15px">{html.escape(titles)} w jednym pliku PDF + plan na pierwsze 4 tygodnie. '
+         f'{b["old"]} zł to cena poradników kupowanych osobno.</p>'
+         f'<a href="{u}" style="display:inline-block;background:#e6c36a;color:#113d34;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none">Zobacz pakiet</a></div>')
+    t = f"\nPakiet „Domowe finanse” – {b['price']} (osobno {b['old']} zł): {u}"
+    return h, t
+
+
+def llms_lines():
+    b = bundle()
+    if not b:
+        return []
+    return ["", "## Pakiet", "",
+            f"- [{b['name']}]({SITE}/{SLUG}/) ({b['price']}, osobno {b['old']} zł): "
+            + ", ".join(e["title"] for e in b["books"]) + " w jednym pliku PDF + plan na pierwsze 4 tygodnie."]

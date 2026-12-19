@@ -198,6 +198,9 @@ Kierunek główny: kategorie Pieniądze/Praca (albo wybór w formularzu), maks. 
 3 poradniki (budżet, oszczędzanie, gotowanie) w jednym PDF + „Zacznij tutaj” za 69 zł (osobno 119 zł). Dane: wpis z `"bundle": true` w `data/arkusze.json`.
 Po podłączeniu linku (zgłoszenie „📦 Podłącz pakiet”) powstaje strona /pakiet-domowe-finanse/, ramki „Taniej w pakiecie”
 na stronie głównej, na stronach 3 poradników i na kalkulatorach, a w rss.xml 2 piny (co 7 dni). Grafiki: `node tools/pakiet_grafiki.js`.
+Pakiet jest też w: artykułach bloga z tematów budżet/oszczędzanie/gotowanie (ramka między znacznikami `<!--pakiet-->`, `inject_articles`),
+postach IG/FB (linijka o pakiecie w każdym poście „oferta” i co 4. dzień; w nieparzyste tygodnie link posta „oferta” prowadzi na stronę pakietu),
+newsletterze (gdy poradnik jest w pakiecie lub co 3. tydzień), 5. mailu powitalnym (MailerLite – wkleja się ręcznie) i w llms.txt.
 
 ## Darmowe narzędzia (src/narzedzia.py → docs/narzedzia/)
 Sześć narzędzi liczonych w przeglądarce (bez logowania i bez wysyłania danych), każde z FAQ, danymi dla Google, pinami i ramką w artykułach:

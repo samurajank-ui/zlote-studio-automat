@@ -132,6 +132,17 @@ def generate(day):
         cap = text["full_caption"]
         cut = cap.rfind("\n\n#")
         text["full_caption"] = (cap[:cut] + line + cap[cut:]) if cut > 0 else cap + line
+    try:
+        import pakiet  # zdanie o pakiecie „Domowe finanse” (posty z tematów pakietu)
+        pline = pakiet.caption_line(eid, day, fmt)
+        plink = pakiet.post_link(eid, day, fmt)
+    except Exception as e:  # pakiet nie może zatrzymać posta
+        print("Pakiet:", e)
+        pline, plink = "", None
+    if pline:
+        cap = text["full_caption"]
+        cut = cap.rfind("\n\n#")
+        text["full_caption"] = (cap[:cut] + pline + cap[cut:]) if cut > 0 else cap + pline
     state["hooks"][eid] = hooks[-80:]
 
     # wygląd: kombinacja, której ten ebook jeszcze nie miał
@@ -166,8 +177,8 @@ def generate(day):
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
         "hook": text["hook"], "caption": text["full_caption"], "source": text.get("source", "ai"),
         "points": text.get("points"), "review": text.get("review"), "biuro": kw_used, "recykling": orig["date"] if orig else None, "pin_title": text["pin_title"], "pin_description": text["pin_description"],
-        "pin_link": utm(site_link(ebook), "pinterest", ebook["id"]),
-        "fb_link": utm(site_link(ebook), "facebook", ebook["id"]),
+        "pin_link": utm(plink or site_link(ebook), "pinterest", ebook["id"]),
+        "fb_link": utm(plink or site_link(ebook), "facebook", ebook["id"]),
         "shop_link": utm(ebook["url"], "strona", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
         "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz

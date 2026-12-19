@@ -33,6 +33,11 @@ def text(brand, posts):
     out += ["", "## Poradniki PDF", ""]
     for e in brand["ebooks"]:
         out.append(f"- [{e['title']}]({inside.url(e)}) ({e['price']}): dla kogo – {e['audience']}. W środku: {e['contents']}")
+    try:
+        import pakiet
+        out += pakiet.llms_lines()
+    except Exception as e:  # llms.txt nie może zatrzymać bloga
+        print("llms.txt – pakiet:", e)
     out += ["", "## Tematy", ""]
     for eid, t in seo.TOPICS.items():
         if eid in books:

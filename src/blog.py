@@ -463,6 +463,7 @@ def run(day, brand, base, force=False, article=True):
     try:
         import pakiet  # pakiet „Domowe finanse” (gdy ma link do sklepu)
         hubs += pakiet.page()
+        print("Pakiet: ramka w artykułach:", pakiet.inject_articles())
     except Exception as e:
         print("Pakiet: błąd", e)
     try:
