@@ -280,7 +280,24 @@ def _voice_track(lines, outdir, gap=0.45, lead=0.6):
     return out, spans, engine
 
 
+LAST_ZLOTEK = False  # czy ostatni Reel zrobił Złotek (wtedy podpis dostaje #grafikaAI)
+
+
 def reel(ebook, hook, points, outdir, day_index=0, st=None):
+    global LAST_ZLOTEK
+    LAST_ZLOTEK = False
+    try:
+        import zlotek
+        if zlotek.enabled():
+            res = zlotek.video(ebook, hook, points, outdir, day_index)
+            LAST_ZLOTEK = True
+            return res
+    except Exception as e:
+        print(f"Złotek nie wyszedł ({str(e)[:200]}) – zwykły Reel")
+    return _reel_classic(ebook, hook, points, outdir, day_index, st)
+
+
+def _reel_classic(ebook, hook, points, outdir, day_index=0, st=None):
     W, H = 1080, 1920
     st = dict(st or DEFAULT)
     st["layout"] = {"split": "top", "quote": "bottom"}.get(st["layout"], st["layout"])

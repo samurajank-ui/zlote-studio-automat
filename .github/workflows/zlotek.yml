@@ -1,0 +1,58 @@
+name: Złotek – próbka filmu
+
+# Ręcznie: robi próbny Reel ze Złotkiem z prawdziwym głosem i wrzuca go na stronę
+# (https://zlotestudio.pl/zlotek/probka.mp4), żeby właścicielka mogła go obejrzeć przed włączeniem.
+# Nic nie publikuje na Instagramie ani Facebooku.
+on:
+  workflow_dispatch:
+    inputs:
+      poradnik:
+        description: "Id poradnika (np. oszczedzanie, budzet, gotowanie)"
+        default: "oszczedzanie"
+      glos:
+        description: "Głos Gemini (np. Puck, Fenrir, Charon, Orus, Zephyr)"
+        default: "Puck"
+      wysokosc:
+        description: "Podwyższenie głosu (1.00 = naturalny, 1.12 = kreskówkowy)"
+        default: "1.12"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: zlotek
+  cancel-in-progress: false
+
+jobs:
+  probka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow numpy piper-tts
+      - name: Film próbny
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZLOTEK_VOICE: ${{ github.event.inputs.glos }}
+          ZLOTEK_PITCH: ${{ github.event.inputs.wysokosc }}
+        run: |
+          python src/zlotek.py "${{ github.event.inputs.poradnik }}" out/zlotek
+          mkdir -p docs/zlotek
+          cp out/zlotek/reel.mp4 docs/zlotek/probka.mp4
+          cp out/zlotek/reel_cover.jpg docs/zlotek/probka.jpg
+          printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Złotek – próbka</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><video src="probka.mp4" poster="probka.jpg" controls playsinline style="max-height:96vh;max-width:100%%"></video>' > docs/zlotek/index.html
+      - name: Zapis do repozytorium
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/zlotek
+          git commit -m "Złotek: próbka filmu ($(date +%F))" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*10)); [ $i = 4 ] && exit 1; done
+      - name: Publikacja strony
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/strona.yml/dispatches" -f ref=main

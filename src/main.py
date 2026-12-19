@@ -169,6 +169,8 @@ def generate(day):
             files = None
     if not files:
         files = render.render(ebook, fmt, text, out, day.toordinal(), st)
+        if fmt == "reel" and render.LAST_ZLOTEK:   # maskotka i głos z AI – krótkie oznaczenie hashtagiem
+            text["full_caption"] = makieta.ai_tag(text["full_caption"])
 
     def r(p):
         return f"{rel}/{os.path.basename(p)}"
