@@ -96,6 +96,20 @@ def gh(path, method="GET", fields=None, raw=False):
     return json.loads(r.stdout) if r.stdout.strip() else {}
 
 
+def job_log(job_id):
+    """Log zadania. `gh api` odmawia wypisania logów z kodami kolorów, więc pobieramy je curlem
+    (curl przy przekierowaniu do magazynu logów nie przesyła dalej tokenu)."""
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        return gh(f"repos/{REPO}/actions/jobs/{job_id}/logs", raw=True)
+    r = subprocess.run(["curl", "-sSfL", "--max-time", "90", "-H", f"Authorization: Bearer {tok}",
+                        "-H", "Accept: application/vnd.github+json", f"https://api.github.com/repos/{REPO}/actions/jobs/{job_id}/logs"],
+                       capture_output=True, timeout=120)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
+    return re.sub(r"\x1b\[[0-9;]*m", "", r.stdout.decode("utf-8", "replace"))
+
+
 def _t(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
 
@@ -244,7 +258,7 @@ class Mechanik:
                     if j.get("conclusion") not in ("failure", "timed_out"):
                         continue
                     failed_step = next((s["name"] for s in j.get("steps", []) if s.get("conclusion") == "failure"), "")
-                    log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs", raw=True)
+                    log = job_log(j["id"])
                     for cmd, lines in sections(log):
                         if any(l.startswith("##[error]") or "Traceback" in l for l in lines):
                             kind, line = classify(lines)
@@ -324,12 +338,12 @@ class Mechanik:
                 key = f"job:{j['id']}"
                 if self.seen(key):
                     continue
-                self.mark(key)
                 try:
-                    log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs", raw=True)
+                    log = job_log(j["id"])
                 except Exception as e:
                     print("Mechanik: log niedostępny:", e)
                     continue
+                self.mark(key)
                 url = r.get("html_url", "")
                 for cmd, lines in sections(log):
                     if not cmd.startswith("python"):
