@@ -1,0 +1,60 @@
+name: Arkusze – podłączenie linku
+
+# Gdy właściciel utworzy zgłoszenie „Podłącz arkusz” (etykieta arkusz), bot wpisuje link do data/arkusze.json,
+# przebudowuje strony narzędzi (przycisk „Pobierz arkusz”) i odpisuje w zgłoszeniu.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: katalog
+  cancel-in-progress: false
+
+jobs:
+  podlacz:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'arkusz') &&
+      github.event.issue.user.login == github.repository_owner &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Narzędzia
+        run: pip install -q pillow numpy requests google-auth reportlab cryptography
+      - name: Zapis linku
+        id: link
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REPORT: out/arkusz.md
+        run: |
+          mkdir -p out
+          python src/arkusze.py
+      - name: Przebudowa stron (bez nowego artykułu)
+        run: python src/main.py strona
+      - name: Zapis do repozytorium
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs data
+          git commit -m "Arkusze: podłączenie linku $(date +%F)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*10)); [ $i = 4 ] && exit 1; done
+      - name: Publikacja strony
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/strona.yml/dispatches" -f ref=main
+      - name: Odpowiedź w zgłoszeniu
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NR: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -s out/arkusz.md ] || printf 'Coś poszło nie tak. Szczegóły: %s\n' "$RUN_URL" > out/arkusz.md
+          gh issue comment "$NR" --body-file out/arkusz.md
+          if [ "${{ job.status }}" = "success" ]; then gh issue close "$NR"; fi

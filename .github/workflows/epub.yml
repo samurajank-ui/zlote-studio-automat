@@ -1,0 +1,61 @@
+name: EPUB dla Empiku (test 1)
+
+# Uruchamiasz ręcznie: Actions → „EPUB dla Empiku (test 1)” → Run workflow.
+# Odszyfrowuje wybrane poradniki (BOOKS_KEY), składa EPUB 3, sprawdza je walidatorem epubcheck
+# i oddaje w archiwum 7z zamkniętym Twoim hasłem EBOOK_HASLO (Artifacts, 3 dni). Nic nie trafia do repozytorium.
+on:
+  workflow_dispatch:
+    inputs:
+      poradniki:
+        description: "Które poradniki (po przecinku)"
+        required: true
+        default: "gotowanie,rozmowa,oszczedzanie"
+
+permissions:
+  contents: read
+
+jobs:
+  epub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Narzędzia
+        run: |
+          pip install -q epubcheck
+          sudo apt-get install -y -q p7zip-full >/dev/null
+      - name: Hasło do paczki
+        env:
+          EBOOK_HASLO: ${{ secrets.EBOOK_HASLO }}
+        run: |
+          if [ -z "$EBOOK_HASLO" ]; then echo "::error::Brak sekretu EBOOK_HASLO – bez niego nie wydamy plików."; exit 1; fi
+      - name: Budowa EPUB
+        env:
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+          IDS: ${{ inputs.poradniki }}
+        run: |
+          python tools/epub.py "$IDS" out/epub
+      - name: Walidacja (epubcheck)
+        run: |
+          python - <<'PY' | tee -a out/epub/RAPORT.md
+          import glob
+          from epubcheck import EpubCheck
+          print("\n## Walidacja epubcheck\n")
+          for f in sorted(glob.glob("out/epub/*.epub")):
+              r = EpubCheck(f)
+              print(f"- {f.split('/')[-1]}: {'poprawny ✅' if r.valid else 'BŁĘDY ❌'}")
+              for m in r.messages[:10]:
+                  print(f"  - {m.level} {m.id}: {m.message}")
+          PY
+          cat out/epub/RAPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Paczka na hasło
+        env:
+          EBOOK_HASLO: ${{ secrets.EBOOK_HASLO }}
+        run: |
+          cd out/epub && 7z a -t7z -mhe=on -p"$EBOOK_HASLO" ../epub-empik.7z ./* >/dev/null
+          cd ../.. && rm -rf out/epub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epub-empik-na-haslo
+          path: out/epub-empik.7z
+          retention-days: 3

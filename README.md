@@ -186,6 +186,14 @@ Workflow `.github/workflows/katalog.yml`. Właściciel repozytorium otwiera zgł
 Pozostałe moduły czytają pole `"auto"` przez `katalog.extra()/core()/order()` – poradniki wpisane w kodzie się nie zmieniają.
 Kierunek główny: kategorie Pieniądze/Praca (albo wybór w formularzu), maks. 7 poradników głównych. Sekrety: `GEMINI_API_KEY`, `BOOKS_KEY`.
 
+## 3 testy nowych dróg zarobku (src/testy.py – sekcja w raporcie)
+- **Empik (EPUB)**: Actions → „EPUB dla Empiku (test 1)” → Run workflow. `tools/epub.py` odszyfrowuje wybrane poradniki (BOOKS_KEY),
+  składa EPUB 3, sprawdza epubcheck i oddaje archiwum 7z na hasło EBOOK_HASLO (Artifacts, 3 dni). Treść nie trafia do repozytorium.
+- **Płatne arkusze**: pliki xlsx są poza repozytorium (płatny produkt). Zgłoszenie „📊 Podłącz arkusz” (workflow `arkusz.yml`,
+  `src/arkusze.py`) wpisuje link z EcomFly do `data/arkusze.json`; strony narzędzi pokazują wtedy ramkę „Pobierz arkusz”.
+- **Angielskie printables**: `node tools/en_printables.js` robi PDF-y i piny w `docs/en/<slug>/`; `src/english.py` (w przebudowie strony)
+  robi strony /en/ i kanał `docs/rss-en.xml` (piny po 1 co 2 dni). Tablica po angielsku w Pintereście czyta ten kanał.
+
 ## Darmowe narzędzia (src/narzedzia.py → docs/narzedzia/)
 Sześć narzędzi liczonych w przeglądarce (bez logowania i bez wysyłania danych), każde z FAQ, danymi dla Google, pinami i ramką w artykułach:
 - finanse (`narzedzia.js`): plan oszczędzania / wyzwanie 52 tygodni, poduszka finansowa, plan spłaty długów, ile godzin pracy;

@@ -1,0 +1,33 @@
+name: "📊 Podłącz arkusz do strony"
+description: "Wklej link do płatnego arkusza z EcomFly – bot doda przycisk „Pobierz arkusz” na stronach darmowych narzędzi."
+title: "Podłącz arkusz"
+labels: ["arkusz"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Najpierw dodaj arkusz jako produkt w EcomFly. Potem wybierz go tu i wklej link do jego strony.
+        Bot działa tylko dla właściciela repozytorium. Aby zdjąć przycisk, wybierz arkusz i wpisz w polu linku: usuń
+  - type: dropdown
+    id: arkusz
+    attributes:
+      label: Który arkusz
+      options:
+        - "budzet – Budżet domowy na cały rok"
+        - "oszczedzanie – Plan oszczędzania i wyzwanie 52 tygodni"
+        - "obiady – Planer obiadów z listą zakupów"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link do arkusza w EcomFly
+      placeholder: "https://zlote-studio-2.ecomfly.store/p/..."
+    validations:
+      required: true
+  - type: input
+    id: cena
+    attributes:
+      label: Cena (opcjonalnie, np. 19 zł)
+    validations:
+      required: false

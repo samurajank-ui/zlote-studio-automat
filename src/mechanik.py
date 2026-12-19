@@ -41,6 +41,8 @@ POLICY = {
     "strona.yml": {"name": "Publikacja strony", "rerun": "any"},
     "testy.yml": {"name": "Testy narzędzi", "rerun": "transient"},
     "wydawca.yml": {"name": "Wydawca", "rerun": "transient"},
+    "arkusz.yml": {"name": "Arkusze (podłączenie linku)", "rerun": "setup"},
+    "epub.yml": {"name": "EPUB dla Empiku", "rerun": None, "why": "uruchamiana ręcznie"},
     "katalog.yml": {"name": "Katalogowy", "rerun": "setup"},  # sam opisuje swoje błędy w zgłoszeniu; powtarzamy tylko przygotowanie
     "makieta.yml": {"name": "Makieta (podgląd)", "rerun": None, "why": "uruchamiana ręcznie"},
     "klucz.yml": {"name": "Klucz do ebooków", "rerun": None, "why": "jednorazowa, uruchamiana ręcznie"},

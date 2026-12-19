@@ -1,0 +1,6 @@
+{
+ "_opis": "Test 3 (angielski): darmowe printables na zlotestudio.pl/en/. ml_form = id formularza MailerLite po angielsku (pusty = bez zapisu, sam przycisk pobierania). Piny w docs/rss-en.xml wychodzą po 1 co 'co_ile_dni' od 'start'.",
+ "start": "2026-12-19",
+ "co_ile_dni": 2,
+ "ml_form": ""
+}

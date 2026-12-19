@@ -37,6 +37,14 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   Mechanik (`mechanik.py`, workflow `mechanik.yml` co godzinę – ponawia chwilowe awarie, zatrzymuje zawieszone zadania,
   przywraca dane; resztę zgłasza w Issue „🔧 Mechanik”). Codziennego posta NIE ponawia (robi to sam learn.gate).
 
+## 3 testy nowych dróg zarobku (start 19.12.2026, decyzja ok. 13.02.2027) – sekcja w raporcie (`src/testy.py`)
+- Test 1 Empik: workflow `epub.yml` (ręcznie) → `tools/epub.py` składa EPUB 3 (epubcheck) → paczka 7z na hasło EBOOK_HASLO w Artifacts.
+- Test 2 płatne arkusze: 3 pliki xlsx wysłane właścicielce w czacie (generator NIE jest w repo – to płatny produkt).
+  Linki z EcomFly podłącza zgłoszenie „📊 Podłącz arkusz” (`arkusz.yml` → `src/arkusze.py` → `data/arkusze.json`); ramka w `narzedzia._sheet_box`.
+- Test 3 angielski (bez sklepu): `node tools/en_printables.js` (PDF + piny, raz), `src/english.py` (strony /en/, `docs/rss-en.xml`,
+  9 pinów po 1 co 2 dni, `data/en.json`, opcjonalny formularz MailerLite `ml_form`). Pomiar: statystyki Pinteresta.
+- Po teście: wpisać prawdziwe liczby do `tools/symulacja_sciezek.py` i przeliczyć.
+
 ## Zasady, których zawsze się trzymasz
 - **Klucze i tokeny tylko w GitHub Secrets** (META_TOKEN, GEMINI_API_KEY, BOOKS_KEY, GSC_KEY, CF_API_TOKEN, CF_ACCOUNT_ID,
   PINTEREST_TOKEN, MAILERLITE_KEY, EBOOK_HASLO). Nigdy nie proś o nie w czacie; przypominaj, by ich tam nie wklejać. Nie proś o hasła.

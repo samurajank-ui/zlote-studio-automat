@@ -460,6 +460,11 @@ def run(day, brand, base, force=False, article=True):
         print("Narzędzia: błąd", e)
     import warsztat
     hubs += warsztat.urls()  # darmowe materiały do druku
+    try:
+        import english  # test 3: angielskie printables (/en/, rss-en.xml)
+        hubs += english.build()
+    except Exception as e:  # test nie może zatrzymać bloga
+        print("Test EN: błąd", e)
     sitemap(base, posts, hubs)
     try:
         import llms

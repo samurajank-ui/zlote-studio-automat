@@ -420,8 +420,29 @@ def _head(slug, ld):
             + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld) + "\n")
 
 
+def sheets():
+    """Płatne arkusze (test 2) – tylko te z podanym linkiem do sklepu."""
+    path = os.path.join(ROOT, "data", "arkusze.json")
+    if not os.path.exists(path):
+        return []
+    return [a for a in json.load(open(path, encoding="utf-8")).get("arkusze", []) if a.get("url", "").startswith("https://")]
+
+
+def _sheet_box(slug):
+    out = ""
+    for a in sheets():
+        if slug in a.get("tools", []):
+            link = f"{a['url']}{'&' if '?' in a['url'] else '?'}utm_source=narzedzia&utm_medium=www&utm_campaign=arkusz-{a['id']}&utm_content={slug}"
+            out += (f'<div class="zs-cta zs-sheet"><div style="font-size:54px;line-height:1;flex:none">📊</div><div><strong>{html.escape(a["name"])}</strong>'
+                    f'<p>{html.escape(a["text"])}</p><a class="zs-btn" href="{html.escape(link)}">Pobierz arkusz – {html.escape(a["price"])}</a></div></div>')
+    return out
+
+
 def _write(rel, page):
     import social
+    box = _sheet_box(rel.split("/", 1)[1]) if rel.startswith("narzedzia/") else ""
+    if box and '<div class="zs-cta">' in page:
+        page = page.replace('<div class="zs-cta">', box + '<div class="zs-cta">', 1)
     page = social.apply(page)
     folder = os.path.join(DOCS, rel)
     os.makedirs(folder, exist_ok=True)
