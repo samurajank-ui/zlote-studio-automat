@@ -1,0 +1,134 @@
+﻿ZŁOTE STUDIO – WSZYSTKIE LINKI (19.12.2026)
+Kontakt publiczny: zlotestudio52@gmail.com
+UWAGA: hasła i klucze trzymaj TYLKO w GitHub Secrets – nie w tym pliku!
+
+============================================================
+NA CO DZIEŃ
+============================================================
+Raport automatu:
+   https://zlotestudio.pl/raport/
+Strona główna:
+   https://zlotestudio.pl/
+Sklep EcomFly:
+   https://zlote-studio-2.ecomfly.store/
+Instagram:
+   https://www.instagram.com/zlotestudio/
+Facebook:
+   https://www.facebook.com/1492737597254837
+Pinterest:
+   https://www.pinterest.com/zlotestudio52/
+
+============================================================
+PORADNIKI (nasza strona / sklep)
+============================================================
+Budżet domowy, który działa – 39 zł
+   strona: https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/budzet-domowy-ktory-dziala
+CV, które dostaje odpowiedź – 39 zł
+   strona: https://zlotestudio.pl/poradnik/cv-ktore-dostaje-odpowiedz/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/cv-ktore-dostaje-odpowiedz
+Ucz się skuteczniej – 29 zł
+   strona: https://zlotestudio.pl/poradnik/ucz-sie-skuteczniej/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/ucz-sie-skuteczniej
+Zacznij biegać – 29 zł
+   strona: https://zlotestudio.pl/poradnik/zacznij-biegac/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/zacznij-biegac
+Jak przejść rekrutację na stewardessę i stewarda – 39 zł
+   strona: https://zlotestudio.pl/poradnik/jak-przejsc-rekrutacje-na-stewardese-i-stewarda/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/jak-przejsc-rekrutacje-na-stewardese-i-stewarda
+Rok oszczędzania 2027 – 45 zł
+   strona: https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki
+Przestań przemyśliwać – 39 zł
+   strona: https://zlotestudio.pl/poradnik/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej
+Rozmowa kwalifikacyjna, po której dzwonią – 39 zł
+   strona: https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/rozmowa-kwalifikacyjna-po-ktorej-dzwonia
+Tanie gotowanie na cały tydzień – 35 zł
+   strona: https://zlotestudio.pl/poradnik/tanie-gotowanie-na-caly-tydzien/
+   sklep:  https://zlote-studio-2.ecomfly.store/p/tanie-gotowanie-na-caly-tydzien
+
+============================================================
+DARMOWE NA STRONIE
+============================================================
+Wszystkie narzędzia:
+   https://zlotestudio.pl/narzedzia/
+Plan oszczędzania:
+   https://zlotestudio.pl/narzedzia/plan-oszczedzania/
+Poduszka finansowa:
+   https://zlotestudio.pl/narzedzia/poduszka-finansowa/
+Plan spłaty długów:
+   https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/
+Ile godzin pracy:
+   https://zlotestudio.pl/narzedzia/ile-godzin-pracy/
+Tanie obiady na tydzień:
+   https://zlotestudio.pl/narzedzia/obiady-na-tydzien/
+Pytania na rozmowie kwalifikacyjnej:
+   https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/
+Darmowe checklisty:
+   https://zlotestudio.pl/checklisty/
+Do druku:
+   https://zlotestudio.pl/do-druku/
+Blog:
+   https://zlotestudio.pl/blog/
+Kontakt:
+   https://zlotestudio.pl/kontakt/
+
+============================================================
+GITHUB – STEROWANIE AUTOMATEM
+============================================================
+Dodaj nowy poradnik (wklej link z EcomFly):
+   https://github.com/samurajank-ui/zlote-studio-automat/issues/new?template=dodaj-poradnik.yml
+Zgłoszenia (Wydawca, Katalogowy):
+   https://github.com/samurajank-ui/zlote-studio-automat/issues
+Zgłoszenia Mechanika:
+   https://github.com/samurajank-ui/zlote-studio-automat/issues?q=label%3Amechanik
+Wszystkie uruchomienia:
+   https://github.com/samurajank-ui/zlote-studio-automat/actions
+Wydawca – propozycja teraz:
+   https://github.com/samurajank-ui/zlote-studio-automat/actions/workflows/wydawca.yml
+Codzienny post:
+   https://github.com/samurajank-ui/zlote-studio-automat/actions/workflows/codziennie.yml
+Makieta – podgląd:
+   https://github.com/samurajank-ui/zlote-studio-automat/actions/workflows/makieta.yml
+Mechanik:
+   https://github.com/samurajank-ui/zlote-studio-automat/actions/workflows/mechanik.yml
+Repozytorium:
+   https://github.com/samurajank-ui/zlote-studio-automat
+
+============================================================
+KLUCZE I USTAWIENIA
+============================================================
+GitHub Secrets (tu wklejasz klucze):
+   https://github.com/samurajank-ui/zlote-studio-automat/settings/secrets/actions
+GitHub Variables:
+   https://github.com/samurajank-ui/zlote-studio-automat/settings/variables/actions
+GitHub Pages (domena):
+   https://github.com/samurajank-ui/zlote-studio-automat/settings/pages
+Meta – nowy token (Graph API Explorer):
+   https://developers.facebook.com/tools/explorer/
+Meta – kiedy wygasa token:
+   https://developers.facebook.com/tools/debug/accesstoken/
+Pinterest – aplikacje i token:
+   https://developers.pinterest.com/apps/
+MailerLite – klucz API:
+   https://dashboard.mailerlite.com/integrations/api
+MailerLite – subskrybenci:
+   https://dashboard.mailerlite.com/subscribers
+Google AI Studio (GEMINI_API_KEY):
+   https://aistudio.google.com/apikey
+Google Search Console:
+   https://search.google.com/search-console
+Cloudflare (zdjęcia AI):
+   https://dash.cloudflare.com/
+
+============================================================
+NOWA ROZMOWA Z CLAUDE
+============================================================
+Tekst na start (skopiuj i wklej jako 1. wiadomość):
+   https://github.com/samurajank-ui/zlote-studio-automat/blob/main/tools/PROMPT-NOWA-ROZMOWA.txt
+Notatki projektu:
+   https://github.com/samurajank-ui/zlote-studio-automat/blob/main/CLAUDE.md
+Opis botów:
+   https://github.com/samurajank-ui/zlote-studio-automat/blob/main/README.md
