@@ -58,6 +58,23 @@ def utm(url, source, campaign):
     return f"{url}?utm_source={source}&utm_medium=social&utm_campaign={campaign}"
 
 
+def site_link(ebook):
+    """Link do poradnika na naszej stronie (zlotestudio.pl): strona „Zajrzyj do środka”, a gdy jej nie ma –
+    strona tematu albo poradnik na stronie głównej. Tam jest przycisk do sklepu."""
+    import inside
+    base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")
+    if os.path.exists(os.path.join(DOCS, "poradnik", inside.slug(ebook), "index.html")):
+        return f"{base}/poradnik/{inside.slug(ebook)}/"
+    try:
+        import seo
+        t = seo.TOPICS.get(ebook["id"])
+        if t and os.path.exists(os.path.join(DOCS, t["slug"], "index.html")):
+            return f"{base}/{t['slug']}/"
+    except Exception:
+        pass
+    return f"{base}/"
+
+
 def generate(day):
     brand = load(os.path.join(ROOT, "data/ebooks.json"), None)
     existing = load(os.path.join(DOCS, f"media/{day.isoformat()}/meta.json"), {})
@@ -135,7 +152,7 @@ def generate(day):
             files, used_ai = makieta.build(ebook, text, out, day.toordinal())
             st = dict(st, layout="makieta-ai" if used_ai else "makieta")
             if used_ai:
-                text["full_caption"] += makieta.AI_NOTE
+                text["full_caption"] = makieta.ai_tag(text["full_caption"])
         except Exception as e:
             print(f"Makieta nie wyszła ({str(e)[:200]}) – zwykła grafika")
             files = None
@@ -149,8 +166,9 @@ def generate(day):
         "date": day.isoformat(), "format": fmt, "ebook": ebook["id"], "title": ebook["title"], "style": render.style_key(st),
         "hook": text["hook"], "caption": text["full_caption"], "source": text.get("source", "ai"),
         "points": text.get("points"), "review": text.get("review"), "biuro": kw_used, "recykling": orig["date"] if orig else None, "pin_title": text["pin_title"], "pin_description": text["pin_description"],
-        "pin_link": utm(ebook["url"], "pinterest", ebook["id"]),
-        "fb_link": utm(ebook["url"], "facebook", ebook["id"]),
+        "pin_link": utm(site_link(ebook), "pinterest", ebook["id"]),
+        "fb_link": utm(site_link(ebook), "facebook", ebook["id"]),
+        "shop_link": utm(ebook["url"], "strona", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
         "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz
     }

@@ -646,7 +646,18 @@ def build(ebook, text, outdir, seed=0, log=print):
     return files, photo is not None
 
 
-AI_NOTE = "\n\n📷 Zdjęcie wygenerowane przez AI, na ekranie prawdziwe strony poradnika."
+AI_TAG = "#grafikaAI"  # krótkie oznaczenie zdjęcia AI wśród hashtagów (bez osobnego zdania pod postem)
+
+
+def ai_tag(caption):
+    """Dopisuje AI_TAG do linii z hashtagami (albo jako ostatnią linię, gdy jej brak)."""
+    if AI_TAG in caption:
+        return caption
+    lines = caption.rstrip().split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        lines[-1] = lines[-1].rstrip() + " " + AI_TAG
+        return "\n".join(lines)
+    return caption.rstrip() + "\n\n" + AI_TAG
 
 
 if __name__ == "__main__":

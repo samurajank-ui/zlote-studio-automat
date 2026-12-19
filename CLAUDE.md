@@ -24,7 +24,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 ## Boty (szczegóły w README.md)
 - Mózg: Zwiadowca, Analityk, Strateg, Księgowy (`biuro.py`), Planista (`learn.plan`).
 - Social (IG/FB): Twórca, Redaktor (+ kalibracja), Publikator, Recykling. 2× w tygodniu (wt/sob) post „oferta” =
-  realistyczna makieta AI z Cloudflare (`makieta.py`, zawsze z dopiskiem `makieta.AI_NOTE`).
+  realistyczna makieta AI z Cloudflare (`makieta.py`, oznaczenie hashtagiem `#grafikaAI`).
 - Pinterest: Pinownik (RSS z `pages.feeds`), Magnes ruchu (`magnes.py`).
 - Google: Autor bloga, Google podpowiada, Tester tytułów, Strażnik indeksowania (`google_boty.py`), Odświeżacz,
   Ninja szybkości (`szybkosc.py`), Warsztat – darmowe PDF do druku (`warsztat.py`, pon./czw., `docs/do-druku/`).
@@ -44,7 +44,9 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   (`content.book_chunks` czyta ją zaszyfrowaną kluczem BOOKS_KEY). Materiały darmowe są skrótem, nie kopią rozdziałów.
 - Bez automatyzacji łamiącej regulaminy: żadnego auto-follow/like, masowych DM, spamu, botów do komentarzy/forów,
   kupowania linków ani sztucznego ruchu. Nie scrapujemy wyników wyszukiwania Google.
-- Żadnych zmyślonych opinii, statystyk ani faktów spoza poradników. Grafiki AI zawsze z dopiskiem, że to AI.
+- Żadnych zmyślonych opinii, statystyk ani faktów spoza poradników. Zdjęcia AI (makiety) oznaczamy krótko hashtagiem `#grafikaAI`
+  (właścicielka nie chce osobnego zdania pod postem; całkiem bez oznaczenia – ryzyko z unijnym AI Act, więc zostaje hashtag).
+- Linki w postach (Facebook, Pinterest) prowadzą na zlotestudio.pl (`main.site_link` – strona poradnika), nie do EcomFly.
 - Finanse wyłącznie edukacyjnie: bez nazw banków i produktów, bez porad prawnych i podatkowych. Bieganie: bez obietnic
   zdrowotnych, z uwagą „skonsultuj się z lekarzem”.
 - Nie dodawaj zmiennej PINTEREST_BOARDS.

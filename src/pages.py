@@ -40,7 +40,7 @@ def post_page(meta, base, ebook):
     shutil.copyfile(os.path.join(DOCS, meta["files"]["pin"]), os.path.join(folder, "pin.jpg"))
     url = f"{base}/p/{day}/"
     img = f"{base}/p/{day}/pin.jpg"
-    buy = meta["pin_link"]
+    buy = meta.get("shop_link") or meta["pin_link"]  # na naszej stronie przycisk prowadzi prosto do sklepu
     body = _esc(meta["caption"].split("\n#")[0].strip()).replace("\n", "<br>")
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
