@@ -37,6 +37,12 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   Mechanik (`mechanik.py`, workflow `mechanik.yml` co godzinę – ponawia chwilowe awarie, zatrzymuje zawieszone zadania,
   przywraca dane; resztę zgłasza w Issue „🔧 Mechanik”). Codziennego posta NIE ponawia (robi to sam learn.gate).
 
+## Studio Złotka (maskotka w Reelsach, od 19.12.2026)
+- Złotek = rysunkowa maskotka (obrazek właścicielki `assets/zlotek/wzor.png`), `src/zlotek.py` + `src/zlotek_baza.py` (klatki ust/oczu).
+  Stoi z boku „ekranu” z kartami, lipsync z głosu (Gemini, głos `ZLOTEK_VOICE` domyślnie Puck, podwyższony `ZLOTEK_PITCH` 1.12). Nie naśladujemy Myszki Miki.
+- Włącznik: `data/zlotek.json` "wlaczony" (false do akceptacji próbki). Gdy true, `render.reel` robi Reel Złotkiem, przy błędzie zwykły Reel; podpis dostaje #grafikaAI.
+- Próbka: workflow `zlotek.yml` (ręcznie) → https://zlotestudio.pl/zlotek/ . Później: serie treści poza poradnikami (rady, mit czy prawda, quiz).
+
 ## 3 testy nowych dróg zarobku (start 19.12.2026, decyzja ok. 13.02.2027) – sekcja w raporcie (`src/testy.py`)
 - Test 1 Empik: workflow `epub.yml` (ręcznie) → `tools/epub.py` składa EPUB 3 (epubcheck) → paczka 7z na hasło EBOOK_HASLO w Artifacts.
 - Test 2: zamiast osobnych płatnych arkuszy (właścicielka zrezygnowała 19.12 – trudne na telefonie) sprzedajemy **pakiet „Domowe finanse”**.
