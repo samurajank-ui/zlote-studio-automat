@@ -442,5 +442,30 @@
     },
     "fetched": "2026-12-19",
     "final": false
+  },
+  {
+    "date": "2026-12-19",
+    "format": "offer",
+    "ebook": "stewardessa",
+    "title": "Jak przejść rekrutację na stewardessę i stewarda",
+    "hook": "Myślisz, że brak lotów skreśla Twoje CV?",
+    "style": "makieta-ai|gradient|none|straight",
+    "hour": 12,
+    "source": "ai",
+    "points": [
+      "Pisz po angielsku i tylko na jedną stronę",
+      "Zastąp ogólniki liczbami i efektami",
+      "Pokaż każdą pracę z ludźmi jako atut"
+    ],
+    "review": {
+      "score": 8,
+      "hook": 7,
+      "value": 8,
+      "rewritten": true
+    },
+    "recykling": null,
+    "published_at": "2026-12-19 12:30",
+    "instagram": "18131157517926871",
+    "facebook": "1492737597254837_122109253251575797"
   }
 ]
