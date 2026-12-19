@@ -34,6 +34,8 @@ def bundle(only_live=True):
     b = dict(b, books=[books[i] for i in b["ebooks"] if i in books], sheet_items=[sheets[i] for i in b["sheets"] if i in sheets])
     num = lambda p: int(re.sub(r"\D", "", p) or 0)
     b["old"] = sum(num(x["price"]) for x in b["books"]) + sum(num(x["price"]) for x in b["sheet_items"])
+    b["save"] = b["old"] - num(b["price"])
+    b["pct"] = round(100 * b["save"] / b["old"]) if b["old"] else 0
     return b
 
 
@@ -49,7 +51,10 @@ def box(where="poradnik", ebook_id=None):
                      f'box-shadow:0 4px 12px #0003;transform:rotate({(i - 1) * 6}deg);display:block;flex:none;height:auto">' for i, e in enumerate(b["books"]))
     return (f'<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#113d34;color:#f7f1e2;border-radius:16px;padding:18px 20px;margin:24px 0;font-family:system-ui,sans-serif">'
             f'<div style="flex:none;padding-left:6px;display:flex;align-items:center">{covers}</div><div style="flex:1;min-width:220px"><div style="font-size:12px;letter-spacing:2px;color:#e6c36a;font-weight:700">TANIEJ W PAKIECIE</div>'
-            f'<strong style="font-size:20px">{html.escape(b["name"])} – {html.escape(b["price"])}</strong> <s style="opacity:.65;white-space:nowrap">{b["old"]} zł</s>'
+            f'<strong style="font-size:20px">{html.escape(b["name"])}</strong><div style="margin:4px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">'
+            f'<s style="opacity:.7;white-space:nowrap;font-size:17px">{b["old"]} zł</s><b style="font-size:28px;color:#e6c36a;white-space:nowrap">{html.escape(b["price"])}</b>'
+            f'<span style="background:#c4532d;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap">−{b["pct"]}% · oszczędzasz {b["save"]} zł</span></div>'
+            f'<div style="font-size:12px;opacity:.75">{b["old"]} zł to cena 3 poradników kupowanych osobno</div>'
             f'<p style="margin:4px 0 10px;font-size:15px;line-height:1.45">{html.escape(b["text"])}</p>'
             f'<a href="{SITE}/{SLUG}/" style="color:#113d34;background:#e6c36a;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block">Zobacz pakiet →</a></div></div>')
 
@@ -73,9 +78,13 @@ def page():
             f'<p class="lead">Trzy poradniki w jednym pliku PDF, które razem układają domowe pieniądze: wiesz, ile wydajesz, płacisz mniej za jedzenie '
             f'i odkładasz co miesiąc. Do tego plan na pierwsze 4 tygodnie. Po polsku, plik dostajesz od razu po zakupie i czytasz na telefonie, komputerze albo drukujesz.</p>'
             f'<div style="display:flex;justify-content:center;gap:8px;margin:26px 0">{fan}</div>'
+            f'<div style="text-align:center;margin:0 0 20px;font-family:system-ui,sans-serif"><s style="font-size:22px;color:#888">{b["old"]} zł</s> '
+            f'<b style="font-size:40px;color:#113d34;margin:0 8px">{html.escape(b["price"])}</b> '
+            f'<span style="background:#c4532d;color:#fff;border-radius:999px;padding:5px 12px;font-size:15px;font-weight:700;vertical-align:middle;white-space:nowrap">−{b["pct"]}% · oszczędzasz {b["save"]} zł</span>'
+            f'<div style="font-size:13px;color:#777;margin-top:6px">{b["old"]} zł to suma cen 3 poradników kupowanych osobno.</div></div>'
             f'<table style="width:100%;border-collapse:collapse;font-size:17px"><tbody>{rows}'
-            f'<tr><td style="border-top:2px solid #c9a24a;padding-top:8px">Osobno</td><td style="text-align:right;border-top:2px solid #c9a24a"><s>{b["old"]} zł</s></td></tr>'
-            f'<tr><td><strong>W pakiecie</strong></td><td style="text-align:right;font-size:24px;white-space:nowrap"><strong>{html.escape(b["price"])}</strong></td></tr></tbody></table>'
+            f'<tr><td style="border-top:2px solid #c9a24a;padding-top:8px">Kupione osobno</td><td style="text-align:right;border-top:2px solid #c9a24a"><s>{b["old"]} zł</s></td></tr>'
+            f'<tr><td><strong>W pakiecie</strong> <span style="color:#c4532d;font-weight:700;white-space:nowrap">(−{b["pct"]}%)</span></td><td style="text-align:right;font-size:24px;white-space:nowrap"><strong>{html.escape(b["price"])}</strong></td></tr></tbody></table>'
             f'<p style="text-align:center;margin:26px 0"><a class="btn" href="{buy}" style="display:inline-block;background:#113d34;color:#f7f1e2;padding:15px 28px;border-radius:12px;'
             f'text-decoration:none;font:700 19px system-ui,sans-serif">Kup pakiet – {html.escape(b["price"])}</a></p>'
             f'<h2>Jak to działa razem</h2><ol><li><strong>Tydzień 1 – budżet:</strong> zapisujesz wydatki i widzisz, gdzie uciekają pieniądze.</li>'

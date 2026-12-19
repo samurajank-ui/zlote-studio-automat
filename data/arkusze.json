@@ -6,7 +6,7 @@
    "id": "pakiet",
    "name": "Pakiet „Domowe finanse”",
    "price": "69 zł",
-   "url": "",
+   "url": "https://zlote-studio-2.ecomfly.store/p/pakiet-domowe-finanse-3-poradniki-pdf-w-jednym-pliku",
    "bundle": true,
    "ebooks": [
     "budzet",
@@ -21,7 +21,8 @@
     "plan-oszczedzania",
     "obiady-na-tydzien"
    ],
-   "text": "3 poradniki PDF w jednym pliku (budżet, rok oszczędzania, tanie gotowanie) + plan na pierwsze 4 tygodnie. Osobno 119 zł."
+   "text": "3 poradniki PDF w jednym pliku (budżet, rok oszczędzania, tanie gotowanie) + plan na pierwsze 4 tygodnie.",
+   "since": "2026-12-19"
   }
  ]
 }
