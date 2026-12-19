@@ -36,11 +36,14 @@ def apply(body):
         msg = f"Zdjęto przycisk arkusza **{item['name']}** ze stron narzędzi."
     elif SHOP.match(link):
         item["url"] = link.split("?")[0]
+        item.setdefault("since", __import__("datetime").date.today().isoformat())
         if re.match(r"^\d+([,.]\d+)?\s*zł$", price):
             item["price"] = price
-        msg = (f"Gotowe ✅ Arkusz **{item['name']}** ({item['price']}) ma teraz przycisk na stronach: "
+        extra = ("\n\nPakiet ma też własną stronę: https://zlotestudio.pl/pakiet-domowe-finanse/ , ramki na stronach poradników z pakietu "
+                 "i na stronie głównej oraz 2 piny." if item.get("bundle") else "")
+        msg = (f"Gotowe ✅ **{item['name']}** ({item['price']}) ma teraz przycisk na stronach: "
                + ", ".join(f"https://zlotestudio.pl/narzedzia/{t}/" for t in item["tools"])
-               + "\n\nStrona odświeży się w ciągu kilku minut. Wyniki testu zobaczysz w raporcie (zakładka z testami).")
+               + extra + "\n\nStrona odświeży się w ciągu kilku minut. Wyniki testu zobaczysz w raporcie (zakładka z testami).")
     else:
         return False, "Link musi prowadzić do sklepu EcomFly (https://...ecomfly.store/p/...)."
     json.dump(data, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -63,6 +63,7 @@ def url(ebook):
 
 def page(ebook, info):
     import blog
+    import pakiet
     import reviews
     import seo
     buy = f"{ebook['url']}?utm_source=strona&utm_medium=podglad&utm_campaign={ebook['id']}"
@@ -108,6 +109,7 @@ def page(ebook, info):
 <div class="paper"><p class="lbl">Spis treści</p><ol class="toc2">{toc}</ol></div>
 <div class="paper"><p class="lbl">Fragment wstępu</p><div class="frag"><p>{html.escape(paras)}</p></div></div>
 <p class="more">To tylko początek – cały plan krok po kroku znajdziesz w poradniku.</p>
+{pakiet.box(ebook_id=ebook['id'])}
 {reviews.section(ebook['id'])}
 <div class="cta"><img src="{cover}" alt=""><div><strong>{html.escape(ebook['title'])}</strong>
 <p style="font-size:16px;margin:6px 0">Ponad {info['pages']} {plural(info['pages'], 'strona', 'strony', 'stron')} konkretów{', szablony do wydruku' if tpl else ''}. PDF dostajesz od razu po zakupie.</p>

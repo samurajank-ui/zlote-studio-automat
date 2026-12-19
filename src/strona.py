@@ -190,6 +190,8 @@ def druk_block():
 
 def build(brand):
     import seo
+    import pakiet
+    pakiet_box = pakiet.box("strona")
     import social
     books = {e["id"]: e for e in brand["ebooks"]}
     order = [books[i] for i in ORDER if i in books] + [e for e in brand["ebooks"] if e["id"] not in ORDER]
@@ -243,7 +245,7 @@ def build(brand):
 <!--HUBS--><nav class="topics" aria-label="Tematy"><div class="wrap"><span>Tematy:</span>{hubs}</div></nav><!--/HUBS-->
 <main id="poradniki"><div class="wrap"><div class="head"><div><h2>Poradniki</h2><p>Wybierz temat – każdy poradnik to gotowy plan działania.</p></div>
 <a href="{brand.get('shop', '')}?utm_source=strona&utm_medium=www&utm_campaign=wszystkie">Wszystkie w sklepie →</a></div>
-<div class="grid">{''.join(_card(e) for e in order)}</div></div></main>
+{pakiet_box}<div class="grid">{''.join(_card(e) for e in order)}</div></div></main>
 <section class="block"><div class="wrap"><div class="head"><div><h2>Jak to działa</h2></div></div><div class="steps">
 <div class="step"><b>1</b><h3>Wybierz temat</h3><p>Zajrzyj do środka i sprawdź spis treści oraz przykładowe strony.</p></div>
 <div class="step"><b>2</b><h3>Kup w sklepie</h3><p>Płacisz raz – bez abonamentu. Linki prowadzą prosto do naszego sklepu.</p></div>

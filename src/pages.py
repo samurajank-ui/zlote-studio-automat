@@ -118,6 +118,11 @@ def feeds(base, brand):
     posts += magnes.pins(base, dt.date.today().isoformat())
     import warsztat  # piny darmowych materiałów do druku (plany, tabele, trackery)
     posts += warsztat.pins(base, dt.date.today().isoformat())
+    try:
+        import pakiet  # piny pakietu (gdy ma link do sklepu)
+        posts += pakiet.pins(base, dt.date.today().isoformat())
+    except Exception as e:
+        print("Pakiet – piny: błąd", e)
     posts.sort(key=lambda m: (m["date"], "link" in m), reverse=True)
 
     def write(name, items, title):

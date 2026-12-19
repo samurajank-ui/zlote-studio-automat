@@ -194,6 +194,11 @@ Kierunek główny: kategorie Pieniądze/Praca (albo wybór w formularzu), maks. 
 - **Angielskie printables**: `node tools/en_printables.js` robi PDF-y i piny w `docs/en/<slug>/`; `src/english.py` (w przebudowie strony)
   robi strony /en/ i kanał `docs/rss-en.xml` (piny po 1 co 2 dni). Tablica po angielsku w Pintereście czyta ten kanał.
 
+## Pakiet „Domowe finanse” (src/pakiet.py)
+3 poradniki (budżet, oszczędzanie, gotowanie) + 3 arkusze + „Zacznij tutaj” za 79 zł. Dane: wpis z `"bundle": true` w `data/arkusze.json`.
+Po podłączeniu linku (zgłoszenie „📊 Podłącz arkusz” → pakiet) powstaje strona /pakiet-domowe-finanse/, ramki „Taniej w pakiecie”
+na stronie głównej, na stronach 3 poradników i na kalkulatorach, a w rss.xml 2 piny (co 7 dni). Grafiki: `node tools/pakiet_grafiki.js`.
+
 ## Darmowe narzędzia (src/narzedzia.py → docs/narzedzia/)
 Sześć narzędzi liczonych w przeglądarce (bez logowania i bez wysyłania danych), każde z FAQ, danymi dla Google, pinami i ramką w artykułach:
 - finanse (`narzedzia.js`): plan oszczędzania / wyzwanie 52 tygodni, poduszka finansowa, plan spłaty długów, ile godzin pracy;

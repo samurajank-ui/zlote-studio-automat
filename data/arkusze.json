@@ -1,15 +1,64 @@
 {
-  "_opis": "Płatne arkusze (Excel / Arkusze Google) – test 2. Ramka pojawia się na stronach narzędzi dopiero, gdy 'url' nie jest pusty. Link wkleja właścicielka przez zgłoszenie „Podłącz arkusz” (workflow arkusz.yml).",
-  "start": "2026-12-19",
-  "arkusze": [
-    {"id": "budzet", "name": "Budżet domowy – arkusz na cały rok", "price": "19 zł", "url": "",
-     "tools": ["ile-godzin-pracy", "plan-splaty-dlugow", "poduszka-finansowa"],
-     "text": "Wpisujesz wydatki, a arkusz sam liczy plan i wykonanie w każdej kategorii, miesiąc po miesiącu – z wykresem i wydatkami nieregularnymi. Excel i Arkusze Google."},
-    {"id": "oszczedzanie", "name": "Plan oszczędzania i wyzwanie 52 tygodni – arkusz", "price": "15 zł", "url": "",
-     "tools": ["plan-oszczedzania", "poduszka-finansowa"],
-     "text": "Do 8 celów z paskiem postępu, rejestr wpłat, wyzwanie 52 tygodni do odhaczania i kalkulator poduszki – wszystko liczy się samo. Excel i Arkusze Google."},
-    {"id": "obiady", "name": "Planer obiadów z automatyczną listą zakupów – arkusz", "price": "15 zł", "url": "",
-     "tools": ["obiady-na-tydzien"],
-     "text": "Planujesz obiady do 4 tygodni naprzód, a lista zakupów według działów sklepu liczy się sama – także koszt tygodnia i porcji. Excel i Arkusze Google."}
-  ]
+ "_opis": "Płatne arkusze (Excel / Arkusze Google) – test 2. Ramka pojawia się na stronach narzędzi dopiero, gdy 'url' nie jest pusty. Link wkleja właścicielka przez zgłoszenie „Podłącz arkusz” (workflow arkusz.yml). Wpis 'pakiet' (bundle) = pakiet kilku produktów: strona /pakiet-domowe-finanse/, ramki na stronach poradników, piny (src/pakiet.py).",
+ "start": "2026-12-19",
+ "arkusze": [
+  {
+   "id": "budzet",
+   "name": "Budżet domowy – arkusz na cały rok",
+   "price": "19 zł",
+   "url": "",
+   "tools": [
+    "ile-godzin-pracy",
+    "plan-splaty-dlugow",
+    "poduszka-finansowa"
+   ],
+   "text": "Wpisujesz wydatki, a arkusz sam liczy plan i wykonanie w każdej kategorii, miesiąc po miesiącu – z wykresem i wydatkami nieregularnymi. Excel i Arkusze Google."
+  },
+  {
+   "id": "oszczedzanie",
+   "name": "Plan oszczędzania i wyzwanie 52 tygodni – arkusz",
+   "price": "15 zł",
+   "url": "",
+   "tools": [
+    "plan-oszczedzania",
+    "poduszka-finansowa"
+   ],
+   "text": "Do 8 celów z paskiem postępu, rejestr wpłat, wyzwanie 52 tygodni do odhaczania i kalkulator poduszki – wszystko liczy się samo. Excel i Arkusze Google."
+  },
+  {
+   "id": "obiady",
+   "name": "Planer obiadów z automatyczną listą zakupów – arkusz",
+   "price": "15 zł",
+   "url": "",
+   "tools": [
+    "obiady-na-tydzien"
+   ],
+   "text": "Planujesz obiady do 4 tygodni naprzód, a lista zakupów według działów sklepu liczy się sama – także koszt tygodnia i porcji. Excel i Arkusze Google."
+  },
+  {
+   "id": "pakiet",
+   "name": "Pakiet „Domowe finanse”",
+   "price": "79 zł",
+   "url": "",
+   "bundle": true,
+   "ebooks": [
+    "budzet",
+    "oszczedzanie",
+    "gotowanie"
+   ],
+   "sheets": [
+    "budzet",
+    "oszczedzanie",
+    "obiady"
+   ],
+   "tools": [
+    "ile-godzin-pracy",
+    "plan-splaty-dlugow",
+    "poduszka-finansowa",
+    "plan-oszczedzania",
+    "obiady-na-tydzien"
+   ],
+   "text": "3 poradniki PDF (budżet, rok oszczędzania, tanie gotowanie) + 3 arkusze do Excela i Arkuszy Google + plan na pierwsze 4 tygodnie. Osobno 168 zł."
+  }
+ ]
 }

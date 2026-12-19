@@ -16,6 +16,7 @@ body:
         - "budzet – Budżet domowy na cały rok"
         - "oszczedzanie – Plan oszczędzania i wyzwanie 52 tygodni"
         - "obiady – Planer obiadów z listą zakupów"
+        - "pakiet – Pakiet Domowe finanse (3 poradniki + 3 arkusze)"
     validations:
       required: true
   - type: input

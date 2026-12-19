@@ -431,6 +431,10 @@ def sheets():
 def _sheet_box(slug):
     out = ""
     for a in sheets():
+        if slug in a.get("tools", []) and a.get("bundle"):
+            import pakiet
+            out += pakiet.box("narzedzia")
+            continue
         if slug in a.get("tools", []):
             link = f"{a['url']}{'&' if '?' in a['url'] else '?'}utm_source=narzedzia&utm_medium=www&utm_campaign=arkusz-{a['id']}&utm_content={slug}"
             out += (f'<div class="zs-cta zs-sheet"><div style="font-size:54px;line-height:1;flex:none">📊</div><div><strong>{html.escape(a["name"])}</strong>'

@@ -461,6 +461,11 @@ def run(day, brand, base, force=False, article=True):
     import warsztat
     hubs += warsztat.urls()  # darmowe materiały do druku
     try:
+        import pakiet  # pakiet „Domowe finanse” (gdy ma link do sklepu)
+        hubs += pakiet.page()
+    except Exception as e:
+        print("Pakiet: błąd", e)
+    try:
         import english  # test 3: angielskie printables (/en/, rss-en.xml)
         hubs += english.build()
     except Exception as e:  # test nie może zatrzymać bloga
