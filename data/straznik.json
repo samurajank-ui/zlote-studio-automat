@@ -1,6 +1,14 @@
 {
-  "date": "2026-12-18",
-  "internal": [],
+  "date": "2026-12-19",
+  "internal": [
+    {
+      "link": "/maile/tydzien-2026-51/{$unsubscribe}",
+      "na_stronach": [
+        "/maile/tydzien-2026-51/mail.html"
+      ],
+      "ile": 1
+    }
+  ],
   "shop": [
     {
       "ebook": "budzet",
@@ -71,6 +79,26 @@
       "price_ok": true,
       "price": "39 zł",
       "unknown_days": 0
+    },
+    {
+      "ebook": "rozmowa",
+      "title": "Rozmowa kwalifikacyjna, po której dzwonią",
+      "url": "https://zlote-studio-2.ecomfly.store/p/rozmowa-kwalifikacyjna-po-ktorej-dzwonia",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "39 zł",
+      "unknown_days": 0
+    },
+    {
+      "ebook": "gotowanie",
+      "title": "Tanie gotowanie na cały tydzień",
+      "url": "https://zlote-studio-2.ecomfly.store/p/tanie-gotowanie-na-caly-tydzien",
+      "code": 200,
+      "ok": true,
+      "price_ok": true,
+      "price": "35 zł",
+      "unknown_days": 0
     }
   ],
   "bio": {
@@ -106,6 +134,16 @@
       "ok": true
     },
     {
+      "path": "/narzedzia/poduszka-finansowa/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/plan-oszczedzania/",
+      "code": 200,
+      "ok": true
+    },
+    {
       "path": "/narzedzia/plan-splaty-dlugow/",
       "code": 200,
       "ok": true
@@ -116,12 +154,12 @@
       "ok": true
     },
     {
-      "path": "/narzedzia/poduszka-finansowa/",
+      "path": "/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
       "code": 200,
       "ok": true
     },
     {
-      "path": "/narzedzia/plan-oszczedzania/",
+      "path": "/narzedzia/obiady-na-tydzien/",
       "code": 200,
       "ok": true
     }

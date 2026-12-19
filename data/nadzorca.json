@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "checks": [
   {
    "id": "posty",
@@ -19,14 +19,21 @@
    "id": "blog",
    "name": "Blog",
    "status": "ok",
-   "msg": "Ostatni artykuł 2 dni temu.",
+   "msg": "Ostatni artykuł 1 dni temu.",
    "how": ""
   },
   {
    "id": "biuro",
    "name": "Biuro słów kluczowych",
-   "status": "info",
-   "msg": "Jeszcze nie ruszyło.",
+   "status": "ok",
+   "msg": "51 haseł w banku.",
+   "how": ""
+  },
+  {
+   "id": "magnes",
+   "name": "Magnes ruchu",
+   "status": "ok",
+   "msg": "3 pinów w 7 dni.",
    "how": ""
   },
   {
@@ -47,7 +54,7 @@
    "id": "gsc",
    "name": "Dane z Google",
    "status": "ok",
-   "msg": "Ostatnie dane z Google 3 dni temu.",
+   "msg": "Ostatnie dane z Google 4 dni temu.",
    "how": ""
   },
   {
@@ -60,32 +67,28 @@
   {
    "id": "u_oferta",
    "name": "Realistyczna makieta",
-   "status": "warn",
-   "msg": "Brak makiety od 12 dni – wymuszono realistyczną makietę na jutro (19.12).",
+   "status": "ok",
+   "msg": "Ostatnia 1 dni temu (plan: 2× w tygodniu).",
+   "how": ""
+  },
+  {
+   "id": "u_druk",
+   "name": "Warsztat (do druku)",
+   "status": "ok",
+   "msg": "1 materiałów, ostatni 1 dni temu.",
    "how": ""
   },
   {
    "id": "rozmiar",
    "name": "Rozmiar strony",
    "status": "ok",
-   "msg": "21 MB z limitu 1000 MB.",
+   "msg": "27 MB z limitu 1000 MB.",
    "how": ""
   }
  ],
- "actions": [
-  "Wymuszono realistyczną makietę na jutro (19.12)."
- ],
- "flags": {
-  "force_offer": {
-   "until": "2026-12-19",
-   "why": "Brak makiety od 12 dni"
-  }
- },
- "tries": {
-  "u_oferta": [
-   "2026-12-18"
-  ]
- },
+ "actions": [],
+ "flags": {},
+ "tries": {},
  "plan_seen": [
   {
    "date": "2026-12-18",
@@ -100,13 +103,22 @@
     "e:oszczedzanie": "2026-12-22",
     "f:post": "2026-12-23"
    }
+  },
+  {
+   "date": "2026-12-19",
+   "next": {
+    "f:offer": "2026-12-19",
+    "e:stewardessa": "2026-12-19",
+    "f:post": "2026-12-20",
+    "e:cv": "2026-12-20",
+    "f:reel": "2026-12-21",
+    "e:budzet": "2026-12-21",
+    "e:oszczedzanie": "2026-12-22",
+    "f:carousel": "2026-12-23"
+   }
   }
  ],
- "missing_since": {
-  "hb_linkownik": "2026-12-18",
-  "hb_ninja": "2026-12-18",
-  "hb_warsztat": "2026-12-18"
- },
+ "missing_since": {},
  "history": [
   {
    "date": "2026-12-18",

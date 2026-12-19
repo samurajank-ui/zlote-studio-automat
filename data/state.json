@@ -5,7 +5,7 @@
     "nauka": 2,
     "bieganie": 2,
     "oszczedzanie": 3,
-    "stewardessa": 1,
+    "stewardessa": 2,
     "przemysliwanie": 1
   },
   "history": [
@@ -137,6 +137,13 @@
       "ebook": "bieganie",
       "hook": "Siedzisz 8h przy biurku i padasz w biegu?",
       "style": "split|cover|circles|tablet"
+    },
+    {
+      "date": "2026-12-19",
+      "format": "offer",
+      "ebook": "stewardessa",
+      "hook": "Myślisz, że brak lotów skreśla Twoje CV?",
+      "style": "makieta-ai|gradient|none|straight"
     }
   ],
   "chunk_index": {
@@ -145,7 +152,7 @@
     "nauka": 2,
     "bieganie": 2,
     "oszczedzanie": 3,
-    "stewardessa": 1,
+    "stewardessa": 2,
     "przemysliwanie": 1
   },
   "hooks": {
@@ -173,7 +180,8 @@
       "Noworoczne postanowienie: gdzie odkładać?"
     ],
     "stewardessa": [
-      "Jak nie przegapić naboru na stewardessę?"
+      "Jak nie przegapić naboru na stewardessę?",
+      "Myślisz, że brak lotów skreśla Twoje CV?"
     ],
     "przemysliwanie": [
       "Gonitwa myśli przed rozmową o pracę?"
@@ -204,7 +212,8 @@
       "bottom|light|none|tilt"
     ],
     "stewardessa": [
-      "quote|light|dots|tilt"
+      "quote|light|dots|tilt",
+      "split|gradient|none|straight"
     ],
     "przemysliwanie": [
       "top|accent|circles|stack"

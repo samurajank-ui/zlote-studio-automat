@@ -1,5 +1,19 @@
 {
-  "days": {},
+  "days": {
+    "2026-12-19": {
+      "total": 4,
+      "groups": {
+        "checklisty": 3
+      },
+      "forms": {
+        "Checklisty": {
+          "opens": 271,
+          "signups": 4,
+          "type": "embedded"
+        }
+      }
+    }
+  },
   "errors": [],
   "campaigns": {},
   "news": [
@@ -14,9 +28,9 @@
       "url": "https://zlotestudio.pl/maile/tydzien-2026-51/"
     }
   ],
-  "key": false,
+  "key": true,
   "welcome": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "mails": 5,
     "url": "https://zlotestudio.pl/maile/powitanie/"
   }

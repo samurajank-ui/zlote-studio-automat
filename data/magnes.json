@@ -74,6 +74,81 @@
     "#praca",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "n": 1,
+   "dest": "lista:oszczedzanie",
+   "kind": "lista",
+   "ebook": "oszczedzanie",
+   "phrase": "jak oszczędzać pieniądze",
+   "phrase_source": "temat",
+   "title": "Jak oszczędzać pieniądze? Pobierz darmową checklistę PDF na pierwszy tydzień oszczędzania.",
+   "description": "Zastanawiasz się, jak oszczędzać pieniądze bez zgadywania? Po zapisie na e-mail odbierz darmową checklistę PDF do wydruku „Start oszczędzania w 7 dni”. Dowiedz się, jak przejrzeć wydatki z 3 miesięcy, wyliczyć margines, ustalić stały przelew na oszczędności w dniu wypłaty oraz wybrać wyzwanie 52 tygodni. Zrealizuj proste kroki w pierwszym tygodniu. Zapisz pina na później.",
+   "hook": "Plan na pierwszy tydzień oszczędzania krok po kroku",
+   "ai": true,
+   "img": "magnes/2026-12-19/1.jpg",
+   "style": "bottom|cover|dots|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-19-1&utm_term=oszczedzanie",
+   "dest_title": "Start oszczędzania w 7 dni",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "n": 2,
+   "dest": "lista:rozmowa",
+   "kind": "lista",
+   "ebook": "rozmowa",
+   "phrase": "rozmowa kwalifikacyjna",
+   "phrase_source": "google",
+   "title": "Rozmowa kwalifikacyjna: darmowa checklista PDF z planem na 48 godzin",
+   "description": "Rozmowa kwalifikacyjna nie musi być stresująca! Pobierz darmową checklistę PDF do druku po zapisie na e-mail. Ten plan na 48 godzin pomoże Ci dopasować doświadczenie do wymagań, przećwiczyć wypowiedź do 90 sekund i przygotować pytania do rekrutera. Zadbaj o każdy szczegół przed rozmową o pracę. Zapisz pina na później.",
+   "hook": "Czeka Cię rozmowa o pracę? Sprawdź plan na 48h!",
+   "ai": true,
+   "img": "magnes/2026-12-19/2.jpg",
+   "style": "quote|gradient|circles|stack",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-19-2&utm_term=rozmowa",
+   "dest_title": "Rozmowa kwalifikacyjna: plan na 48 godzin",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "n": 3,
+   "dest": "lista:budzet",
+   "kind": "lista",
+   "ebook": "budzet",
+   "phrase": "budżet domowy pdf darmowy",
+   "phrase_source": "google",
+   "title": "Budżet domowy PDF darmowy – zrób mapę pieniędzy w 7 krokach",
+   "description": "Pobierz budżet domowy PDF darmowy i ułóż plan działania! Darmowa checklista PDF do wydruku „Pierwszy tydzień z budżetem” przeprowadzi Cię przez 7 prostych kroków. Zrobisz mapę swoich pieniędzy, spiszesz wydatki stałe, stworzysz listę wydatków nieregularnych i sprawdzisz subskrypcje. Dowiesz się też, jak robić cotygodniowy przegląd. Zapisz pina na później.",
+   "hook": "Jak zrobić mapę swoich pieniędzy w 7 dni?",
+   "ai": true,
+   "img": "magnes/2026-12-19/3.jpg",
+   "style": "bottom|accent|stripes|stack",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-19-3&utm_term=budzet",
+   "dest_title": "Pierwszy tydzień z budżetem",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
   }
  ]
 }
