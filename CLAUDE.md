@@ -39,14 +39,15 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 
 ## 3 testy nowych dróg zarobku (start 19.12.2026, decyzja ok. 13.02.2027) – sekcja w raporcie (`src/testy.py`)
 - Test 1 Empik: workflow `epub.yml` (ręcznie) → `tools/epub.py` składa EPUB 3 (epubcheck) → paczka 7z na hasło EBOOK_HASLO w Artifacts.
-- Test 2 płatne arkusze: 3 pliki xlsx wysłane właścicielce w czacie (generator NIE jest w repo – to płatny produkt).
-  Linki z EcomFly podłącza zgłoszenie „📊 Podłącz arkusz” (`arkusz.yml` → `src/arkusze.py` → `data/arkusze.json`); ramka w `narzedzia._sheet_box`.
+- Test 2: zamiast osobnych płatnych arkuszy (właścicielka zrezygnowała 19.12 – trudne na telefonie) sprzedajemy **pakiet „Domowe finanse”**.
+  Link z EcomFly podłącza zgłoszenie „📦 Podłącz pakiet” (`arkusz.yml` → `src/arkusze.py` → `data/arkusze.json`).
 - Test 3 angielski (bez sklepu): `node tools/en_printables.js` (PDF + piny, raz), `src/english.py` (strony /en/, `docs/rss-en.xml`,
   9 pinów po 1 co 2 dni, `data/en.json`, opcjonalny formularz MailerLite `ml_form`). Pomiar: statystyki Pinteresta.
 - Kierunek główny od 19.12.2026: „pieniądze w domu” (budżet, oszczędzanie, gotowanie) + drabinka: darmowe narzędzia → arkusze → poradniki →
-  **pakiet „Domowe finanse” 79 zł** (3 poradniki + 3 arkusze + PDF „Zacznij tutaj”; osobno 168 zł). `src/pakiet.py`: strona /pakiet-domowe-finanse/,
+  **pakiet „Domowe finanse” 69 zł** = jeden PDF (172 s.: okładka, spis, „Zacznij tutaj” 4 s., budżet, rok oszczędzania, gotowanie; osobno 119 zł).
+  PDF złożony poza repo (płatna treść). `src/pakiet.py`: strona /pakiet-domowe-finanse/,
   ramki (strona główna, poradniki z pakietu, kalkulatory), 2 piny – wszystko dopiero, gdy wpis "pakiet" w `data/arkusze.json` ma url
-  (zgłoszenie „Podłącz arkusz”, opcja pakiet). Grafiki: `node tools/pakiet_grafiki.js`. Nowych poradników w tematach pobocznych nie dokładamy.
+  (zgłoszenie „📦 Podłącz pakiet”). Grafiki: `node tools/pakiet_grafiki.js`. Nowych poradników w tematach pobocznych nie dokładamy.
 - Po teście: wpisać prawdziwe liczby do `tools/symulacja_sciezek.py` i przeliczyć.
 
 ## Zasady, których zawsze się trzymasz

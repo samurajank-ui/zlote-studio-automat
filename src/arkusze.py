@@ -1,4 +1,4 @@
-"""Podłączenie płatnego arkusza (test 2): czyta zgłoszenie „Podłącz arkusz” i wpisuje link do data/arkusze.json.
+"""Podłączenie pakietu (dawniej płatnych arkuszy): czyta zgłoszenie „📦 Podłącz pakiet” i wpisuje link do data/arkusze.json.
 
 Uruchamiane przez .github/workflows/arkusz.yml (env ISSUE_BODY, REPORT). Ramkę na stronach narzędzi robi narzedzia._sheet_box.
 """
@@ -24,16 +24,16 @@ def fields(body):
 
 def apply(body):
     f = fields(body)
-    sid = (f.get("który arkusz", "").split("–")[0]).strip()
-    link = f.get("link do arkusza w ecomfly", "").strip()
-    price = f.get("cena (opcjonalnie, np. 19 zł)", "").strip()
+    sid = ((f.get("który produkt") or f.get("który arkusz", "")).split("–")[0]).strip()
+    link = (f.get("link do produktu w ecomfly") or f.get("link do arkusza w ecomfly", "")).strip()
+    price = next((v for k, v in f.items() if k.startswith("cena")), "").strip()
     data = json.load(open(PATH, encoding="utf-8"))
     item = next((a for a in data["arkusze"] if a["id"] == sid), None)
     if not item:
-        return False, f"Nie rozpoznaję arkusza „{sid}”."
+        return False, f"Nie rozpoznaję produktu „{sid}”."
     if link.lower() == "usuń" or link.lower() == "usun":
         item["url"] = ""
-        msg = f"Zdjęto przycisk arkusza **{item['name']}** ze stron narzędzi."
+        msg = f"Zdjęto **{item['name']}** ze strony."
     elif SHOP.match(link):
         item["url"] = link.split("?")[0]
         item.setdefault("since", __import__("datetime").date.today().isoformat())
@@ -41,7 +41,7 @@ def apply(body):
             item["price"] = price
         extra = ("\n\nPakiet ma też własną stronę: https://zlotestudio.pl/pakiet-domowe-finanse/ , ramki na stronach poradników z pakietu "
                  "i na stronie głównej oraz 2 piny." if item.get("bundle") else "")
-        msg = (f"Gotowe ✅ **{item['name']}** ({item['price']}) ma teraz przycisk na stronach: "
+        msg = (f"Gotowe ✅ **{item['name']}** ({item['price']}) ma teraz ramkę na kalkulatorach: "
                + ", ".join(f"https://zlotestudio.pl/narzedzia/{t}/" for t in item["tools"])
                + extra + "\n\nStrona odświeży się w ciągu kilku minut. Wyniki testu zobaczysz w raporcie (zakładka z testami).")
     else:

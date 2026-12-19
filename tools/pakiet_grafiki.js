@@ -1,4 +1,4 @@
-// Grafiki pakietu „Domowe finanse”: 2 piny (docs/pakiet-domowe-finanse/pin-1.jpg, pin-2.jpg) i kwadratowa okładka do sklepu (okladka.jpg).
+// Grafiki pakietu „Domowe finanse” (3 poradniki w jednym PDF): 2 piny (docs/pakiet-domowe-finanse/pin-1.jpg, pin-2.jpg) i kwadratowa okładka do sklepu (okladka.jpg).
 // Uruchom raz: node tools/pakiet_grafiki.js
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -14,14 +14,14 @@ const FONTS = `@font-face{font-family:Fr;font-weight:900;src:url(${F('fraunces-l
 @font-face{font-family:In;font-weight:700;src:url(${F('inter-latin-ext-700-normal.woff2')});unicode-range:U+0100-024F,U+2000-206F}`;
 const fan = (w, top) => ['budzet', 'oszczedzanie', 'gotowanie'].map((id, i) =>
   `<img src="${C(id)}" style="position:absolute;width:${w}px;left:50%;top:${top + (i === 1 ? -30 : 0)}px;transform:translateX(${(i - 1) * w * 0.84 - w / 2}px) rotate(${(i - 1) * 7}deg);z-index:${i === 1 ? 3 : 1};border-radius:10px;box-shadow:0 26px 60px rgba(0,0,0,.35)">`).join('');
-const sheets = (top) => `<div style="position:absolute;left:0;right:0;top:${top}px;display:flex;justify-content:center;gap:16px">${['📊 Budżet na cały rok', '📊 Plan oszczędzania', '📊 Planer obiadów'].map(t => `<span style="background:#fff;color:#113d34;font:700 26px In;padding:12px 18px;border-radius:12px;box-shadow:0 8px 20px #0002">${t}</span>`).join('')}</div>`;
+const sheets = (top) => `<div style="position:absolute;left:0;right:0;top:${top}px;display:flex;justify-content:center;gap:16px">${['📘 3 poradniki w 1 pliku', '🗓 Plan na 4 tygodnie', '⚡ PDF od razu'].map(t => `<span style="background:#fff;color:#113d34;font:700 26px In;padding:12px 18px;border-radius:12px;box-shadow:0 8px 20px #0002">${t}</span>`).join('')}</div>`;
 const pages = [
-  ['pin-1.jpg', 1000, 1500, `<div class="lab">PAKIET · 3 PORADNIKI + 3 ARKUSZE</div><div class="t" style="top:150px">Domowe finanse<br>w jednym pakiecie</div>
+  ['pin-1.jpg', 1000, 1500, `<div class="lab">PAKIET · 3 PORADNIKI PDF</div><div class="t" style="top:150px">Domowe finanse<br>w jednym pakiecie</div>
    <div class="s" style="top:390px">Budżet · oszczędzanie · tanie gotowanie</div>${fan(330, 540)}${sheets(1150)}
-   <div class="bot">PDF + Excel / Arkusze Google · <b>zlotestudio.pl</b></div>`],
+   <div class="bot">Budżet + oszczędzanie + gotowanie · <b>zlotestudio.pl</b></div>`],
   ['pin-2.jpg', 1000, 1500, `<div class="lab">PLAN NA 4 TYGODNIE</div><div class="t" style="top:150px">Wiesz, ile wydajesz.<br>Jesz taniej.<br>Odkładasz.</div>
    ${fan(310, 660)}${sheets(1200)}<div class="bot">Pakiet „Domowe finanse” · <b>zlotestudio.pl</b></div>`],
-  ['okladka.jpg', 1600, 1600, `<div class="lab" style="top:90px;font-size:30px">PAKIET · 3 PORADNIKI PDF + 3 ARKUSZE</div><div class="t" style="top:170px;font-size:110px">Domowe finanse</div>
+  ['okladka.jpg', 1600, 1600, `<div class="lab" style="top:90px;font-size:30px">PAKIET · 3 PORADNIKI PDF W JEDNYM PLIKU</div><div class="t" style="top:170px;font-size:110px">Domowe finanse</div>
    <div class="s" style="top:330px;font-size:42px">Budżet · oszczędzanie · tanie gotowanie</div>${fan(420, 470)}${sheets(1250).replace(/26px/g, '34px')}`],
 ];
 (async () => {

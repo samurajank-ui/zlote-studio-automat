@@ -44,7 +44,7 @@ def section(today=None):
     left = (s["decision"] - (today or dt.date.today())).days
     bar = min(100, max(0, round(100 * s["day"] / (WEEKS * 7))))
     ark_rows = "".join(f'<li>{"✅" if a in s["live"] else "⏳"} {html.escape(a["name"])} ({html.escape(a["price"])})'
-                       + ("" if a in s["live"] else " – czeka na link z EcomFly (zgłoszenie „Podłącz arkusz”)") + "</li>" for a in s["ark"])
+                       + ("" if a in s["live"] else " – czeka na link z EcomFly (zgłoszenie „📦 Podłącz pakiet”)") + "</li>" for a in s["ark"])
     card = lambda t, body: f'<div style="flex:1;min-width:240px;background:#fff;border:1px solid #e6dcc3;border-radius:14px;padding:14px 16px"><b>{t}</b>{body}</div>'
     return f"""<section><h2>🧪 3 testy nowych dróg zarobku</h2>
 <p class="note">Start 19.12.2026 · dzień {max(0, s['day'])} z {WEEKS * 7} · decyzja ok. {s['decision'].strftime('%d.%m.%Y')}
@@ -53,8 +53,8 @@ def section(today=None):
 <div style="display:flex;gap:14px;flex-wrap:wrap">
 {card('1 · Empik Selfpublishing (EPUB)', '<p class="note">Pliki: Actions → „EPUB dla Empiku (test 1)” → paczka na hasło. Wgrywasz 2–3 tytuły w panelu Empiku.</p>'
       '<p class="note"><b>Co mierzymy:</b> sprzedane sztuki i przychód w panelu Empiku. Automat ich nie widzi – zapisz je po teście.</p>')}
-{card('2 · Płatne arkusze (Excel / Google)', f'<ul style="margin:6px 0 6px 18px;padding:0;font-size:14px">{ark_rows}</ul>'
-      '<p class="note"><b>Co mierzymy:</b> sprzedaż arkuszy w EcomFly (link ma znacznik utm_campaign=arkusz-…).</p>')}
+{card('2 · Pakiet „Domowe finanse” (PL)', f'<ul style="margin:6px 0 6px 18px;padding:0;font-size:14px">{ark_rows}</ul>'
+      '<p class="note">Osobne płatne arkusze odłożone (trudne na telefonie). <b>Co mierzymy:</b> sprzedaż pakietu w EcomFly (znacznik utm_campaign=pakiet).</p>')}
 {card('3 · Angielskie printables', f'<p class="note">Strona zlotestudio.pl/en/ · piny w kanale rss-en.xml: <b>{s["pins_due"]} z {s["pins_all"]}</b>'
       f' · zapis na maila: {"włączony ✅" if s["ml"] else "wyłączony (opcjonalny)"}.</p>'
       '<p class="note"><b>Co mierzymy:</b> w aplikacji Pinterest (Statystyki) wyświetlenia, zapisy i kliknięcia pinów z tablicy po angielsku. '
