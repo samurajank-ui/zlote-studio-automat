@@ -33,7 +33,9 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   karta propozycji w paczce Artifacts (PDF-y na hasło z sekretu EBOOK_HASLO), powiadomienie jako Issue. Treść pisze model – właścicielka czyta przed sprzedażą.
 - Katalogowy (`katalog.py`, workflow `katalog.yml`): właścicielka wkleja link z EcomFly w zgłoszeniu „Dodaj poradnik do automatu”,
   bot sam dodaje poradnik wszędzie (dane w polu `"auto"` w `data/ebooks.json`). Nowych poradników nie trzeba już wpisywać w kod.
-- Kontrola: Zbieracz statystyk, Reporter, Nadzorca (`nadzorca.py` – „umowy” i samonaprawa przez flagi w `data/nadzorca.json`).
+- Kontrola: Zbieracz statystyk, Reporter, Nadzorca (`nadzorca.py` – „umowy” i samonaprawa przez flagi w `data/nadzorca.json`),
+  Mechanik (`mechanik.py`, workflow `mechanik.yml` co godzinę – ponawia chwilowe awarie, zatrzymuje zawieszone zadania,
+  przywraca dane; resztę zgłasza w Issue „🔧 Mechanik”). Codziennego posta NIE ponawia (robi to sam learn.gate).
 
 ## Zasady, których zawsze się trzymasz
 - **Klucze i tokeny tylko w GitHub Secrets** (META_TOKEN, GEMINI_API_KEY, BOOKS_KEY, GSC_KEY, CF_API_TOKEN, CF_ACCOUNT_ID,

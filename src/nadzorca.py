@@ -39,6 +39,7 @@ HEARTBEATS = [  # (id, nazwa, plik, skąd data, ile dni bez pracy to awaria)
     ("hb_linkownik", "Linkownik", "linkownik.json", lambda d: d.get("date"), 2),
     ("hb_ninja", "Ninja szybkości", "szybkosc.json", lambda d: d.get("date"), 2),
     ("hb_warsztat", "Warsztat (research)", "warsztat.json", lambda d: (d.get("log") or [{}])[-1].get("date"), 2),
+    ("hb_mechanik", "Mechanik (naprawy)", "mechanik.json", lambda d: d.get("date"), 2),
 ]
 CONTRACT_FLAGS = ("force_offer", "force_format", "force_ebook", "force_druk")
 FMT_PL = {"carousel": "karuzela", "reel": "Reels", "post": "post", "offer": "realistyczna makieta"}

@@ -267,6 +267,18 @@ def collect(brand, today):
          (f"Pisze „{wy['draft']['title'][:36]}”: {wy['draft']['done']}/{wy['draft']['total']} rozdziałów" if wy.get("draft")
           else f"Następna propozycja: {nxt}")],
         [("Propozycje", len(wp))], _ago(_d(wy.get("last")), today))
+    try:
+        import mechanik
+        ms_ = mechanik.summary()
+    except Exception:
+        ms_ = None
+    bot("mechanik", "raporty", "Mechanik", "🔧", "Co godzinę sprawdza wszystkie zadania automatu: sam ponawia chwilowe awarie, zatrzymuje zawieszone zadania, "
+        "przywraca uszkodzone dane i publikację strony. Czego nie może – zgłasza Ci z instrukcją.",
+        ("warn" if ms_["waiting"] else "ok") if ms_ else "wait",
+        [(f"7 dni: {ms_['n']} zdarzeń, naprawione sam: {ms_['fixed']}" if ms_ else "Pierwsza kontrola w ciągu godziny"),
+         (f"Czeka na Ciebie: {len(ms_['waiting'])} (zgłoszenie „🔧 Mechanik”)" if ms_ and ms_["waiting"] else "")],
+        [("Naprawione (7 dni)", ms_["fixed"] if ms_ else None), ("Czeka na Ciebie", len(ms_["waiting"]) if ms_ else None)],
+        _ago(_d(ms_["date"]) if ms_ else None, today))
     ka = load(os.path.join(DATA, "katalog.json"), {}).get("added", [])
     bot("katalog", "lejek", "Katalogowy", "🗂️", "Wklejasz link do poradnika z EcomFly (zgłoszenie „Dodaj poradnik”) – dodaje go do strony, postów, pinów, bloga i reszty.",
         "ok" if ka else "info",
@@ -707,7 +719,7 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
  ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
  ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony'],
- ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja'],['wydawca','katalog','📘','nowy poradnik'],['katalog','magnes','🗂️','dane poradnika']];
+ ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja'],['wydawca','katalog','📘','nowy poradnik'],['katalog','magnes','🗂️','dane poradnika'],['mechanik','nadzorca','🔧','naprawy'],['nadzorca','mechanik','🩺','czy działa']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900;t.flash=380;burst(t.pos[0],t.pos[1],t.color)};say(b,'Niosę: '+f[3],2000)}

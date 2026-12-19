@@ -158,6 +158,21 @@ albo ręcznie: Actions → Wydawca → Run workflow → „Zrób propozycję ter
    zaszyfrowany w `data/books/propozycje/` (klucz `public.pem`). Stan: `data/wydawca.json`, sekcja w raporcie i robot w Ekosystemie.
 Sekrety: `GEMINI_API_KEY`, `EBOOK_HASLO`, `BOOKS_KEY` (wzorzec), opcjonalnie `GSC_KEY`.
 
+## Mechanik – samonaprawa automatu (src/mechanik.py, co godzinę)
+Osobny workflow `.github/workflows/mechanik.yml` (o :41 co godzinę), niezależny od codziennego przebiegu. Czyta przez API GitHuba
+wszystkie zadania z ostatnich 26 h i ich logi:
+- **nieudane zadania** – rozpoznaje przyczynę (chwilowa / token / błąd w kodzie / brak AI). Chwilowe awarie publikacji strony,
+  Wydawcy, testów i przygotowania Katalogowego uruchamia ponownie (raz). **Codziennego posta i odpowiedzi nie powtarza** – same
+  ponawiają się co 15/20 minut, powtórka mogłaby opublikować post 2 razy. Po godzinie sprawdza, czy powtórka się udała.
+- **ciche awarie** w udanym codziennym przebiegu (kroki z continue-on-error): błąd w kodzie bota, odrzucony token, brak AI.
+  Brak AI w codziennych botach → flaga `wydawca_rozdzialy=2` na 7 dni (Wydawca pisze mniej rozdziałów dziennie).
+- **zawieszone zadania** (ponad 4 h) – zatrzymuje; **strona** nie odpowiada / nieudana publikacja – ponawia `strona.yml`;
+- **uszkodzone `data/*.json`** – przywraca ostatnią poprawną wersję z historii.
+- Czego nie może naprawić – jedno zgłoszenie „🔧 Mechanik: potrzebna Twoja pomoc” (etykieta `mechanik`) z instrukcją; zamyka się
+  samo po 3 dniach spokoju. Stan w `data/mechanik.json` (zapis tylko przy zmianie), sekcja w raporcie, robot w Ekosystemie,
+  Nadzorca pilnuje, czy Mechanik działa. Test bez działań: `MECHANIK_DRY=1 python src/mechanik.py`.
+Codzienny przebieg przy zapisie do repozytorium dociąga zmiany i ponawia push (inne zadania też zapisują).
+
 ## Katalogowy – nowy poradnik z samego linku (src/katalog.py)
 Workflow `.github/workflows/katalog.yml`. Właściciel repozytorium otwiera zgłoszenie z formularza **„Dodaj poradnik do automatu”**
 (Issues → New issue), wkleja link `https://zlote-studio-2.ecomfly.store/p/...` i zatwierdza. Zgłoszenia innych osób są ignorowane.

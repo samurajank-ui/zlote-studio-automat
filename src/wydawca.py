@@ -931,7 +931,15 @@ def run(brand, today, force=False, suggest=None):
             return None
         state = None
         print(f"Wydawca: temat „{best['seed']}” → „{plan['title']}” ({len(plan['chapters'])} rozdziałów)")
-    text, quality, state = write_book(plan, best, state, limit=CHAPTERS_PER_RUN)
+    limit = CHAPTERS_PER_RUN
+    try:  # Mechanik zwalnia Wydawcę, gdy codziennym botom brakuje limitu AI
+        import mechanik
+        if mechanik.flag("wydawca_rozdzialy"):
+            limit = min(limit, int(mechanik.flag("wydawca_rozdzialy")))
+            print(f"Wydawca: Mechanik ogranicza dziś pisanie do {limit} rozdziałów (limit AI dla codziennych botów)")
+    except Exception as e:
+        print("Wydawca: flaga Mechanika:", e)
+    text, quality, state = write_book(plan, best, state, limit=limit)
     if not text:
         n, total = len(state["chapters"]), len(plan["chapters"])
         seal_source(json.dumps({"sig": sig, "ranked": ranked[:7], "best": best, "plan": plan, "state": state}, ensure_ascii=False), DRAFT)

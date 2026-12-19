@@ -476,6 +476,15 @@ def _wydawca(now):
         return ""
 
 
+def _mechanik():
+    try:
+        import mechanik
+        return mechanik.section()
+    except Exception as e:  # sekcja Mechanika nie może zatrzymać raportu
+        print("Mechanik w raporcie:", e)
+        return ""
+
+
 def _biuro(now):
     try:
         import biuro
@@ -591,7 +600,7 @@ def report(brand):
     import zasiegi
     top_html, middle_html = analiza.sections(brand, now, r)
 
-    main_html = f"""{top_html}<div class="tiles">{tiles_html}</div>{best_html}{_wydawca(now)}{middle_html}{notes_html}
+    main_html = f"""{top_html}<div class="tiles">{tiles_html}</div>{best_html}{_mechanik()}{_wydawca(now)}{middle_html}{notes_html}
 <section><h2>Posty z ostatnich 2 tygodni</h2><div class="wrap">{table}</div>
 <p><small>Wynik = zasięg + 10 × (zapisania + udostępnienia) + 5 × komentarze + 2 × polubienia, porównany z przeciętnym postem z tego samego okresu (1,0× = przeciętny).</small></p></section>
 <h2>Czego automat się nauczył</h2><p><small>Średni wynik (1,0 = przeciętny post). Im dłuższy pasek, tym lepiej.</small></p>
