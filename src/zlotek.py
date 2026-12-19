@@ -89,15 +89,15 @@ Napisy z punktami (po kolei): {' | '.join(points)}
 Opis posta (dodatkowy kontekst): {caption[:900]}
 
 Napisz, co Złotek MÓWI:
-- "intro": pierwsza kwestia, max 80 znaków – ma od razu wciągnąć (ten sam sens co hak, mówiona naturalnie; w serii „ZGADNIJ!” zakończ np. „Zgadniesz?”),
-- "lines": dokładnie {len(points)} kwestie, każda max 110 znaków, każda do jednego napisu po kolei; mów jak do kumpla, możesz dorzucić krótki żart albo porównanie z życia,
+- "intro": pierwsza kwestia, max 65 znaków – ma od razu wciągnąć (ten sam sens co hak, mówiona naturalnie; w serii „ZGADNIJ!” zakończ np. „Zgadniesz?”),
+- "lines": dokładnie {len(points)} kwestie, każda max 85 znaków (jedno, dwa krótkie zdania), każda do jednego napisu po kolei; mów jak do kumpla, możesz dorzucić krótki żart albo porównanie z życia,
 - "verdict": w serii „MIT CZY PRAWDA?” dokładnie „MIT” albo „PRAWDA”, w innych seriach pusty tekst,
 - "question": krótkie pytanie do widza do komentarzy, max 60 znaków (np. „A Ty od czego zaczynasz?”).
 Fakty, liczby i porady WYŁĄCZNIE z napisów i opisu powyżej – nic nie dopisuj od siebie. Bez nazw banków i produktów, bez obietnic.
 Kwestie mają brzmieć dobrze czytane na głos: krótkie zdania, bez emoji, bez nawiasów, bez skrótów typu „np.”.""",
             schema=SCRIPT_SCHEMA, temperature=0.8,
-            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 120
-            and all(len(x) <= 160 for x in o["lines"]))
+            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 95
+            and all(len(x) <= 125 for x in o["lines"]))
         if out:
             out["verdict"] = out.get("verdict", "").strip().upper() if series == "mit" else ""
             if out["verdict"] not in ("MIT", "PRAWDA"):
@@ -431,7 +431,7 @@ def stamp(canvas, verdict, cx, cy, u):
     d.rounded_rectangle([20, 20, 740, 240], 30, outline=col + (255,), width=16, fill=(255, 255, 255, 215))
     d.text((380, 132), txt, font=f, fill=col + (255,), anchor="mm")
     sc = max(0.05, 1.8 - 0.8 * step(u, 16, 0.55))
-    im = im.resize((int(760 * sc * 0.75), int(260 * sc * 0.75)), Image.LANCZOS).rotate(-9, Image.BICUBIC, expand=True)
+    im = im.resize((int(760 * sc * 0.5), int(260 * sc * 0.5)), Image.LANCZOS).rotate(-9, Image.BICUBIC, expand=True)
     canvas.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 
 
@@ -620,7 +620,7 @@ def video(ebook, hook, points, outdir, day_index=0):
                 draw_screen(img, cards[si], 180, 230, k, prev)
                 place(img, ch, (290, 1690), 900, lean, st)
             if v_at is not None and si == 1:
-                stamp(img, verdict, 610, 600, t - v_at)
+                stamp(img, verdict, 800, 775, t - v_at)
         # dymek z napisami: bieżący kawałek kwestii
         cks = words[si] if si < len(words) else []
         if cks and t < spans[si][1] + 0.5:

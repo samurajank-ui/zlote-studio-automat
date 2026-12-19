@@ -41,7 +41,10 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 - Złotek = rysunkowa maskotka (obrazek właścicielki `assets/zlotek/wzor.png`), `src/zlotek.py` + `src/zlotek_baza.py` (klatki ust/oczu).
   Stoi z boku „ekranu” z kartami, lipsync z głosu (Gemini, głos `ZLOTEK_VOICE` domyślnie Puck, podwyższony `ZLOTEK_PITCH` 1.12). Nie naśladujemy Myszki Miki.
 - Włącznik: `data/zlotek.json` "wlaczony" (false do akceptacji próbki). Gdy true, `render.reel` robi Reel Złotkiem, przy błędzie zwykły Reel; podpis dostaje #grafikaAI.
-- Próbka: workflow `zlotek.yml` (ręcznie) → https://zlotestudio.pl/zlotek/ . Później: serie treści poza poradnikami (rady, mit czy prawda, quiz).
+- Każdy Reel to odcinek serii (rotacja `ORDER`): „MIT CZY PRAWDA?” (pieczątka MIT!/PRAWDA!), „3 SZYBKIE TRIKI”,
+  „ZGADNIJ!”, „BŁĄD, KTÓRY KOSZTUJE”. Hak pisze Twórca z regułą serii (`series_prompt`), kwestie mówione – Scenarzysta Złotka (`script`, tylko fakty z napisów).
+  Napisy w dymku (słowo po słowie), pasek postępu, efekty dźwiękowe syntezowane w kodzie, pytanie do komentarzy na końcu filmu i w opisie.
+- Próbka: workflow `zlotek.yml` (ręcznie, wybór serii i głosu) → https://zlotestudio.pl/zlotek/ .
 
 ## 3 testy nowych dróg zarobku (start 19.12.2026, decyzja ok. 13.02.2027) – sekcja w raporcie (`src/testy.py`)
 - Test 1 Empik: workflow `epub.yml` (ręcznie) → `tools/epub.py` składa EPUB 3 (epubcheck) → paczka 7z na hasło EBOOK_HASLO w Artifacts.
