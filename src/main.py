@@ -120,8 +120,18 @@ def generate(day):
     except Exception as e:  # biuro nie może zatrzymać posta
         print("Biuro:", e)
         sig = {}
+    extra = recykling.extra_prompt(orig, fmt) if orig else None
+    z_series = None
+    if fmt == "reel":   # Studio Złotka: Reel jako odcinek serii (mit czy prawda, triki, zgadnij, błąd)
+        try:
+            import zlotek
+            if zlotek.enabled():
+                z_series = zlotek.series_for(day.toordinal())
+                extra = ((extra + "\n") if extra else "") + zlotek.series_prompt(z_series)
+        except Exception as e:
+            print("Złotek (seria):", e)
     text = content.make(brand, ebook, tip, fmt, fragment, hooks, planned.get("moment"), examples=learn.examples(),
-                        extra=recykling.extra_prompt(orig, fmt) if orig else None, keywords=biuro.post_prompt(eid, sig))
+                        extra=extra, keywords=biuro.post_prompt(eid, sig))
     kw_used = biuro.used_phrase(eid, text["pin_title"] + " " + text["pin_description"][:200] + " " + text["caption"][:300], sig)
     if kw_used:
         print(f"Biuro słów kluczowych: post używa hasła „{kw_used}”")
@@ -168,9 +178,19 @@ def generate(day):
             print(f"Makieta nie wyszła ({str(e)[:200]}) – zwykła grafika")
             files = None
     if not files:
+        if z_series:
+            import zlotek
+            zlotek.NEXT.update(series=z_series, caption=text["caption"])
         files = render.render(ebook, fmt, text, out, day.toordinal(), st)
         if fmt == "reel" and render.LAST_ZLOTEK:   # maskotka i głos z AI – krótkie oznaczenie hashtagiem
-            text["full_caption"] = makieta.ai_tag(text["full_caption"])
+            import zlotek
+            q = zlotek.LAST_SCRIPT.get("question")
+            cap = text["full_caption"]
+            cut = cap.rfind("\n\n#")
+            if q and q not in cap:   # to samo pytanie, które Złotek zadaje w filmie – zachęta do komentarzy
+                cap = (cap[:cut] + f"\n\n{q} 👇" + cap[cut:]) if cut > 0 else cap + f"\n\n{q} 👇"
+            text["full_caption"] = makieta.ai_tag(cap)
+            text["zlotek"] = zlotek.LAST_SCRIPT.get("series")
 
     def r(p):
         return f"{rel}/{os.path.basename(p)}"

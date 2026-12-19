@@ -9,6 +9,9 @@ on:
       poradnik:
         description: "Id poradnika (np. oszczedzanie, budzet, gotowanie)"
         default: "oszczedzanie"
+      seria:
+        description: "Seria: mit (Mit czy prawda?), triki (3 szybkie triki), zgadnij (Zgadnij!), blad (Błąd, który kosztuje)"
+        default: "mit"
       glos:
         description: "Głos Gemini (np. Puck, Fenrir, Charon, Orus, Zephyr)"
         default: "Puck"
@@ -37,6 +40,8 @@ jobs:
       - name: Film próbny
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+          ZLOTEK_SERIA: ${{ github.event.inputs.seria }}
           ZLOTEK_VOICE: ${{ github.event.inputs.glos }}
           ZLOTEK_PITCH: ${{ github.event.inputs.wysokosc }}
         run: |

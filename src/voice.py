@@ -25,9 +25,12 @@ def _tts_models(key):
     return [n for n in dict.fromkeys(names) if n]
 
 
+STYLE = "ciepło, wyraźnie i w naturalnym tempie"  # Złotek podmienia na wesoły, kreskówkowy
+
+
 def _gemini(text, path, key):
     body = {
-        "contents": [{"parts": [{"text": f"Przeczytaj po polsku, ciepło, wyraźnie i w naturalnym tempie: {text}"}]}],
+        "contents": [{"parts": [{"text": f"Przeczytaj po polsku, {STYLE}: {text}"}]}],
         "generationConfig": {"responseModalities": ["AUDIO"],
                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}},
     }

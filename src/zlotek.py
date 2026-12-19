@@ -37,6 +37,81 @@ def enabled():
         return False
 
 
+# ---------------------------------------------------------------- scenarzysta (serie)
+# Każdy Reel to odcinek jednej z serii – powtarzalny format, który widz rozpoznaje i na który czeka.
+SERIES = {
+    "mit": {"label": "MIT CZY PRAWDA?",
+            "rule": "Hak to popularne przekonanie odbiorców zadane jako pytanie (np. „Oszczędzanie tylko przy dużej pensji?”). "
+                    "Pierwszy punkt zaczyna się od słowa „Mit:” albo „Prawda:” i wyjaśnia dlaczego – tylko na podstawie poradnika."},
+    "blad": {"label": "BŁĄD, KTÓRY KOSZTUJE",
+             "rule": "Hak nazywa częsty błąd odbiorców, który kosztuje ich pieniądze, czas albo szansę (np. „Ten błąd zjada Ci wypłatę”). "
+                     "Punkty: na czym polega błąd, co zrobić zamiast, prosty pierwszy krok."},
+    "zgadnij": {"label": "ZGADNIJ!",
+                "rule": "Hak to pytanie-zagadka do odbiorcy, na które odpowiedź jest w poradniku (np. „Ile odłożysz w rok po 10 zł dziennie?”). "
+                        "Pierwszy punkt to odpowiedź, kolejne – co z tego wynika. Liczby tylko z poradnika albo prostego rachunku."},
+    "triki": {"label": "3 SZYBKIE TRIKI",
+              "rule": "Hak obiecuje 3 konkretne triki na jeden problem odbiorcy (np. „3 triki na tańsze zakupy”). Punkty to te 3 triki."},
+}
+ORDER = ["mit", "triki", "zgadnij", "blad"]
+NEXT = {}          # main.generate ustawia {"series": ..., "caption": ...} przed renderem
+LAST_SCRIPT = {}   # scenariusz ostatniego filmu (pytanie trafia też do opisu posta)
+
+
+def series_for(day_index):
+    return ORDER[(day_index // 2) % len(ORDER)]
+
+
+def series_prompt(series):
+    x = SERIES[series]
+    return (f"FORMAT: to scenariusz Reelsa z serii „{x['label']}” z maskotką marki – Złotkiem (wesoły, rysunkowy doradca w garniturze). "
+            f"{x['rule']} Hak ma zatrzymać przewijanie w pierwszej sekundzie: konkretny, ciekawy, bez reklamy. "
+            "Opis zakończ pytaniem do komentarzy i zachętą do zapisania Reelsa.")
+
+
+SCRIPT_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {"intro": {"type": "STRING"}, "lines": {"type": "ARRAY", "items": {"type": "STRING"}},
+                   "verdict": {"type": "STRING"}, "question": {"type": "STRING"}},
+    "required": ["intro", "lines", "verdict", "question"],
+}
+
+
+def script(ebook, hook, points, series, caption=""):
+    """Kwestie mówione przez Złotka (luźniej i zabawniej niż napisy na ekranie). Bez klucza – proste kwestie z punktów."""
+    base = {"intro": hook, "lines": list(points), "verdict": "", "question": ""}
+    try:
+        import content
+        out = content.from_gemini(f"""Jesteś scenarzystą krótkich, zabawnych Reelsów. Mówi Złotek – rysunkowa maskotka marki „Złote Studio”:
+pogodny, trochę zawadiacki doradca w garniturze, mówi prosto, na „Ty”, z humorem, ale bez wygłupów i bez przesady.
+Seria: „{SERIES[series]['label']}”. Poradnik: „{ebook['title']}”.
+Napis z hakiem na ekranie: {hook}
+Napisy z punktami (po kolei): {' | '.join(points)}
+Opis posta (dodatkowy kontekst): {caption[:900]}
+
+Napisz, co Złotek MÓWI:
+- "intro": pierwsza kwestia, max 80 znaków – ma od razu wciągnąć (ten sam sens co hak, mówiona naturalnie; w serii „ZGADNIJ!” zakończ np. „Zgadniesz?”),
+- "lines": dokładnie {len(points)} kwestie, każda max 110 znaków, każda do jednego napisu po kolei; mów jak do kumpla, możesz dorzucić krótki żart albo porównanie z życia,
+- "verdict": w serii „MIT CZY PRAWDA?” dokładnie „MIT” albo „PRAWDA”, w innych seriach pusty tekst,
+- "question": krótkie pytanie do widza do komentarzy, max 60 znaków (np. „A Ty od czego zaczynasz?”).
+Fakty, liczby i porady WYŁĄCZNIE z napisów i opisu powyżej – nic nie dopisuj od siebie. Bez nazw banków i produktów, bez obietnic.
+Kwestie mają brzmieć dobrze czytane na głos: krótkie zdania, bez emoji, bez nawiasów, bez skrótów typu „np.”.""",
+            schema=SCRIPT_SCHEMA, temperature=0.8,
+            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 120
+            and all(len(x) <= 160 for x in o["lines"]))
+        if out:
+            out["verdict"] = out.get("verdict", "").strip().upper() if series == "mit" else ""
+            if out["verdict"] not in ("MIT", "PRAWDA"):
+                out["verdict"] = ""
+            out["question"] = out.get("question", "").strip()[:80]
+            return out
+    except Exception as e:
+        print("Scenarzysta Złotka:", e)
+    if series == "mit":
+        p0 = points[0].strip().lower() if points else ""
+        base["verdict"] = "MIT" if p0.startswith("mit") else ("PRAWDA" if p0.startswith("prawda") else "")
+    return base
+
+
 def F(path, size):
     return ImageFont.truetype(path, size)
 
@@ -128,10 +203,12 @@ def voice_track(lines, outdir):
     old = (voice.VOICE, voice.PIPER_VOICE)
     voice.VOICE = os.environ.get("ZLOTEK_VOICE") or "Puck"
     voice.PIPER_VOICE = os.environ.get("ZLOTEK_PIPER_VOICE") or "pl_PL-darkman-medium"
+    style = voice.STYLE
+    voice.STYLE = "z energią i uśmiechem, jak wesoła postać z kreskówki, w żywym tempie, z naturalną intonacją"
     try:
-        vt = render._voice_track(lines, outdir)
+        vt = render._voice_track(lines, outdir, gap=0.3, lead=0.2)
     finally:
-        voice.VOICE, voice.PIPER_VOICE = old
+        voice.VOICE, voice.PIPER_VOICE, voice.STYLE = old[0], old[1], style
     if not vt:
         return None
     path, spans, engine = vt
@@ -190,13 +267,22 @@ def fit(d, text, path, size, maxw, max_lines):
     return f, wrap(d, text, f, maxw)[:max_lines]
 
 
-def card_hook(text):
+def pill(d, cx, cy, text, font, fill, ink, pad=26):
+    w = d.textlength(text, font=font)
+    h = font.size * 1.5
+    d.rounded_rectangle([cx - w / 2 - pad, cy - h / 2, cx + w / 2 + pad, cy + h / 2], int(h / 2), fill=fill)
+    d.text((cx, cy), text, font=font, fill=ink, anchor="mm")
+
+
+def card_hook(text, label="ZŁOTA MYŚL"):
     im = Image.new("RGB", (SW, SH), GREEN)
     d = ImageDraw.Draw(im)
-    d.text((SW / 2, 80), "ZŁOTA MYŚL", font=F(SANS, 34), fill=GOLD, anchor="mm")
-    f, lines = fit(d, text, SERIF, 64, SW - 120, 4)
-    lh = int(f.size * 1.25)
-    y = 330 - lh * (len(lines) - 1) / 2
+    if "ZGADNIJ" in label:
+        d.text((SW - 120, SH - 140), "?", font=F(SERIF, 420), fill=(32, 84, 69), anchor="mm")
+    pill(d, SW / 2, 86, label, F(SANS, 36), GOLD, INK)
+    f, lines = fit(d, text, SERIF, 72, SW - 110, 4)
+    lh = int(f.size * 1.22)
+    y = 360 - lh * (len(lines) - 1) / 2
     for l in lines:
         d.text((SW / 2, y), l, font=f, fill=CREAM, anchor="mm")
         y += lh
@@ -208,44 +294,186 @@ def card_point(n, text):
     d = ImageDraw.Draw(im)
     d.ellipse([SW / 2 - 56, 46, SW / 2 + 56, 158], fill=GREEN)
     d.text((SW / 2, 102), str(n), font=F(SERIF, 72), fill=GOLD, anchor="mm")
-    f, lines = fit(d, text, SERIF, 58, SW - 120, 4)
-    lh = int(f.size * 1.25)
-    y = 360 - lh * (len(lines) - 1) / 2
+    f, lines = fit(d, text, SERIF, 62, SW - 110, 4)
+    lh = int(f.size * 1.22)
+    y = 370 - lh * (len(lines) - 1) / 2
     for l in lines:
         d.text((SW / 2, y), l, font=f, fill=INK, anchor="mm")
         y += lh
     return im
 
 
-def card_cta(ebook):
+def card_cta(ebook, question=""):
     im = Image.new("RGB", (SW, SH), GREEN)
     d = ImageDraw.Draw(im)
+    top = 40
+    if question:
+        f, lines = fit(d, question, SERIF, 50, SW - 90, 2)
+        for l in lines:
+            d.text((SW / 2, top + f.size * 0.6), l, font=f, fill=GOLD, anchor="mm")
+            top += int(f.size * 1.2)
+        d.text((SW / 2, top + 26), "↓ napisz w komentarzu ↓", font=F(SANS, 30), fill=CREAM, anchor="mm")
+        top += 70
     try:
         c = Image.open(os.path.join(ROOT, ebook["cover"])).convert("RGB")
-        c.thumbnail((360, 520))
-        im.paste(c, (50, (SH - c.height) // 2))
-        x0 = 50 + c.width + 40
+        c.thumbnail((300, SH - top - 30))
+        im.paste(c, (50, top + (SH - top - c.height) // 2))
+        x0 = 50 + c.width + 36
     except Exception:
         x0 = 60
-    f, lines = fit(d, ebook["title"], SERIF, 46, SW - x0 - 40, 4)
-    y = 120
+    f, lines = fit(d, ebook["title"], SERIF, 42, SW - x0 - 40, 3)
+    y = top + 30
     for l in lines:
         d.text((x0, y), l, font=f, fill=CREAM)
-        y += int(f.size * 1.25)
-    d.text((x0, y + 20), f"Poradnik PDF · {ebook['price']}", font=F(SANS, 32), fill=GOLD)
-    d.rounded_rectangle([x0, y + 90, SW - 40, y + 160], 35, fill=GOLD)
-    d.text(((x0 + SW - 40) / 2, y + 125), "link w bio", font=F(SANS, 34), fill=INK, anchor="mm")
+        y += int(f.size * 1.22)
+    d.text((x0, y + 14), f"Poradnik PDF · {ebook['price']}", font=F(SANS, 30), fill=GOLD)
+    d.rounded_rectangle([x0, y + 70, SW - 40, y + 136], 33, fill=GOLD)
+    d.text(((x0 + SW - 40) / 2, y + 103), "link w bio", font=F(SANS, 32), fill=INK, anchor="mm")
     return im
 
 
-def background():
+def background(label="ZŁOTEK RADZI"):
     bg = Image.new("RGBA", (W, H), CREAM + (255,))
     d = ImageDraw.Draw(bg)
     d.rectangle([0, 1640, W, H], fill=(240, 226, 196, 255))
     d.rectangle([0, H - 130, W, H], fill=(29, 43, 37, 255))
     d.text((W / 2, H - 65), "zlotestudio.pl", font=F(SANS, 40), fill=(240, 194, 90), anchor="mm")
-    d.text((W / 2, 120), "ZŁOTEK RADZI", font=F(SANS, 40), fill=GOLD_D, anchor="mm")
+    pill(d, W / 2, 128, label, F(SANS, 40), GREEN, (240, 194, 90), 34)
     return bg
+
+
+def progress(canvas, k):
+    """pasek postępu na górze – widz widzi, że to krótkie i dogląda do końca"""
+    d = ImageDraw.Draw(canvas)
+    d.rounded_rectangle([60, 52, W - 60, 64], 6, fill=(225, 212, 182, 255))
+    d.rounded_rectangle([60, 52, 60 + max(12, (W - 120) * k), 64], 6, fill=GOLD + (255,))
+
+
+def word_times(line, span):
+    """czas każdego słowa w kwestii (proporcjonalnie do długości słowa)"""
+    words = line.split()
+    wts = [len(w) + 2 for w in words]
+    tot, a, (s, e) = sum(wts), 0, span
+    out = []
+    for w, x in zip(words, wts):
+        out.append((w, s + (e - s) * a / tot))
+        a += x
+    return out
+
+
+def chunks(wt, most=7):
+    """kwestia podzielona na równe kawałki do dymka (max 7 słów)"""
+    if not wt:
+        return []
+    k = math.ceil(len(wt) / most)
+    size = math.ceil(len(wt) / k)
+    return [wt[i:i + size] for i in range(0, len(wt), size)]
+
+
+def bubble(canvas, words, t, box, tail, appear):
+    """dymek jak w komiksie z napisami (aktualne słowo na złoto) – większość ludzi ogląda bez dźwięku"""
+    x0, y0, x1 = box
+    d = ImageDraw.Draw(canvas)
+    f = F(SANS, 46)
+    tw = x1 - x0 - 50
+    lines, cur = [], []
+    for w, wt in words:
+        if cur and d.textlength(" ".join(c[0] for c in cur + [(w, wt)]), font=f) > tw:
+            lines.append(cur)
+            cur = []
+        cur.append((w, wt))
+    lines += [cur] if cur else []
+    lh = 58
+    h = lh * len(lines) + 46
+    k = step(appear, 14, 0.6) if appear < 1 else 1.0
+    cx, cy = (x0 + x1) / 2, y0 + h / 2
+    sc = 0.6 + 0.4 * k
+    bx0, by0, bx1, by1 = cx - (x1 - x0) / 2 * sc, cy - h / 2 * sc, cx + (x1 - x0) / 2 * sc, cy + h / 2 * sc
+    if tail is None:
+        d.rounded_rectangle([bx0, by0, bx1, by1], 44, fill=(255, 255, 255, 255), outline=INK, width=7)
+    else:
+        _tail(d, tail, x0, bx0, bx1, by0, by1, cy)
+    if k < 0.6:
+        return
+    _bubble_text(d, lines, t, f, lh, cx, y0)
+
+
+def _tail(d, tail, x0, bx0, bx1, by0, by1, cy):
+    tx = (bx0 + 20, cy + 10) if tail[0] < x0 else (bx1 - 20, cy + 10)
+    d.polygon([(tx[0], tx[1] - 34), (tx[0], tx[1] + 30), tail], fill=(255, 255, 255, 255), outline=INK)
+    d.line([(tx[0], tx[1] - 34), tail, (tx[0], tx[1] + 30)], fill=INK, width=7)
+    d.rounded_rectangle([bx0, by0, bx1, by1], 44, fill=(255, 255, 255, 255), outline=INK, width=7)
+    d.polygon([(tx[0] + (6 if tail[0] < x0 else -6), tx[1] - 26), (tx[0] + (6 if tail[0] < x0 else -6), tx[1] + 22),
+               (tx[0] + (2 if tail[0] < x0 else -2), tx[1])], fill=(255, 255, 255, 255))
+
+
+def _bubble_text(d, lines, t, f, lh, cx, y0):
+    y = y0 + 23 + lh / 2
+    for ln in lines:
+        full = " ".join(c[0] for c in ln)
+        x = cx - d.textlength(full, font=f) / 2
+        for w, wt in ln:
+            col = GOLD_D if wt <= t < wt + 0.38 else (INK if wt <= t else (150, 140, 120))
+            d.text((x, y), w, font=f, fill=col, anchor="lm")
+            x += d.textlength(w + " ", font=f)
+        y += lh
+
+
+def stamp(canvas, verdict, cx, cy, u):
+    """pieczątka MIT! / PRAWDA! wbijana na ekran"""
+    if u <= 0:
+        return
+    col = (196, 48, 40) if verdict == "MIT" else (30, 128, 70)
+    f = F(SANS, 120)
+    txt = verdict + "!"
+    im = Image.new("RGBA", (760, 260), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([20, 20, 740, 240], 30, outline=col + (255,), width=16, fill=(255, 255, 255, 215))
+    d.text((380, 132), txt, font=f, fill=col + (255,), anchor="mm")
+    sc = max(0.05, 1.8 - 0.8 * step(u, 16, 0.55))
+    im = im.resize((int(760 * sc * 0.75), int(260 * sc * 0.75)), Image.LANCZOS).rotate(-9, Image.BICUBIC, expand=True)
+    canvas.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+# ---------------------------------------------------------------- efekty dźwiękowe (syntezowane, bez licencji)
+SR = 44100
+
+
+def _env(n, a=0.004, r=None):
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / a)
+    return e * (np.exp(-t / r) if r else 1)
+
+
+def sfx_track(dur, events, path):
+    out = np.zeros(int(SR * (dur + 1)))
+    rng = np.random.default_rng(7)
+    for kind, t0 in events:
+        if kind == "whoosh":
+            n = int(SR * 0.32)
+            x = rng.standard_normal(n)
+            x = np.convolve(x, np.ones(9) / 9, mode="same") * np.sin(np.linspace(0, np.pi, n)) ** 2 * 0.22
+        elif kind == "pop":
+            n = int(SR * 0.09)
+            tt = np.arange(n) / SR
+            x = np.sin(2 * np.pi * (700 - 3500 * tt) * tt) * _env(n, 0.002, 0.03) * 0.35
+        elif kind == "ding":
+            n = int(SR * 0.9)
+            tt = np.arange(n) / SR
+            x = (np.sin(2 * np.pi * 1318 * tt) + 0.5 * np.sin(2 * np.pi * 1976 * tt)) * _env(n, 0.003, 0.28) * 0.22
+        else:  # thump – pieczątka
+            n = int(SR * 0.25)
+            tt = np.arange(n) / SR
+            x = np.sin(2 * np.pi * (140 - 200 * tt) * tt) * _env(n, 0.002, 0.07) * 0.6
+            x[:400] += rng.standard_normal(400) * 0.25 * np.linspace(1, 0, 400)
+        i = int(t0 * SR)
+        out[i:i + len(x)] += x[:len(out) - i]
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(out, -1, 1) * 32000).astype(np.int16).tobytes())
+    return path
 
 
 def draw_screen(canvas, img, x, y, k=1.0, prev=None):
@@ -305,31 +533,42 @@ def closeup(ch, t, text):
 # ---------------------------------------------------------------- film
 def video(ebook, hook, points, outdir, day_index=0):
     import render
+    global LAST_SCRIPT
     os.makedirs(outdir, exist_ok=True)
+    plan = dict(NEXT)
+    NEXT.clear()
+    series = plan.get("series") if plan.get("series") in SERIES else series_for(day_index)
+    label = SERIES[series]["label"]
     parts = load_parts()
     points = list(points[:3])
-    spoken = [hook] + points + [f"Więcej w poradniku {ebook['title']}. Link w bio."]
+    sc = script(ebook, hook, points, series, plan.get("caption", ""))
+    q = sc.get("question", "")
+    end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio." if q
+                else f"Więcej w poradniku {ebook['title']}. Link w bio.")
+    spoken = [sc["intro"]] + sc["lines"] + [end_line]
+    LAST_SCRIPT = {"series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
+    print(f"Złotek – seria „{label}”, kwestie: {spoken}")
     vt = voice_track(spoken, outdir)
     if vt:
         voice_path, spans, engine = vt
         print("Złotek – lektor:", engine)
     else:
         print("Złotek bez lektora")
-        voice_path, spans, t = None, [], 0.6
+        voice_path, spans, t = None, [], 0.2
         for line in spoken:
-            d = max(2.2, min(5.0, len(line) / 14))
+            d = max(2.0, min(5.5, len(line) / 15))
             spans.append((t, t + d))
-            t += d + 0.45
-    dur = round(spans[-1][1] + 1.6, 2)
+            t += d + 0.3
+    dur = round(spans[-1][1] + 1.4, 2)
     n = int(dur * FPS)
     lv = mouth_levels(voice_path, n) if voice_path else None
     rnd = random.Random(day_index)
 
-    starts = [max(0.0, s - 0.3) for s, _ in spans]
+    starts = [max(0.0, s - 0.2) for s, _ in spans]
     starts[0] = 0.0
     seg_of = lambda t: max(i for i, s in enumerate(starts) if s <= t)
     shots = ["L", "L", "C", "R", "L"]
-    cards = [card_hook(hook)] + [card_point(i + 1, p) for i, p in enumerate(points)] + [card_cta(ebook)]
+    cards = [card_hook(hook, label)] + [card_point(i + 1, p) for i, p in enumerate(points)] + [card_cta(ebook, q)]
     keys = [(0.0, (0, 0, 0, 0))] + [(starts[i] + 0.05, GESTS[i % len(GESTS)]) for i in range(len(starts))] + [(dur - 1.0, (2, 0, 0, 0))]
     blinks, b = [], 1.2
     while b < dur:
@@ -337,6 +576,14 @@ def video(ebook, hook, points, outdir, day_index=0):
         b += rnd.uniform(2.4, 4.4)
     talk_rand = [3, 1, 2, 0, 3, 2, 1, 3, 0, 2]
     bg = background()
+    words = [chunks(word_times(line, span)) for line, span in zip(spoken, spans)]
+    verdict = sc.get("verdict", "")
+    v_at = starts[1] + 0.35 if verdict and len(starts) > 1 else None
+    events = [("pop", 0.02)] + [("whoosh", starts[i]) for i in range(1, len(starts))]
+    if v_at is not None:
+        events.append(("thump", v_at))
+    events.append(("ding", starts[-1] + 0.25))
+    sfx = sfx_track(dur, events, os.path.join(outdir, "sfx.wav"))
 
     out = os.path.join(outdir, "reel.mp4")
     silent = os.path.join(outdir, "reel_v.mp4")
@@ -372,8 +619,23 @@ def video(ebook, hook, points, outdir, day_index=0):
             else:
                 draw_screen(img, cards[si], 180, 230, k, prev)
                 place(img, ch, (290, 1690), 900, lean, st)
+            if v_at is not None and si == 1:
+                stamp(img, verdict, 610, 600, t - v_at)
+        # dymek z napisami: bieżący kawałek kwestii
+        cks = words[si] if si < len(words) else []
+        if cks and t < spans[si][1] + 0.5:
+            cur = [c for c in cks if c[0][1] <= t + 0.05]
+            ck = cur[-1] if cur else cks[0]
+            appear = (t - starts[si]) if si else 1.0   # hak od pierwszej klatki
+            if shot == "C":
+                bubble(img, ck, t, (90, 1400, W - 90), None, appear)
+            elif shot == "R":
+                bubble(img, ck, t, (35, 930, 505), (560, 1180), appear)
+            else:
+                bubble(img, ck, t, (575, 930, 1045), (540, 1180), appear)
+        progress(img, t / dur)
         rgb = img.convert("RGB")
-        if thumb is None and t >= min(1.5, spans[0][1]):
+        if thumb is None and t >= min(1.2, spans[0][1]):
             thumb = rgb.copy()
         ff.stdin.write(rgb.tobytes())
     ff.stdin.close()
@@ -383,20 +645,23 @@ def video(ebook, hook, points, outdir, day_index=0):
     music = render._music(day_index)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", silent]
     fade = f"afade=t=out:st={dur - 1.5:.2f}:d=1.5"
-    if voice_path and music:
-        cmd += ["-i", voice_path, "-stream_loop", "-1", "-i", music, "-filter_complex",
-                f"[2:a]volume=0.10,atrim=0:{dur},{fade}[m];[1:a]aformat=channel_layouts=stereo,apad[vo];"
-                f"[vo][m]amix=inputs=2:duration=shortest:normalize=0,atrim=0:{dur}[a]", "-map", "0:v", "-map", "[a]"]
-    elif voice_path:
-        cmd += ["-i", voice_path, "-filter_complex", f"[1:a]aformat=channel_layouts=stereo,apad,atrim=0:{dur}[a]",
-                "-map", "0:v", "-map", "[a]"]
-    elif music:
-        cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex", f"[1:a]volume=0.5,atrim=0:{dur},{fade}[a]",
-                "-map", "0:v", "-map", "[a]"]
-    else:
-        cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-map", "0:v", "-map", "1:a"]
+    ins, fl = [], []
+    if voice_path:
+        cmd += ["-i", voice_path]
+        ins.append("vo")
+        fl.append(f"[{len(ins)}:a]aformat=channel_layouts=stereo,apad,atrim=0:{dur}[vo]")
+    if music:
+        cmd += ["-stream_loop", "-1", "-i", music]
+        ins.append("mu")
+        fl.append(f"[{len(ins)}:a]volume={0.10 if voice_path else 0.45},atrim=0:{dur},{fade},aformat=channel_layouts=stereo[mu]")
+    cmd += ["-i", sfx]
+    ins.append("fx")
+    fl.append(f"[{len(ins)}:a]volume=0.8,aformat=channel_layouts=stereo,apad,atrim=0:{dur}[fx]")
+    fl.append("".join(f"[{x}]" for x in ins) + f"amix=inputs={len(ins)}:duration=longest:normalize=0,atrim=0:{dur}[a]")
+    cmd += ["-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[a]"]
     cmd += ["-t", str(dur), "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
+    os.remove(sfx)
     os.remove(silent)
     if voice_path:
         os.remove(voice_path)
@@ -406,12 +671,23 @@ def video(ebook, hook, points, outdir, day_index=0):
 
 
 if __name__ == "__main__":
-    # próbka: python3 src/zlotek.py <id_poradnika> <katalog>
+    # próbka: python3 src/zlotek.py <id_poradnika> <katalog>  (ZLOTEK_SERIA=mit|triki|zgadnij|blad)
+    # Z kluczem Gemini tekst powstaje tak jak w automacie (content.make + scenarzysta), bez klucza – przykładowy.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(ROOT, "data", "ebooks.json"), encoding="utf-8") as f:
-        books = json.load(f)["ebooks"]
-    eb = next(b for b in books if b["id"] == (sys.argv[1] if len(sys.argv) > 1 else "oszczedzanie"))
-    hook = os.environ.get("ZLOTEK_HOOK") or "Oszczędzanie ma sens tylko przy dużej pensji? Mit!"
-    pts = (os.environ.get("ZLOTEK_POINTS") or "Odkładaj od razu po wypłacie, nie to, co zostanie.|"
-           "Nawet 50 zł miesięcznie to 600 zł po roku.|Ustaw automatyczny przelew i zapomnij o nim.").split("|")
+        brand = json.load(f)
+    eb = next(b for b in brand["ebooks"] if b["id"] == (sys.argv[1] if len(sys.argv) > 1 else "oszczedzanie"))
+    seria = os.environ.get("ZLOTEK_SERIA") or "mit"
+    hook = "Oszczędzanie ma sens tylko przy dużej pensji?"
+    pts = ["Mit: liczy się nawyk, nie wielkość pensji.", "Nawet 50 zł miesięcznie to 600 zł po roku.",
+           "Ustaw automatyczny przelew w dniu wypłaty."]
+    cap = ""
+    if os.environ.get("GEMINI_API_KEY"):
+        import content
+        ch = content.book_chunks(eb["id"])
+        frag = random.choice(ch) if ch else None
+        tx = content.make(brand, eb, eb["tips"][random.randrange(len(eb["tips"]))], "reel", frag, extra=series_prompt(seria))
+        hook, pts, cap = tx["hook"], tx["points"], tx["caption"]
+    NEXT.update(series=seria, caption=cap)
     print(video(eb, hook, pts, sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "out", "zlotek_probka"), 0))
+    print("Pytanie do opisu:", LAST_SCRIPT.get("question"))
