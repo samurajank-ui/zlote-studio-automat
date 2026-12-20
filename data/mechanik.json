@@ -1,15 +1,35 @@
 {
- "incidents": [],
+ "incidents": [
+  {
+   "key": "job:156181391294:Magnes ruchu",
+   "date": "2026-12-20",
+   "time": "12:09",
+   "workflow": "Codzienny post",
+   "bot": "Magnes ruchu",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50615520462"
+  }
+ ],
  "seen": [
   "job:155170088772",
-  "job:155749668943"
+  "job:155749668943",
+  "job:156181391294"
  ],
  "asked": {},
- "flags": {},
+ "flags": {
+  "wydawca_rozdzialy": {
+   "val": 2,
+   "until": "2026-12-27",
+   "why": "Magnes ruchu: brak AI (limit modelu) 2026-12-20"
+  }
+ },
  "site": {
   "ok": "2026-12-20"
  },
  "date": "2026-12-20",
- "checked_at": "2026-12-20T10:12+00:00",
- "checked_runs": 101
+ "checked_at": "2026-12-20T12:09+00:00",
+ "checked_runs": 102
 }
