@@ -47,7 +47,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 - Złotek też w postach: ostatni slajd karuzeli i obrazek posta (`zlotek.still`, `render._zlotek_still`) z dymkiem i okładką albo darmowym narzędziem.
   Darmowe narzędzie (`narzedzia.tool_pick` – co drugi dzień, gdy poradnik ma narzędzie) Złotek poleca też na końcu Reelsa; to samo zdanie jest w opisie.
 - Charakter i styl mówienia: `zlotek.CHARACTER` (kumpel od pieniędzy, „Złotko”, „Każda złotówka się liczy!”, „Zero ściemy”, otwarcia serii),
-  pożegnania `SIGNOFFS` („Brzdęk!”), dymki na obrazkach `STILL_LINES`, podpis w opisie „— Złotek 🪙”.
+  w każdym odcinku dowcip/suchar (`HUMOR`), co trzeci odcinek rymowany (`RHYME`, `rhymes_today`), pożegnania `bye`/`SIGNOFFS` („Brzdęk!”), dymki na obrazkach `STILL_LINES`, podpis w opisie „— Złotek 🪙”.
 - Próbka: workflow `zlotek.yml` (ręcznie, wybór serii i głosu) → https://zlotestudio.pl/zlotek/ .
 
 ## 3 testy nowych dróg zarobku (start 19.12.2026, decyzja ok. 13.02.2027) – sekcja w raporcie (`src/testy.py`)

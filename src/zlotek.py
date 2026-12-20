@@ -90,12 +90,30 @@ SIGNOFFS = ["Brzdęk!", "Złotek się kłania!", "Grosz do grosza – do następ
 SCRIPT_SCHEMA = {
     "type": "OBJECT",
     "properties": {"intro": {"type": "STRING"}, "lines": {"type": "ARRAY", "items": {"type": "STRING"}},
-                   "verdict": {"type": "STRING"}, "question": {"type": "STRING"}},
+                   "verdict": {"type": "STRING"}, "question": {"type": "STRING"}, "bye": {"type": "STRING"}},
     "required": ["intro", "lines", "verdict", "question"],
 }
 
 
-def script(ebook, hook, points, series, caption=""):
+def rhymes_today(day_index):
+    """co trzeci odcinek Złotek mówi wierszykiem (ZLOTEK_RYMY=1/0 wymusza w próbce)"""
+    env = os.environ.get("ZLOTEK_RYMY")
+    if env in ("0", "1"):
+        return env == "1"
+    return (day_index // 2) % 3 == 1
+
+
+HUMOR = """HUMOR ZŁOTKA (obowiązkowo): w odcinku musi paść jeden prawdziwy, krótki dowcip albo suchar związany z tematem
+(gra słów, przekomarzanie się z widzem, śmieszne porównanie, autoironia Złotka) – taki, że widz się uśmiechnie i wyśle Reelsa znajomym.
+Przykłady w jego stylu (nie kopiuj, wymyśl nowy): „Mój portfel jest jak cebula – jak go otwieram, to płaczę.”,
+„Pensja przychodzi jak kot – na chwilę, i znowu jej nie ma.”, „Lista zakupów? Ja mam listę marzeń. Tylko konto o niej nie wie.”
+Dowcip jest lekki i życzliwy: bez wulgaryzmów, polityki, żartów z biedy, wyglądu ani konkretnych osób."""
+RHYME = """DZIŚ ODCINEK RYMOWANY: Złotek mówi wierszykiem, jak rymowanka z kreskówki. Intro, każda kwestia i "bye" mają się rymować
+(pary rymów, rytm do czytania na głos, rymy dokładne po polsku, np. „wypłata – zapłata”, „grosz – kosz”, „plan – stan”).
+Rymy nie mogą zmieniać faktów z napisów. Lepiej prosty, zgrabny rym niż długi i na siłę."""
+
+
+def script(ebook, hook, points, series, caption="", rhyme=False):
     """Kwestie mówione przez Złotka (luźniej i zabawniej niż napisy na ekranie). Bez klucza – proste kwestie z punktów."""
     base = {"intro": hook, "lines": list(points), "verdict": "", "question": ""}
     try:
@@ -112,11 +130,14 @@ Napisz, co Złotek MÓWI:
 - "intro": pierwsza kwestia, max 85 znaków: krótkie otwarcie serii w stylu Złotka + hak (ten sam sens co napis, mówiony naturalnie); ma wciągnąć w 2 sekundy; w serii „ZGADNIJ!” zakończ pytaniem typu „Zgadniesz?”,
 - "lines": dokładnie {len(points)} kwestie, każda max 85 znaków (jedno, dwa krótkie zdania), każda do jednego napisu po kolei; w jednej z nich krótki żart albo porównanie z życia w stylu Złotka,
 - "verdict": w serii „MIT CZY PRAWDA?” dokładnie „MIT” albo „PRAWDA”, w innych seriach pusty tekst,
-- "question": krótkie pytanie do widza do komentarzy, max 60 znaków (np. „A Ty od czego zaczynasz?”).
+- "question": krótkie pytanie do widza do komentarzy, max 60 znaków (np. „A Ty od czego zaczynasz?”),
+- "bye": krótkie pożegnanie Złotka, max 50 znaków, zabawne{' i rymowane' if rhyme else ''} (np. „Brzdęk! Złotek się kłania!”).
+{HUMOR}
+{RHYME if rhyme else ''}
 Fakty, liczby i porady WYŁĄCZNIE z napisów i opisu powyżej – nic nie dopisuj od siebie. Bez nazw banków i produktów, bez obietnic.
 Kwestie mają brzmieć dobrze czytane na głos: krótkie zdania, bez emoji, bez nawiasów, bez skrótów typu „np.”.""",
             schema=SCRIPT_SCHEMA, temperature=0.8,
-            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 115
+            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 130
             and all(len(x) <= 125 for x in o["lines"]))
         if out:
             out["verdict"] = out.get("verdict", "").strip().upper() if series == "mit" else ""
@@ -579,8 +600,9 @@ def closeup(ch, t, text):
 
 
 # ---------------------------------------------------------------- Złotek w postach (obrazki)
-STILL_LINES = ["Słuchaj, Złotko – to się przyda!", "Każda złotówka się liczy!", "Konkret, nie gadanie. Zapisz!",
-               "Złota zasada: zapisz i wróć!", "Grosz do grosza, Złotko!"]
+STILL_LINES = ["Słuchaj, Złotko – to się przyda!", "Kto zapisuje, ten nie żałuje!", "Konkret, nie gadanie. Zapisz!",
+               "Mój portfel jest jak cebula – otwieram i płaczę!", "Grosz do grosza, Złotko!",
+               "Pensja jak kot: przyjdzie, mrugnie i znika!"]
 
 
 def still(ebook, headline, bubble_text, path, tool=None, size=(1080, 1350), seed=0):
@@ -652,9 +674,10 @@ def video(ebook, hook, points, outdir, day_index=0):
     label = SERIES[series]["label"]
     parts = load_parts()
     points = list(points[:3])
-    sc = script(ebook, hook, points, series, plan.get("caption", ""))
+    rhyme = rhymes_today(day_index)
+    sc = script(ebook, hook, points, series, plan.get("caption", ""), rhyme)
     q = sc.get("question", "")
-    bye = SIGNOFFS[(day_index // 2) % len(SIGNOFFS)]
+    bye = (sc.get("bye") or "").strip()[:70] or SIGNOFFS[(day_index // 2) % len(SIGNOFFS)]
     tool = plan.get("tool")
     if tool:   # reklama darmowego narzędzia ze strony zamiast poradnika
         end_line = (f"{q} Napisz w komentarzu! " if q else "") + \
