@@ -68,6 +68,25 @@ def series_prompt(series):
             "Opis zakończ pytaniem do komentarzy i zachętą do zapisania Reelsa.")
 
 
+# Charakter Złotka – jego styl mówienia, stały w każdym odcinku (jak u postaci z kreskówki).
+CHARACTER = """KIM JEST ZŁOTEK: rysunkowy chłopak w czarnym garniturze ze złotym krawatem i złotą monetą w klapie – kumpel od pieniędzy, nie nauczyciel.
+Optymista z lekkim cwaniackim błyskiem w oku, trochę dumny, że „zna się na złotówkach”. Nigdy nie poucza z góry i nie zawstydza –
+sam przyznaje się do wpadek („też tak kiedyś miałem!”). Mówi krótko, energicznie, obrazowo, jak do kumpla.
+JEGO POWIEDZONKA (użyj 1, najwyżej 2 na odcinek, naturalnie, nie zawsze te same):
+- do widza czasem mówi „Złotko” (np. „Słuchaj, Złotko…”) – ciepło, najwyżej raz na odcinek,
+- „Każda złotówka się liczy!”, „Grosz do grosza!”, „Złota zasada:”, „Zero ściemy.”, „Konkret, nie gadanie.”,
+- „Uwaga, uwaga!”, „No dobra, konkret!”, „Serio, serio!”,
+- zabawne porównania pieniędzy do życia codziennego (np. pensja jak lody w upał – znika, zanim się obejrzysz).
+OTWARCIA SERII (intro zaczyna się od takiego otwarcia albo podobnego w tym stylu, potem hak):
+- MIT CZY PRAWDA?: „Mit czy prawda, Złotko?”, „Czas na mit czy prawdę!”
+- 3 SZYBKIE TRIKI: „Trzy triki, zero ściemy!”, „Złotek ma trzy triki!”
+- ZGADNIJ!: „Zagadka od Złotka!”, „Uwaga, zagadka!”
+- BŁĄD, KTÓRY KOSZTUJE: „Stop! Ten błąd kosztuje!”, „Uwaga, kosztowny błąd!”
+CZEGO ZŁOTEK NIE ROBI: nie krzyczy, nie przesadza z wykrzyknikami, nie używa slangu z internetu ani angielskich wtrąceń,
+nie żartuje z biedy ani z ludzi, nie obiecuje bogactwa."""
+SIGNOFFS = ["Brzdęk!", "Złotek się kłania!", "Grosz do grosza – do następnego!", "Złota zasada: zapisz i wróć! Brzdęk!"]
+
+
 SCRIPT_SCHEMA = {
     "type": "OBJECT",
     "properties": {"intro": {"type": "STRING"}, "lines": {"type": "ARRAY", "items": {"type": "STRING"}},
@@ -81,22 +100,23 @@ def script(ebook, hook, points, series, caption=""):
     base = {"intro": hook, "lines": list(points), "verdict": "", "question": ""}
     try:
         import content
-        out = content.from_gemini(f"""Jesteś scenarzystą krótkich, zabawnych Reelsów. Mówi Złotek – rysunkowa maskotka marki „Złote Studio”:
-pogodny, trochę zawadiacki doradca w garniturze, mówi prosto, na „Ty”, z humorem, ale bez wygłupów i bez przesady.
+        out = content.from_gemini(f"""Jesteś scenarzystą krótkich, zabawnych Reelsów. Mówi Złotek – rysunkowa maskotka marki „Złote Studio”. Trzymaj się jego charakteru:
+{CHARACTER}
+
 Seria: „{SERIES[series]['label']}”. Poradnik: „{ebook['title']}”.
 Napis z hakiem na ekranie: {hook}
 Napisy z punktami (po kolei): {' | '.join(points)}
 Opis posta (dodatkowy kontekst): {caption[:900]}
 
 Napisz, co Złotek MÓWI:
-- "intro": pierwsza kwestia, max 65 znaków – ma od razu wciągnąć (ten sam sens co hak, mówiona naturalnie; w serii „ZGADNIJ!” zakończ np. „Zgadniesz?”),
-- "lines": dokładnie {len(points)} kwestie, każda max 85 znaków (jedno, dwa krótkie zdania), każda do jednego napisu po kolei; mów jak do kumpla, możesz dorzucić krótki żart albo porównanie z życia,
+- "intro": pierwsza kwestia, max 85 znaków: krótkie otwarcie serii w stylu Złotka + hak (ten sam sens co napis, mówiony naturalnie); ma wciągnąć w 2 sekundy; w serii „ZGADNIJ!” zakończ pytaniem typu „Zgadniesz?”,
+- "lines": dokładnie {len(points)} kwestie, każda max 85 znaków (jedno, dwa krótkie zdania), każda do jednego napisu po kolei; w jednej z nich krótki żart albo porównanie z życia w stylu Złotka,
 - "verdict": w serii „MIT CZY PRAWDA?” dokładnie „MIT” albo „PRAWDA”, w innych seriach pusty tekst,
 - "question": krótkie pytanie do widza do komentarzy, max 60 znaków (np. „A Ty od czego zaczynasz?”).
 Fakty, liczby i porady WYŁĄCZNIE z napisów i opisu powyżej – nic nie dopisuj od siebie. Bez nazw banków i produktów, bez obietnic.
 Kwestie mają brzmieć dobrze czytane na głos: krótkie zdania, bez emoji, bez nawiasów, bez skrótów typu „np.”.""",
             schema=SCRIPT_SCHEMA, temperature=0.8,
-            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 95
+            check=lambda o: isinstance(o.get("lines"), list) and len(o["lines"]) == len(points) and len(o.get("intro", "")) <= 115
             and all(len(x) <= 125 for x in o["lines"]))
         if out:
             out["verdict"] = out.get("verdict", "").strip().upper() if series == "mit" else ""
@@ -559,8 +579,8 @@ def closeup(ch, t, text):
 
 
 # ---------------------------------------------------------------- Złotek w postach (obrazki)
-STILL_LINES = ["Zapisz, żeby nie zgubić!", "Konkret na dziś ode mnie!", "Sprawdź i daj znać w komentarzu!",
-               "To działa nawet przy małym budżecie!"]
+STILL_LINES = ["Słuchaj, Złotko – to się przyda!", "Każda złotówka się liczy!", "Konkret, nie gadanie. Zapisz!",
+               "Złota zasada: zapisz i wróć!", "Grosz do grosza, Złotko!"]
 
 
 def still(ebook, headline, bubble_text, path, tool=None, size=(1080, 1350), seed=0):
@@ -634,13 +654,14 @@ def video(ebook, hook, points, outdir, day_index=0):
     points = list(points[:3])
     sc = script(ebook, hook, points, series, plan.get("caption", ""))
     q = sc.get("question", "")
+    bye = SIGNOFFS[(day_index // 2) % len(SIGNOFFS)]
     tool = plan.get("tool")
     if tool:   # reklama darmowego narzędzia ze strony zamiast poradnika
         end_line = (f"{q} Napisz w komentarzu! " if q else "") + \
-            f"A na zlotestudio.pl masz za darmo: {tool['name']}. Link w bio!"
+            f"A na zlotestudio.pl masz za darmo: {tool['name']}. Link w bio! {bye}"
     else:
-        end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio." if q
-                    else f"Więcej w poradniku {ebook['title']}. Link w bio.")
+        end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio. {bye}" if q
+                    else f"Więcej w poradniku {ebook['title']}. Link w bio. {bye}")
     spoken = [sc["intro"]] + sc["lines"] + [end_line]
     LAST_SCRIPT = {"tool": (tool or {}).get("name"), "series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
     print(f"Złotek – seria „{label}”, kwestie: {spoken}")

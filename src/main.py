@@ -192,6 +192,9 @@ def generate(day):
                 cut = cap.rfind("\n\n#")
                 if q and q not in cap:   # to samo pytanie, które Złotek zadaje w filmie – zachęta do komentarzy
                     cap = (cap[:cut] + f"\n\n{q} 👇" + cap[cut:]) if cut > 0 else cap + f"\n\n{q} 👇"
+            cut = cap.rfind("\n\n#")   # podpis maskotki – ten sam charakter w opisie co w filmie
+            sign = "\n\n— Złotek 🪙 (każda złotówka się liczy!)"
+            cap = (cap[:cut] + sign + cap[cut:]) if cut > 0 else cap + sign
             text["full_caption"] = makieta.ai_tag(cap)
 
     def r(p):
