@@ -12,6 +12,9 @@ on:
       seria:
         description: "Seria: mit (Mit czy prawda?), triki (3 szybkie triki), zgadnij (Zgadnij!), blad (Błąd, który kosztuje)"
         default: "mit"
+      rymy:
+        description: "Odcinek rymowany? 1 = tak, 0 = nie"
+        default: "1"
       glos:
         description: "Głos Gemini (np. Puck, Fenrir, Charon, Orus, Zephyr)"
         default: "Puck"
@@ -42,6 +45,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
           ZLOTEK_SERIA: ${{ github.event.inputs.seria }}
+          ZLOTEK_RYMY: ${{ github.event.inputs.rymy }}
           ZLOTEK_VOICE: ${{ github.event.inputs.glos }}
           ZLOTEK_PITCH: ${{ github.event.inputs.wysokosc }}
         run: |
