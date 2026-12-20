@@ -848,12 +848,24 @@ def pins(base, today):
     return out
 
 
-def caption_line(ebook_id, day):
-    """Co drugi post o oszczędzaniu/budżecie dostaje zdanie o darmowym narzędziu (link w bio prowadzi na stronę główną z narzędziami)."""
+def tool_pick(ebook_id, day):
+    """Które darmowe narzędzie poleca dziś post (co drugi dzień, gdy poradnik ma narzędzie) – albo None."""
     slugs = TOOL_FOR.get(ebook_id)
     if not slugs or day.toordinal() % 2:
+        return None
+    return slugs[(day.toordinal() // 2) % len(slugs)]
+
+
+def tool_info(slug):
+    t = TOOLS[slug]
+    return {"slug": slug, "name": t["name"], "card": t["card"]}
+
+
+def caption_line(ebook_id, day):
+    """Co drugi post o oszczędzaniu/budżecie dostaje zdanie o darmowym narzędziu (link w bio prowadzi na stronę główną z narzędziami)."""
+    slug = tool_pick(ebook_id, day)
+    if not slug:
         return ""
-    slug = slugs[(day.toordinal() // 2) % len(slugs)]
     return {"plan-oszczedzania": "\n\n🧮 Darmowy generator planu oszczędzania (też wyzwanie 52 tygodni na Twoją kwotę): link w bio → Narzędzia.",
             "poduszka-finansowa": "\n\n🧮 Policz swoją poduszkę finansową w darmowym kalkulatorze: link w bio → Narzędzia.",
             "plan-splaty-dlugow": "\n\n🧮 Darmowy plan spłaty długów – zobacz datę, kiedy będziesz wolny/wolna od długów: link w bio → Narzędzia.",

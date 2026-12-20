@@ -332,6 +332,34 @@ def card_cta(ebook, question=""):
     return im
 
 
+def card_tool(tool, question=""):
+    """plansza końcowa z darmowym narzędziem ze strony"""
+    im = Image.new("RGB", (SW, SH), GREEN)
+    d = ImageDraw.Draw(im)
+    top = 36
+    if question:
+        f, lines = fit(d, question, SERIF, 46, SW - 90, 2)
+        for l in lines:
+            d.text((SW / 2, top + f.size * 0.6), l, font=f, fill=GOLD, anchor="mm")
+            top += int(f.size * 1.2)
+        d.text((SW / 2, top + 22), "↓ napisz w komentarzu ↓", font=F(SANS, 28), fill=CREAM, anchor="mm")
+        top += 66
+    pill(d, SW / 2, top + 40, "DARMOWE NARZĘDZIE", F(SANS, 32), GOLD, INK)
+    f, lines = fit(d, tool["name"], SERIF, 56, SW - 100, 2)
+    y = top + 110
+    for l in lines:
+        d.text((SW / 2, y + f.size * 0.6), l, font=f, fill=CREAM, anchor="mm")
+        y += int(f.size * 1.2)
+    f2, lines = fit(d, tool["card"], SANS, 30, SW - 120, 3)
+    y += 10
+    for l in lines:
+        d.text((SW / 2, y + 18), l, font=f2, fill=(214, 226, 218), anchor="mm")
+        y += int(f2.size * 1.3)
+    d.rounded_rectangle([SW / 2 - 300, SH - 96, SW / 2 + 300, SH - 30], 33, fill=GOLD)
+    d.text((SW / 2, SH - 63), "zlotestudio.pl · link w bio", font=F(SANS, 32), fill=INK, anchor="mm")
+    return im
+
+
 def background(label="ZŁOTEK RADZI"):
     bg = Image.new("RGBA", (W, H), CREAM + (255,))
     d = ImageDraw.Draw(bg)
@@ -530,6 +558,69 @@ def closeup(ch, t, text):
     return bg
 
 
+# ---------------------------------------------------------------- Złotek w postach (obrazki)
+STILL_LINES = ["Zapisz, żeby nie zgubić!", "Konkret na dziś ode mnie!", "Sprawdź i daj znać w komentarzu!",
+               "To działa nawet przy małym budżecie!"]
+
+
+def still(ebook, headline, bubble_text, path, tool=None, size=(1080, 1350), seed=0):
+    """Obrazek z Złotkiem: duży napis u góry, Złotek z dymkiem, obok okładka poradnika albo darmowe narzędzie."""
+    Wd, Hd = size
+    parts = load_parts()
+    rnd = random.Random(seed)
+    g = GESTS[rnd.randrange(len(GESTS))]
+    ch = pose(parts["m1_eo" if rnd.random() < 0.5 else "m0_eo"], g[0], g[1])
+    im = Image.new("RGBA", size, CREAM + (255,))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, Hd - 120, Wd, Hd], fill=(240, 226, 196, 255))
+    pill(d, Wd / 2, 62, "ZŁOTEK RADZI", F(SANS, 34), GREEN, (240, 194, 90), 30)
+    f, lines = fit(d, headline, SERIF, 78, Wd - 120, 4)
+    lh = int(f.size * 1.18)
+    y = 120
+    for l in lines:
+        d.text((Wd / 2, y + lh / 2), l, font=f, fill=INK, anchor="mm")
+        y += lh
+    top = y + 30
+    hch = Hd - 40 - top
+    s_ = hch / ch.height
+    c2 = ch.resize((int(ch.width * s_), int(ch.height * s_)), Image.LANCZOS)
+    feet_x = int(Wd * 0.27)
+    sh = Image.new("RGBA", size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([feet_x - hch * 0.2, Hd - 62, feet_x + hch * 0.2, Hd - 22], fill=(0, 0, 0, 55))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+    im.alpha_composite(c2, (int(feet_x - c2.width / 2), Hd - 40 - c2.height))
+    # dymek
+    x0, x1 = int(Wd * 0.53), Wd - 40
+    by = top + 10
+    bw = x1 - x0
+    fb, bl = fit(d, bubble_text, SANS, 44, bw - 50, 3)
+    bh = int(fb.size * 1.25) * len(bl) + 44
+    tail = (int(Wd * 0.47), by + bh + 40)
+    _tail(d, tail, x0 + 1, x0, x1, by, by + bh, by + bh / 2)
+    yy = by + 22
+    for l in bl:
+        d.text(((x0 + x1) / 2, yy + fb.size * 0.62), l, font=fb, fill=INK, anchor="mm")
+        yy += int(fb.size * 1.25)
+    # karta: narzędzie albo okładka
+    cy0 = by + bh + 40
+    if tool:
+        card = card_tool(tool)
+    else:
+        card = card_cta(ebook)
+    cw = bw
+    chh = int(card.height * cw / card.width)
+    room = Hd - 60 - cy0
+    if chh > room:
+        cw, chh = int(cw * room / chh), room
+    card = card.resize((cw, chh), Image.LANCZOS)
+    m = Image.new("L", card.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, chh - 1], 22, fill=255)
+    d.rounded_rectangle([x1 - cw - 8, cy0 - 8, x1 + 8, cy0 + chh + 8], 28, fill=INK)
+    im.paste(card, (x1 - cw, cy0), m)
+    im.convert("RGB").save(path, quality=92)
+    return path
+
+
 # ---------------------------------------------------------------- film
 def video(ebook, hook, points, outdir, day_index=0):
     import render
@@ -543,10 +634,15 @@ def video(ebook, hook, points, outdir, day_index=0):
     points = list(points[:3])
     sc = script(ebook, hook, points, series, plan.get("caption", ""))
     q = sc.get("question", "")
-    end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio." if q
-                else f"Więcej w poradniku {ebook['title']}. Link w bio.")
+    tool = plan.get("tool")
+    if tool:   # reklama darmowego narzędzia ze strony zamiast poradnika
+        end_line = (f"{q} Napisz w komentarzu! " if q else "") + \
+            f"A na zlotestudio.pl masz za darmo: {tool['name']}. Link w bio!"
+    else:
+        end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio." if q
+                    else f"Więcej w poradniku {ebook['title']}. Link w bio.")
     spoken = [sc["intro"]] + sc["lines"] + [end_line]
-    LAST_SCRIPT = {"series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
+    LAST_SCRIPT = {"tool": (tool or {}).get("name"), "series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
     print(f"Złotek – seria „{label}”, kwestie: {spoken}")
     vt = voice_track(spoken, outdir)
     if vt:
@@ -568,7 +664,7 @@ def video(ebook, hook, points, outdir, day_index=0):
     starts[0] = 0.0
     seg_of = lambda t: max(i for i, s in enumerate(starts) if s <= t)
     shots = ["L", "L", "C", "R", "L"]
-    cards = [card_hook(hook, label)] + [card_point(i + 1, p) for i, p in enumerate(points)] + [card_cta(ebook, q)]
+    cards = [card_hook(hook, label)] + [card_point(i + 1, p) for i, p in enumerate(points)] + [card_tool(tool, q) if tool else card_cta(ebook, q)]
     keys = [(0.0, (0, 0, 0, 0))] + [(starts[i] + 0.05, GESTS[i % len(GESTS)]) for i in range(len(starts))] + [(dur - 1.0, (2, 0, 0, 0))]
     blinks, b = [], 1.2
     while b < dur:

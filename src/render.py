@@ -365,22 +365,45 @@ def _reel_classic(ebook, hook, points, outdir, day_index=0, st=None):
     return out, thumb
 
 
+def _zlotek_still(ebook, headline, bubble, path, tool, day_index):
+    """Złotek na obrazku posta (gdy studio włączone); przy błędzie None – zostaje zwykła grafika."""
+    global LAST_ZLOTEK
+    try:
+        import zlotek
+        if not zlotek.enabled():
+            return None
+        out = zlotek.still(ebook, headline, bubble, path, tool, seed=day_index)
+        LAST_ZLOTEK = True
+        return out
+    except Exception as e:
+        print(f"Złotek na obrazku nie wyszedł ({str(e)[:200]}) – zwykła grafika")
+        return None
+
+
 def render(ebook, fmt, text, outdir, day_index=0, st=None):
+    global LAST_ZLOTEK
+    LAST_ZLOTEK = False
     st = st or DEFAULT
     os.makedirs(outdir, exist_ok=True)
     files = {}
+    tool = text.get("_tool")
     if fmt == "carousel":
         n = 5
         files["images"] = [cover_card(ebook, text["hook"], "Przesuń →", (1080, 1350), os.path.join(outdir, "slide1.jpg"), st)]
         for i, p in enumerate(text["points"], start=1):
             files["images"].append(text_slide(ebook, i, n, p, (1080, 1350), os.path.join(outdir, f"slide{i + 1}.jpg"), st))
         end_st = dict(st, layout="bottom" if st["layout"] != "bottom" else "top")
-        files["images"].append(cover_card(ebook, "Więcej w poradniku", f"{ebook['price']} · link w bio", (1080, 1350), os.path.join(outdir, "slide5.jpg"), end_st))
+        end = _zlotek_still(ebook, "Zapisz ten post!", "Policz to za darmo na mojej stronie!" if tool else "Więcej konkretów w poradniku!",
+                            os.path.join(outdir, "slide5.jpg"), tool, day_index)
+        files["images"].append(end or cover_card(ebook, "Więcej w poradniku", f"{ebook['price']} · link w bio", (1080, 1350), os.path.join(outdir, "slide5.jpg"), end_st))
     elif fmt == "reel":
         files["video"], files["thumb"] = reel(ebook, text["hook"], text["points"], outdir, day_index, st)
     else:
         footer = f"Poradnik PDF · {ebook['price']} · link w bio"
-        files["images"] = [cover_card(ebook, text["hook"], footer, (1080, 1350), os.path.join(outdir, "post.jpg"), st)]
+        lines = ["Zapisz, żeby nie zgubić!", "Konkret na dziś ode mnie!", "Daj znać w komentarzu, co Ty na to!"]
+        img = _zlotek_still(ebook, text["hook"], "Sprawdź darmowe narzędzie na mojej stronie!" if tool else lines[day_index % len(lines)],
+                            os.path.join(outdir, "post.jpg"), tool, day_index) if fmt == "post" else None
+        files["images"] = [img or cover_card(ebook, text["hook"], footer, (1080, 1350), os.path.join(outdir, "post.jpg"), st)]
     pin_st = dict(st, layout={"top": "bottom", "bottom": "top", "split": "quote", "quote": "split"}[st["layout"]])
     files["pin"] = cover_card(ebook, text.get("pin_title") or text["hook"], f"Poradnik PDF · {ebook['price']}", (1000, 1500), os.path.join(outdir, "pin.jpg"), pin_st)
     return files

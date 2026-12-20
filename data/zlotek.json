@@ -1,4 +1,4 @@
 {
-  "wlaczony": false,
-  "opis": "Złotek przejmuje Reelsy (src/zlotek.py), gdy wlaczony = true. Włączamy po akceptacji próbki z głosem (workflow zlotek.yml)."
+  "wlaczony": true,
+  "opis": "Złotek robi Reelsy i obrazki postów (src/zlotek.py), gdy wlaczony = true. Włączony 20.12.2026 po akceptacji właścicielki. Wyłączenie: false."
 }

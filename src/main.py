@@ -178,19 +178,21 @@ def generate(day):
             print(f"Makieta nie wyszła ({str(e)[:200]}) – zwykła grafika")
             files = None
     if not files:
+        slug = narzedzia.tool_pick(eid, day)   # Złotek poleca to samo darmowe narzędzie, o którym jest zdanie w opisie
+        rtext = dict(text, _tool=narzedzia.tool_info(slug) if slug else None)
         if z_series:
             import zlotek
-            zlotek.NEXT.update(series=z_series, caption=text["caption"])
-        files = render.render(ebook, fmt, text, out, day.toordinal(), st)
-        if fmt == "reel" and render.LAST_ZLOTEK:   # maskotka i głos z AI – krótkie oznaczenie hashtagiem
-            import zlotek
-            q = zlotek.LAST_SCRIPT.get("question")
+            zlotek.NEXT.update(series=z_series, caption=text["caption"], tool=rtext["_tool"])
+        files = render.render(ebook, fmt, rtext, out, day.toordinal(), st)
+        if render.LAST_ZLOTEK:   # maskotka z AI – krótkie oznaczenie hashtagiem
             cap = text["full_caption"]
-            cut = cap.rfind("\n\n#")
-            if q and q not in cap:   # to samo pytanie, które Złotek zadaje w filmie – zachęta do komentarzy
-                cap = (cap[:cut] + f"\n\n{q} 👇" + cap[cut:]) if cut > 0 else cap + f"\n\n{q} 👇"
+            if fmt == "reel":
+                import zlotek
+                q = zlotek.LAST_SCRIPT.get("question")
+                cut = cap.rfind("\n\n#")
+                if q and q not in cap:   # to samo pytanie, które Złotek zadaje w filmie – zachęta do komentarzy
+                    cap = (cap[:cut] + f"\n\n{q} 👇" + cap[cut:]) if cut > 0 else cap + f"\n\n{q} 👇"
             text["full_caption"] = makieta.ai_tag(cap)
-            text["zlotek"] = zlotek.LAST_SCRIPT.get("series")
 
     def r(p):
         return f"{rel}/{os.path.basename(p)}"
