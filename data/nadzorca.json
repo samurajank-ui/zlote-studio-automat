@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "checks": [
   {
    "id": "posty",
@@ -19,21 +19,21 @@
    "id": "blog",
    "name": "Blog",
    "status": "ok",
-   "msg": "Ostatni artykuł 1 dni temu.",
+   "msg": "Ostatni artykuł 2 dni temu.",
    "how": ""
   },
   {
    "id": "biuro",
    "name": "Biuro słów kluczowych",
    "status": "ok",
-   "msg": "51 haseł w banku.",
+   "msg": "65 haseł w banku.",
    "how": ""
   },
   {
    "id": "magnes",
    "name": "Magnes ruchu",
    "status": "ok",
-   "msg": "3 pinów w 7 dni.",
+   "msg": "6 pinów w 7 dni.",
    "how": ""
   },
   {
@@ -54,7 +54,7 @@
    "id": "gsc",
    "name": "Dane z Google",
    "status": "ok",
-   "msg": "Ostatnie dane z Google 4 dni temu.",
+   "msg": "Ostatnie dane z Google 5 dni temu.",
    "how": ""
   },
   {
@@ -75,14 +75,14 @@
    "id": "u_druk",
    "name": "Warsztat (do druku)",
    "status": "ok",
-   "msg": "1 materiałów, ostatni 1 dni temu.",
+   "msg": "1 materiałów, ostatni 2 dni temu.",
    "how": ""
   },
   {
    "id": "rozmiar",
    "name": "Rozmiar strony",
    "status": "ok",
-   "msg": "27 MB z limitu 1000 MB.",
+   "msg": "34 MB z limitu 1000 MB.",
    "how": ""
   }
  ],
@@ -115,6 +115,21 @@
     "e:budzet": "2026-12-21",
     "e:oszczedzanie": "2026-12-22",
     "f:carousel": "2026-12-23"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "next": {
+    "f:reel": "2026-12-20",
+    "e:gotowanie": "2026-12-20",
+    "f:post": "2026-12-21",
+    "e:rozmowa": "2026-12-21",
+    "f:offer": "2026-12-22",
+    "e:przemysliwanie": "2026-12-22",
+    "f:carousel": "2026-12-23",
+    "e:cv": "2026-12-23",
+    "e:oszczedzanie": "2026-12-24",
+    "e:budzet": "2026-12-25"
    }
   }
  ],

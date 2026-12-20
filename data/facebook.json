@@ -226,7 +226,14 @@
     },
     "2026-12-19": {
       "page_total_media_view_unique": 2,
-      "page_media_view": 7,
+      "page_media_view": 8,
+      "page_post_engagements": 0,
+      "page_follows": 0,
+      "page_daily_follows_unique": 0
+    },
+    "2026-12-20": {
+      "page_total_media_view_unique": 1,
+      "page_media_view": 3,
       "page_post_engagements": 0,
       "page_follows": 0,
       "page_daily_follows_unique": 0
@@ -241,5 +248,5 @@
   },
   "errors": [],
   "perm": true,
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }

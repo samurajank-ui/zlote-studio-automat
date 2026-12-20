@@ -149,6 +149,81 @@
     "#oszczędzanie",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-20",
+   "n": 1,
+   "dest": "lista:gotowanie",
+   "kind": "lista",
+   "ebook": "gotowanie",
+   "phrase": "tanie obiady",
+   "phrase_source": "google",
+   "title": "Tanie obiady – darmowa checklista PDF",
+   "description": "Tanie obiady? Pobierz darmową checklistę „Tydzień taniego gotowania” – krótka lista do wydruku i odhaczania, wyślemy ją na Twój e-mail. Zapisz pina na później.",
+   "hook": "Tydzień taniego gotowania",
+   "ai": false,
+   "img": "magnes/2026-12-20/1.jpg",
+   "style": "quote|gradient|dots|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-20-1&utm_term=gotowanie",
+   "dest_title": "Tydzień taniego gotowania",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "n": 2,
+   "dest": "narzedzie:plan-splaty-dlugow",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "spłata długów",
+   "phrase_source": "google",
+   "title": "Spłata długów – darmowy kalkulator, kolejność spłaty i tabela do druku",
+   "description": "Skuteczna spłata długów jest prostsza, gdy masz jasny plan działania. W darmowym kalkulatorze online bez logowania porównasz metodę lawiny oraz kuli śnieżnej. Wpisz swoje kredyty, karty i pożyczki, aby zobaczyć kolejność spłaty, dokładną datę wolności od długów, oszczędność na odsetkach oraz gotową tabelę do druku. Sprawdź, jak dopłata nawet 50 zł przyspiesza spłatę. Zapisz pina na później.",
+   "hook": "Lawina czy kula śnieżna? Sprawdź swój plan spłaty",
+   "ai": true,
+   "img": "magnes/2026-12-20/2.jpg",
+   "style": "quote|accent|none|stack",
+   "link": "https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-20-2",
+   "dest_title": "Plan spłaty długów: lawina czy kula śnieżna? Darmowy kalkulator",
+   "url": "https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "n": 3,
+   "dest": "lista:stewardessa",
+   "kind": "lista",
+   "ebook": "stewardessa",
+   "phrase": "rekrutacja na stewardessę",
+   "phrase_source": "temat",
+   "title": "Rekrutacja na stewardessę: darmowa checklista PDF z angielskiego na 3 tygodnie",
+   "description": "Planujesz start i czeka Cię rekrutacja na stewardessę? Pobierz darmową checklistę PDF „Angielski na rekrutację do linii lotniczych”, którą otrzymasz po zapisie na e-mail. To konkretny plan przygotowania na 3 tygodnie (30–45 minut dziennie). Znajdziesz w niej zadania: od powtórki czasów i zwrotów obsługi, po nagrywanie odpowiedzi na pytania z rozmowy. Zapisz pina na później.",
+   "hook": "Jak przygotować angielski do linii lotniczych?",
+   "ai": true,
+   "img": "magnes/2026-12-20/3.jpg",
+   "style": "quote|accent|dots|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-20-3&utm_term=stewardessa",
+   "dest_title": "Angielski na rekrutację do linii lotniczych",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#stewardessa",
+    "#steward",
+    "#cabincrew",
+    "#złotestudio"
+   ]
   }
  ]
 }

@@ -6,7 +6,8 @@
     "bieganie": 2,
     "oszczedzanie": 3,
     "stewardessa": 2,
-    "przemysliwanie": 1
+    "przemysliwanie": 1,
+    "gotowanie": 1
   },
   "history": [
     {
@@ -144,6 +145,13 @@
       "ebook": "stewardessa",
       "hook": "Myślisz, że brak lotów skreśla Twoje CV?",
       "style": "makieta-ai|gradient|none|straight"
+    },
+    {
+      "date": "2026-12-20",
+      "format": "reel",
+      "ebook": "gotowanie",
+      "hook": "Kupujesz warzywa i lądują w koszu?",
+      "style": "split|gradient|stripes|stack"
     }
   ],
   "chunk_index": {
@@ -153,7 +161,8 @@
     "bieganie": 2,
     "oszczedzanie": 3,
     "stewardessa": 2,
-    "przemysliwanie": 1
+    "przemysliwanie": 1,
+    "gotowanie": 1
   },
   "hooks": {
     "cv": [
@@ -185,6 +194,9 @@
     ],
     "przemysliwanie": [
       "Gonitwa myśli przed rozmową o pracę?"
+    ],
+    "gotowanie": [
+      "Kupujesz warzywa i lądują w koszu?"
     ]
   },
   "styles": {
@@ -217,6 +229,9 @@
     ],
     "przemysliwanie": [
       "top|accent|circles|stack"
+    ],
+    "gotowanie": [
+      "split|gradient|stripes|stack"
     ]
   }
 }

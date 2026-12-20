@@ -1,13 +1,7 @@
 {
-  "updated": "2026-12-19",
-  "rated_posts": 12,
+  "updated": "2026-12-20",
+  "rated_posts": 13,
   "days": {
-    "2026-12-19": {
-      "format": "offer",
-      "ebook": "stewardessa",
-      "hour": 12,
-      "note": "naprawa Nadzorcy"
-    },
     "2026-12-20": {
       "format": "reel",
       "ebook": "gotowanie",
@@ -40,23 +34,29 @@
       "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
     },
     "2026-12-25": {
-      "format": "post",
+      "format": "offer",
       "ebook": "budzet",
       "hour": 9,
       "note": ""
+    },
+    "2026-12-26": {
+      "format": "post",
+      "ebook": "stewardessa",
+      "hour": 10,
+      "note": "test godziny"
     }
   },
   "stats": {
     "format": {
       "carousel": {
-        "mean": 0.8612244897959184,
+        "mean": 0.9003501400560224,
         "n": 5,
-        "raw": 0.7857142857142857
+        "raw": 0.8404901960784313
       },
       "reel": {
-        "mean": 1.4432539682539682,
-        "n": 5,
-        "raw": 1.5805555555555555
+        "mean": 1.3320436507936506,
+        "n": 6,
+        "raw": 1.4093915343915344
       },
       "post": {
         "mean": 0.9375,
@@ -71,9 +71,9 @@
     },
     "ebook": {
       "budzet": {
-        "mean": 0.96875,
+        "mean": 0.9797794117647058,
         "n": 2,
-        "raw": 0.9375
+        "raw": 0.9595588235294118
       },
       "cv": {
         "mean": 1.4131944444444444,
@@ -81,14 +81,14 @@
         "raw": 1.8263888888888888
       },
       "nauka": {
-        "mean": 1.125,
+        "mean": 1.15625,
         "n": 2,
-        "raw": 1.25
+        "raw": 1.3125
       },
       "bieganie": {
-        "mean": 0.9583333333333334,
-        "n": 1,
-        "raw": 0.875
+        "mean": 0.8258928571428572,
+        "n": 2,
+        "raw": 0.6517857142857143
       },
       "stewardessa": {
         "mean": 1.25,
@@ -96,14 +96,14 @@
         "raw": 1.75
       },
       "oszczedzanie": {
-        "mean": 0.8107142857142857,
+        "mean": 0.8316666666666667,
         "n": 3,
-        "raw": 0.6845238095238095
+        "raw": 0.7194444444444444
       },
       "przemysliwanie": {
-        "mean": 0.9583333333333334,
+        "mean": 1.0,
         "n": 1,
-        "raw": 0.875
+        "raw": 1.0
       },
       "rozmowa": {
         "mean": 1.0,
@@ -134,9 +134,9 @@
           "raw": 0.75
         },
         "15": {
-          "mean": 0.8095238095238094,
-          "n": 1,
-          "raw": 0.42857142857142855
+          "mean": 0.7404761904761905,
+          "n": 2,
+          "raw": 0.4809523809523809
         }
       },
       "weekend": {

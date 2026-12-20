@@ -16,7 +16,7 @@
     "pewniaki"
    ],
    "covered": true,
-   "score": 1.15
+   "score": 1.0
   },
   "jak zacząć oszczędzać pieniądze zapytaj": {
    "ebook": "oszczedzanie",
@@ -34,7 +34,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 0.9
+   "score": 0.8
   },
   "jak oszczędzać pieniądze blog": {
    "ebook": "oszczedzanie",
@@ -51,7 +51,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.4
   },
   "jak oszczedzac pieniadze budzet": {
    "ebook": "oszczedzanie",
@@ -68,7 +68,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.35
+   "score": 0.333
   },
   "jak oszczędzać pieniądze budżet domowy": {
    "ebook": "oszczedzanie",
@@ -85,7 +85,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.362
+   "score": 0.35
   },
   "jak oszczedzac pieniadze blog budżet domowy": {
    "ebook": "oszczedzanie",
@@ -102,7 +102,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.27
+   "score": 0.264
   },
   "jak oszczędzać pieniądze budżet domowy excel": {
    "ebook": "oszczedzanie",
@@ -119,7 +119,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.261
+   "score": 0.257
   },
   "jak oszczędzać pieniądze dla dziecka": {
    "ebook": "oszczedzanie",
@@ -136,7 +136,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.6
   },
   "jak oszczędzać pieniądze dla wnuka": {
    "ebook": "oszczedzanie",
@@ -153,7 +153,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.35
+   "score": 0.333
   },
   "jak oszczędzać pieniądze jako nastolatek": {
    "ebook": "oszczedzanie",
@@ -170,7 +170,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.488
+   "score": 0.45
   },
   "jak oszczedzac pieniadze kalkulator kredytowy": {
    "ebook": "oszczedzanie",
@@ -187,7 +187,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.488
+   "score": 0.45
   },
   "jak oszczędzać pieniądze kalkulator kredytu hipotecznego": {
    "ebook": "oszczedzanie",
@@ -204,7 +204,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.42
+   "score": 0.4
   },
   "jak oszczędzać pieniądze kalkulator": {
    "ebook": "oszczedzanie",
@@ -221,7 +221,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.322
+   "score": 0.311
   },
   "jak oszczędzać pieniądze książka": {
    "ebook": "oszczedzanie",
@@ -238,7 +238,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.308
+   "score": 0.3
   },
   "jak oszczędzać pieniądze kiedy podróżujesz po angielsku": {
    "ebook": "oszczedzanie",
@@ -255,7 +255,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.27
+   "score": 0.264
   },
   "jak oszczędzać pieniądze konta oszczędnościowe": {
    "ebook": "oszczedzanie",
@@ -272,7 +272,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.442
+   "score": 0.433
   },
   "jak oszczędzać pieniądze kredyt hipoteczny": {
    "ebook": "oszczedzanie",
@@ -289,7 +289,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.436
+   "score": 0.429
   },
   "jak oszczedzac pieniadze kalkulator kredytu": {
    "ebook": "oszczedzanie",
@@ -306,7 +306,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.323
+   "score": 0.319
   },
   "jak oszczedzac pieniadze kalkulator kredyt hipoteczny": {
    "ebook": "oszczedzanie",
@@ -323,7 +323,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.342
+   "score": 0.338
   },
   "jak oszczedzac pieniadze kalkulator nadpłaty": {
    "ebook": "oszczedzanie",
@@ -340,7 +340,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.213
+   "score": 0.21
   },
   "jak oszczędzać pieniądze michał szafrański": {
    "ebook": "oszczedzanie",
@@ -357,7 +357,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.325
+   "score": 0.3
   },
   "jak oszczędzać pieniądze metoda 10 20 50": {
    "ebook": "oszczedzanie",
@@ -374,7 +374,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.35
+   "score": 0.333
   },
   "jak oszczędzać pieniądze na emeryturę": {
    "ebook": "oszczedzanie",
@@ -391,7 +391,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.6
   },
   "jak oszczędzić pieniadze na jedzeniu": {
    "ebook": "oszczedzanie",
@@ -408,7 +408,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.525
+   "score": 0.5
   },
   "jak oszczędzać pieniądze na zakupach": {
    "ebook": "oszczedzanie",
@@ -425,7 +425,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.467
   },
   "jak oszczędzać pieniądze na koncie": {
    "ebook": "oszczedzanie",
@@ -442,7 +442,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.463
+   "score": 0.45
   },
   "jak oszczędzać pieniądze na mieszkanie": {
    "ebook": "oszczedzanie",
@@ -459,7 +459,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.45
+   "score": 0.44
   },
   "jak oszczędzać pieniądze nadpłata kredytu": {
    "ebook": "oszczedzanie",
@@ -476,7 +476,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.331
+   "score": 0.325
   },
   "jak oszczędzać pieniądze na co dzień": {
    "ebook": "oszczedzanie",
@@ -493,7 +493,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.436
+   "score": 0.429
   },
   "jak oszczędzać pieniądze na przyszłość dziecka": {
    "ebook": "oszczedzanie",
@@ -510,7 +510,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.431
+   "score": 0.425
   },
   "jak oszczędzać pieniądze przy małych zarobkach": {
    "ebook": "oszczedzanie",
@@ -527,7 +527,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.52
+   "score": 0.48
   },
   "jak oszczędzać pieniądze ppk": {
    "ebook": "oszczedzanie",
@@ -544,7 +544,7 @@
     "sezon"
    ],
    "covered": true,
-   "score": 0.525
+   "score": 0.5
   },
   "jak oszczędzać pieniądze podcast": {
    "ebook": "oszczedzanie",
@@ -561,7 +561,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.308
+   "score": 0.3
   },
   "jak oszczedzac pieniadze pstryk": {
    "ebook": "oszczedzanie",
@@ -578,7 +578,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.3
+   "score": 0.293
   },
   "jak oszczędzać pieniądze po angielsku": {
    "ebook": "oszczedzanie",
@@ -595,7 +595,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.294
+   "score": 0.289
   },
   "jak oszczędzać pieniądze plakat": {
    "ebook": "oszczedzanie",
@@ -612,7 +612,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.29
+   "score": 0.286
   },
   "jak oszczędzać pieniądze ranking lokat": {
    "ebook": "oszczedzanie",
@@ -629,7 +629,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.488
+   "score": 0.45
   },
   "jak oszczędzać pieniądze ranking kont oszczędnościowych": {
    "ebook": "oszczedzanie",
@@ -646,7 +646,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.394
+   "score": 0.375
   },
   "jak oszczedzac pieniadze ranking": {
    "ebook": "oszczedzanie",
@@ -663,7 +663,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.322
+   "score": 0.311
   },
   "jak oszczedzac pieniadze ranking kont": {
    "ebook": "oszczedzanie",
@@ -680,7 +680,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.347
+   "score": 0.338
   },
   "jak oszczędzać pieniądze szafrański": {
    "ebook": "oszczedzanie",
@@ -697,7 +697,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.4
   },
   "jak oszczędzać pieniądze szablon": {
    "ebook": "oszczedzanie",
@@ -714,7 +714,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.525
+   "score": 0.5
   },
   "jak oszczedzac pieniadze sposoby": {
    "ebook": "oszczedzanie",
@@ -731,7 +731,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.467
   },
   "jak zaplanować wydatki domowe": {
    "ebook": "budzet",
@@ -748,7 +748,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.4
   },
   "jak zaplanować wydatki na jedzenie": {
    "ebook": "budzet",
@@ -765,7 +765,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.6
   },
   "jak zaplanować wydatki miesięczne": {
    "ebook": "budzet",
@@ -782,7 +782,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.6
   },
   "początki biegania": {
    "ebook": "bieganie",
@@ -803,7 +803,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.872
+   "score": 0.847
   },
   "początki biegania jak zacząć": {
    "ebook": "bieganie",
@@ -827,7 +827,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 2.177
+   "score": 1.917
   },
   "bieganie początkujący": {
    "ebook": "bieganie",
@@ -848,14 +848,16 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.698
+   "score": 0.673
   },
   "plan biegowy dla początkujących": {
    "ebook": "bieganie",
    "first": "2026-12-18",
    "seed": "plan biegowy dla początkujących",
-   "demand": 0.0,
-   "seen": [],
+   "demand": 4.0,
+   "seen": [
+    "2026-12-20"
+   ],
    "gsc": {
     "impressions": 1,
     "clicks": 0,
@@ -866,10 +868,11 @@
    "rel": 1.0,
    "intent": "narzędzie",
    "strategies": [
-    "narzedziowe"
+    "narzedziowe",
+    "pewniaki"
    ],
    "covered": false,
-   "score": 0.573
+   "score": 1.373
   },
   "trening biegacza poczatkujacy": {
    "ebook": "bieganie",
@@ -902,7 +905,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.304
+   "score": 0.283
   },
   "początki biegania jaki dystans": {
    "ebook": "bieganie",
@@ -914,11 +917,9 @@
    ],
    "rel": 1.0,
    "intent": "temat",
-   "strategies": [
-    "pewniaki"
-   ],
+   "strategies": [],
    "covered": false,
-   "score": 0.796
+   "score": 0.717
   },
   "początki biegania na bieżni": {
    "ebook": "bieganie",
@@ -930,11 +931,9 @@
    ],
    "rel": 1.0,
    "intent": "temat",
-   "strategies": [
-    "pewniaki"
-   ],
+   "strategies": [],
    "covered": false,
-   "score": 0.825
+   "score": 0.74
   },
   "poczatki biegania wysokie tętno": {
    "ebook": "bieganie",
@@ -948,7 +947,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.346
+   "score": 0.317
   },
   "poczatki biegania bol kolan": {
    "ebook": "bieganie",
@@ -964,7 +963,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 0.621
+   "score": 0.55
   },
   "bieganie początkujący tempo": {
    "ebook": "bieganie",
@@ -978,7 +977,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.65
+   "score": 0.6
   },
   "bieganie poczatkujacy plan": {
    "ebook": "bieganie",
@@ -994,7 +993,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.489
+   "score": 0.444
   },
   "bieganie dla początkujących": {
    "ebook": "bieganie",
@@ -1008,7 +1007,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.463
+   "score": 0.45
   },
   "bieganie dla początkujących plan": {
    "ebook": "bieganie",
@@ -1024,7 +1023,7 @@
     "narzedziowe"
    ],
    "covered": true,
-   "score": 0.45
+   "score": 0.44
   },
   "bieganie dla początkujących aplikacja": {
    "ebook": "bieganie",
@@ -1038,7 +1037,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.442
+   "score": 0.433
   },
   "bieganie dla początkujących plan 6 tygodniowy": {
    "ebook": "bieganie",
@@ -1054,7 +1053,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.436
+   "score": 0.429
   },
   "bieganie dla początkujących książka": {
    "ebook": "bieganie",
@@ -1068,7 +1067,7 @@
    "intent": "zakup",
    "strategies": [],
    "covered": false,
-   "score": 0.287
+   "score": 0.283
   },
   "bieganie dla początkujących i zaawansowanych": {
    "ebook": "bieganie",
@@ -1082,7 +1081,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.285
+   "score": 0.281
   },
   "bieganie dla początkujących otyłych": {
    "ebook": "bieganie",
@@ -1096,7 +1095,117 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.283
+   "score": 0.28
+  },
+  "plan treningowy biegowy dla początkujących": {
+   "ebook": "bieganie",
+   "first": "2026-12-20",
+   "seed": "plan biegowy dla początkujących",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.5
+  },
+  "plan biegowy na 10 km dla początkujących": {
+   "ebook": "bieganie",
+   "first": "2026-12-20",
+   "seed": "plan biegowy dla początkujących",
+   "demand": 2.333,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.867
+  },
+  "plan biegowy na 5 km dla początkujących": {
+   "ebook": "bieganie",
+   "first": "2026-12-20",
+   "seed": "plan biegowy dla początkujących",
+   "demand": 1.25,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.65
+  },
+  "plan biegowy dla początkującego": {
+   "ebook": "bieganie",
+   "first": "2026-12-20",
+   "seed": "plan biegowy dla początkujących",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.6
+  },
+  "plan biegowy dla srednio zaawansowanych": {
+   "ebook": "bieganie",
+   "first": "2026-12-20",
+   "seed": "plan biegowy dla początkujących",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.3
+  },
+  "trening biegacza początkujący": {
+   "ebook": "bieganie",
+   "first": "2026-12-20",
+   "seed": "trening biegacza poczatkujacy",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.6
+  },
+  "poduszka finansowa ile powinna wynosić": {
+   "ebook": "budzet",
+   "first": "2026-12-20",
+   "seed": "poduszka finansowa ile powinna wynosić",
+   "demand": 5.0,
+   "seen": [
+    "2026-12-20"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.4
   }
  },
  "strategies": {
@@ -1147,7 +1256,10 @@
   "jak zaplanować wydatki na ferie": "2026-12-18",
   "początki biegania": "2026-12-19",
   "początki biegania jak zacząć": "2026-12-19",
-  "bieganie początkujący": "2026-12-19"
+  "bieganie początkujący": "2026-12-19",
+  "plan biegowy dla początkujących": "2026-12-20",
+  "trening biegacza poczatkujacy": "2026-12-20",
+  "poduszka finansowa ile powinna wynosić": "2026-12-20"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -1155,7 +1267,10 @@
   "jak zaplanować wydatki na ferie": "2026-12-18",
   "początki biegania": "2026-12-19",
   "początki biegania jak zacząć": "2026-12-19",
-  "bieganie początkujący": "2026-12-19"
+  "bieganie początkujący": "2026-12-19",
+  "plan biegowy dla początkujących": "2026-12-20",
+  "trening biegacza poczatkujacy": "2026-12-20",
+  "poduszka finansowa ile powinna wynosić": "2026-12-20"
  },
  "log": [
   {
@@ -1168,6 +1283,12 @@
    "date": "2026-12-19",
    "scouted": 3,
    "phrases": 65,
+   "blog": null
+  },
+  {
+   "date": "2026-12-20",
+   "scouted": 3,
+   "phrases": 72,
    "blog": null
   }
  ]
