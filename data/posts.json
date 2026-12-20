@@ -483,5 +483,30 @@
     },
     "fetched": "2026-12-20",
     "final": false
+  },
+  {
+    "date": "2026-12-20",
+    "format": "reel",
+    "ebook": "gotowanie",
+    "title": "Tanie gotowanie na cały tydzień",
+    "hook": "Kupujesz warzywa i lądują w koszu?",
+    "style": "split|gradient|stripes|stack",
+    "hour": 12,
+    "source": "ai",
+    "points": [
+      "Delikatne produkty zjedz na początku",
+      "Gotuj od razu podwójne porcje",
+      "Zaplanuj stały dzień na resztki"
+    ],
+    "review": {
+      "score": 7,
+      "hook": 6,
+      "value": 7,
+      "rewritten": true
+    },
+    "recykling": null,
+    "published_at": "2026-12-20 12:31",
+    "instagram": "18117472580625411",
+    "facebook": "1838456980532161"
   }
 ]
