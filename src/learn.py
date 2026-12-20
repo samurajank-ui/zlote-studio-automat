@@ -458,6 +458,23 @@ def _eko(brand, now):
         return '<p class="note">Zakładka Ekosystem chwilowo niedostępna – szczegóły w logach automatu.</p>'
 
 
+def _studio(now):
+    try:
+        import studio
+        return studio.tab(now.date() if hasattr(now, "date") else now)
+    except Exception as e:  # zakładka Studia nie może zatrzymać raportu
+        print("Studio Złotka w raporcie:", e)
+        return '<p class="note">Zakładka Studio Złotka chwilowo niedostępna – szczegóły w logach automatu.</p>'
+
+
+def _studio_css():
+    try:
+        import studio
+        return studio.CSS
+    except Exception:
+        return ""
+
+
 def _warsztat(now):
     try:
         import warsztat
@@ -620,7 +637,7 @@ Godzina: najlepsza z dotychczasowych; raz w tygodniu automat sprawdza mniej znan
     import google_boty
     tabs_html = zasiegi.tabs(main_html, zasiegi.tab_pinterest(now, titles), zasiegi.tab_facebook(now, titles, posts, acc),
                              google_boty.tab(analiza.google({"gsc": load(os.path.join(DATA, "gsc.json"), {})})) + _biuro(now) + _warsztat(now),
-                             _eko(brand, now))
+                             _eko(brand, now), _studio(now))
     page = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Raport – Złote Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px;background:#f6f3ec;color:#1d1d1d}}
@@ -635,7 +652,7 @@ th{{color:#666;font-weight:600}}small{{color:#777}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}}.grid .card{{margin:0}}
 .card h3{{margin:0 0 10px;font-size:16px}}.row{{display:grid;grid-template-columns:150px 1fr auto auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}}
 .bar{{background:#eee;border-radius:6px;height:10px;overflow:hidden}}.bar span{{display:block;height:100%;background:#113d34}}
-.note{{background:#fff7e0;border-radius:10px;padding:10px 14px}}.wrap{{overflow-x:auto}}{analiza.CSS}{zasiegi.TABS_CSS}{_eko_css()}</style></head><body>
+.note{{background:#fff7e0;border-radius:10px;padding:10px 14px}}.wrap{{overflow-x:auto}}{analiza.CSS}{zasiegi.TABS_CSS}{_eko_css()}{_studio_css()}</style></head><body>
 <h1 style="font-family:Outfit,system-ui,sans-serif">✨ Złote Studio · Centrum dowodzenia</h1><p class="sub">Aktualizacja: {now.strftime("%d.%m.%Y")} · odświeża się codziennie przed nowym postem</p>
 {tabs_html}
 </body></html>"""

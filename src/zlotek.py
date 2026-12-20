@@ -686,7 +686,7 @@ def video(ebook, hook, points, outdir, day_index=0):
         end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio. {bye}" if q
                     else f"Więcej w poradniku {ebook['title']}. Link w bio. {bye}")
     spoken = [sc["intro"]] + sc["lines"] + [end_line]
-    LAST_SCRIPT = {"tool": (tool or {}).get("name"), "series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
+    LAST_SCRIPT = {"rhyme": rhyme, "tool": (tool or {}).get("name"), "series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
     print(f"Złotek – seria „{label}”, kwestie: {spoken}")
     vt = voice_track(spoken, outdir)
     if vt:

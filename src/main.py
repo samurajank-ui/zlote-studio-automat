@@ -163,6 +163,7 @@ def generate(day):
 
     rel = f"media/{day.isoformat()}"
     out = os.path.join(DOCS, rel)
+    zinfo = None   # Studio Złotka: co zrobił (do zakładki w raporcie)
     previous = load(os.path.join(out, "meta.json"), {}).get("published", {})
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -186,8 +187,12 @@ def generate(day):
         files = render.render(ebook, fmt, rtext, out, day.toordinal(), st)
         if render.LAST_ZLOTEK:   # maskotka z AI – krótkie oznaczenie hashtagiem
             cap = text["full_caption"]
+            zinfo = {"tool": (rtext["_tool"] or {}).get("name")}
             if fmt == "reel":
                 import zlotek
+                ls = zlotek.LAST_SCRIPT
+                zinfo.update(series=ls.get("series"), label=ls.get("label"), question=ls.get("question"),
+                             rhyme=ls.get("rhyme"), spoken=ls.get("spoken"))
                 q = zlotek.LAST_SCRIPT.get("question")
                 cut = cap.rfind("\n\n#")
                 if q and q not in cap:   # to samo pytanie, które Złotek zadaje w filmie – zachęta do komentarzy
@@ -209,6 +214,7 @@ def generate(day):
         "shop_link": utm(ebook["url"], "strona", ebook["id"]),
         "files": {k: ([r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in files.items()},
         "published": previous,  # już opublikowane dziś -> nie publikuj drugi raz
+        "zlotek": zinfo,
     }
     save(os.path.join(out, "meta.json"), meta)
     base = os.environ.get("PAGES_URL", "https://zlotestudio.pl").rstrip("/")

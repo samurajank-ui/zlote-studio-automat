@@ -19,6 +19,7 @@ DEPTS = [  # id, nazwa, emoji, kolor, zakładka ze szczegółami
     ("pinterest", "Dział Pinterest", "📌", "#d8232a", "t2"),
     ("raporty", "Sala raportów", "📊", "#6b4fbb", "t1"),
     ("lejek", "Lejek i sklep", "🛒", "#1b8a5a", "t1"),
+    ("studio", "Studio Złotka", "🎬", "#b7791f", "t5"),
 ]
 
 
@@ -206,7 +207,7 @@ def collect(brand, today):
                                  f"Zasięg 7 dni: {cur.get('ig_reach_7d', '—')}" if cur else ""],
         [("Obserwujący IG", cur.get("ig_followers")), ("Zasięg 7 dni", cur.get("ig_reach_7d"))], _ago(_d(max(ad)) if ad else None, today))
     bot("raport", "raporty", "Reporter", "📰", "Składa ten raport i listę rzeczy do zrobienia.", "ok",
-        [f"Raport z {today.strftime('%d.%m')} gotowy"], [("Zakładki", 5)], "dziś")
+        [f"Raport z {today.strftime('%d.%m')} gotowy"], [("Zakładki", 6)], "dziś")
 
     nz = load(os.path.join(DATA, "nadzorca.json"), {})
     nch = nz.get("checks", [])
@@ -285,7 +286,42 @@ def collect(brand, today):
         [f"Ostatnio: „{ka[-1]['title'][:40]}” ({ka[-1]['price']})" if ka else "Czeka na link do nowego poradnika",
          "Issues → New issue → Dodaj poradnik do automatu"],
         [("Dodane", len(ka))], _ago(_d(ka[-1]["date"]) if ka else None, today))
+
+    # ---------------- Studio Złotka (filmy i obrazki z maskotką)
+    try:
+        import studio
+        zs = studio.summary()
+        zup = studio.upcoming(today, 1)
+    except Exception:
+        zs, zup = {}, []
+    zon = load(os.path.join(DATA, "zlotek.json"), {}).get("wlaczony")
+    lr = zs.get("last_reel") or {}
+    le = zs.get("last") or {}
+    zst = ("ok" if zs.get("episodes") else "wait") if zon else "info"
+    bot("rezyser", "studio", "Reżyser Złotka", "🎬", "Układa odcinki: wybiera serię (Mit czy prawda, Triki, Zgadnij, Błąd), co trzeci Reel rymowany, "
+        "i decyduje, czy na końcu polecić poradnik czy darmowe narzędzie.", zst,
+        [f"Następny odcinek: {zup[0][0][8:]}.{zup[0][0][5:7]} – {zup[0][1]}{' (rymowany)' if zup[0][2] else ''}" if zup else "",
+         "Złotek wyłączony (data/zlotek.json)" if not zon else ""],
+        [("Odcinki", zs.get("episodes", 0)), ("Reelsy", zs.get("reels", 0))], _ago(_d(le.get("date")), today))
+    bot("scenarzysta", "studio", "Scenarzysta", "📜", "Pisze, co Złotek mówi: powiedzonka, dowcip w każdym odcinku, rymy i pytanie do komentarzy – fakty tylko z poradnika.",
+        zst, [f"Ostatnie pytanie: „{lr['question'][:40]}”" if lr.get("question") else "",
+              f"Ostatnio: „{lr['spoken'][0][:40]}”" if lr.get("spoken") else ""],
+        [("Rymowane", zs.get("rhymes", 0)), ("Komentarze", zs.get("comments", 0))])
+    bot("lektor", "studio", "Lektor", "🎙️", "Nagrywa głos Złotka (Gemini, głos Puck, podwyższony na kreskówkowy) – zapasowo darmowy głos Piper.",
+        zst, ["Wesoły, kreskówkowy głos – bez naśladowania znanych postaci"], [("Nagrane Reelsy", zs.get("reels", 0))])
+    bot("animator", "studio", "Animator", "🖌️", "Rysuje film: Złotek z ruchem ust do głosu, mruganie, plansze, dymek z napisami, pieczątki i efekty dźwiękowe; robi też obrazki do karuzel i postów.",
+        zst, [f"Średnio {zs['avg_views']} wyświetleń na Reelsa (wcześniej {zs['base_views']})" if zs.get("avg_views") else
+              "Wyniki odcinków pojawią się po 2–3 dniach od publikacji"],
+        [("Filmy", zs.get("reels", 0)), ("Obrazki", zs.get("stills", 0)), ("vs. zwykłe Reelsy", f"{zs['x']}×" if zs.get("x") else None)])
     return bots
+
+
+def _studio_props():
+    try:
+        import studio
+        return {"views": studio.summary().get("avg_views")}
+    except Exception:
+        return {}
 
 
 def _kal_line():
@@ -397,6 +433,7 @@ def tab(brand, today):
         "phrase": good[0][0] if good else "", "strategies": strategies,
         "followers": [v for _, v in fol][-14:], "pins": st["piny"].get("Piny w kanałach") or 0,
         "funnel": [cur.get("ig_reach_7d") or 0, cur.get("ig_profile_views_7d") or 0, cur.get("ig_link_clicks_7d") or 0],
+        "studio": _studio_props(),
     }
     tl = timeline(brand, today, bots)
     data = json.dumps({"bots": bots, "depts": depts, "status": STATUS_PL, "props": props, "tl": tl}, ensure_ascii=False).replace("</", "<\\/")
@@ -458,7 +495,7 @@ def tab(brand, today):
             f'<span class="p-warn">● {warn} do sprawdzenia</span><span class="p-wait">● {wait} czeka na dane</span></div></div>'
             f'<div class="kpirow">{tiles}</div></section>'
             f'<div class="stage"><div class="stage-top"><b>Biuro · dane z {html.escape(_stamp())}</b><span id="clock"></span></div>'
-            '<div class="svgwrap"><svg id="office" viewBox="0 0 1200 760" role="img" aria-label="Animowane biuro robotów Złote Studio"></svg></div>'
+            '<div class="svgwrap"><svg id="office" viewBox="0 0 1595 760" role="img" aria-label="Animowane biuro robotów Złote Studio"></svg></div>'
             '<p class="small" style="margin:6px 8px 0">Liczby w dymkach i na ścianach to prawdziwe dane z ostatniego przebiegu automatu (raport odświeża się raz dziennie). Ruch robotów to animacja pokazująca, jak dane płyną między działami – nie zapis na żywo.</p>'
             '<div id="botcard" class="botcard"><p class="hint">Kliknij robota, żeby zobaczyć, co robi i jakie ma liczby. Kliknij pokój, żeby przejść do jego karty.</p></div></div>'
             f'<div class="two"><section class="panel2"><h2>Dzień automatu</h2><ol class="tl">{tl_html}</ol>'
@@ -489,7 +526,7 @@ color:var(--cream);border-radius:22px;padding:clamp(18px,3vw,30px);margin:14px 0
 .stage-top{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 10px;font-size:15px}
 .stage-top b:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#1b8a5a;margin-right:8px}
 @keyframes rec{50%{opacity:.25}}#clock{color:#666;font-variant-numeric:tabular-nums}
-.svgwrap{overflow-x:auto;border-radius:14px}#office{width:100%;min-width:760px;height:auto;display:block;will-change:transform;contain:layout paint}
+.svgwrap{overflow-x:auto;border-radius:14px}#office{width:100%;min-width:900px;height:auto;display:block;will-change:transform;contain:layout paint}
 #office .bot,#office .room{cursor:pointer}#office .bot:focus{outline:none}
 @keyframes roomin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #office .room{animation:roomin .7s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box}
@@ -545,7 +582,7 @@ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
 function tx(x,y,s,a,p){const e=el('text',Object.assign({x:x,y:y},a||{}),p);e.textContent=s;return e}
 const LAMP={ok:'#2ecc71',warn:'#f5b301',bad:'#e53935',info:'#5b8def',wait:'#9aa5b1'};
-const R={social:[20,20],biuro:[415,20],google:[810,20],pinterest:[20,500],raporty:[415,500],lejek:[810,500]},W=370,H=240;
+const R={social:[20,20],biuro:[415,20],google:[810,20],pinterest:[20,500],raporty:[415,500],lejek:[810,500],studio:[1205,20]},W=370,H=240,VW=1595;
 const P=D.props||{};
 // ---------- pora dnia (prawdziwa godzina w Polsce)
 function hourPL(){try{return Number(new Intl.DateTimeFormat('pl-PL',{hour:'numeric',hour12:false,timeZone:'Europe/Warsaw'}).format(new Date()))}catch(e){return new Date().getHours()}}
@@ -560,12 +597,12 @@ el('path',{d:'M0 13.5H28M14 0V14',stroke:'#e7dcc6','stroke-width':1},tp);
 const LIGHT=night?.55:dusk?.32:.13,clouds=[],clocks=[],lamps=[],plants=[];let wid=0;
 const sh=el('filter',{id:'sh',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);el('feDropShadow',{dx:0,dy:4,stdDeviation:4,'flood-color':'#3b2a12','flood-opacity':.18},sh);
 // ---------- podłoga i korytarz
-el('rect',{x:0,y:0,width:1200,height:760,fill:'#efe6d3'});
+el('rect',{x:0,y:0,width:VW,height:760,fill:'#efe6d3'});
 const fl=el('pattern',{id:'pl',width:120,height:24,patternUnits:'userSpaceOnUse'},defs);
 el('rect',{width:120,height:24,fill:'#d8b98a'},fl);el('path',{d:'M0 23.5H120M60 0V24',stroke:'#c7a473','stroke-width':1},fl);
-el('rect',{x:0,y:268,width:1200,height:224,fill:'url(#pl)'});
-el('rect',{x:0,y:268,width:1200,height:224,fill:'#fff',opacity:night?.0:.08});
-if(night)el('rect',{x:0,y:268,width:1200,height:224,fill:'#0d1b3d',opacity:.2});
+el('rect',{x:0,y:268,width:VW,height:224,fill:'url(#pl)'});
+el('rect',{x:0,y:268,width:VW,height:224,fill:'#fff',opacity:night?.0:.08});
+if(night)el('rect',{x:0,y:268,width:VW,height:224,fill:'#0d1b3d',opacity:.2});
 // dywan pod stołem
 el('ellipse',{cx:600,cy:388,rx:250,ry:92,fill:'#113d34',opacity:.9});el('ellipse',{cx:600,cy:388,rx:236,ry:82,fill:'none',stroke:'#e6c36a','stroke-width':2,opacity:.7});
 // rośliny w korytarzu
@@ -573,7 +610,7 @@ function plant(x,y,s){const g=el('g',{transform:'translate('+x+','+y+') scale('+
  el('path',{d:'M-14 0 L14 0 L10 26 L-10 26 Z',fill:'#c4683b'},g);el('rect',{x:-15,y:-3,width:30,height:6,rx:2,fill:'#d97c4b'},g);
  [[-14,-30,-35],[12,-34,30],[0,-44,0],[-20,-14,-60],[20,-16,60]].forEach(function(l){el('ellipse',{cx:l[0],cy:l[1],rx:8,ry:20,fill:'#2f8a57',transform:'rotate('+l[2]+' '+l[0]+' '+l[1]+')'},g)});
  el('ellipse',{cx:2,cy:-40,rx:4,ry:14,fill:'#4fb37a',transform:'rotate(8 2 -40)'},g)}
-plant(40,420);plant(1160,420);plant(300,452,.8);plant(900,452,.8);
+plant(40,420);plant(1160,420);plant(1555,420);plant(300,452,.8);plant(900,452,.8);
 // ---------- stół narad z krzesłami i hologramem planu
 [[-200,0],[200,0],[-120,-62],[120,-62],[-120,62],[120,62]].forEach(function(c){el('ellipse',{cx:600+c[0],cy:388+c[1],rx:22,ry:12,fill:'#264f45'})});
 el('ellipse',{cx:600,cy:396,rx:186,ry:56,fill:'#0003'});
@@ -619,6 +656,9 @@ function wallProp(d,x,y,p){const c=d.color;
   const v=P.followers||[];if(v.length>1){const lo=Math.min.apply(0,v),hi=Math.max.apply(0,v)||1,r=(hi-lo)||1;
    el('polyline',{points:v.map(function(n,i){return (x+222+i*120/(v.length-1)).toFixed(1)+','+(y+120-(n-lo)/r*44).toFixed(1)}).join(' '),fill:'none',stroke:'#e6c36a','stroke-width':2.5,'stroke-linejoin':'round'},p);
    tx(x+342,y+60,String(v[v.length-1]),{'text-anchor':'end','font-size':13,'font-weight':700,fill:'#fff'},p)}}
+ if(d.id==='studio'){el('rect',{x:x+212,y:y+44,width:140,height:86,rx:8,fill:'#1d1d1d'},p);el('rect',{x:x+218,y:y+50,width:128,height:66,rx:4,fill:'#3b2c08'},p);
+  el('path',{d:'M'+(x+274)+' '+(y+70)+'l18 13 -18 13Z',fill:'#e6c36a'},p);tx(x+282,y+126,'Złotek: '+((P.studio&&P.studio.views!=null)?P.studio.views+' wyśw./Reels':'na antenie'),{'text-anchor':'middle','font-size':9,'font-weight':700,fill:'#fff'},p);
+  el('circle',{cx:x+344,cy:y+52,r:4,fill:'#e53935'},p)}
  if(d.id==='lejek'){const f=P.funnel||[0,0,0],m=Math.max(f[0],1);
   f.forEach(function(n,i){const w=40+90*Math.sqrt(n/m);el('rect',{x:x+285-w/2,y:y+46+i*28,width:w,height:22,rx:6,fill:c,opacity:1-i*0.22},p);
    tx(x+285,y+61+i*28,String(n),{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#fff'},p)})}}
@@ -645,6 +685,15 @@ D.depts.forEach(function(d){const o=R[d.id],x=o[0],y=o[1],top=y<200;
  el('rect',{x:x+W/2-36,y:top?y+H-5:y-3,width:72,height:8,rx:3,fill:'#d8b98a'},room);
  const go=function(){const c=document.getElementById('dept-'+d.id);if(c){c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1400)}};
  room.addEventListener('click',go);room.addEventListener('keydown',function(e){if(e.key==='Enter')go()})});
+// ---------- scena Złotka (gwiazda studia) pod pokojem Studia
+{const sx=1205,sy=500,sg=el('g',{'class':'room',tabindex:0,role:'button','aria-label':'Złotek – gwiazda Studia'});
+ el('rect',{x:sx,y:sy,width:W,height:H,rx:20,fill:'#2a1f0a'},sg);
+ for(let i=0;i<9;i++)el('rect',{x:sx+i*W/9,y:sy,width:W/18,height:H-40,fill:'#7a1f1f',opacity:.55},sg);
+ el('path',{d:'M'+(sx+W/2-30)+' '+(sy+4)+'L'+(sx+W/2-150)+' '+(sy+H-30)+'H'+(sx+W/2+150)+'L'+(sx+W/2+30)+' '+(sy+4)+'Z',fill:'#fff6c8',opacity:.18},sg);
+ el('ellipse',{cx:sx+W/2,cy:sy+H-34,rx:150,ry:20,fill:'#c99a63'},sg);el('ellipse',{cx:sx+W/2,cy:sy+H-38,rx:150,ry:20,fill:'#e0b77f'},sg);
+ const zi=el('image',{href:'zlotek.png',x:sx+W/2-58,y:sy+28,width:116,height:200},sg);
+ tx(sx+W/2,sy+H-10,'⭐ Złotek – gwiazda studia',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#e6c36a'},sg);
+ window._zl=zi;sg.addEventListener('click',function(){const c=document.getElementById('dept-studio');if(c){c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}})}
 // ---------- odkurzacz krąży wokół dywanu
 const vac=el('g',{});el('ellipse',{cx:0,cy:3,rx:15,ry:5,fill:'#0002'},vac);el('ellipse',{cx:0,cy:0,rx:14,ry:7,fill:'#2b3440'},vac);
 el('ellipse',{cx:0,cy:-2,rx:12,ry:5,fill:'#3c4756'},vac);const vacL=el('circle',{cx:0,cy:-2,r:2,fill:'#2ecc71'},vac);
@@ -699,7 +748,7 @@ function draw(b){
 }
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,bl=n&255;r=Math.round(r*(1+k));g=Math.round(g*(1+k));bl=Math.round(bl*(1+k));return 'rgb('+r+','+g+','+bl+')'}
 function say(b,txt,ms){if(!txt)return;txt=txt.length>36?txt.slice(0,35)+'…':txt;b.bubt.textContent=txt;
- const w=Math.max(80,txt.length*6.3+22),sx=Math.max(8-(b.pos[0]-w/2),Math.min(0,1192-(b.pos[0]+w/2)));
+ const w=Math.max(80,txt.length*6.3+22),sx=Math.max(8-(b.pos[0]-w/2),Math.min(0,VW-8-(b.pos[0]+w/2)));
  b.bubr.setAttribute('x',-w/2+sx);b.bubr.setAttribute('width',w);b.bubt.setAttribute('x',sx);b.bub.setAttribute('opacity',1);
  clearTimeout(b.bt);b.bt=setTimeout(function(){b.bub.setAttribute('opacity',0)},ms||3200)}
 function door(id){const o=R[id];return [o[0]+W/2,o[1]<200?o[1]+H+18:o[1]-18]}
@@ -719,7 +768,7 @@ let FLOWS=[['zwiadowca','analityk','🔑','hasła'],['analityk','strateg','📋'
  ['nadzorca','raport','🩺','kontrola botów'],['nadzorca','autor','⚡','pilny artykuł'],['statystyki','redaktor','🎯','kalibracja ocen'],
  ['podpowiada','odswiezacz','📉','spadki w Google'],['odswiezacz','linkownik','🔄','odświeżony tekst'],['autor','linkownik','🔗','nowy artykuł'],
  ['autor','maile','📰','artykuły tygodnia'],['checklisty','maile','✉️','nowe zapisy'],['maile','statystyki','📬','liczba zapisów'],['autor','ninja','🖼️','nowe obrazki'],['ninja','indeks','⚡','szybsze strony'],
- ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja'],['wydawca','katalog','📘','nowy poradnik'],['katalog','magnes','🗂️','dane poradnika'],['mechanik','nadzorca','🔧','naprawy'],['nadzorca','mechanik','🩺','czy działa']];
+ ['zwiadowca','warsztat','🔑','hasła do druku'],['warsztat','magnes','🖨️','nowy PDF'],['warsztat','linkownik','🔗','nowa strona'],['warsztat','maile','📄','do newslettera'],['zwiadowca','wydawca','🔑','tematy'],['wydawca','raport','📚','propozycja'],['wydawca','katalog','📘','nowy poradnik'],['katalog','magnes','🗂️','dane poradnika'],['mechanik','nadzorca','🔧','naprawy'],['nadzorca','mechanik','🩺','czy działa'],['planista','rezyser','🗓️','plan Reelsów'],['rezyser','scenarzysta','🎬','seria odcinka'],['tworca','scenarzysta','💡','hak i punkty'],['scenarzysta','lektor','📜','kwestie z dowcipem'],['lektor','animator','🎙️','nagrany głos'],['animator','publikator','🎞️','gotowy film'],['statystyki','rezyser','📊','wyniki odcinków']];
 FLOWS=FLOWS.filter(function(f){return byId[f[0]]&&byId[f[1]]});
 function send(f){const b=byId[f[0]],t=byId[f[1]];if(!b||b.busy||t.busy)return;b.busy=true;b.path=route(b,t);b.step=0;b.pkt.textContent=f[2];b.pk.setAttribute('opacity',1);
  b.onDrop=function(){b.pk.setAttribute('opacity',0);say(t,'📥 '+f[3],2600);t.thanks=900;t.flash=380;burst(t.pos[0],t.pos[1],t.color)};say(b,'Niosę: '+f[3],2000)}

@@ -48,6 +48,9 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
   Darmowe narzędzie (`narzedzia.tool_pick` – co drugi dzień, gdy poradnik ma narzędzie) Złotek poleca też na końcu Reelsa; to samo zdanie jest w opisie.
 - Charakter i styl mówienia: `zlotek.CHARACTER` (kumpel od pieniędzy, „Złotko”, „Każda złotówka się liczy!”, „Zero ściemy”, otwarcia serii),
   w każdym odcinku dowcip/suchar (`HUMOR`), co trzeci odcinek rymowany (`RHYME`, `rhymes_today`), pożegnania `bye`/`SIGNOFFS` („Brzdęk!”), dymki na obrazkach `STILL_LINES`, podpis w opisie „— Złotek 🪙”.
+- Raport: pokój „🎬 Studio Złotka” w biurze (roboty Reżyser, Scenarzysta, Lektor, Animator + scena ze Złotkiem, `docs/raport/zlotek.png`)
+  i zakładka „🎬 Studio Złotka” (`src/studio.py`: odcinki z wynikami IG, porównanie ze zwykłymi Reelsami, serie, najbliższe odcinki).
+  Odcinki rozpoznaje pole "zlotek" w meta.json (od 21.12), starsze – #grafikaAI przy formacie innym niż oferta.
 - Próbka: workflow `zlotek.yml` (ręcznie, wybór serii i głosu) → https://zlotestudio.pl/zlotek/ .
 
 ## 3 testy nowych dróg zarobku (start 19.12.2026, decyzja ok. 13.02.2027) – sekcja w raporcie (`src/testy.py`)
