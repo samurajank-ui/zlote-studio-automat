@@ -7,7 +7,8 @@
     "oszczedzanie": 3,
     "stewardessa": 2,
     "przemysliwanie": 1,
-    "gotowanie": 1
+    "gotowanie": 1,
+    "rozmowa": 1
   },
   "history": [
     {
@@ -152,6 +153,13 @@
       "ebook": "gotowanie",
       "hook": "Kupujesz warzywa i lądują w koszu?",
       "style": "split|gradient|stripes|stack"
+    },
+    {
+      "date": "2026-12-21",
+      "format": "post",
+      "ebook": "rozmowa",
+      "hook": "Nie masz 100% wymagań z ogłoszenia?",
+      "style": "split|gradient|dots|stack"
     }
   ],
   "chunk_index": {
@@ -162,7 +170,8 @@
     "oszczedzanie": 3,
     "stewardessa": 2,
     "przemysliwanie": 1,
-    "gotowanie": 1
+    "gotowanie": 1,
+    "rozmowa": 1
   },
   "hooks": {
     "cv": [
@@ -197,6 +206,9 @@
     ],
     "gotowanie": [
       "Kupujesz warzywa i lądują w koszu?"
+    ],
+    "rozmowa": [
+      "Nie masz 100% wymagań z ogłoszenia?"
     ]
   },
   "styles": {
@@ -232,6 +244,9 @@
     ],
     "gotowanie": [
       "split|gradient|stripes|stack"
+    ],
+    "rozmowa": [
+      "split|gradient|dots|stack"
     ]
   }
 }

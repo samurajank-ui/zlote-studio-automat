@@ -5,7 +5,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tabela"
   },
   "plan budżetu na pierwsze 30 dni": {
@@ -13,7 +13,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "plan"
   },
   "lista wydatków nieregularnych": {
@@ -21,7 +21,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "lista"
   },
   "tracker oszczędzania do druku": {
@@ -29,7 +29,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tracker"
   },
   "tabela celów oszczędnościowych": {
@@ -37,7 +37,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tabela"
   },
   "lista pytań na rozmowę kwalifikacyjną": {
@@ -45,7 +45,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "lista"
   },
   "tabela aplikacji o pracę do druku": {
@@ -53,7 +53,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tabela"
   },
   "szablon podsumowania zawodowego w cv": {
@@ -61,7 +61,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "karta"
   },
   "plan nauki do egzaminu do druku": {
@@ -69,7 +69,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "plan"
   },
   "tabela powtórek do druku": {
@@ -77,7 +77,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tabela"
   },
   "tracker nauki na miesiąc": {
@@ -85,7 +85,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tracker"
   },
   "plan biegowy dla początkujących do druku": {
@@ -93,7 +93,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "plan"
   },
   "dziennik treningowy do druku": {
@@ -101,7 +101,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tracker"
   },
   "plan przygotowań do rekrutacji na stewardessę": {
@@ -109,7 +109,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "plan"
   },
   "lista rzeczy na assessment day": {
@@ -117,7 +117,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "lista"
   },
   "pytania na rozmowę metoda star": {
@@ -125,7 +125,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "karta"
   },
   "notes zmartwień do druku": {
@@ -133,7 +133,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "karta"
   },
   "tracker spokojnego wieczoru": {
@@ -141,7 +141,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tracker"
   },
   "oszczędzanie do druku": {
@@ -341,48 +341,48 @@
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 3,
-   "last": "2026-12-20",
-   "demand": 0.5
+   "seen": 4,
+   "last": "2026-12-21",
+   "demand": 0.483
   },
   "jak zaplanować wydatki domowe": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 3,
-   "last": "2026-12-20",
-   "demand": 0.4
+   "seen": 4,
+   "last": "2026-12-21",
+   "demand": 0.378
   },
   "jak zaplanować wydatki na jedzenie": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 3,
-   "last": "2026-12-20",
-   "demand": 0.6
+   "seen": 4,
+   "last": "2026-12-21",
+   "demand": 0.567
   },
   "jak zaplanować wydatki miesięczne": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 3,
-   "last": "2026-12-20",
-   "demand": 0.6
+   "seen": 4,
+   "last": "2026-12-21",
+   "demand": 0.567
   },
   "plan biegowy dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 3,
-   "last": "2026-12-20",
-   "demand": 1.373
+   "seen": 4,
+   "last": "2026-12-21",
+   "demand": 1.24
   },
   "ściąga na rozmowę kwalifikacyjną do druku": {
    "ebook": "rozmowa",
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "karta"
   },
   "dziennik rekrutacji do druku": {
@@ -390,7 +390,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tabela"
   },
   "plan obiadów na tydzień do druku": {
@@ -398,7 +398,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "plan"
   },
   "lista zakupów na tydzień do druku": {
@@ -406,7 +406,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "lista"
   },
   "spis zamrażarki do druku": {
@@ -414,7 +414,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "fmt": "tabela"
   },
   "rozmowa kwalifikacyjna pdf": {
@@ -525,25 +525,25 @@
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-19",
-   "seen": 2,
-   "last": "2026-12-20",
-   "demand": 0.444
+   "seen": 3,
+   "last": "2026-12-21",
+   "demand": 0.415
   },
   "bieganie dla początkujących plan": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-19",
-   "seen": 2,
-   "last": "2026-12-20",
-   "demand": 0.44
+   "seen": 3,
+   "last": "2026-12-21",
+   "demand": 0.433
   },
   "bieganie dla początkujących plan 6 tygodniowy": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-19",
-   "seen": 2,
-   "last": "2026-12-20",
-   "demand": 0.429
+   "seen": 3,
+   "last": "2026-12-21",
+   "demand": 0.424
   },
   "lista zakupów szablon": {
    "ebook": "gotowanie",
@@ -581,104 +581,105 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 0
   },
   "budżet domowy planowanie": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 1
   },
   "budżet domowy planer wydatków do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 3
   },
   "domowy budżet planer wydatków pdf": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 4
   },
   "domowy budżet planer finansowy do druku za darmo": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "rank": 5
+   "seen": 2,
+   "last": "2026-12-21",
+   "rank": 5,
+   "done": "2026-12-21"
   },
   "planer budżet domowy szablon do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 2,
-   "last": "2026-12-20",
+   "seen": 3,
+   "last": "2026-12-21",
    "rank": 6
   },
   "plan budżet domowy": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 7
   },
   "budżet domowy szablon": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 0
   },
   "budżet domowy szablon do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 1
   },
   "budżet domowy szablon darmowy": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 2
   },
   "budżet domowy szablon google sheets": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 3
   },
   "budżet domowy szablon pdf": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 4
   },
   "pdf budżet domowy szablon do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 8
   },
   "wydatki tabela": {
@@ -717,8 +718,8 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 0
   },
   "wydatki plan": {
@@ -733,72 +734,72 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "rank": 2
+   "seen": 2,
+   "last": "2026-12-21",
+   "rank": 1
   },
   "planowane wydatki w ramach stypendium": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 3
   },
   "planowane wydatki": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "rank": 4
+   "seen": 2,
+   "last": "2026-12-21",
+   "rank": 2
   },
   "planowane wydatki budżetowe": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "rank": 5
+   "seen": 2,
+   "last": "2026-12-21",
+   "rank": 3
   },
   "miesieczne wydatki planer": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 6
   },
   "jak planować wydatki": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 7
   },
   "wydatki lista": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 0
   },
   "wydatki weselne lista": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 1
   },
   "wydatki slubne lista": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 2
   },
   "kpo wydatki lista": {
@@ -813,8 +814,8 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
    "rank": 0
   },
   "szablon wydatki domowe": {
@@ -829,41 +830,121 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "rank": 4
+   "seen": 2,
+   "last": "2026-12-21",
+   "rank": 3
   },
   "plan treningowy biegowy dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "demand": 0.5
+   "seen": 2,
+   "last": "2026-12-21",
+   "demand": 0.483
   },
   "plan biegowy na 10 km dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "demand": 0.867
+   "seen": 2,
+   "last": "2026-12-21",
+   "demand": 0.789
   },
   "plan biegowy na 5 km dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 1,
-   "last": "2026-12-20",
-   "demand": 0.65
+   "seen": 2,
+   "last": "2026-12-21",
+   "demand": 0.608
   },
   "plan biegowy dla początkującego": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
+   "seen": 2,
+   "last": "2026-12-21",
+   "demand": 0.567
+  },
+  "przejrzysty budżet domowy szablon arkusza google sheets": {
+   "ebook": "budzet",
+   "src": "google",
+   "first": "2026-12-21",
    "seen": 1,
-   "last": "2026-12-20",
-   "demand": 0.6
+   "last": "2026-12-21",
+   "rank": 8
+  },
+  "wydatki kpo lista": {
+   "ebook": "budzet",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 3
+  },
+  "list motywacyjny szablon": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 0
+  },
+  "list motywacyjny szablon za darmo": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 1
+  },
+  "list motywacyjny szablon do pobrania": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 3
+  },
+  "list motywacyjny szablony": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 4
+  },
+  "list motywacyjny szablon pracuj pl": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 5
+  },
+  "list motywacyjny szablon doc": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 7
+  },
+  "list motywacyjny szablon pdf": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 8
+  },
+  "list motywacyjny szablon do pobrania za darmo": {
+   "ebook": "cv",
+   "src": "google",
+   "first": "2026-12-21",
+   "seen": 1,
+   "last": "2026-12-21",
+   "rank": 9
   }
  },
  "items": [
@@ -890,9 +971,42 @@
     "impressions": 0,
     "clicks": 0
    }
+  },
+  {
+   "date": "2026-12-21",
+   "slug": "domowy-budzet-planer-finansowy-do-druku-za-darmo",
+   "ebook": "budzet",
+   "format": "plan",
+   "phrase": "domowy budżet planer finansowy do druku za darmo",
+   "src": "google",
+   "score": 1.014,
+   "title": "Domowy budżet: planer finansowy do druku za darmo",
+   "anchor": "domowy budżet planer finansowy do druku ",
+   "pin_title": "Darmowy planer finansowy do druku – opanuj domowy budżet",
+   "pin_title_alt": "Planer finansowy do druku: domowy budżet w krokach",
+   "pin_description": "Szukasz sposobu na opanowanie domowych wydatków? Pobierz domowy budżet planer finansowy do druku za darmo i ułóż plan zerowy krok po kroku.",
+   "description": "Pobierz domowy budżet i planer finansowy do druku za darmo. Opanuj wydatki krok po kroku i wprowadź budżet zerowy na podstawie realnych danych.",
+   "review": {
+    "score": 8,
+    "useful": 8
+   },
+   "preview": true
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "date": "2026-12-21",
+   "phrase": "plan biegowy dla początkującego",
+   "ebook": "bieganie",
+   "why": "AI nie odpowiedziało"
+  },
+  {
+   "date": "2026-12-21",
+   "phrase": "lista zakupów do druku pdf",
+   "ebook": "gotowanie",
+   "why": "kontroler: 10/10 – "
+  }
+ ],
  "fmt": {},
  "book": {},
  "log": [
@@ -919,39 +1033,71 @@
    "biuro": 12,
    "gsc": 0,
    "made": null
+  },
+  {
+   "date": "2026-12-21",
+   "asked": 16,
+   "ideas": 118,
+   "biuro": 12,
+   "gsc": 0,
+   "made": "domowy-budzet-planer-finansowy-do-druku-za-darmo"
   }
  ],
  "queue": [
   {
-   "phrase": "oszczędzanie pdf",
-   "ebook": "oszczedzanie",
-   "fmt": "tracker",
-   "src": "google",
-   "score": 1.127,
-   "fit": 1.0
-  },
-  {
-   "phrase": "wyzwanie oszczędzanie pdf",
-   "ebook": "oszczedzanie",
-   "fmt": "tracker",
-   "src": "google",
-   "score": 1.04,
-   "fit": 1.0
-  },
-  {
-   "phrase": "jak oszczędzać pieniądze szablon",
-   "ebook": "oszczedzanie",
-   "fmt": "karta",
+   "phrase": "plan biegowy dla początkującego",
+   "ebook": "bieganie",
+   "fmt": "plan",
    "src": "biuro",
-   "score": 0.996,
+   "score": 1.16,
    "fit": 1.0
   },
   {
-   "phrase": "oszczędzanie planowanie wydatków",
-   "ebook": "oszczedzanie",
+   "phrase": "lista zakupów do druku pdf",
+   "ebook": "gotowanie",
+   "fmt": "lista",
+   "src": "google",
+   "score": 1.05,
+   "fit": 1.0
+  },
+  {
+   "phrase": "domowy budżet planer finansowy do druku za darmo",
+   "ebook": "budzet",
    "fmt": "plan",
    "src": "google",
-   "score": 0.965,
+   "score": 1.014,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie do druku",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 1.009,
+   "fit": 1.0
+  },
+  {
+   "phrase": "list motywacyjny szablon",
+   "ebook": "cv",
+   "fmt": "karta",
+   "src": "google",
+   "score": 0.968,
+   "fit": 1.0
+  },
+  {
+   "phrase": "wydatki plan",
+   "ebook": "budzet",
+   "fmt": "plan",
+   "src": "google",
+   "score": 0.963,
+   "fit": 1.0
+  },
+  {
+   "phrase": "budżet domowy planer wydatków do druku",
+   "ebook": "budzet",
+   "fmt": "tabela",
+   "src": "google",
+   "score": 0.945,
    "fit": 1.0
   },
   {
@@ -959,64 +1105,40 @@
    "ebook": "bieganie",
    "fmt": "plan",
    "src": "biuro",
-   "score": 0.955,
+   "score": 0.931,
    "fit": 1.0
   },
   {
-   "phrase": "tabela lista zakupów",
-   "ebook": "gotowanie",
-   "fmt": "tabela",
-   "src": "google",
-   "score": 0.947,
-   "fit": 1.0
-  },
-  {
-   "phrase": "budżet domowy szablon pdf",
+   "phrase": "wydatki planer",
    "ebook": "budzet",
-   "fmt": "karta",
-   "src": "google",
-   "score": 0.944,
-   "fit": 1.0
-  },
-  {
-   "phrase": "budżet domowy tabela do druku",
-   "ebook": "budzet",
-   "fmt": "tabela",
-   "src": "google",
-   "score": 0.926,
-   "fit": 1.0
-  },
-  {
-   "phrase": "plan biegowy dla początkującego",
-   "ebook": "bieganie",
    "fmt": "plan",
-   "src": "biuro",
-   "score": 0.915,
-   "fit": 1.0
-  },
-  {
-   "phrase": "lista zakupów pdf",
-   "ebook": "gotowanie",
-   "fmt": "lista",
    "src": "google",
-   "score": 0.912,
+   "score": 0.93,
    "fit": 1.0
   },
   {
-   "phrase": "wyzwanie oszczędzanie do druku za darmo",
+   "phrase": "dziennik treningowy do druku",
+   "ebook": "bieganie",
+   "fmt": "tracker",
+   "src": "seed",
+   "score": 0.923,
+   "fit": 1.0
+  },
+  {
+   "phrase": "plane oszczedzanie",
    "ebook": "oszczedzanie",
+   "fmt": "plan",
+   "src": "google",
+   "score": 0.916,
+   "fit": 1.0
+  },
+  {
+   "phrase": "wydatki miesięczne szablon",
+   "ebook": "budzet",
    "fmt": "tracker",
    "src": "google",
-   "score": 0.908,
+   "score": 0.878,
    "fit": 1.0
-  },
-  {
-   "phrase": "rozmowa kwalifikacyjna po niemiecku pdf",
-   "ebook": "rozmowa",
-   "fmt": "karta",
-   "src": "google",
-   "score": 0.901,
-   "fit": 0.67
   }
  ]
 }

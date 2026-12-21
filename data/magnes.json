@@ -224,6 +224,81 @@
     "#cabincrew",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "n": 1,
+   "dest": "narzedzie:poduszka-finansowa",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "poduszka finansowa ile powinna wynosić",
+   "phrase_source": "biuro:pewniaki",
+   "title": "Poduszka finansowa ile powinna wynosić – darmowy kalkulator",
+   "description": "Poduszka finansowa ile powinna wynosić? Policz to w darmowym kalkulatorze Złote Studio: Ile powinna wynosić Twoja poduszka finansowa? Policz w 2 minuty. Bez logowania, wynik od razu, z tabelą do wydruku. Zapisz pina na później.",
+   "hook": "Ile powinna wynosić Twoja poduszka finansowa? Policz w 2…",
+   "ai": false,
+   "img": "magnes/2026-12-21/1.jpg",
+   "style": "quote|gradient|none|straight",
+   "link": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-21-1",
+   "dest_title": "Ile powinna wynosić Twoja poduszka finansowa? Policz w 2 minuty",
+   "url": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "n": 2,
+   "dest": "narzedzie:obiady-na-tydzien",
+   "kind": "narzedzie",
+   "ebook": "gotowanie",
+   "phrase": "obiady na cały tydzień",
+   "phrase_source": "google",
+   "title": "Obiady na cały tydzień – darmowy kalkulator",
+   "description": "Obiady na cały tydzień? Policz to w darmowym kalkulatorze Złote Studio: Tanie obiady na cały tydzień + lista zakupów – darmowy planer. Bez logowania, wynik od razu, z tabelą do wydruku. Zapisz pina na później.",
+   "hook": "Tanie obiady na cały tydzień + lista zakupów – darmowy…",
+   "ai": false,
+   "img": "magnes/2026-12-21/2.jpg",
+   "style": "split|cover|stripes|tilt",
+   "link": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-21-2",
+   "dest_title": "Tanie obiady na cały tydzień + lista zakupów – darmowy planer",
+   "url": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/",
+   "hashtags": [
+    "#kalkulator",
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "n": 3,
+   "dest": "narzedzie:pytania-na-rozmowie-kwalifikacyjnej",
+   "kind": "narzedzie",
+   "ebook": "rozmowa",
+   "phrase": "pytania na rozmowie kwalifikacyjnej",
+   "phrase_source": "google",
+   "title": "Pytania na rozmowie kwalifikacyjnej – darmowe narzędzie dopasowane do ogłoszenia",
+   "description": "Jakie pytania na rozmowie kwalifikacyjnej padną z Twojego ogłoszenia? Wybierz stanowisko i użyj darmowego narzędzia bez logowania. Zobaczysz, co sprawdza rekruter i ułożysz odpowiedzi metodą STAR. Przygotowanie do rozmowy kwalifikacyjnej ułatwi Ci też ściąga do druku oraz tryb ćwiczeń z zegarem. Zapisz pina na później.",
+   "hook": "Wklej ogłoszenie i zobacz pytania rekrutera",
+   "ai": true,
+   "img": "magnes/2026-12-21/3.jpg",
+   "style": "quote|light|circles|tablet",
+   "link": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-21-3",
+   "dest_title": "Pytania na rozmowie kwalifikacyjnej – dopasowane do Twojego ogłoszenia",
+   "url": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+   "hashtags": [
+    "#kalkulator",
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
   }
  ]
 }

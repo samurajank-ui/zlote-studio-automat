@@ -17,7 +17,9 @@
     "source": "sezon",
     "added": "2026-12-18",
     "due": "2026-12-18",
-    "reason": "sezon od 2027-01-15: styczeń po świętach: rachunki, chudy portfel i budżet na nowy rok"
+    "reason": "sezon od 2027-01-15: styczeń po świętach: rachunki, chudy portfel i budżet na nowy rok",
+    "phrase": "jak przetrwać do wypłaty",
+    "validated": false
   },
   {
     "ebook": "budzet",
@@ -26,5 +28,14 @@
     "added": "2026-12-18",
     "due": "2026-12-18",
     "reason": "sezon od 2027-02-01: ferie i zimowe wyjazdy bez debetu: zaplanuj wydatki z wyprzedzeniem"
+  },
+  {
+    "ebook": "bieganie",
+    "keyword": "początki biegania jak zacząć",
+    "source": "biuro",
+    "strategy": "luka",
+    "added": "2026-12-21",
+    "due": "2026-12-21",
+    "reason": "Biuro · Luka w Google (pozycje 5–20): „początki biegania jak zacząć” – treść poradnika pokrywa hasło w 100%, Google pokazał nas 2× (pozycja 11), wysoko w podpowiedziach"
   }
 ]
