@@ -523,5 +523,30 @@
     },
     "fetched": "2026-12-21",
     "final": false
+  },
+  {
+    "date": "2026-12-21",
+    "format": "post",
+    "ebook": "rozmowa",
+    "title": "Rozmowa kwalifikacyjna, po której dzwonią",
+    "hook": "Nie masz 100% wymagań z ogłoszenia?",
+    "style": "split|gradient|dots|stack",
+    "hour": 9,
+    "source": "ai",
+    "points": [
+      "Przyznaj szczerze, że tego nie umiesz",
+      "Pokaż podobne doświadczenie",
+      "Przedstaw swój konkretny plan nauki"
+    ],
+    "review": {
+      "score": 7,
+      "hook": 7,
+      "value": 8,
+      "rewritten": false
+    },
+    "recykling": null,
+    "published_at": "2026-12-21 09:30",
+    "instagram": "18050213165841091",
+    "facebook": "1492737597254837_122109931257575797"
   }
 ]
