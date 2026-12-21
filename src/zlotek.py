@@ -130,9 +130,9 @@ STYLES = {
                "sign": "— Złotek 🪙 (każda złotówka się liczy!)"},
     "szlachcic": {"character": NOBLE_CHARACTER, "humor": NOBLE_HUMOR, "rhyme": NOBLE_RHYME,
                   "signoffs": ["Rzekłem.", "Kłaniam się nisko. Brzdęk.", "Tako rzecze Złotek.", "Niech mieszek Wasz pęcznieje. Rzekłem."],
-                  "voice": "Charon", "pitch": 1.0,
-                  "voice_style": "powoli, dostojnie i z absolutną powagą, niskim, spokojnym głosem, jak lektor starej kroniki filmowej "
-                                 "albo herold na dworze królewskim; bez uśmiechu w głosie, z wyraźnymi pauzami",
+                  "voice": "Charon", "pitch": 1.0, "tempo": 1.15,
+                  "voice_style": "żwawo i płynnie, w tempie spikera radiowego, ale z absolutną powagą, niskim, dostojnym głosem, "
+                                 "jak lektor starej kroniki filmowej albo herold na dworze królewskim; bez uśmiechu w głosie, bez długich pauz",
                   "end_q": "{q} Odpowiedzi oczekuję w komentarzach. Więcej mądrości – link w bio. {bye}",
                   "end_tool": "{q} Odpowiedzi oczekuję w komentarzach. Darmowy rachmistrz – {tool} – czeka na zlotestudio.pl. {bye}",
                   "end_plain": "Więcej mądrości w księdze {title}. Link w bio. {bye}",
@@ -336,6 +336,13 @@ def voice_track(lines, outdir):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af",
                         f"asetrate=44100*{p},aresample=44100,atempo={1 / p:.4f}", "-ac", "1", hi], check=True)
         os.replace(hi, path)
+    tempo = float(os.environ.get("ZLOTEK_TEMPO") or S.get("tempo", 1.0))
+    if abs(tempo - 1) > 0.01:  # szybciej bez zmiany wysokości głosu; czasy kwestii skracają się tak samo
+        fast = path.replace(".wav", "_t.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af", f"atempo={tempo:.4f}",
+                        "-ar", "44100", "-ac", "1", fast], check=True)
+        os.replace(fast, path)
+        spans = [(a / tempo, b / tempo) for a, b in spans]
     return path, spans, engine
 
 
