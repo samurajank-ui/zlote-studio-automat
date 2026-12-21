@@ -15,12 +15,15 @@ on:
       rymy:
         description: "Odcinek rymowany? 1 = tak, 0 = nie"
         default: "1"
+      styl:
+        description: "Styl Złotka: kumpel (wesoły) albo szlachcic (dostojna staropolszczyzna)"
+        default: "szlachcic"
       glos:
-        description: "Głos Gemini (np. Puck, Fenrir, Charon, Orus, Zephyr)"
-        default: "Puck"
+        description: "Głos Gemini (puste = domyślny dla stylu; np. Puck, Charon, Orus, Algenib, Gacrux)"
+        default: ""
       wysokosc:
-        description: "Podwyższenie głosu (1.00 = naturalny, 1.12 = kreskówkowy)"
-        default: "1.12"
+        description: "Wysokość głosu (puste = domyślna dla stylu; 1.00 = naturalny, 1.12 = kreskówkowy)"
+        default: ""
 
 permissions:
   contents: write
@@ -46,6 +49,7 @@ jobs:
           BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
           ZLOTEK_SERIA: ${{ github.event.inputs.seria }}
           ZLOTEK_RYMY: ${{ github.event.inputs.rymy }}
+          ZLOTEK_STYL: ${{ github.event.inputs.styl }}
           ZLOTEK_VOICE: ${{ github.event.inputs.glos }}
           ZLOTEK_PITCH: ${{ github.event.inputs.wysokosc }}
         run: |

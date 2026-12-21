@@ -393,7 +393,12 @@ def render(ebook, fmt, text, outdir, day_index=0, st=None):
         for i, p in enumerate(text["points"], start=1):
             files["images"].append(text_slide(ebook, i, n, p, (1080, 1350), os.path.join(outdir, f"slide{i + 1}.jpg"), st))
         end_st = dict(st, layout="bottom" if st["layout"] != "bottom" else "top")
-        end = _zlotek_still(ebook, "Zapisz ten post!", "Złotko, policz to za darmo na mojej stronie!" if tool else "Konkret, nie gadanie – więcej w poradniku!",
+        try:
+            import zlotek
+            zs = zlotek.style()
+        except Exception:
+            zs = {"still_tool": "Policz to za darmo na mojej stronie!", "still_end": "Więcej w poradniku!", "still": ["Zapisz, żeby nie zgubić!"]}
+        end = _zlotek_still(ebook, "Zapisz ten post!", zs["still_tool"] if tool else zs["still_end"],
                             os.path.join(outdir, "slide5.jpg"), tool, day_index)
         files["images"].append(end or cover_card(ebook, "Więcej w poradniku", f"{ebook['price']} · link w bio", (1080, 1350), os.path.join(outdir, "slide5.jpg"), end_st))
     elif fmt == "reel":
@@ -402,10 +407,11 @@ def render(ebook, fmt, text, outdir, day_index=0, st=None):
         footer = f"Poradnik PDF · {ebook['price']} · link w bio"
         try:
             import zlotek
-            lines = zlotek.STILL_LINES
+            zs = zlotek.style()
         except Exception:
-            lines = ["Zapisz, żeby nie zgubić!"]
-        img = _zlotek_still(ebook, text["hook"], "Złotko, policz to za darmo na mojej stronie!" if tool else lines[day_index % len(lines)],
+            zs = {"still_tool": "Policz to za darmo na mojej stronie!", "still": ["Zapisz, żeby nie zgubić!"]}
+        lines = zs["still"]
+        img = _zlotek_still(ebook, text["hook"], zs["still_tool"] if tool else lines[day_index % len(lines)],
                             os.path.join(outdir, "post.jpg"), tool, day_index) if fmt == "post" else None
         files["images"] = [img or cover_card(ebook, text["hook"], footer, (1080, 1350), os.path.join(outdir, "post.jpg"), st)]
     pin_st = dict(st, layout={"top": "bottom", "bottom": "top", "split": "quote", "quote": "split"}[st["layout"]])

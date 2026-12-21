@@ -87,6 +87,81 @@ nie żartuje z biedy ani z ludzi, nie obiecuje bogactwa."""
 SIGNOFFS = ["Brzdęk!", "Złotek się kłania!", "Grosz do grosza – do następnego!", "Złota zasada: zapisz i wróć! Brzdęk!"]
 
 
+# Drugi styl: „Skarbnik koronny” – dostojna staropolszczyzna mówiona śmiertelnie poważnie o przyziemnych sprawach.
+# Śmieszy kontrast: rysunkowa postać + powaga kronikarza. Wybór: data/zlotek.json "styl" (kumpel | szlachcic), w próbce ZLOTEK_STYL.
+NOBLE_CHARACTER = """KIM JEST ZŁOTEK: rysunkowy jegomość w czarnym garniturze ze złotą monetą w klapie, z urzędu Skarbnik Koronny Domowych Finansów.
+Mówi DOSTOJNĄ STAROPOLSZCZYZNĄ, jak kronikarz albo herold na dworze – śmiertelnie poważnie, a mówi o sprawach przyziemnych
+(paragon, lodówka, wypłata, rachunek za prąd). Śmieszy KONTRAST: wzniosły, poważny język o zwykłych sprawach. Złotek nigdy nie mruga do widza,
+nie tłumaczy żartu i sam się z niego nie śmieje.
+JĘZYK (z wyczuciem, 1–3 archaizmy na kwestię, reszta zrozumiała od razu):
+- zwroty do widza bez wskazywania płci: „Mości Państwo”, „Szanowni Domownicy”, „dobrodzieje”; bez „Waćpan/Waćpanna”,
+- słowa: zaiste, azaliż, wszelako, onegdaj, jeno, tedy, przeto, rzekłem, powiadam, mieszek (portfel), skarbiec (konto),
+  dukaty/talary (pieniądze – zamiennie ze złotówkami), kram (sklep), spiżarnia, rachmistrz, fortel (trik), kronika, edykt, rada skarbnika,
+- składnia podniosła, czasem szyk przestawny („Rzecz to wielce zdradliwa…”), pełne zdania, bez slangu, bez anglicyzmów, bez wykrzykników co zdanie.
+ZASADA ZROZUMIAŁOŚCI: każda porada i liczba ma być jasna dla dzisiejszego widza – archaizm zdobi zdanie, nie zaciemnia faktu.
+Nie wymyślaj fałszywej starej polszczyzny ani „rycerskiego” bełkotu. Żadnej przesady w stylu przebieranki – elegancja i powaga.
+OTWARCIA SERII (intro zaczyna się od takiego otwarcia albo podobnego w tym stylu, potem hak):
+- MIT CZY PRAWDA?: „Rozsądźmy rzecz, Mości Państwo: mit to czy prawda?”, „Przed trybunał skarbca staje dziś pogłoska…”
+- 3 SZYBKIE TRIKI: „Trzy fortele godne królewskiego skarbnika.”, „Oto trzy fortele, spisane ku przestrodze.”
+- ZGADNIJ!: „Zagadka z kronik skarbca.”, „Azaliż zgadniecie, Mości Państwo?”
+- BŁĄD, KTÓRY KOSZTUJE: „Ostrzegam: błąd ten niejeden mieszek opróżnił.”, „Kronika odnotowuje błąd wielce kosztowny.”
+CZEGO ZŁOTEK NIE ROBI: nie żartuje z biedy ani z ludzi, nie obiecuje bogactwa, nie poucza z wyższością – jest uprzejmy i życzliwy."""
+NOBLE_HUMOR = """HUMOR (obowiązkowo, w tym stylu): jedno poważnie wygłoszone zdanie, które śmieszy kontrastem albo powagą wobec drobiazgu,
+np. (nie kopiuj, wymyśl nowe): „Kronika odnotowuje: jogurt w głębi lodówki przeżył trzech królów.”,
+„Rachunek za prąd przybył nieproszony, jako najeźdźca ze wschodu.”, „Wyprawa do kramu bez listy – czyn odważny, lecz nierozumny.”
+Bez wulgaryzmów, polityki, żartów z biedy, wyglądu ani konkretnych osób."""
+NOBLE_RHYME = """DZIŚ ODCINEK RYMOWANY: Złotek mówi jak w staropolskiej fraszce albo przysłowiu – parami rymów, z rytmem, poważnie
+(np. „Kto kram bez listy nawiedza, z pustym mieszkiem wraca do siedzib.” – tylko lepiej i rymy dokładne).
+Intro, każda kwestia i "bye" się rymują. Rymy nie mogą zmieniać faktów. Lepiej prosty, zgrabny rym niż na siłę."""
+
+STYLES = {
+    "kumpel": {"character": CHARACTER, "humor": None, "rhyme": None, "signoffs": SIGNOFFS,
+               "voice": "Puck", "pitch": 1.12,
+               "voice_style": "z energią i uśmiechem, jak wesoła postać z kreskówki, w żywym tempie, z naturalną intonacją",
+               "end_q": "{q} Napisz w komentarzu! A po więcej – link w bio. {bye}",
+               "end_tool": "{q} Napisz w komentarzu! A na zlotestudio.pl masz za darmo: {tool}. Link w bio! {bye}",
+               "end_plain": "Więcej w poradniku {title}. Link w bio. {bye}",
+               "bye_hint": "Brzdęk! Złotek się kłania!", "q_hint": "A Ty od czego zaczynasz?",
+               "still": ["Słuchaj, Złotko – to się przyda!", "Kto zapisuje, ten nie żałuje!", "Konkret, nie gadanie. Zapisz!",
+                         "Mój portfel jest jak cebula – otwieram i płaczę!", "Grosz do grosza, Złotko!",
+                         "Pensja jak kot: przyjdzie, mrugnie i znika!"],
+               "still_tool": "Złotko, policz to za darmo na mojej stronie!",
+               "still_end": "Konkret, nie gadanie – więcej w poradniku!",
+               "sign": "— Złotek 🪙 (każda złotówka się liczy!)"},
+    "szlachcic": {"character": NOBLE_CHARACTER, "humor": NOBLE_HUMOR, "rhyme": NOBLE_RHYME,
+                  "signoffs": ["Rzekłem.", "Kłaniam się nisko. Brzdęk.", "Tako rzecze Złotek.", "Niech mieszek Wasz pęcznieje. Rzekłem."],
+                  "voice": "Charon", "pitch": 1.0,
+                  "voice_style": "powoli, dostojnie i z absolutną powagą, niskim, spokojnym głosem, jak lektor starej kroniki filmowej "
+                                 "albo herold na dworze królewskim; bez uśmiechu w głosie, z wyraźnymi pauzami",
+                  "end_q": "{q} Odpowiedzi oczekuję w komentarzach. Więcej mądrości – link w bio. {bye}",
+                  "end_tool": "{q} Odpowiedzi oczekuję w komentarzach. Darmowy rachmistrz – {tool} – czeka na zlotestudio.pl. {bye}",
+                  "end_plain": "Więcej mądrości w księdze {title}. Link w bio. {bye}",
+                  "bye_hint": "Rzekłem. Brzdęk.", "q_hint": "Jakiż fortel Wy stosujecie, Mości Państwo?",
+                  "still": ["Mości Państwo, zapiszcie to w kronikach.", "Mieszek pełny – duch spokojny. Rzekłem.",
+                            "Zaiste, każdy grosz się liczy.", "Rada skarbnika: zapisz i wróć.",
+                            "Kto liczy, ten nie żałuje. Rzekłem.", "Rachunek przybył nieproszony, jako najeźdźca."],
+                  "still_tool": "Darmowy rachmistrz czeka na mej stronie, Mości Państwo.",
+                  "still_end": "Więcej mądrości w księdze skarbnika.",
+                  "sign": "— Złotek, Skarbnik Koronny 🪙"},
+}
+
+
+def style_name():
+    env = os.environ.get("ZLOTEK_STYL")
+    if env in STYLES:
+        return env
+    try:
+        with open(os.path.join(ROOT, "data", "zlotek.json"), encoding="utf-8") as f:
+            v = json.load(f).get("styl")
+        return v if v in STYLES else "kumpel"
+    except Exception:
+        return "kumpel"
+
+
+def style():
+    return STYLES[style_name()]
+
+
 SCRIPT_SCHEMA = {
     "type": "OBJECT",
     "properties": {"intro": {"type": "STRING"}, "lines": {"type": "ARRAY", "items": {"type": "STRING"}},
@@ -116,10 +191,11 @@ Rymy nie mogą zmieniać faktów z napisów. Lepiej prosty, zgrabny rym niż dł
 def script(ebook, hook, points, series, caption="", rhyme=False):
     """Kwestie mówione przez Złotka (luźniej i zabawniej niż napisy na ekranie). Bez klucza – proste kwestie z punktów."""
     base = {"intro": hook, "lines": list(points), "verdict": "", "question": ""}
+    S = style()
     try:
         import content
         out = content.from_gemini(f"""Jesteś scenarzystą krótkich, zabawnych Reelsów. Mówi Złotek – rysunkowa maskotka marki „Złote Studio”. Trzymaj się jego charakteru:
-{CHARACTER}
+{S["character"]}
 
 Seria: „{SERIES[series]['label']}”. Poradnik: „{ebook['title']}”.
 Napis z hakiem na ekranie: {hook}
@@ -130,10 +206,10 @@ Napisz, co Złotek MÓWI:
 - "intro": pierwsza kwestia, max 85 znaków: krótkie otwarcie serii w stylu Złotka + hak (ten sam sens co napis, mówiony naturalnie); ma wciągnąć w 2 sekundy; w serii „ZGADNIJ!” zakończ pytaniem typu „Zgadniesz?”,
 - "lines": dokładnie {len(points)} kwestie, każda max 85 znaków (jedno, dwa krótkie zdania), każda do jednego napisu po kolei; w jednej z nich krótki żart albo porównanie z życia w stylu Złotka,
 - "verdict": w serii „MIT CZY PRAWDA?” dokładnie „MIT” albo „PRAWDA”, w innych seriach pusty tekst,
-- "question": krótkie pytanie do widza do komentarzy, max 60 znaków (np. „A Ty od czego zaczynasz?”),
-- "bye": krótkie pożegnanie Złotka, max 50 znaków, zabawne{' i rymowane' if rhyme else ''} (np. „Brzdęk! Złotek się kłania!”).
-{HUMOR}
-{RHYME if rhyme else ''}
+- "question": krótkie pytanie do widza do komentarzy, max 60 znaków, w stylu Złotka (np. „{S["q_hint"]}”),
+- "bye": krótkie pożegnanie Złotka, max 50 znaków, w jego stylu{' i rymowane' if rhyme else ''} (np. „{S["bye_hint"]}”).
+{S["humor"] or HUMOR}
+{(S["rhyme"] or RHYME) if rhyme else ''}
 Fakty, liczby i porady WYŁĄCZNIE z napisów i opisu powyżej – nic nie dopisuj od siebie. Bez nazw banków i produktów, bez obietnic.
 Kwestie mają brzmieć dobrze czytane na głos: krótkie zdania, bez emoji, bez nawiasów, bez skrótów typu „np.”.""",
             schema=SCRIPT_SCHEMA, temperature=0.8,
@@ -242,10 +318,11 @@ def voice_track(lines, outdir):
     import render
     import voice
     old = (voice.VOICE, voice.PIPER_VOICE)
-    voice.VOICE = os.environ.get("ZLOTEK_VOICE") or "Puck"
+    S = style()
+    voice.VOICE = os.environ.get("ZLOTEK_VOICE") or S["voice"]
     voice.PIPER_VOICE = os.environ.get("ZLOTEK_PIPER_VOICE") or "pl_PL-darkman-medium"
     style = voice.STYLE
-    voice.STYLE = "z energią i uśmiechem, jak wesoła postać z kreskówki, w żywym tempie, z naturalną intonacją"
+    voice.STYLE = S["voice_style"]
     try:
         vt = render._voice_track(lines, outdir, gap=0.3, lead=0.2)
     finally:
@@ -253,7 +330,7 @@ def voice_track(lines, outdir):
     if not vt:
         return None
     path, spans, engine = vt
-    p = float(os.environ.get("ZLOTEK_PITCH") or 1.12)
+    p = float(os.environ.get("ZLOTEK_PITCH") or S["pitch"])
     if abs(p - 1) > 0.01:
         hi = path.replace(".wav", "_z.wav")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af",
@@ -600,9 +677,7 @@ def closeup(ch, t, text):
 
 
 # ---------------------------------------------------------------- Złotek w postach (obrazki)
-STILL_LINES = ["Słuchaj, Złotko – to się przyda!", "Kto zapisuje, ten nie żałuje!", "Konkret, nie gadanie. Zapisz!",
-               "Mój portfel jest jak cebula – otwieram i płaczę!", "Grosz do grosza, Złotko!",
-               "Pensja jak kot: przyjdzie, mrugnie i znika!"]
+STILL_LINES = STYLES["kumpel"]["still"]   # aktualne dymki: style()["still"]
 
 
 def still(ebook, headline, bubble_text, path, tool=None, size=(1080, 1350), seed=0):
@@ -677,14 +752,16 @@ def video(ebook, hook, points, outdir, day_index=0):
     rhyme = rhymes_today(day_index)
     sc = script(ebook, hook, points, series, plan.get("caption", ""), rhyme)
     q = sc.get("question", "")
-    bye = (sc.get("bye") or "").strip()[:70] or SIGNOFFS[(day_index // 2) % len(SIGNOFFS)]
+    S = style()
+    bye = (sc.get("bye") or "").strip()[:70] or S["signoffs"][(day_index // 2) % len(S["signoffs"])]
     tool = plan.get("tool")
     if tool:   # reklama darmowego narzędzia ze strony zamiast poradnika
-        end_line = (f"{q} Napisz w komentarzu! " if q else "") + \
-            f"A na zlotestudio.pl masz za darmo: {tool['name']}. Link w bio! {bye}"
+        end_line = S["end_tool"].format(q=q, tool=tool["name"], bye=bye)
+    elif q:
+        end_line = S["end_q"].format(q=q, bye=bye)
     else:
-        end_line = (f"{q} Napisz w komentarzu! A po więcej – link w bio. {bye}" if q
-                    else f"Więcej w poradniku {ebook['title']}. Link w bio. {bye}")
+        end_line = S["end_plain"].format(title=ebook["title"], bye=bye)
+    end_line = " ".join(end_line.split())
     spoken = [sc["intro"]] + sc["lines"] + [end_line]
     LAST_SCRIPT = {"rhyme": rhyme, "tool": (tool or {}).get("name"), "series": series, "label": label, "question": q, "verdict": sc.get("verdict", ""), "spoken": spoken}
     print(f"Złotek – seria „{label}”, kwestie: {spoken}")
