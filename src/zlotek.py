@@ -321,12 +321,12 @@ def voice_track(lines, outdir):
     S = style()
     voice.VOICE = os.environ.get("ZLOTEK_VOICE") or S["voice"]
     voice.PIPER_VOICE = os.environ.get("ZLOTEK_PIPER_VOICE") or "pl_PL-darkman-medium"
-    style = voice.STYLE
+    old_style = voice.STYLE
     voice.STYLE = S["voice_style"]
     try:
         vt = render._voice_track(lines, outdir, gap=0.3, lead=0.2)
     finally:
-        voice.VOICE, voice.PIPER_VOICE, voice.STYLE = old[0], old[1], style
+        voice.VOICE, voice.PIPER_VOICE, voice.STYLE = old[0], old[1], old_style
     if not vt:
         return None
     path, spans, engine = vt
