@@ -11,25 +11,62 @@
    "action": "tekst zapasowy; Wydawca zwalnia",
    "status": "obserwuję",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50615520462"
+  },
+  {
+   "key": "job:156605445837:Warsztat",
+   "date": "2026-12-21",
+   "time": "09:37",
+   "workflow": "Codzienny post",
+   "bot": "Warsztat",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50750251150"
+  },
+  {
+   "key": "job:156605445837:Magnes ruchu",
+   "date": "2026-12-21",
+   "time": "09:37",
+   "workflow": "Codzienny post",
+   "bot": "Magnes ruchu",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50750251150"
+  },
+  {
+   "key": "job:156605445837:Blog i strona",
+   "date": "2026-12-21",
+   "time": "09:37",
+   "workflow": "Codzienny post",
+   "bot": "Blog i strona",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50750251150"
   }
  ],
  "seen": [
   "job:155170088772",
   "job:155749668943",
-  "job:156181391294"
+  "job:156181391294",
+  "job:156605445837"
  ],
  "asked": {},
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
-   "until": "2026-12-27",
-   "why": "Magnes ruchu: brak AI (limit modelu) 2026-12-20"
+   "until": "2026-12-28",
+   "why": "Blog i strona: brak AI (limit modelu) 2026-12-21"
   }
  },
  "site": {
   "ok": "2026-12-21"
  },
  "date": "2026-12-21",
- "checked_at": "2026-12-21T05:42+00:00",
- "checked_runs": 76
+ "checked_at": "2026-12-21T09:37+00:00",
+ "checked_runs": 73
 }
