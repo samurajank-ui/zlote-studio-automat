@@ -17,7 +17,7 @@ on:
         default: "1"
       styl:
         description: "Styl Złotka: kumpel (wesoły) albo szlachcic (dostojna staropolszczyzna)"
-        default: "szlachcic"
+        default: "kumpel"
       glos:
         description: "Głos Gemini (puste = domyślny dla stylu; np. Puck, Charon, Orus, Algenib, Gacrux)"
         default: ""
