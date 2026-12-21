@@ -47,13 +47,26 @@
    "action": "tekst zapasowy; Wydawca zwalnia",
    "status": "obserwuję",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50750251150"
+  },
+  {
+   "key": "run:50814759798:1",
+   "date": "2026-12-21",
+   "time": "15:27",
+   "workflow": "Złotek – próbka filmu",
+   "bot": "zlotek",
+   "kind": "kod",
+   "msg": "UnboundLocalError: cannot access local variable 'style' where it is not associated with a value",
+   "action": "kolejne uruchomienie się udało",
+   "status": "naprawione",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50814759798"
   }
  ],
  "seen": [
   "job:155170088772",
   "job:155749668943",
   "job:156181391294",
-  "job:156605445837"
+  "job:156605445837",
+  "run:50814759798:1"
  ],
  "asked": {},
  "flags": {
@@ -67,6 +80,6 @@
   "ok": "2026-12-21"
  },
  "date": "2026-12-21",
- "checked_at": "2026-12-21T13:43+00:00",
- "checked_runs": 70
+ "checked_at": "2026-12-21T15:27+00:00",
+ "checked_runs": 69
 }
