@@ -198,5 +198,45 @@
       }
     ],
     "fb": "1492737597254837_122108904675575797"
+  },
+  {
+    "date": "2026-12-22",
+    "ebook": "budzet",
+    "keyword": "jak przetrwać do wypłaty",
+    "seed": "jak przetrwać do wypłaty",
+    "slug": "jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
+    "score": 0,
+    "title": "Jak przetrwać do wypłaty? 5 kroków do odzyskania kontroli",
+    "source": "sezon",
+    "description": "Zastanawiasz się, jak przetrwać do wypłaty, gdy konto świeci pustkami? Sprawdź proste sposoby na kontrolę wydatków i zatrzymaj wyciek gotówki już dziś.",
+    "pin_title": "Jak przetrwać do wypłaty: sprawdzony plan na domowe finanse",
+    "pin_description": "Zastanawiasz się, jak przetrwać do wypłaty i zatrzymać wyciek gotówki? Sprawdź praktyczny poradnik, który pomoże Ci odzyskać kontrolę nad domowym budżetem. Dowiedz się, jak krok po kroku wdrożyć śledzenie wydatków, stworzyć elastyczny plan finansowy i skutecznie oszczędzać pieniądze bez rezygnacji ze wszystkich przyjemności. Zapisz na później, aby mieć te wskazówki zawsze pod ręką!",
+    "hashtags": [
+      "#budżetdomowy",
+      "#finanseosobiste",
+      "#oszczędzanie",
+      "#oszczedzanie",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2026-12-25",
+        "title": "Co zrobić, gdy pieniądze kończą się przed końcem miesiąca?",
+        "description": "Zacznij od zrobienia natychmiastowego przeglądu wydatków z ostatnich 30 dni i wyeliminuj opłaty za usługi, z których nie korzystasz. Wprowadź metodę budżetu zerowego, aby każda złotówka z kolejnego przychodu miała z góry przypisany cel i limit. Pełny poradnik krok po kroku: Jak przetrwać do wypłaty? 5 kroków do odzyskania kontroli.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2026-12-30",
+        "title": "Jak oszczędzać pieniądze przy niskich dochodach?",
+        "description": "Skup się na zasadzie \"najpierw zapłać sobie\" i odkładaj nawet bardzo małe, nieodczuwalne kwoty od razu po otrzymaniu wypłaty. Podziel wydatki na sztywne kategorie i dokładnie rozdziel koszty jedzenia w domu od posiłków na mieście. Pełny poradnik krok po kroku: Jak przetrwać do wypłaty? 5 kroków do odzyskania kontroli.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2027-01-05",
+        "title": "Ile kategorii powinien mieć skuteczny budżet domowy?",
+        "description": "Optymalny budżet domowy powinien zawierać od 10 do 12 podstawowych kategorii. Zbyt skomplikowany podział powoduje szybkie zniechęcenie, a zbyt ogólny utrudnia wykrycie niepotrzebnych wycieków gotówki. Pełny poradnik krok po kroku: Jak przetrwać do wypłaty? 5 kroków do odzyskania kontroli.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]

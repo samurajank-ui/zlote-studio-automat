@@ -17,32 +17,40 @@
     "blog/jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027": [
       "t:poduszka-finansowa"
     ],
+    "blog/jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli": [
+      "t:poduszka-finansowa",
+      "t:plan-splaty-dlugow"
+    ],
     "narzedzia/poduszka-finansowa": [
+      "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
       "b:jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027",
-      "b:wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie",
-      "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku"
+      "b:wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie"
     ],
     "narzedzia/plan-oszczedzania": [
+      "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
       "b:jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027",
-      "b:wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie",
-      "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku"
+      "b:wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie"
     ],
     "narzedzia/plan-splaty-dlugow": [
+      "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
       "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku"
     ],
     "narzedzia/ile-godzin-pracy": [
+      "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
       "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku"
     ]
   },
-  "total": 16,
+  "total": 20,
   "inbound": {
     "h:bieganie": 1,
-    "t:poduszka-finansowa": 3,
+    "t:poduszka-finansowa": 4,
     "h:budzet": 2,
     "b:jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027": 3,
     "t:obiady-na-tydzien": 1,
+    "t:plan-splaty-dlugow": 1,
+    "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli": 4,
     "b:wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie": 2,
-    "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku": 4
+    "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku": 2
   },
   "orphans": [
     "bieganie-dla-poczatkujacych-plan-na-skuteczny-start",
