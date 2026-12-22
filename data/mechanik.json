@@ -59,6 +59,54 @@
    "action": "kolejne uruchomienie się udało",
    "status": "naprawione",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/50814759798"
+  },
+  {
+   "key": "job:157465088026:Tworzenie posta",
+   "date": "2026-12-22",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Tworzenie posta",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51004366616"
+  },
+  {
+   "key": "job:157465088026:Google podpowiada",
+   "date": "2026-12-22",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Google podpowiada",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51004366616"
+  },
+  {
+   "key": "job:157465088026:Magnes ruchu",
+   "date": "2026-12-22",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Magnes ruchu",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51004366616"
+  },
+  {
+   "key": "job:157465088026:Blog i strona",
+   "date": "2026-12-22",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Blog i strona",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51004366616"
   }
  ],
  "seen": [
@@ -66,20 +114,21 @@
   "job:155749668943",
   "job:156181391294",
   "job:156605445837",
-  "run:50814759798:1"
+  "run:50814759798:1",
+  "job:157465088026"
  ],
  "asked": {},
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
-   "until": "2026-12-28",
-   "why": "Blog i strona: brak AI (limit modelu) 2026-12-21"
+   "until": "2026-12-29",
+   "why": "Blog i strona: brak AI (limit modelu) 2026-12-22"
   }
  },
  "site": {
   "ok": "2026-12-22"
  },
  "date": "2026-12-22",
- "checked_at": "2026-12-22T06:27+00:00",
- "checked_runs": 73
+ "checked_at": "2026-12-22T09:29+00:00",
+ "checked_runs": 74
 }
