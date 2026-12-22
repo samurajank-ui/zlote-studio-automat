@@ -23,12 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Narzędzia
+        run: pip install -q pillow numpy google-auth requests reportlab
       - id: check
         run: |
           python3 -c "import sys; sys.path.insert(0,'src'); import blog, main; print('need=' + ('true' if blog.missing_today(main.today()) else 'false'))" >> $GITHUB_OUTPUT
-      - name: Narzędzia
-        if: steps.check.outputs.need == 'true'
-        run: pip install -q pillow numpy google-auth requests reportlab
       - name: Artykuł pod Google
         if: steps.check.outputs.need == 'true'
         env:
