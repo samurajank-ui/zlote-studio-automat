@@ -564,5 +564,25 @@
     },
     "fetched": "2026-12-22",
     "final": false
+  },
+  {
+    "date": "2026-12-22",
+    "format": "offer",
+    "ebook": "przemysliwanie",
+    "title": "Przestań przemyśliwać",
+    "hook": "To realny problem czy „co jeśli”?",
+    "style": "makieta-ai|cover|circles|stack",
+    "hour": 9,
+    "source": "ai",
+    "points": [
+      "Nazwij dokładnie, czym się martwisz",
+      "Prawdziwy problem potrzebuje planu",
+      "„Co jeśli?” wymaga zgody na niepewność"
+    ],
+    "review": null,
+    "recykling": null,
+    "published_at": "2026-12-22 09:35",
+    "instagram": "18135658528889254",
+    "facebook": "1492737597254837_122110304991575797"
   }
 ]
