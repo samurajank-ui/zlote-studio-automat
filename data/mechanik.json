@@ -107,6 +107,18 @@
    "action": "tekst zapasowy; Wydawca zwalnia",
    "status": "obserwuję",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51004366616"
+  },
+  {
+   "key": "run:51090262220:1",
+   "date": "2026-12-22",
+   "time": "15:28",
+   "workflow": "Artykuł – ponowienie",
+   "bot": "python3 -c \"import sys; sys.path.insert(",
+   "kind": "kod",
+   "msg": "ModuleNotFoundError: No module named 'PIL'",
+   "action": "kolejne uruchomienie się udało",
+   "status": "naprawione",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51090262220"
   }
  ],
  "seen": [
@@ -115,7 +127,8 @@
   "job:156181391294",
   "job:156605445837",
   "run:50814759798:1",
-  "job:157465088026"
+  "job:157465088026",
+  "run:51090262220:1"
  ],
  "asked": {},
  "flags": {
@@ -129,6 +142,6 @@
   "ok": "2026-12-22"
  },
  "date": "2026-12-22",
- "checked_at": "2026-12-22T13:43+00:00",
- "checked_runs": 76
+ "checked_at": "2026-12-22T15:28+00:00",
+ "checked_runs": 80
 }
