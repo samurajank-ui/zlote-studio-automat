@@ -19,6 +19,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 - Automat: `.github/workflows/codziennie.yml` (job „post” raz dziennie o godzinie z planu) – 25 botów w `src/`.
   Kolejność: learn (statystyki, zasięgi, strażnik, maile, nadzorca, kalibracja, plan, raport) → generate (post) → lead →
   gsc (wtorki) → Biuro → Warsztat → Magnes → blog (artykuł, odświeżacz, strona główna, linkownik, ninja) → commit → deploy.
+  Gdy rano artykuł przepadnie (Gemini przeciążone), `blog-nadrob.yml` ponawia go o 12:23 i 16:23 UTC (`blog.missing_today`, bez publikacji na IG/FB).
 - Raport z animowanym biurem robotów: https://zlotestudio.pl/raport/ (zakładka 🤖 Ekosystem, `src/ekosystem.py`).
 
 ## Boty (szczegóły w README.md)
@@ -40,6 +41,7 @@ Szczegóły techniczne każdego bota są w README.md – przeczytaj go, zanim co
 ## Studio Złotka (maskotka w Reelsach, od 19.12.2026)
 - Złotek = rysunkowa maskotka (obrazek właścicielki `assets/zlotek/wzor.png`), `src/zlotek.py` + `src/zlotek_baza.py` (klatki ust/oczu).
   Stoi z boku „ekranu” z kartami, lipsync z głosu (Gemini, głos `ZLOTEK_VOICE` domyślnie Puck, podwyższony `ZLOTEK_PITCH` 1.12). Nie naśladujemy Myszki Miki.
+  Styl „szlachcic” (Skarbnik Koronny, staropolszczyzna) jest w kodzie (`STYLES`), ale właścicielka 21.12 go odrzuciła – zostaje wesoły „kumpel”. Nie włączać bez jej prośby.
 - Włącznik: `data/zlotek.json` "wlaczony" (WŁĄCZONY 20.12.2026 – właścicielka zaakceptowała). Gdy true, `render.reel` robi Reel Złotkiem, przy błędzie zwykły Reel; podpis dostaje #grafikaAI.
 - Każdy Reel to odcinek serii (rotacja `ORDER`): „MIT CZY PRAWDA?” (pieczątka MIT!/PRAWDA!), „3 SZYBKIE TRIKI”,
   „ZGADNIJ!”, „BŁĄD, KTÓRY KOSZTUJE”. Hak pisze Twórca z regułą serii (`series_prompt`), kwestie mówione – Scenarzysta Złotka (`script`, tylko fakty z napisów).
