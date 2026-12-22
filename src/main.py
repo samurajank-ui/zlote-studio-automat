@@ -407,6 +407,12 @@ if __name__ == "__main__":
         do_publish(day)
     elif cmd == "blog":
         do_blog(day)
+    elif cmd == "blog_nadrob":  # ponowienie artykułu po południu, gdy rano się nie udał
+        import blog
+        if blog.missing_today(day):
+            do_blog(day)
+        else:
+            print("Artykuł na dziś jest albo dziś nie ma artykułu – nic do nadrobienia")
     elif cmd == "strona":  # Katalogowy: przebudowa stron po dodaniu poradnika, bez nowego artykułu
         do_blog(day, article=False)
     elif cmd == "indexnow":

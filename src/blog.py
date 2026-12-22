@@ -369,6 +369,15 @@ def sitemap(base, posts, extra=()):
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>\n')
 
 
+def missing_today(day):
+    """Czy dziś powinien powstać artykuł, a go nie ma (np. rano Gemini było przeciążone)."""
+    posts = load(STORE, [])
+    if any(p["date"] == day.isoformat() for p in posts):
+        return False
+    last = max((dt.date.fromisoformat(p["date"]) for p in posts), default=dt.date.min)
+    return day.weekday() in BLOG_DAYS or (day - last).days > 2
+
+
 def run(day, brand, base, force=False, article=True):
     posts = load(STORE, [])
     os.makedirs(os.path.join(DOCS, "blog", "covers"), exist_ok=True)

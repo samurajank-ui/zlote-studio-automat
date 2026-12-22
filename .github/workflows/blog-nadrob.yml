@@ -1,0 +1,49 @@
+name: Artykuł – ponowienie
+
+# Gdy rano Gemini jest przeciążone, artykuł na blogu przepada. To zadanie próbuje jeszcze dwa razy po południu,
+# tylko jeśli dziś powinien powstać artykuł, a go nie ma. Nie publikuje nic na IG/FB.
+on:
+  schedule:
+    - cron: "23 12,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+env:
+  PAGES_URL: https://zlotestudio.pl
+
+jobs:
+  artykul:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          python3 -c "import sys; sys.path.insert(0,'src'); import blog, main; print('need=' + ('true' if blog.missing_today(main.today()) else 'false'))" >> $GITHUB_OUTPUT
+      - name: Narzędzia
+        if: steps.check.outputs.need == 'true'
+        run: pip install -q pillow numpy google-auth requests reportlab
+      - name: Artykuł pod Google
+        if: steps.check.outputs.need == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOOKS_KEY: ${{ secrets.BOOKS_KEY }}
+        run: python src/main.py blog_nadrob
+      - name: Zapis i publikacja strony
+        if: steps.check.outputs.need == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "zlote-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs data
+          if git commit -qm "Artykuł (ponowienie) $(date +%F)"; then
+            for i in 1 2 3 4 5; do git push && break; [ $i = 5 ] && exit 1; sleep $((i*7)); git pull --rebase -q || exit 1; done
+            gh workflow run strona.yml --ref main || gh api -X POST repos/${{ github.repository }}/actions/workflows/strona.yml/dispatches -f ref=main
+          fi
