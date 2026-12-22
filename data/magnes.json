@@ -299,6 +299,81 @@
     "#praca",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "n": 1,
+   "dest": "lista:bieganie",
+   "kind": "lista",
+   "ebook": "bieganie",
+   "phrase": "trening biegacza początkujący",
+   "phrase_source": "biuro:pewniaki",
+   "title": "Trening biegacza początkujący – darmowa checklista PDF",
+   "description": "Trening biegacza początkujący? Pobierz darmową checklistę „Przed pierwszym treningiem” – krótka lista do wydruku i odhaczania, wyślemy ją na Twój e-mail. Zapisz pina na później.",
+   "hook": "Przed pierwszym treningiem",
+   "ai": false,
+   "img": "magnes/2026-12-22/1.jpg",
+   "style": "top|light|circles|stack",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-22-1&utm_term=bieganie",
+   "dest_title": "Przed pierwszym treningiem",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#bieganie",
+    "#biegamy",
+    "#bieganiedlapoczątkujących",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "n": 2,
+   "dest": "lista:przemysliwanie",
+   "kind": "lista",
+   "ebook": "przemysliwanie",
+   "phrase": "jak przestać myśleć",
+   "phrase_source": "temat",
+   "title": "Jak przestać myśleć wieczorem? Pobierz checklistę na spokojniejszy wieczór",
+   "description": "Zastanawiasz się, jak przestać myśleć przed snem, gdy dopada Cię gonitwa myśli? Odbierz darmową checklistę PDF do wydruku „Wieczór bez gonitwy myśli”. Pomoże Ci zrobić zrzut myśli na papier, odłożyć zadania na jutro i zadbać o spokojniejszy wieczór krok po kroku. Zapisz się na e-mail i pobierz plik. Zapisz pina na później.",
+   "hook": "Gonitwa myśli w łóżku? Sprawdź te proste kroki",
+   "ai": true,
+   "img": "magnes/2026-12-22/2.jpg",
+   "style": "bottom|accent|circles|tablet",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-22-2&utm_term=przemysliwanie",
+   "dest_title": "Wieczór bez gonitwy myśli",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#przemyśliwanie",
+    "#gonitwamyśli",
+    "#spokój",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "n": 3,
+   "dest": "lista:nauka",
+   "kind": "lista",
+   "ebook": "nauka",
+   "phrase": "jak się uczyć",
+   "phrase_source": "temat",
+   "title": "Jak się uczyć – darmowa checklista PDF",
+   "description": "Jak się uczyć? Pobierz darmową checklistę „Sesja nauki, która działa” – krótka lista do wydruku i odhaczania, wyślemy ją na Twój e-mail. Zapisz pina na później.",
+   "hook": "Sesja nauki, która działa",
+   "ai": false,
+   "img": "magnes/2026-12-22/3.jpg",
+   "style": "split|gradient|stripes|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-22-3&utm_term=nauka",
+   "dest_title": "Sesja nauki, która działa",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#nauka",
+    "#jaksięuczyć",
+    "#matura",
+    "#złotestudio"
+   ]
   }
  ]
 }

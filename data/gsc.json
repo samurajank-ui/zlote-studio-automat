@@ -1,11 +1,29 @@
 {
- "improved": {},
- "history": [],
+ "improved": {
+  "wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie": "2026-12-22"
+ },
+ "history": [
+  {
+   "date": "2026-12-22",
+   "slug": "wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie",
+   "title": "Wyzwanie oszczędzanie 52 tygodnie – plan na oszczędzanie",
+   "queries": [
+    "wyzwanie oszczędzanie"
+   ],
+   "added": [
+    "Wyzwanie oszczędzanie – jak wybrać najlepszy plan i uniknąć barier?",
+    "Alternatywne wyzwanie oszczędzanie dla osób z nieregularnym budżetem",
+    "Jak zacząć wyzwanie oszczędzanie bez obciążania budżetu?",
+    "Czy wyzwanie oszczędzanie sprawdza się przy niskich zarobkach?",
+    "Jakie wyzwanie oszczędzanie wybrać na początek?"
+   ]
+  }
+ ],
  "last": {
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "clicks": 5,
-  "impressions": 31,
-  "position": 9.7,
+  "impressions": 61,
+  "position": 7.9,
   "top": [
    {
     "query": "początki biegania",
@@ -20,6 +38,13 @@
     "clicks": 0,
     "impressions": 2,
     "position": 11
+   },
+   {
+    "query": "wyzwanie oszczędzanie",
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "clicks": 0,
+    "impressions": 2,
+    "position": 14
    },
    {
     "query": "złote studio",
@@ -50,10 +75,364 @@
     "position": 8
    }
   ],
+  "queries": [
+   {
+    "query": "początki biegania",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 3,
+    "position": 26
+   },
+   {
+    "query": "początki biegania jak zacząć",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 2,
+    "position": 11
+   },
+   {
+    "query": "wyzwanie oszczędzanie",
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "clicks": 0,
+    "impressions": 2,
+    "position": 14
+   },
+   {
+    "query": "złote studio",
+    "page": "https://zlotestudio.pl/",
+    "clicks": 1,
+    "impressions": 1,
+    "position": 2
+   },
+   {
+    "query": "bieganie początkujący",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 11
+   },
+   {
+    "query": "plan biegowy dla początkujących",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 45
+   },
+   {
+    "query": "trening biegacza poczatkujacy",
+    "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 8
+   }
+  ],
+  "pages": {
+   "https://zlotestudio.pl/": {
+    "impressions": 1,
+    "clicks": 1,
+    "position": 2.0
+   },
+   "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/": {
+    "impressions": 8,
+    "clicks": 0,
+    "position": 20.5
+   },
+   "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/": {
+    "impressions": 2,
+    "clicks": 0,
+    "position": 14.0
+   }
+  },
   "tools": {
    "impressions": 0,
    "clicks": 0,
    "top": []
   }
+ },
+ "titles": {},
+ "index": {
+  "date": "2026-12-22",
+  "pages": [
+   {
+    "url": "https://zlotestudio.pl/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-06",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-09",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-09",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/",
+    "indexed": false,
+    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-21",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-20",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "indexed": false,
+    "coverage": "Adres URL jest Google nieznany",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/narzedzia/",
+    "indexed": false,
+    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/",
+    "indexed": false,
+    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-06",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/jak-napisac-cv-ktore-zachwyci-rekrutera-poradnik-krok-po-kroku/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-17",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-21",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/checklisty/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-09",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/kontakt/",
+    "indexed": false,
+    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/praca-i-cv/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-20",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/budzet-domowy/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-19",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/bieganie-od-zera/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/oszczedzanie-i-oki/",
+    "indexed": false,
+    "coverage": "Strona wykluczona za pomocą tagu „noindex”",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/cv-ktore-dostaje-odpowiedz/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-22",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/ucz-sie-skuteczniej/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-18",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/zacznij-biegac/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-09",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/jak-przejsc-rekrutacje-na-stewardese-i-stewarda/",
+    "indexed": false,
+    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-19",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/poradnik/tanie-gotowanie-na-caly-tydzien/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-19",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/do-druku/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-21",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/do-druku/dziennik-pozytywnych-mysli-tracker-pdf/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-19",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/",
+    "indexed": false,
+    "coverage": "Adres URL jest Google nieznany",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/pakiet-domowe-finanse/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-20",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/en/monthly-budget-planner/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-20",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/en/savings-challenge-tracker/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-20",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/en/weekly-meal-planner/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-21",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/en/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-20",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/p/2026-12-01/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-10",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/p/2026-12-02/",
+    "indexed": false,
+    "coverage": "Adres URL jest Google nieznany",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   },
+   {
+    "url": "https://zlotestudio.pl/p/2026-12-03/",
+    "indexed": false,
+    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "last_crawl": "",
+    "checked": "2026-12-22"
+   }
+  ]
  }
 }

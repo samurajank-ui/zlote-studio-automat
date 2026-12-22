@@ -796,7 +796,7 @@
     "clicks": 0,
     "position": 26,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -817,7 +817,7 @@
     "clicks": 0,
     "position": 11,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -841,7 +841,7 @@
     "clicks": 0,
     "position": 11,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -862,7 +862,7 @@
     "clicks": 0,
     "position": 45,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "rel": 1.0,
    "intent": "narzędzie",
@@ -884,7 +884,7 @@
     "clicks": 0,
     "position": 8,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "rel": 0.67,
    "intent": "temat",
@@ -1271,6 +1271,317 @@
    ],
    "covered": false,
    "score": 1.05
+  },
+  "wyzwanie oszczędzanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-22"
+   ],
+   "gsc": {
+    "impressions": 2,
+    "clicks": 0,
+    "position": 14,
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "date": "2026-12-22"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "luka"
+   ],
+   "covered": true,
+   "score": 1.094
+  },
+  "wyzwanie oszczędzanie do druku za darmo": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 2.0,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.367
+  },
+  "wyzwanie oszczędzanie do druku": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.833,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.359
+  },
+  "wyzwanie oszczędzanie karty": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 1.2,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.6
+  },
+  "wyzwanie oszczędzanie 5000": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.424
+  },
+  "wyzwanie oszczędzanie skarbonka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 1.125,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.588
+  },
+  "wyzwanie oszczędzanie 10000": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.417
+  },
+  "wyzwanie oszczędzanie dla dzieci": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.304
+  },
+  "wyzwanie oszczędzanie 100 dni": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.433
+  },
+  "oszczędzanie do wyzwanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.424
+  },
+  "wyzwanie oszczędzanie konkurs": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "zakup",
+   "strategies": [],
+   "covered": false,
+   "score": 0.322
+  },
+  "wyzwanie oszczędzanie 100 kopert": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.304
+  },
+  "kartki wyzwanie oszczędzanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.294
+  },
+  "wyzwanie na oszczedzanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.567
+  },
+  "notes wyzwanie oszczedzanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.322
+  },
+  "wyzwanie oszczędzanie pinterest": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.304
+  },
+  "wyzwanie oszczedzanie skarbonka wykreślanka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.75,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.488
+  },
+  "wyzwanie oszczędzanie segregator": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-22",
+   "seed": "wyzwanie oszczędzanie",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.304
+  },
+  "budżet domowy krok po kroku": {
+   "ebook": "budzet",
+   "first": "2026-12-22",
+   "seed": "budżet domowy krok po kroku",
+   "demand": 6.0,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "pewniaki"
+   ],
+   "covered": true,
+   "score": 1.4
+  },
+  "domowy budżet krok po kroku praktyczny przewodnik finansowy": {
+   "ebook": "budzet",
+   "first": "2026-12-22",
+   "seed": "budżet domowy krok po kroku",
+   "demand": 4.5,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.71,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.821
+  },
+  "jak zaplanować budżet domowy krok po kroku": {
+   "ebook": "budzet",
+   "first": "2026-12-22",
+   "seed": "budżet domowy krok po kroku",
+   "demand": 3.0,
+   "seen": [
+    "2026-12-22"
+   ],
+   "rel": 0.8,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": true,
+   "score": 0.72
   }
  },
  "strategies": {
@@ -1320,6 +1631,14 @@
    "strategy": "luka",
    "ebook": "bieganie",
    "target": "blog"
+  },
+  {
+   "date": "2026-12-21",
+   "phrase": "poduszka finansowa ile powinna wynosić",
+   "strategy": "pewniaki",
+   "ebook": "budzet",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-21-1"
   }
  ],
  "scouted": {
@@ -1334,7 +1653,10 @@
   "poduszka finansowa ile powinna wynosić": "2026-12-20",
   "fundusz awaryjny ile miesięcy": "2026-12-21",
   "jak zbudować poduszkę finansową": "2026-12-21",
-  "jak zrobić budżet domowy": "2026-12-21"
+  "jak zrobić budżet domowy": "2026-12-21",
+  "wyzwanie oszczędzanie": "2026-12-22",
+  "budżet domowy krok po kroku": "2026-12-22",
+  "metoda budżetu zerowego": "2026-12-22"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -1348,7 +1670,10 @@
   "poduszka finansowa ile powinna wynosić": "2026-12-20",
   "fundusz awaryjny ile miesięcy": "2026-12-21",
   "jak zbudować poduszkę finansową": "2026-12-21",
-  "jak zrobić budżet domowy": "2026-12-21"
+  "jak zrobić budżet domowy": "2026-12-21",
+  "wyzwanie oszczędzanie": "2026-12-22",
+  "budżet domowy krok po kroku": "2026-12-22",
+  "metoda budżetu zerowego": "2026-12-22"
  },
  "log": [
   {
@@ -1374,6 +1699,12 @@
    "scouted": 3,
    "phrases": 76,
    "blog": "początki biegania jak zacząć"
+  },
+  {
+   "date": "2026-12-22",
+   "scouted": 3,
+   "phrases": 97,
+   "blog": null
   }
  ]
 }

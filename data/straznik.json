@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "internal": [
     {
       "link": "/maile/tydzien-2026-51/{$unsubscribe}",
@@ -134,12 +134,7 @@
       "ok": true
     },
     {
-      "path": "/narzedzia/poduszka-finansowa/",
-      "code": 200,
-      "ok": true
-    },
-    {
-      "path": "/narzedzia/plan-oszczedzania/",
+      "path": "/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
       "code": 200,
       "ok": true
     },
@@ -154,12 +149,17 @@
       "ok": true
     },
     {
-      "path": "/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+      "path": "/narzedzia/poduszka-finansowa/",
       "code": 200,
       "ok": true
     },
     {
       "path": "/narzedzia/obiady-na-tydzien/",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "path": "/narzedzia/plan-oszczedzania/",
       "code": 200,
       "ok": true
     }
