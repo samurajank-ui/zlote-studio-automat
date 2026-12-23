@@ -41,7 +41,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -58,7 +59,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -75,7 +77,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.333,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "pytanie",
@@ -92,7 +95,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.2,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.6,
    "intent": "pytanie",
@@ -109,7 +113,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.143,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.6,
    "intent": "narzędzie",
@@ -126,7 +131,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -143,7 +149,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -160,7 +167,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "pytanie",
@@ -175,9 +183,10 @@
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 1.0,
+   "demand": 0.9,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "narzędzie",
@@ -186,15 +195,16 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.425
+   "score": 0.413
   },
   "jak oszczędzać pieniądze kalkulator kredytu hipotecznego": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.5,
+   "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.8,
    "intent": "narzędzie",
@@ -203,15 +213,16 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.387
+   "score": 0.453
   },
   "jak oszczędzać pieniądze kalkulator": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.333,
+   "demand": 0.3,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "narzędzie",
@@ -220,15 +231,16 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.3
   },
   "jak oszczędzać pieniądze książka": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.25,
+   "demand": 0.333,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -237,7 +249,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.294
+   "score": 0.304
   },
   "jak oszczędzać pieniądze kiedy podróżujesz po angielsku": {
    "ebook": "oszczedzanie",
@@ -245,7 +257,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.2,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.6,
    "intent": "pytanie",
@@ -260,9 +273,28 @@
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
+   "demand": 0.15,
+   "seen": [
+    "2026-12-18",
+    "2026-12-23"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "sezon"
+   ],
+   "covered": false,
+   "score": 0.425
+  },
+  "jak oszczędzać pieniądze kredyt hipoteczny": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-18",
+   "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.167,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -273,30 +305,14 @@
    "covered": false,
    "score": 0.428
   },
-  "jak oszczędzać pieniądze kredyt hipoteczny": {
-   "ebook": "oszczedzanie",
-   "first": "2026-12-18",
-   "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.143,
-   "seen": [
-    "2026-12-18"
-   ],
-   "rel": 1.0,
-   "intent": "pytanie",
-   "strategies": [
-    "pytania",
-    "sezon"
-   ],
-   "covered": false,
-   "score": 0.424
-  },
   "jak oszczedzac pieniadze kalkulator kredytu": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.125,
+   "demand": 0.113,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "narzędzie",
@@ -305,15 +321,16 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.316
+   "score": 0.314
   },
   "jak oszczedzac pieniadze kalkulator kredyt hipoteczny": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.111,
+   "demand": 0.125,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.8,
    "intent": "narzędzie",
@@ -322,7 +339,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.335
+   "score": 0.337
   },
   "jak oszczedzac pieniadze kalkulator nadpłaty": {
    "ebook": "oszczedzanie",
@@ -330,7 +347,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.1,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.5,
    "intent": "narzędzie",
@@ -347,7 +365,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.5,
    "intent": "pytanie",
@@ -364,7 +383,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -381,7 +401,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -398,7 +419,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -415,7 +437,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.333,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -432,7 +455,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.25,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -449,7 +473,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.2,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -466,7 +491,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.167,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "pytanie",
@@ -498,9 +524,10 @@
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.125,
+   "demand": 0.143,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -509,7 +536,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.424
   },
   "jak oszczędzać pieniądze przy małych zarobkach": {
    "ebook": "oszczedzanie",
@@ -517,7 +544,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.8,
    "intent": "pytanie",
@@ -534,7 +562,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "pytanie",
@@ -549,9 +578,10 @@
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.25,
+   "demand": 0.225,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -560,15 +590,16 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.294
+   "score": 0.292
   },
   "jak oszczedzac pieniadze pstryk": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.2,
+   "demand": 0.333,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -577,7 +608,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.289
+   "score": 0.304
   },
   "jak oszczędzać pieniądze po angielsku": {
    "ebook": "oszczedzanie",
@@ -585,7 +616,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.167,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -619,7 +651,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "pytanie",
@@ -636,7 +669,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "pytanie",
@@ -651,9 +685,10 @@
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.333,
+   "demand": 0.3,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -662,15 +697,16 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.3
   },
   "jak oszczedzac pieniadze ranking kont": {
    "ebook": "oszczedzanie",
    "first": "2026-12-18",
    "seed": "jak zacząć oszczędzać pieniądze",
-   "demand": 0.25,
+   "demand": 0.333,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.75,
    "intent": "pytanie",
@@ -679,7 +715,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.331
+   "score": 0.342
   },
   "jak oszczędzać pieniądze szafrański": {
    "ebook": "oszczedzanie",
@@ -687,7 +723,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 1.0,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 0.67,
    "intent": "pytanie",
@@ -704,7 +741,8 @@
    "seed": "jak zacząć oszczędzać pieniądze",
    "demand": 0.5,
    "seen": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "rel": 1.0,
    "intent": "narzędzie",
@@ -1639,6 +1677,14 @@
    "ebook": "budzet",
    "target": "pin",
    "link": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-21-1"
+  },
+  {
+   "date": "2026-12-22",
+   "phrase": "trening biegacza początkujący",
+   "strategy": "pewniaki",
+   "ebook": "bieganie",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-22-1&utm_term=bieganie"
   }
  ],
  "scouted": {
@@ -1656,7 +1702,10 @@
   "jak zrobić budżet domowy": "2026-12-21",
   "wyzwanie oszczędzanie": "2026-12-22",
   "budżet domowy krok po kroku": "2026-12-22",
-  "metoda budżetu zerowego": "2026-12-22"
+  "metoda budżetu zerowego": "2026-12-22",
+  "jak oszczędzać pieniądze co miesiąc": "2026-12-23",
+  "jak spłacić długi szybciej": "2026-12-23",
+  "wydatki nieregularne w budżecie": "2026-12-23"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -1673,7 +1722,10 @@
   "jak zrobić budżet domowy": "2026-12-21",
   "wyzwanie oszczędzanie": "2026-12-22",
   "budżet domowy krok po kroku": "2026-12-22",
-  "metoda budżetu zerowego": "2026-12-22"
+  "metoda budżetu zerowego": "2026-12-22",
+  "jak oszczędzać pieniądze co miesiąc": "2026-12-23",
+  "jak spłacić długi szybciej": "2026-12-23",
+  "wydatki nieregularne w budżecie": "2026-12-23"
  },
  "log": [
   {
@@ -1702,6 +1754,12 @@
   },
   {
    "date": "2026-12-22",
+   "scouted": 3,
+   "phrases": 97,
+   "blog": null
+  },
+  {
+   "date": "2026-12-23",
    "scouted": 3,
    "phrases": 97,
    "blog": null

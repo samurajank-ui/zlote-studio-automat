@@ -7,5 +7,5 @@
     "najlepsze piny: GET https://api.pinterest.com/v5/user_account/analytics/top_pins -> 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}"
   ],
   "connected": true,
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }

@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 8,
+    "cv": 9,
     "budzet": 2,
     "nauka": 2,
     "bieganie": 2,
@@ -167,10 +167,17 @@
       "ebook": "przemysliwanie",
       "hook": "To realny problem czy „co jeśli”?",
       "style": "makieta-ai|cover|circles|stack"
+    },
+    {
+      "date": "2026-12-23",
+      "format": "carousel",
+      "ebook": "cv",
+      "hook": "Jak odpowiadać na trudne pytania?",
+      "style": "quote|accent|circles|stack"
     }
   ],
   "chunk_index": {
-    "cv": 4,
+    "cv": 5,
     "budzet": 2,
     "nauka": 2,
     "bieganie": 2,
@@ -185,7 +192,8 @@
       "Czego lepiej NIE wpisywać do CV?",
       "Co wpisać na samej górze CV?",
       "Czy system rekrutacyjny odczyta Twoje CV?",
-      "Wysyłasz 30 identycznych CV bez efektu?"
+      "Wysyłasz 30 identycznych CV bez efektu?",
+      "Jak odpowiadać na trudne pytania?"
     ],
     "budzet": [
       "Na co poszła cała wypłata?",
@@ -224,7 +232,8 @@
       "quote|cover|dots|straight",
       "bottom|accent|circles|tilt",
       "bottom|gradient|none|stack",
-      "split|gradient|circles|tablet"
+      "split|gradient|circles|tablet",
+      "quote|accent|circles|stack"
     ],
     "budzet": [
       "top|cover|dots|straight",

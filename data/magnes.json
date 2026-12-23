@@ -374,6 +374,79 @@
     "#matura",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "n": 1,
+   "dest": "poradnik:rozmowa",
+   "kind": "poradnik",
+   "ebook": "rozmowa",
+   "phrase": "rozmowa kwalifikacyjna",
+   "phrase_source": "google",
+   "title": "Rozmowa kwalifikacyjna – zajrzyj do środka",
+   "description": "Rozmowa kwalifikacyjna – zajrzyj do środka poradnika PDF „Rozmowa kwalifikacyjna, po której dzwonią”: spis treści i fragment, zanim zdecydujesz. Zapisz pina na później.",
+   "hook": "Rozmowa kwalifikacyjna, po której dzwonią",
+   "ai": false,
+   "img": "magnes/2026-12-23/1.jpg",
+   "style": "split|cover|circles|tablet",
+   "link": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-23-1",
+   "dest_title": "Rozmowa kwalifikacyjna, po której dzwonią",
+   "url": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+   "hashtags": [
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "n": 2,
+   "dest": "poradnik:stewardessa",
+   "kind": "poradnik",
+   "ebook": "stewardessa",
+   "phrase": "rekrutacja na stewardesse",
+   "phrase_source": "google",
+   "title": "Rekrutacja na stewardesse – zajrzyj do środka",
+   "description": "Rekrutacja na stewardesse – zajrzyj do środka poradnika PDF „Jak przejść rekrutację na stewardessę i stewarda”: spis treści i fragment, zanim zdecydujesz. Zapisz pina na później.",
+   "hook": "Jak przejść rekrutację na stewardessę i stewarda",
+   "ai": false,
+   "img": "magnes/2026-12-23/2.jpg",
+   "style": "split|light|stripes|straight",
+   "link": "https://zlotestudio.pl/poradnik/jak-przejsc-rekrutacje-na-stewardese-i-stewarda/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-23-2",
+   "dest_title": "Jak przejść rekrutację na stewardessę i stewarda",
+   "url": "https://zlotestudio.pl/poradnik/jak-przejsc-rekrutacje-na-stewardese-i-stewarda/",
+   "hashtags": [
+    "#stewardessa",
+    "#steward",
+    "#cabincrew",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "n": 3,
+   "dest": "narzedzie:ile-godzin-pracy",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "ile godzin pracy w miesiącu",
+   "phrase_source": "google",
+   "title": "Ile godzin pracy w miesiącu – darmowy kalkulator",
+   "description": "Ile godzin pracy w miesiącu? Policz to w darmowym kalkulatorze Złote Studio: Ile godzin pracy kosztuje nowy telefon? Policz swoje. Bez logowania, wynik od razu, z tabelą do wydruku. Zapisz pina na później.",
+   "hook": "Ile godzin pracy kosztuje nowy telefon? Policz swoje",
+   "ai": false,
+   "img": "magnes/2026-12-23/3.jpg",
+   "style": "top|light|circles|tablet",
+   "link": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-23-3",
+   "dest_title": "Ile godzin pracy kosztuje nowy telefon? Policz swoje",
+   "url": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
   }
  ]
 }

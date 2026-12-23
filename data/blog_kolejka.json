@@ -29,7 +29,9 @@
     "source": "sezon",
     "added": "2026-12-18",
     "due": "2026-12-18",
-    "reason": "sezon od 2027-02-01: ferie i zimowe wyjazdy bez debetu: zaplanuj wydatki z wyprzedzeniem"
+    "reason": "sezon od 2027-02-01: ferie i zimowe wyjazdy bez debetu: zaplanuj wydatki z wyprzedzeniem",
+    "phrase": "jak zaplanować wydatki na ferie",
+    "validated": false
   },
   {
     "ebook": "bieganie",

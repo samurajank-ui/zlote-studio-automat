@@ -251,6 +251,13 @@
       "page_post_engagements": 0,
       "page_follows": 0,
       "page_daily_follows_unique": 0
+    },
+    "2026-12-23": {
+      "page_total_media_view_unique": 0,
+      "page_media_view": 0,
+      "page_post_engagements": 0,
+      "page_follows": 0,
+      "page_daily_follows_unique": 0
     }
   },
   "metrics": {
@@ -262,5 +269,5 @@
   },
   "errors": [],
   "perm": true,
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }

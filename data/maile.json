@@ -51,6 +51,19 @@
           "type": "embedded"
         }
       }
+    },
+    "2026-12-23": {
+      "total": 4,
+      "groups": {
+        "checklisty": 3
+      },
+      "forms": {
+        "Checklisty": {
+          "opens": 311,
+          "signups": 4,
+          "type": "embedded"
+        }
+      }
     }
   },
   "errors": [],
@@ -69,7 +82,7 @@
   ],
   "key": true,
   "welcome": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "mails": 5,
     "url": "https://zlotestudio.pl/maile/powitanie/"
   }
