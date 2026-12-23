@@ -119,6 +119,42 @@
    "action": "kolejne uruchomienie się udało",
    "status": "naprawione",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51090262220"
+  },
+  {
+   "key": "job:158413750174:Tworzenie posta",
+   "date": "2026-12-23",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Tworzenie posta",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51282584510"
+  },
+  {
+   "key": "job:158413750174:Magnes ruchu",
+   "date": "2026-12-23",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Magnes ruchu",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51282584510"
+  },
+  {
+   "key": "job:158413750174:Blog i strona",
+   "date": "2026-12-23",
+   "time": "09:29",
+   "workflow": "Codzienny post",
+   "bot": "Blog i strona",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51282584510"
   }
  ],
  "seen": [
@@ -128,20 +164,21 @@
   "job:156605445837",
   "run:50814759798:1",
   "job:157465088026",
-  "run:51090262220:1"
+  "run:51090262220:1",
+  "job:158413750174"
  ],
  "asked": {},
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
-   "until": "2026-12-29",
-   "why": "Blog i strona: brak AI (limit modelu) 2026-12-22"
+   "until": "2026-12-30",
+   "why": "Blog i strona: brak AI (limit modelu) 2026-12-23"
   }
  },
  "site": {
   "ok": "2026-12-23"
  },
  "date": "2026-12-23",
- "checked_at": "2026-12-23T07:48+00:00",
- "checked_runs": 70
+ "checked_at": "2026-12-23T09:29+00:00",
+ "checked_runs": 71
 }
