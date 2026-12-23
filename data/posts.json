@@ -600,5 +600,30 @@
     },
     "fetched": "2026-12-23",
     "final": false
+  },
+  {
+    "date": "2026-12-23",
+    "format": "carousel",
+    "ebook": "cv",
+    "title": "CV, które dostaje odpowiedź",
+    "hook": "Jak odpowiadać na trudne pytania?",
+    "style": "quote|accent|circles|stack",
+    "hour": 9,
+    "source": "ai",
+    "points": [
+      "Opisz krótko sytuację i swoje zadanie.",
+      "Przedstaw po kolei swoje działania.",
+      "Pokaż rezultat i wnioski z liczbami."
+    ],
+    "review": {
+      "score": 6,
+      "hook": 5,
+      "value": 7,
+      "rewritten": false
+    },
+    "recykling": null,
+    "published_at": "2026-12-23 09:30",
+    "instagram": "18022245518967350",
+    "facebook": "1492737597254837_122110643277575797"
   }
 ]
