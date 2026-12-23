@@ -238,5 +238,45 @@
         "img": "pin-3.jpg"
       }
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "ebook": "budzet",
+    "keyword": "jak zaplanować wydatki na ferie",
+    "seed": "jak zaplanować wydatki na ferie",
+    "slug": "jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly",
+    "score": 8,
+    "title": "Jak zaplanować wydatki na ferie, by pieniądze nie znikały?",
+    "source": "sezon",
+    "description": "Zastanawiasz się, jak zaplanować wydatki na ferie, gdy pieniądze znikają z konta? Sprawdź prosty system roczny i uniknij długów po zimowym wyjeździe!",
+    "pin_title": "Jak zaplanować wydatki na ferie bez długów i stresu",
+    "pin_description": "Jak zaplanować wydatki na ferie zimowe, aby pieniądze nie znikały z konta przed końcem miesiąca? Poznaj prosty system na finanse domowe i wydatki nieregularne. Dowiedz się, jak krok po kroku stworzyć budżet domowy oraz zbudować poduszkę finansową. Zapisz na później!",
+    "hashtags": [
+      "#budżetdomowy",
+      "#finanseosobiste",
+      "#oszczędzanie",
+      "#oszczedzanie",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2026-12-26",
+        "title": "Jak zaplanować wydatki na ferie zimowe przy ograniczonym budżecie?",
+        "description": "Wpisz wyjazd na roczną listę wydatków nieregularnych i podziel całą kwotę rocznych opłat przez 12. Jeśli budżet się nie domyka, wykorzystaj trzy dźwignie: tnij koszty zmienne, zredukuj opłaty stałe lub poszukaj sposobu na zwiększenie dochodu. Pełny poradnik krok po kroku: Jak zaplanować wydatki na ferie, by pieniądze nie znikały?.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "title": "Czy na wydatki na ferie można użyć poduszki finansowej?",
+        "description": "Nie, poduszka finansowa służy wyłącznie na sytuacje nieprzewidziane, konieczne i pilne. Ferie są wydatkiem znanym z góry, dlatego należy finansować je z funduszu wydatków nieregularnych. Pełny poradnik krok po kroku: Jak zaplanować wydatki na ferie, by pieniądze nie znikały?.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2027-01-06",
+        "title": "Co zrobić, gdy gotówka na wyjazd kończy się w trakcie ferii?",
+        "description": "Nie sięgaj po kartę kredytową ani oszczędności awaryjne. Dokonaj przesunięcia środków w budżecie domowym, zmniejszając koszty innych kategorii zmiennych, takich jak rozrywka czy ubrania w dalszej części miesiąca. Pełny poradnik krok po kroku: Jak zaplanować wydatki na ferie, by pieniądze nie znikały?.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]
