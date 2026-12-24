@@ -20,13 +20,17 @@
   {
    "date": "2026-12-23",
    "msg": "„Podwyżka krok po kroku”: gotowe 11/14 rozdziałów – dokończę w kolejnych dniach (darmowy limit modelu)"
+  },
+  {
+   "date": "2026-12-24",
+   "msg": "„Podwyżka krok po kroku”: gotowe 13/14 rozdziałów – dokończę w kolejnych dniach (darmowy limit modelu)"
   }
  ],
  "draft": {
   "title": "Podwyżka krok po kroku",
   "started": "2026-12-19",
-  "done": 11,
+  "done": 13,
   "total": 14,
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
  }
 }
