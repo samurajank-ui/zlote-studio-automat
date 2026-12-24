@@ -25,7 +25,10 @@
     "thumb": "media/2026-12-24/reel_cover.jpg",
     "pin": "media/2026-12-24/pin.jpg"
   },
-  "published": {},
+  "published": {
+    "instagram": "18011281589794273",
+    "facebook": "1880960089821006"
+  },
   "zlotek": {
     "tool": "Kalkulator poduszki finansowej",
     "series": "blad",

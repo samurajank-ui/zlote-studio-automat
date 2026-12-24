@@ -641,5 +641,25 @@
     },
     "fetched": "2026-12-24",
     "final": false
+  },
+  {
+    "date": "2026-12-24",
+    "format": "reel",
+    "ebook": "oszczedzanie",
+    "title": "Rok oszczędzania 2027",
+    "hook": "OKI od 2027: w skrócie",
+    "style": "split|cover|circles|tablet",
+    "hour": 13,
+    "source": "zapas",
+    "points": [
+      "Konto dla pełnoletnich z PESEL",
+      "Bez podatku Belki do limitu",
+      "Limit zwolnienia: 100 000 zł"
+    ],
+    "review": null,
+    "recykling": null,
+    "published_at": "2026-12-24 13:35",
+    "instagram": "18011281589794273",
+    "facebook": "1880960089821006"
   }
 ]
