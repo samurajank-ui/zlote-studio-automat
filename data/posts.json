@@ -126,8 +126,8 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
-    "final": false,
+    "fetched": "2026-12-24",
+    "final": true,
     "points": [
       "Mierz buty po południu, gdy stopy puchną",
       "Zostaw z przodu luz na szerokość kciuka",
@@ -160,7 +160,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Zapisz konkretny cel z nazwą, kwotą i terminem.",
@@ -193,7 +193,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Ustaw alerty e-mail na oficjalnych stronach kariery linii.",
@@ -227,7 +227,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Nazwij to w myślach: to tylko pętla.",
@@ -260,7 +260,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Lepiej wyślij 3 dopasowane zgłoszenia niż 30 identycznych.",
@@ -294,7 +294,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Wypisz opłaty płacone rzadziej niż co miesiąc",
@@ -327,7 +327,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Przeczytaj fragment",
@@ -361,7 +361,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false,
     "points": [
       "Odczekaj dobę przy zakupie ponad 150 zł",
@@ -400,7 +400,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false
   },
   {
@@ -440,7 +440,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false
   },
   {
@@ -468,20 +468,20 @@
     "instagram": "18131157517926871",
     "facebook": "1492737597254837_122109253251575797",
     "ig": {
-      "reach": 2,
+      "reach": 3,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 6
+      "views": 7
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false
   },
   {
@@ -521,7 +521,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false
   },
   {
@@ -549,20 +549,20 @@
     "instagram": "18050213165841091",
     "facebook": "1492737597254837_122109931257575797",
     "ig": {
-      "reach": 4,
+      "reach": 5,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 7
+      "views": 9
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false
   },
   {
@@ -585,20 +585,20 @@
     "instagram": "18135658528889254",
     "facebook": "1492737597254837_122110304991575797",
     "ig": {
-      "reach": 4,
+      "reach": 5,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 7
+      "views": 8
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-23",
+    "fetched": "2026-12-24",
     "final": false
   },
   {
@@ -624,6 +624,22 @@
     "recykling": null,
     "published_at": "2026-12-23 09:30",
     "instagram": "18022245518967350",
-    "facebook": "1492737597254837_122110643277575797"
+    "facebook": "1492737597254837_122110643277575797",
+    "ig": {
+      "reach": 2,
+      "saved": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 8
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-24",
+    "final": false
   }
 ]

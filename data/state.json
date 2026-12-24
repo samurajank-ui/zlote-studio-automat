@@ -4,7 +4,7 @@
     "budzet": 2,
     "nauka": 2,
     "bieganie": 2,
-    "oszczedzanie": 3,
+    "oszczedzanie": 4,
     "stewardessa": 2,
     "przemysliwanie": 2,
     "gotowanie": 1,
@@ -174,6 +174,13 @@
       "ebook": "cv",
       "hook": "Jak odpowiadać na trudne pytania?",
       "style": "quote|accent|circles|stack"
+    },
+    {
+      "date": "2026-12-24",
+      "format": "reel",
+      "ebook": "oszczedzanie",
+      "hook": "OKI od 2027: w skrócie",
+      "style": "split|cover|circles|tablet"
     }
   ],
   "chunk_index": {
@@ -181,7 +188,7 @@
     "budzet": 2,
     "nauka": 2,
     "bieganie": 2,
-    "oszczedzanie": 3,
+    "oszczedzanie": 4,
     "stewardessa": 2,
     "przemysliwanie": 2,
     "gotowanie": 1,
@@ -210,7 +217,8 @@
     "oszczedzanie": [
       "Nowy rok, nowe oszczędności? Zrób to tak!",
       "Kupujesz pod wpływem impulsu? Sprawdź to!",
-      "Noworoczne postanowienie: gdzie odkładać?"
+      "Noworoczne postanowienie: gdzie odkładać?",
+      "OKI od 2027: w skrócie"
     ],
     "stewardessa": [
       "Jak nie przegapić naboru na stewardessę?",
@@ -250,7 +258,8 @@
     "oszczedzanie": [
       "quote|accent|none|tablet",
       "split|light|stripes|stack",
-      "bottom|light|none|tilt"
+      "bottom|light|none|tilt",
+      "split|cover|circles|tablet"
     ],
     "stewardessa": [
       "quote|light|dots|tilt",

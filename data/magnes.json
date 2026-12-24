@@ -447,6 +447,78 @@
     "#oszczędzanie",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-24",
+   "n": 1,
+   "dest": "poradnik:budzet",
+   "kind": "poradnik",
+   "ebook": "budzet",
+   "phrase": "budżet domowy krok po kroku",
+   "phrase_source": "biuro:pewniaki",
+   "title": "Budżet domowy krok po kroku: ogarnij finanse domowe i wydawaj bez wyrzutów sumienia",
+   "description": "Zrób budżet domowy krok po kroku i zobacz, gdzie uciekają Twoje pieniądze przed końcem miesiąca. Sprawdź domowe finanse bez wyrzutów sumienia i głodówek dla portfela. Kliknij i zobacz podgląd poradnika PDF: ponad 45 stron konkretów, śledzenie wydatków oraz gotowe szablony do wydruku od Złote Studio. Zapisz pina na później.",
+   "hook": "Gdzie znikają Twoje pieniądze przed końcem miesiąca?",
+   "ai": true,
+   "img": "magnes/2026-12-24/1.jpg",
+   "style": "bottom|cover|circles|tilt",
+   "link": "https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-24-1",
+   "dest_title": "Budżet domowy, który działa",
+   "url": "https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/",
+   "hashtags": [
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "n": 2,
+   "dest": "poradnik:gotowanie",
+   "kind": "poradnik",
+   "ebook": "gotowanie",
+   "phrase": "tanie obiady",
+   "phrase_source": "google",
+   "title": "Tanie obiady na cały tydzień – jak wydawać mniej na jedzenie i nie wyrzucać żywności",
+   "description": "Tanie obiady na cały tydzień są możliwe bez jedzenia ciągle tego samego! Zobacz, jak wprowadzić prosty system: gotujesz tak, by jeden wysiłek dał kilka posiłków, i wykorzystujesz to, co zostaje. Tanie gotowanie pomaga ograniczyć wydatki i mniej wyrzucać. Kliknij i zobacz poradnik PDF – ponad 65 stron, 15 rozdziałów oraz szablony do wydruku. Zapisz pina na później.",
+   "hook": "Masz pełną lodówkę, a nie masz co zjeść na obiad?",
+   "ai": true,
+   "img": "magnes/2026-12-24/2.jpg",
+   "style": "bottom|cover|stripes|tilt",
+   "link": "https://zlotestudio.pl/poradnik/tanie-gotowanie-na-caly-tydzien/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-24-2",
+   "dest_title": "Tanie gotowanie na cały tydzień",
+   "url": "https://zlotestudio.pl/poradnik/tanie-gotowanie-na-caly-tydzien/",
+   "hashtags": [
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "n": 3,
+   "dest": "poradnik:cv",
+   "kind": "poradnik",
+   "ebook": "cv",
+   "phrase": "jak napisać cv",
+   "phrase_source": "google",
+   "title": "Jak napisać CV, które dostaje odpowiedź? Zobacz podgląd poradnika PDF od Złote Studio.",
+   "description": "Zastanawiasz się, jak napisać CV, które wreszcie przyniesie odzew? Szukanie pracy to umiejętność, której można się nauczyć. Po kliknięciu zobaczysz podgląd praktycznego poradnika PDF od Złote Studio. Poznasz budowę dobrego CV, dowiesz się, jak czytać ogłoszenie o pracę oraz dostaniesz szablony do wydruku. Poradnik ma ponad 53 strony i 11 rozdziałów. Zapisz pina na później.",
+   "hook": "Twoje CV nie przynosi odpowiedzi? Zobacz prosty plan.",
+   "ai": true,
+   "img": "magnes/2026-12-24/3.jpg",
+   "style": "quote|light|none|straight",
+   "link": "https://zlotestudio.pl/poradnik/cv-ktore-dostaje-odpowiedz/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-24-3",
+   "dest_title": "CV, które dostaje odpowiedź",
+   "url": "https://zlotestudio.pl/poradnik/cv-ktore-dostaje-odpowiedz/",
+   "hashtags": [
+    "#cv",
+    "#szukaniepracy",
+    "#praca",
+    "#złotestudio"
+   ]
   }
  ]
 }

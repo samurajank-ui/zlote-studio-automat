@@ -1620,6 +1620,101 @@
    ],
    "covered": true,
    "score": 0.72
+  },
+  "jak kontrolować wydatki": {
+   "ebook": "budzet",
+   "first": "2026-12-24",
+   "seed": "jak kontrolować wydatki",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-24"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak kontrolować wydatki domowe": {
+   "ebook": "budzet",
+   "first": "2026-12-24",
+   "seed": "jak kontrolować wydatki",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-24"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.65
+  },
+  "jak kontrolować wydatki excel": {
+   "ebook": "budzet",
+   "first": "2026-12-24",
+   "seed": "jak kontrolować wydatki",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-24"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak kontrolować swoje wydatki": {
+   "ebook": "budzet",
+   "first": "2026-12-24",
+   "seed": "jak kontrolować wydatki",
+   "demand": 1.25,
+   "seen": [
+    "2026-12-24"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.608
+  },
+  "jak zacząć kontrolować wydatki": {
+   "ebook": "budzet",
+   "first": "2026-12-24",
+   "seed": "jak kontrolować wydatki",
+   "demand": 1.2,
+   "seen": [
+    "2026-12-24"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.6
+  },
+  "jak oszczędzać przy niskich zarobkach": {
+   "ebook": "budzet",
+   "first": "2026-12-24",
+   "seed": "jak oszczędzać przy niskich zarobkach",
+   "demand": 6.0,
+   "seen": [
+    "2026-12-24"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.4
   }
  },
  "strategies": {
@@ -1685,6 +1780,13 @@
    "ebook": "bieganie",
    "target": "pin",
    "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-22-1&utm_term=bieganie"
+  },
+  {
+   "date": "2026-12-24",
+   "phrase": "plan biegowy dla początkujących",
+   "strategy": "narzedziowe",
+   "ebook": "bieganie",
+   "target": "blog"
   }
  ],
  "scouted": {
@@ -1705,7 +1807,10 @@
   "metoda budżetu zerowego": "2026-12-22",
   "jak oszczędzać pieniądze co miesiąc": "2026-12-23",
   "jak spłacić długi szybciej": "2026-12-23",
-  "wydatki nieregularne w budżecie": "2026-12-23"
+  "wydatki nieregularne w budżecie": "2026-12-23",
+  "jak kontrolować wydatki": "2026-12-24",
+  "budżet domowy dla rodziny z dziećmi": "2026-12-24",
+  "jak oszczędzać przy niskich zarobkach": "2026-12-24"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -1725,7 +1830,10 @@
   "metoda budżetu zerowego": "2026-12-22",
   "jak oszczędzać pieniądze co miesiąc": "2026-12-23",
   "jak spłacić długi szybciej": "2026-12-23",
-  "wydatki nieregularne w budżecie": "2026-12-23"
+  "wydatki nieregularne w budżecie": "2026-12-23",
+  "jak kontrolować wydatki": "2026-12-24",
+  "budżet domowy dla rodziny z dziećmi": "2026-12-24",
+  "jak oszczędzać przy niskich zarobkach": "2026-12-24"
  },
  "log": [
   {
@@ -1763,6 +1871,12 @@
    "scouted": 3,
    "phrases": 97,
    "blog": null
+  },
+  {
+   "date": "2026-12-24",
+   "scouted": 3,
+   "phrases": 103,
+   "blog": "plan biegowy dla początkujących"
   }
  ]
 }
