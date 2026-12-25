@@ -519,6 +519,81 @@
     "#praca",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "n": 1,
+   "dest": "lista:cv",
+   "kind": "lista",
+   "ebook": "cv",
+   "phrase": "dopasuj cv do ogłoszenia w 20 minut",
+   "phrase_source": "temat",
+   "title": "Dopasuj CV do ogłoszenia w 20 minut i pobierz darmową checklistę przed wysłaniem CV",
+   "description": "Dopasuj CV do ogłoszenia w 20 minut dzięki prostej metodzie krok po kroku. Pobierz darmową checklistę PDF do wydruku, zapisując się na e-mail. Dowiedz się, jak ułożyć słowa kluczowe, zmienić kolejność osiągnięć i wykorzystać język ogłoszenia bez wymyślania faktów. To idealna checklista przed każdym wysłaniem CV, która pomoże Ci uporządkować dokument. Zapisz pina na później.",
+   "hook": "Zmień tylko kolejność faktów i dopasuj swoje CV",
+   "ai": true,
+   "img": "magnes/2026-12-25/1.jpg",
+   "style": "quote|light|circles|tablet",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-25-1&utm_term=cv",
+   "dest_title": "Dopasuj CV do ogłoszenia w 20 minut",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#cv",
+    "#szukaniepracy",
+    "#praca",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "n": 2,
+   "dest": "lista:gotowanie",
+   "kind": "lista",
+   "ebook": "gotowanie",
+   "phrase": "tydzień taniego gotowania",
+   "phrase_source": "temat",
+   "title": "Tydzień taniego gotowania: darmowa checklista na plan, zakupy i obiady na zapas",
+   "description": "Tydzień taniego gotowania ogarniesz bez trudu z gotową listą. Zapisz się na e-mail i pobierz darmową checklistę PDF do wydruku. Otrzymasz gotowy plan na obiady na zapas na 7 dni, układ listy zakupów według działów sklepu oraz zasady mrożenia porcji i wykorzystania resztek z lodówki. Wszystko prosto rozpisane w jednym miejscu. Zapisz pina na później.",
+   "hook": "Jak ogarnąć zakupy i obiady na zapas na cały tydzień?",
+   "ai": true,
+   "img": "magnes/2026-12-25/2.jpg",
+   "style": "quote|light|stripes|tablet",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-25-2&utm_term=gotowanie",
+   "dest_title": "Tydzień taniego gotowania",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "n": 3,
+   "dest": "lista:stewardessa",
+   "kind": "lista",
+   "ebook": "stewardessa",
+   "phrase": "angielski na rekrutację do linii lotniczych",
+   "phrase_source": "temat",
+   "title": "Angielski na rekrutację do linii lotniczych – darmowa checklista PDF z planem na 3 tygodnie",
+   "description": "Angielski na rekrutację do linii lotniczych możesz powtórzyć z gotowym harmonogramem. Podaj e-mail i pobierz darmową checklistę PDF do wydruku. Otrzymasz plan przygotowania na 3 tygodnie (30–45 minut dziennie): powtórkę kluczowych czasów, ćwiczenie odpowiedzi na pytania z rozmowy, nagrywanie wypowiedzi oraz przydatne zwroty obsługi. Zapisz pina na później.",
+   "hook": "Plan przygotowania do rekrutacji w 3 tygodnie",
+   "ai": true,
+   "img": "magnes/2026-12-25/3.jpg",
+   "style": "bottom|accent|circles|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-25-3&utm_term=stewardessa",
+   "dest_title": "Angielski na rekrutację do linii lotniczych",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#stewardessa",
+    "#steward",
+    "#cabincrew",
+    "#złotestudio"
+   ]
   }
  ]
 }

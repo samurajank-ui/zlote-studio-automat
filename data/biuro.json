@@ -1715,6 +1715,22 @@
    ],
    "covered": false,
    "score": 1.4
+  },
+  "wspólny budżet w związku": {
+   "ebook": "budzet",
+   "first": "2026-12-25",
+   "seed": "wspólny budżet w związku",
+   "demand": 4.0,
+   "seen": [
+    "2026-12-25"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.067
   }
  },
  "strategies": {
@@ -1787,6 +1803,21 @@
    "strategy": "narzedziowe",
    "ebook": "bieganie",
    "target": "blog"
+  },
+  {
+   "date": "2026-12-25",
+   "phrase": "budżet domowy krok po kroku",
+   "strategy": "pewniaki",
+   "ebook": "budzet",
+   "target": "post"
+  },
+  {
+   "date": "2026-12-24",
+   "phrase": "budżet domowy krok po kroku",
+   "strategy": "pewniaki",
+   "ebook": "budzet",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-24-1"
   }
  ],
  "scouted": {
@@ -1810,7 +1841,10 @@
   "wydatki nieregularne w budżecie": "2026-12-23",
   "jak kontrolować wydatki": "2026-12-24",
   "budżet domowy dla rodziny z dziećmi": "2026-12-24",
-  "jak oszczędzać przy niskich zarobkach": "2026-12-24"
+  "jak oszczędzać przy niskich zarobkach": "2026-12-24",
+  "budżet przy nieregularnych dochodach": "2026-12-25",
+  "wspólny budżet w związku": "2026-12-25",
+  "gdzie uciekają pieniądze": "2026-12-25"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -1833,7 +1867,10 @@
   "wydatki nieregularne w budżecie": "2026-12-23",
   "jak kontrolować wydatki": "2026-12-24",
   "budżet domowy dla rodziny z dziećmi": "2026-12-24",
-  "jak oszczędzać przy niskich zarobkach": "2026-12-24"
+  "jak oszczędzać przy niskich zarobkach": "2026-12-24",
+  "budżet przy nieregularnych dochodach": "2026-12-25",
+  "wspólny budżet w związku": "2026-12-25",
+  "gdzie uciekają pieniądze": "2026-12-25"
  },
  "log": [
   {
@@ -1877,6 +1914,12 @@
    "scouted": 3,
    "phrases": 103,
    "blog": "plan biegowy dla początkujących"
+  },
+  {
+   "date": "2026-12-25",
+   "scouted": 3,
+   "phrases": 104,
+   "blog": null
   }
  ]
 }

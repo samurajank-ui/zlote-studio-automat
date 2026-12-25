@@ -278,5 +278,45 @@
         "img": "pin-3.jpg"
       }
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "ebook": "bieganie",
+    "keyword": "początki biegania jak zacząć",
+    "seed": "początki biegania jak zacząć",
+    "slug": "poczatki-biegania-jak-zaczac-bez-zadyszki-i-kontuzji",
+    "score": 10,
+    "title": "Początki biegania: jak zacząć bez zadyszki i kontuzji",
+    "source": "biuro",
+    "description": "Planujesz początki biegania? Jak zacząć bez zadyszki i zniechęcenia? Poznaj sprawdzoną metodę marszobiegu i ruszaj na swój pierwszy trening już dziś!",
+    "pin_title": "Początki biegania jak zacząć bez zadyszki i rzucania po tygodniu",
+    "pin_description": "Planujesz początki biegania? Jak zacząć mądrze od zera, nie tracąc tchu po dwóch minutach? Odkryj metodę marszobiegu, poznaj tempo konwersacyjne i dowiedz się, jak krok po kroku dojść do biegu ciągłego bez zakwasów i zniechęcenia. Poznaj prosty trening biegowy dla początkujących. Zapisz na później i ruszaj na trasę!",
+    "hashtags": [
+      "#bieganie",
+      "#biegamy",
+      "#bieganiedlapoczątkujących",
+      "#marszobieg",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2026-12-28",
+        "title": "Ile razy w tygodniu powinien biegać początkujący?",
+        "description": "Dla osoby początkującej optymalne są dokładnie trzy treningi w tygodniu. Kluczowe jest zachowanie przynajmniej jednego dnia przerwy pomiędzy wyjściami, aby mięśnie i stawy miały czas na bezpieczną adaptację do nowego ruchu. Pełny poradnik krok po kroku: Początki biegania: jak zacząć bez zadyszki i kontuzji.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "title": "Co zrobić, gdy podczas biegu zaczyna brakować mi tchu?",
+        "description": "Brak tchu to wyraźny sygnał, że biegniesz za szybko i przekraczasz tempo rozmowy. Natychmiast przejdź do marszu, uspokój oddech, a kolejny odcinek truchtu zacznij na poziomie wyraźnie wolniejszym. Pełny poradnik krok po kroku: Początki biegania: jak zacząć bez zadyszki i kontuzji.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2027-01-08",
+        "title": "Czy ból nóg po pierwszym treningu oznacza kontuzję?",
+        "description": "Lekka obolałość mięśniowa dzień lub dwa po nowym wysiłku jest całkowicie zwyczajna i mija samoistnie. W powrocie do pełnej sprawności zazwyczaj bardziej pomaga spokojny spacer niż leżenie w bezruchu. Pełny poradnik krok po kroku: Początki biegania: jak zacząć bez zadyszki i kontuzji.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]

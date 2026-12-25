@@ -77,6 +77,19 @@
           "type": "embedded"
         }
       }
+    },
+    "2026-12-25": {
+      "total": 4,
+      "groups": {
+        "checklisty": 3
+      },
+      "forms": {
+        "Checklisty": {
+          "opens": 330,
+          "signups": 4,
+          "type": "embedded"
+        }
+      }
     }
   },
   "errors": [],
@@ -91,11 +104,23 @@
       ],
       "status": "Brak klucza MailerLite – mail czeka tutaj do skopiowania.",
       "url": "https://zlotestudio.pl/maile/tydzien-2026-51/"
+    },
+    {
+      "date": "2026-12-25",
+      "campaign": "tydzien-2026-52",
+      "subject": "Nowy poradnik: Jak przetrwać do wypłaty? 5 kroków do odzyskania kontroli",
+      "articles": [
+        "jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
+        "jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly",
+        "wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie"
+      ],
+      "status": "Brak adresu nadawcy (zmienna MAILER_FROM) – mail czeka tutaj do skopiowania.",
+      "url": "https://zlotestudio.pl/maile/tydzien-2026-52/"
     }
   ],
   "key": true,
   "welcome": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "mails": 5,
     "url": "https://zlotestudio.pl/maile/powitanie/"
   }

@@ -1,7 +1,7 @@
 {
   "tip_index": {
     "cv": 9,
-    "budzet": 2,
+    "budzet": 3,
     "nauka": 2,
     "bieganie": 2,
     "oszczedzanie": 4,
@@ -181,11 +181,18 @@
       "ebook": "oszczedzanie",
       "hook": "OKI od 2027: w skrócie",
       "style": "split|cover|circles|tablet"
+    },
+    {
+      "date": "2026-12-25",
+      "format": "carousel",
+      "ebook": "budzet",
+      "hook": "Kupujesz w emocjach, a rata zostaje na rok?",
+      "style": "quote|accent|dots|tilt"
     }
   ],
   "chunk_index": {
     "cv": 5,
-    "budzet": 2,
+    "budzet": 3,
     "nauka": 2,
     "bieganie": 2,
     "oszczedzanie": 4,
@@ -204,7 +211,8 @@
     ],
     "budzet": [
       "Na co poszła cała wypłata?",
-      "Te wydatki nie są żadną niespodzianką"
+      "Te wydatki nie są żadną niespodzianką",
+      "Kupujesz w emocjach, a rata zostaje na rok?"
     ],
     "nauka": [
       "Czytasz ten sam tekst 5 razy? Stop!",
@@ -245,7 +253,8 @@
     ],
     "budzet": [
       "top|cover|dots|straight",
-      "split|gradient|dots|tilt"
+      "split|gradient|dots|tilt",
+      "quote|accent|dots|tilt"
     ],
     "nauka": [
       "quote|gradient|dots|tablet",
