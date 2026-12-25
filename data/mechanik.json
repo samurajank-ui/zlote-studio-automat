@@ -167,6 +167,18 @@
    "action": "tekst zapasowy; Wydawca zwalnia",
    "status": "obserwuję",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51583353879"
+  },
+  {
+   "key": "run:51815883548:1",
+   "date": "2026-12-25",
+   "time": "17:56",
+   "workflow": "Wydawca",
+   "bot": "wydawca",
+   "kind": "kod",
+   "msg": "ValueError: invalid literal for int() with base 10: '___________________________________________________________________'",
+   "action": "zgłoszenie do Ciebie",
+   "status": "czeka na Ciebie",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51815883548"
   }
  ],
  "seen": [
@@ -178,9 +190,13 @@
   "job:157465088026",
   "run:51090262220:1",
   "job:158413750174",
-  "job:159430701035"
+  "job:159430701035",
+  "run:51815883548:1",
+  "job:160069651907"
  ],
- "asked": {},
+ "asked": {
+  "kod:wydawca.yml:ValueError: invalid literal for int() with base 10: '_______": "2026-12-25"
+ },
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
@@ -192,6 +208,7 @@
   "ok": "2026-12-25"
  },
  "date": "2026-12-25",
- "checked_at": "2026-12-25T11:06+00:00",
- "checked_runs": 14
+ "checked_at": "2026-12-25T17:56+00:00",
+ "checked_runs": 14,
+ "last_ask": "2026-12-25"
 }
