@@ -676,5 +676,30 @@
     },
     "fetched": "2026-12-25",
     "final": false
+  },
+  {
+    "date": "2026-12-25",
+    "format": "carousel",
+    "ebook": "budzet",
+    "title": "Budżet domowy, który działa",
+    "hook": "Kupujesz w emocjach, a rata zostaje na rok?",
+    "style": "quote|accent|dots|tilt",
+    "hour": 13,
+    "source": "ai",
+    "points": [
+      "Schowaj kartę w trudno dostępne miejsce",
+      "Usuń zapisane karty ze sklepów online",
+      "Zatrzymaj nowe raty i płatności odroczone"
+    ],
+    "review": {
+      "score": 8,
+      "hook": 8,
+      "value": 8,
+      "rewritten": true
+    },
+    "recykling": null,
+    "published_at": "2026-12-25 13:30",
+    "instagram": "18140181613669911",
+    "facebook": "1492737597254837_122111342487575797"
   }
 ]
