@@ -717,5 +717,30 @@
     },
     "fetched": "2026-12-26",
     "final": false
+  },
+  {
+    "date": "2026-12-26",
+    "format": "offer",
+    "ebook": "nauka",
+    "title": "Ucz się skuteczniej",
+    "hook": "Zmieniaj notatki w gotowy zestaw powtórek",
+    "style": "makieta-ai|cover|circles|straight",
+    "hour": 12,
+    "source": "ai",
+    "points": [
+      "Podziel kartkę na trzy części.",
+      "Dopisz pytania i podsumowanie.",
+      "Zasłoń notatki i odpowiadaj z pamięci."
+    ],
+    "review": {
+      "score": 7,
+      "hook": 5,
+      "value": 8,
+      "rewritten": false
+    },
+    "recykling": null,
+    "published_at": "2026-12-26 12:20",
+    "instagram": "17971537238980774",
+    "facebook": "1492737597254837_122111621661575797"
   }
 ]
