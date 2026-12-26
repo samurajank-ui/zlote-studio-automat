@@ -863,7 +863,7 @@
     "luka",
     "pewniaki"
    ],
-   "covered": false,
+   "covered": true,
    "score": 1.744
   },
   "bieganie początkujący": {
@@ -1731,6 +1731,3548 @@
    ],
    "covered": false,
    "score": 1.067
+  },
+  "jak napisać cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [],
+   "covered": true,
+   "score": 0.567
+  },
+  "jak napisać cv do pracy gotowy wzór za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.8,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.52
+  },
+  "jak napisać cv do pracy gotowy wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.833,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.539
+  },
+  "jak napisać cv do pracy": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.583,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.497
+  },
+  "jak napisać cv wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.6
+  },
+  "jak napisać cv ręcznie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.297
+  },
+  "jak napisać cv na telefonie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.591
+  },
+  "jak napisać cv na kartce": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.625,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.252
+  },
+  "jak napisać cv za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.293
+  },
+  "jak napisać cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 2.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.733
+  },
+  "jak napisać cv ai": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.567
+  },
+  "jak napisać cv ania kubica": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.161
+  },
+  "jak napisać cv absolwenta liceum": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak napisać atrakcyjne cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać aktualne cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.433
+  },
+  "jak napisać cv po angielsku": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.595
+  },
+  "jak napisac cv po angielsku wzory": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.283
+  },
+  "jak napisać cv pod ats": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.458,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.476
+  },
+  "jak napisać cv z ai": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.611,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.502
+  },
+  "jak napisac cv przez ai": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.417
+  },
+  "jak napisać cv bez doświadczenia i wykształcenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.595
+  },
+  "jak napisać cv bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.736,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.523
+  },
+  "jak napisać cv bez doświadczenia po liceum": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.983,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.376
+  },
+  "jak napisac cv bez zadnego doswiadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.18,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.143
+  },
+  "jak napisać cv biznes i zarządzanie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.143
+  },
+  "jak napisać cv bez wykształcenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv bez zdjęcia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.421
+  },
+  "jak napisać cv bez worda": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisać cv bedac uczniem bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.208
+  },
+  "jak napisać cv canva": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.283
+  },
+  "jak napisać cv chatgpt": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.242
+  },
+  "jak napisać cv co powinno zawierać": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.667,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.511
+  },
+  "jak napisać ciekawe cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać cv z chatem gpt": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.533,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.244
+  },
+  "jak napisać cv cv wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.428
+  },
+  "jak napisać cv cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.424
+  },
+  "jak napisać w cv praca do chwili obecnej": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.316
+  },
+  "jak napisac w cv ze lubie czytac ksiazki": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisać cos do cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.417
+  },
+  "jak napisać cv do pierwszej pracy": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.442
+  },
+  "jak napisać cv do pracy wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.433
+  },
+  "jak napisać cv do pracy w sklepie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.428
+  },
+  "jak napisać cv do pracy gotowy wzór bez zdjęcia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv do wojska": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.21
+  },
+  "jak napisać cv doradztwo zawodowe": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.419
+  },
+  "jak napisać cv do nowej pracy": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.417
+  },
+  "jak napisać cv gdy nie ma się doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak napisać cv genially": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.242
+  },
+  "jak napisać cv gdy nigdy nie pracowałam": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak napisać cv gotowe wzory za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać cv gdy nadal sie pracuje": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.289
+  },
+  "jak napisać cv gotowy wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.428
+  },
+  "jak napisać cv grafika": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisac cv i gdzie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.421
+  },
+  "jak napisac cv do gastronomii": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisac cv w google docs": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.139
+  },
+  "jak napisać cv jako student": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.378
+  },
+  "jak napisać cv jeśli nie mam doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.483
+  },
+  "jak napisać cv jako uczeń": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak napisac cv jako osoba niepelnoletnia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisac cv jesli nigdzie nie pracowałem": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.217
+  },
+  "jak napisac cv jako nastolatek": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.285
+  },
+  "jak napisac cv jako licealista": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.283
+  },
+  "jak napisać cv jako pomoc do przedszkola": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.421
+  },
+  "jak napisac cv jako osoba bez doswiadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisać cv jako uczeń liceum": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.208
+  },
+  "jak napisać cv krok po kroku": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.189
+  },
+  "jak napisać cv klasa 8": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.242
+  },
+  "jak napisać cv klasa 8 genially": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.152
+  },
+  "jak napisać cv kiedy nie ma się doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.608
+  },
+  "jak napisać cv kasjer sprzedawca": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.289
+  },
+  "jak napisać cv kreator": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.428
+  },
+  "jak napisać cv kierowcy": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv kierowca tira": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.281
+  },
+  "jak napisac cv kucharz": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisać cv klauzula": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.417
+  },
+  "jak napisać cv mając 16 lat": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.283
+  },
+  "jak napisac cv majac 17 lat": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.242
+  },
+  "jak napisać cv mechanik samochodowy": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.152
+  },
+  "jak napisac cv magazyniera": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.442
+  },
+  "jak napisać cv mailem": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.433
+  },
+  "jak napisać cv maturzysty": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.214
+  },
+  "jak napisać maila cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.212
+  },
+  "jak napisac mocne cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.421
+  },
+  "jak napisać cv nie mając doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.279
+  },
+  "jak napisać cv opiekun medyczny": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.278
+  },
+  "jak napisać cv na telefonie za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak napisać cv na komputerze": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.442
+  },
+  "jak napisać cv na laptopie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.217
+  },
+  "jak napisać cv na maila": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.214
+  },
+  "jak napisać cv o pracę": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak napisać cv odręcznie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.242
+  },
+  "jak napisać cv o przyjęcie do pracy": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.456
+  },
+  "jak napisać cv o pracę wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.442
+  },
+  "jak napisać cv online za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.144
+  },
+  "jak napisać cv osoby która nigdy nie pracowała": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.8,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.342
+  },
+  "jak napisać cv opiekunka osób starszych": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.75,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.318
+  },
+  "jak napisać cv osoby niepełnoletniej": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.281
+  },
+  "jak napisać cv online": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisać cv osoby uczącej się": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.278
+  },
+  "jak napisać cv przykład": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.483
+  },
+  "jak napisać cv po polsku": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać cv po niemiecku": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.217
+  },
+  "jak napisać cv po szkole średniej": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.428
+  },
+  "jak napisać cv pod ai": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": true,
+   "score": 0.424
+  },
+  "jak napisać cv po szkole branżowej": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.419
+  },
+  "jak napisać cv po długiej przerwie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.278
+  },
+  "jak napisac cv recznie wzor": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.161
+  },
+  "jak napisać cv rejestratorka medyczna": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.152
+  },
+  "jak napisać cv reddit": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać cv rodo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.217
+  },
+  "jak napisać cv do rossmanna": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.214
+  },
+  "jak napisać cv pierwszy raz": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv do rekrutacji wewnętrznej": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.281
+  },
+  "jak napisać cv od razu po szkole": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.419
+  },
+  "jak napisac cv do restauracji": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.208
+  },
+  "jak napisać cv scenariusz lekcji": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.189
+  },
+  "jak napisać cv szablon": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.483
+  },
+  "jak napisać cv sprzedawca kasjer": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "jak napisać cv student": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać cv szkoła podstawowa": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.289
+  },
+  "jak napisać cv sprzątaczka": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.214
+  },
+  "jak napisać cv studia w trakcie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv sztuczna inteligencja": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.281
+  },
+  "jak napisać cv sprzedawca wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.419
+  },
+  "jak napisać cv sciaga": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.208
+  },
+  "jak napisać cv wzór za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.294
+  },
+  "jak napisać cv w telefonie za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.285
+  },
+  "jak napisać cv wzory": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv w telefonie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.421
+  },
+  "jak napisać cv w canva": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "jak napisac cv z chatgpt": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "jak napisać cv ze zdjęciem": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.433
+  },
+  "jak napisać cv z małym doświadczeniem": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.285
+  },
+  "jak napisać cv za pomocą ai": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak napisać cv z wykształceniem podstawowym": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.421
+  },
+  "jak napisać cv z orzeczeniem o niepełnosprawności": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.14
+  },
+  "jak napisać cv zaraz po szkole": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.278
+  },
+  "czy mozna napisac cv na telefonie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.378
+  },
+  "czy można napisać cv ręcznie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.161
+  },
+  "czy można napisać cv odręcznie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.152
+  },
+  "czy mozna napisac cv w wordzie": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.147
+  },
+  "co napisać cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [],
+   "covered": true,
+   "score": 0.567
+  },
+  "co napisac jak wysylam cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.242
+  },
+  "co napisac jak wysyla sie cv": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "jak napisać cv",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.221
+  },
+  "cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "cv bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.65
+  },
+  "cv bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.622
+  },
+  "cv bez doświadczenia przykład": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.608
+  },
+  "cv bez doświadczenia wzór do pobrania": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.367,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.419
+  },
+  "cv bez doświadczenia za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.283
+  },
+  "cv bez doświadczenia po liceum": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.476,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.24
+  },
+  "cv bez doświadczenia po technikum": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.375,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.463
+  },
+  "cv bez doświadczenia i wykształcenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.254,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.295
+  },
+  "cv bez doświadczenia kreator": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.583
+  },
+  "cv absolwenta bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.588
+  },
+  "cv asystentka stomatologiczna bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.6,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.167
+  },
+  "cv absolwenta liceum bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.304
+  },
+  "cv agent nieruchomości bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.35,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.153
+  },
+  "cv pracownik biurowy bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "cv do banku bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.483
+  },
+  "canva cv bez doswiadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.0
+  },
+  "co napisać w cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.65
+  },
+  "cel zawodowy w cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.456
+  },
+  "co umieścić w cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.75,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.525
+  },
+  "cv bez doświadczenia do sklepu": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.65
+  },
+  "dobre cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.442
+  },
+  "kreator cv bez doświadczenia za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.533,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.326
+  },
+  "cv dla ucznia bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.214
+  },
+  "cv dla osoby bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.424
+  },
+  "cv dla nastolatka bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.292,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.224
+  },
+  "cv dla studenta bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.209
+  },
+  "cv do gastronomii bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.6,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.25
+  },
+  "generator cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jakie cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "jak wygląda cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.367,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.461
+  },
+  "jak napisać cv bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.31,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.452
+  },
+  "jak napisać cv bez doświadczenia po technikum": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.411,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.469
+  },
+  "jak napisać pierwsze cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.236,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.439
+  },
+  "jak napisać dobre cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.211,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.435
+  },
+  "cv kelnerka bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.242
+  },
+  "cv księgowa bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.456
+  },
+  "cv kosmetyczka bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.221
+  },
+  "kreator cv bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.4,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.467
+  },
+  "cv kelner bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.212
+  },
+  "cv kasjer sprzedawca bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.294
+  },
+  "cv do kawiarni bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.209
+  },
+  "cv pomoc kuchenna bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.278
+  },
+  "cv magazynier bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "cv maker bez doswiadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.0
+  },
+  "cv opiekun medyczny bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.583,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.331
+  },
+  "cv rejestratorka medyczna bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.583,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.331
+  },
+  "cv dla maturzysty bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.217
+  },
+  "moje pierwsze cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.428
+  },
+  "cv o mnie bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.31,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.452
+  },
+  "mail z cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.421
+  },
+  "cv nauczyciela bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "cv pomoc nauczyciela bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.294
+  },
+  "cv na staż bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.21
+  },
+  "cv na kelnera bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.209
+  },
+  "cv osoby bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "cv osoby bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.483
+  },
+  "cv osoby bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.456
+  },
+  "profil osobisty cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.433
+  },
+  "opis w cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.424
+  },
+  "przykładowe cv osoby bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.421
+  },
+  "cv do sklepu odzieżowego bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.279
+  },
+  "wzór cv osoby bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.417
+  },
+  "cv bez doswiadczenia przykłady": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.242
+  },
+  "pierwsze cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.421
+  },
+  "podsumowanie cv bez doświadczenia przykłady": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.419
+  },
+  "pierwsze cv bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.433,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.472
+  },
+  "cv bez doświadczenia reddit": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.283
+  },
+  "cv recepcjonistka bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.242
+  },
+  "cv bez doświadczenia szablon": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "cv studenta bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.228
+  },
+  "cv sprzątaczka bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.221
+  },
+  "cv studenta bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.367,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.307
+  },
+  "szablon cv bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.428
+  },
+  "cv sprzedawca bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.424
+  },
+  "jak stworzyć cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.5,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.209
+  },
+  "cv bez doswiadczenia zawodowego wzor": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.583,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.166
+  },
+  "cv licealisty bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.289
+  },
+  "cv po liceum bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.279
+  },
+  "cv dla ucznia bez doświadczenia wzór": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.278
+  },
+  "przykładowe cv bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.442
+  },
+  "cv dla ucznia bez doświadczenia za darmo": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.33,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.14
+  },
+  "cv dla ucznia bez doświadczenia zawodowego": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.111,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.279
+  },
+  "co napisać w podsumowaniu cv bez doświadczenia": {
+   "ebook": "cv",
+   "first": "2026-12-26",
+   "seed": "cv bez doświadczenia",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-26"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.456
   }
  },
  "strategies": {
@@ -1779,7 +5321,8 @@
    "phrase": "początki biegania jak zacząć",
    "strategy": "luka",
    "ebook": "bieganie",
-   "target": "blog"
+   "target": "blog",
+   "slug": "poczatki-biegania-jak-zaczac-bez-zadyszki-i-kontuzji"
   },
   {
    "date": "2026-12-21",
@@ -1844,7 +5387,10 @@
   "jak oszczędzać przy niskich zarobkach": "2026-12-24",
   "budżet przy nieregularnych dochodach": "2026-12-25",
   "wspólny budżet w związku": "2026-12-25",
-  "gdzie uciekają pieniądze": "2026-12-25"
+  "gdzie uciekają pieniądze": "2026-12-25",
+  "jak zacząć oszczędzać od zera": "2026-12-26",
+  "jak napisać cv": "2026-12-26",
+  "cv bez doświadczenia": "2026-12-26"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -1870,7 +5416,10 @@
   "jak oszczędzać przy niskich zarobkach": "2026-12-24",
   "budżet przy nieregularnych dochodach": "2026-12-25",
   "wspólny budżet w związku": "2026-12-25",
-  "gdzie uciekają pieniądze": "2026-12-25"
+  "gdzie uciekają pieniądze": "2026-12-25",
+  "jak zacząć oszczędzać od zera": "2026-12-26",
+  "jak napisać cv": "2026-12-26",
+  "cv bez doświadczenia": "2026-12-26"
  },
  "log": [
   {
@@ -1919,6 +5468,12 @@
    "date": "2026-12-25",
    "scouted": 3,
    "phrases": 104,
+   "blog": null
+  },
+  {
+   "date": "2026-12-26",
+   "scouted": 3,
+   "phrases": 333,
    "blog": null
   }
  ]

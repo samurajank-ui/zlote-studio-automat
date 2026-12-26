@@ -2,7 +2,7 @@
   "tip_index": {
     "cv": 9,
     "budzet": 3,
-    "nauka": 2,
+    "nauka": 3,
     "bieganie": 2,
     "oszczedzanie": 4,
     "stewardessa": 2,
@@ -188,12 +188,19 @@
       "ebook": "budzet",
       "hook": "Kupujesz w emocjach, a rata zostaje na rok?",
       "style": "quote|accent|dots|tilt"
+    },
+    {
+      "date": "2026-12-26",
+      "format": "offer",
+      "ebook": "nauka",
+      "hook": "Zmieniaj notatki w gotowy zestaw powtórek",
+      "style": "makieta-ai|cover|circles|straight"
     }
   ],
   "chunk_index": {
     "cv": 5,
     "budzet": 3,
-    "nauka": 2,
+    "nauka": 3,
     "bieganie": 2,
     "oszczedzanie": 4,
     "stewardessa": 2,
@@ -216,7 +223,8 @@
     ],
     "nauka": [
       "Czytasz ten sam tekst 5 razy? Stop!",
-      "Zamknij książkę i sprawdź się"
+      "Zamknij książkę i sprawdź się",
+      "Zmieniaj notatki w gotowy zestaw powtórek"
     ],
     "bieganie": [
       "Jak wybrać pierwsze buty do biegania?",
@@ -258,7 +266,8 @@
     ],
     "nauka": [
       "quote|gradient|dots|tablet",
-      "split|gradient|dots|tablet"
+      "split|gradient|dots|tablet",
+      "top|cover|circles|straight"
     ],
     "bieganie": [
       "top|light|stripes|straight",

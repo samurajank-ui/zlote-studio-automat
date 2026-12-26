@@ -1,10 +1,17 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "internal": [
     {
       "link": "/maile/tydzien-2026-51/{$unsubscribe}",
       "na_stronach": [
         "/maile/tydzien-2026-51/mail.html"
+      ],
+      "ile": 1
+    },
+    {
+      "link": "/maile/tydzien-2026-52/{$unsubscribe}",
+      "na_stronach": [
+        "/maile/tydzien-2026-52/mail.html"
       ],
       "ile": 1
     }

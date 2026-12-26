@@ -594,6 +594,80 @@
     "#cabincrew",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-26",
+   "n": 1,
+   "dest": "poradnik:oszczedzanie",
+   "kind": "poradnik",
+   "ebook": "oszczedzanie",
+   "phrase": "wyzwanie oszczędzanie",
+   "phrase_source": "biuro:luka",
+   "title": "Wyzwanie oszczędzanie: zbuduj poduszkę finansową i poznaj konta OKI",
+   "description": "Rozpocznij wyzwanie oszczędzanie w 2027 roku i zacznij odkładać pieniądze bez zbędnego zaciskania pasa. Kliknij i zobacz podgląd poradnika PDF od Złotego Studia. W środku czeka na Ciebie plan na cały rok, w tym wskazówki jak zbudować poduszkę finansową, zrozumieć konta OKI i wyrobić proste nawyki. Poradnik ma ponad 49 stron i zawiera szablony do wydruku. Zapisz pina na później.",
+   "hook": "Zacznij oszczędzać od planu, a nie zaciskania pasa",
+   "ai": true,
+   "img": "magnes/2026-12-26/1.jpg",
+   "style": "top|light|stripes|tilt",
+   "link": "https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-26-1",
+   "dest_title": "Rok oszczędzania 2027",
+   "url": "https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/",
+   "hashtags": [
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "n": 2,
+   "dest": "lista:rozmowa",
+   "kind": "lista",
+   "ebook": "rozmowa",
+   "phrase": "rozmowa kwalifikacyjna bez doświadczenia",
+   "phrase_source": "google",
+   "title": "Rozmowa kwalifikacyjna bez doświadczenia: darmowy plan PDF na 48 godzin",
+   "description": "Rozmowa kwalifikacyjna bez doświadczenia wymaga dobrego przygotowania. Po kliknięciu pobierzesz darmową checklistę PDF „Rozmowa kwalifikacyjna: plan na 48 godzin”. Ta checklista przed rozmową o pracę krok po kroku pomoże Ci przygotować dowody z Twojego doświadczenia, widełki wynagrodzenia oraz 3 pytania do rekrutera. Sprawdź, jak przećwiczyć wypowiedź o sobie do 90 sekund i wysłać mail z podziękowaniem. Zapisz pina na później.",
+   "hook": "Gotowa lista: co zrobić 48 godzin przed rozmową?",
+   "ai": true,
+   "img": "magnes/2026-12-26/2.jpg",
+   "style": "top|accent|circles|stack",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-26-2&utm_term=rozmowa",
+   "dest_title": "Rozmowa kwalifikacyjna: plan na 48 godzin",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "n": 3,
+   "dest": "narzedzie:obiady-na-tydzien",
+   "kind": "narzedzie",
+   "ebook": "gotowanie",
+   "phrase": "obiady na cały tydzień w jeden dzień",
+   "phrase_source": "google",
+   "title": "Obiady na cały tydzień w jeden dzień: darmowy planer z listą zakupów",
+   "description": "Planujesz obiady na cały tydzień w jeden dzień? Ten darmowy planer ułoży dla Ciebie tanie obiady na cały tydzień i wygeneruje listę zakupów według działów sklepu z ilościami. Wybierz liczbę osób, dni oraz to, czego nie jecie. Sprawdź opcję gotowania na dwa dni, by gotować i zmywać mniej. Wszystko bez logowania i za darmo. Zapisz pina na później.",
+   "hook": "Gotuj raz, jedz dwa razy – sprawdź darmowy planer",
+   "ai": true,
+   "img": "magnes/2026-12-26/3.jpg",
+   "style": "split|light|stripes|tablet",
+   "link": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-26-3",
+   "dest_title": "Tanie obiady na cały tydzień + lista zakupów – darmowy planer",
+   "url": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/",
+   "hashtags": [
+    "#kalkulator",
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
   }
  ]
 }

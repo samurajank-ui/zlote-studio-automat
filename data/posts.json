@@ -193,8 +193,8 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
-    "final": false,
+    "fetched": "2026-12-26",
+    "final": true,
     "points": [
       "Ustaw alerty e-mail na oficjalnych stronach kariery linii.",
       "Sprawdzaj zakładki z ofertami raz w tygodniu w stały dzień.",
@@ -227,7 +227,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false,
     "points": [
       "Nazwij to w myślach: to tylko pętla.",
@@ -260,7 +260,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false,
     "points": [
       "Lepiej wyślij 3 dopasowane zgłoszenia niż 30 identycznych.",
@@ -294,7 +294,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false,
     "points": [
       "Wypisz opłaty płacone rzadziej niż co miesiąc",
@@ -327,7 +327,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false,
     "points": [
       "Przeczytaj fragment",
@@ -348,20 +348,20 @@
     "instagram": "17898396732438684",
     "facebook": "1492737597254837_122107649103575797",
     "ig": {
-      "reach": 6,
+      "reach": 7,
       "saved": 0,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "total_interactions": 1,
-      "views": 7
+      "views": 9
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false,
     "points": [
       "Odczekaj dobę przy zakupie ponad 150 zł",
@@ -387,20 +387,20 @@
       "Cele na 2–5 lat: obligacje albo OKI"
     ],
     "ig": {
-      "reach": 5,
+      "reach": 6,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 19
+      "views": 22
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -440,7 +440,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -468,20 +468,20 @@
     "instagram": "18131157517926871",
     "facebook": "1492737597254837_122109253251575797",
     "ig": {
-      "reach": 3,
+      "reach": 4,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 7
+      "views": 9
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -521,7 +521,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -562,7 +562,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -598,7 +598,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -632,14 +632,14 @@
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 14
+      "views": 15
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -662,19 +662,19 @@
     "instagram": "18011281589794273",
     "facebook": "1880960089821006",
     "ig": {
-      "reach": 127,
+      "reach": 131,
       "saved": 0,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "total_interactions": 1,
-      "views": 137
+      "views": 142
     },
     "fb": {
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "final": false
   },
   {
@@ -700,6 +700,22 @@
     "recykling": null,
     "published_at": "2026-12-25 13:30",
     "instagram": "18140181613669911",
-    "facebook": "1492737597254837_122111342487575797"
+    "facebook": "1492737597254837_122111342487575797",
+    "ig": {
+      "reach": 3,
+      "saved": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 14
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-26",
+    "final": false
   }
 ]
