@@ -179,6 +179,30 @@
    "action": "zgłoszenie do Ciebie",
    "status": "czeka na Ciebie",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51815883548"
+  },
+  {
+   "key": "run:51970017771:1",
+   "date": "2026-12-26",
+   "time": "16:40",
+   "workflow": "Wydawca",
+   "bot": "wydawca",
+   "kind": "kod",
+   "msg": "ValueError: invalid literal for int() with base 10: '___________________________________________________________________'",
+   "action": "zgłoszenie do Ciebie",
+   "status": "czeka na Ciebie",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51970017771"
+  },
+  {
+   "key": "job:160580230394:Tworzenie posta",
+   "date": "2026-12-26",
+   "time": "16:40",
+   "workflow": "Codzienny post",
+   "bot": "Tworzenie posta",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/51937451336"
   }
  ],
  "seen": [
@@ -192,7 +216,9 @@
   "job:158413750174",
   "job:159430701035",
   "run:51815883548:1",
-  "job:160069651907"
+  "job:160069651907",
+  "run:51970017771:1",
+  "job:160580230394"
  ],
  "asked": {
   "kod:wydawca.yml:ValueError: invalid literal for int() with base 10: '_______": "2026-12-25"
@@ -200,15 +226,15 @@
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
-   "until": "2026-12-31",
-   "why": "Tworzenie posta: brak AI (limit modelu) 2026-12-24"
+   "until": "2027-01-02",
+   "why": "Tworzenie posta: brak AI (limit modelu) 2026-12-26"
   }
  },
  "site": {
   "ok": "2026-12-26"
  },
  "date": "2026-12-26",
- "checked_at": "2026-12-26T03:22+00:00",
- "checked_runs": 13,
+ "checked_at": "2026-12-26T16:40+00:00",
+ "checked_runs": 14,
  "last_ask": "2026-12-25"
 }
