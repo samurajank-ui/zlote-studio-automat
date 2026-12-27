@@ -758,5 +758,30 @@
     },
     "fetched": "2026-12-27",
     "final": false
+  },
+  {
+    "date": "2026-12-27",
+    "format": "post",
+    "ebook": "stewardessa",
+    "title": "Jak przejść rekrutację na stewardessę i stewarda",
+    "hook": "Jak zdać zadania grupowe na stewardessę?",
+    "style": "split|light|circles|tablet",
+    "hour": 12,
+    "source": "ai",
+    "points": [
+      "Zaproponuj strukturę i pilnuj czasu.",
+      "Włączaj cichsze osoby do rozmowy.",
+      "Wyróżnij się wartością, nie głośnością."
+    ],
+    "review": {
+      "score": 7,
+      "hook": 6,
+      "value": 7,
+      "rewritten": false
+    },
+    "recykling": null,
+    "published_at": "2026-12-27 12:17",
+    "instagram": "17919455544475259",
+    "facebook": "1492737597254837_122111905161575797"
   }
 ]
