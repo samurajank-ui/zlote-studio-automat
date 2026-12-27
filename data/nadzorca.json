@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "checks": [
   {
    "id": "posty",
@@ -19,14 +19,14 @@
    "id": "blog",
    "name": "Blog",
    "status": "ok",
-   "msg": "Ostatni artykuł 1 dni temu.",
+   "msg": "Ostatni artykuł 2 dni temu.",
    "how": ""
   },
   {
    "id": "biuro",
    "name": "Biuro słów kluczowych",
    "status": "ok",
-   "msg": "104 haseł w banku.",
+   "msg": "333 haseł w banku.",
    "how": ""
   },
   {
@@ -54,7 +54,7 @@
    "id": "gsc",
    "name": "Dane z Google",
    "status": "ok",
-   "msg": "Ostatnie dane z Google 4 dni temu.",
+   "msg": "Ostatnie dane z Google 5 dni temu.",
    "how": ""
   },
   {
@@ -75,14 +75,14 @@
    "id": "u_druk",
    "name": "Warsztat (do druku)",
    "status": "ok",
-   "msg": "3 materiałów, ostatni 2 dni temu.",
+   "msg": "3 materiałów, ostatni 3 dni temu.",
    "how": ""
   },
   {
    "id": "rozmiar",
    "name": "Rozmiar strony",
    "status": "ok",
-   "msg": "52 MB z limitu 1000 MB.",
+   "msg": "53 MB z limitu 1000 MB.",
    "how": ""
   }
  ],
@@ -90,21 +90,6 @@
  "flags": {},
  "tries": {},
  "plan_seen": [
-  {
-   "date": "2026-12-21",
-   "next": {
-    "f:post": "2026-12-21",
-    "e:rozmowa": "2026-12-21",
-    "f:offer": "2026-12-22",
-    "e:przemysliwanie": "2026-12-22",
-    "f:carousel": "2026-12-23",
-    "e:cv": "2026-12-23",
-    "f:reel": "2026-12-24",
-    "e:oszczedzanie": "2026-12-24",
-    "e:budzet": "2026-12-25",
-    "e:stewardessa": "2026-12-26"
-   }
-  },
   {
    "date": "2026-12-22",
    "next": {
@@ -176,6 +161,21 @@
     "e:rozmowa": "2026-12-29",
     "e:cv": "2026-12-30",
     "e:oszczedzanie": "2026-12-31"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "next": {
+    "f:post": "2026-12-27",
+    "e:stewardessa": "2026-12-27",
+    "f:reel": "2026-12-28",
+    "e:gotowanie": "2026-12-28",
+    "f:carousel": "2026-12-29",
+    "e:rozmowa": "2026-12-29",
+    "f:offer": "2026-12-30",
+    "e:cv": "2026-12-30",
+    "e:oszczedzanie": "2026-12-31",
+    "e:budzet": "2027-01-01"
    }
   }
  ],

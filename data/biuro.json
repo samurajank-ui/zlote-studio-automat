@@ -5273,6 +5273,115 @@
    ],
    "covered": false,
    "score": 0.456
+  },
+  "podsumowanie zawodowe do cv przykłady": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "podsumowanie zawodowe w cv przykłady",
+   "demand": 2.0,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.733
+  },
+  "podsumowanie zawodowe w cv przykłady": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "podsumowanie zawodowe w cv przykłady",
+   "demand": 6.0,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.4
+  },
+  "jak opisać doświadczenie w cv": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "jak opisać doświadczenie w cv",
+   "demand": 3.0,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania",
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 0.9
+  },
+  "jak opisać doświadczenie zawodowe w cv": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "jak opisać doświadczenie w cv",
+   "demand": 1.5,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.65
+  },
+  "jak opisać swoje doświadczenie w cv": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "jak opisać doświadczenie w cv",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "pytanie",
+   "strategies": [
+    "pytania"
+   ],
+   "covered": false,
+   "score": 0.567
+  },
+  "osiągnięcia cv przykłady": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "osiągnięcia w cv przykłady",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.567
+  },
+  "osiągnięcia w cv przykłady": {
+   "ebook": "cv",
+   "first": "2026-12-27",
+   "seed": "osiągnięcia w cv przykłady",
+   "demand": 6.0,
+   "seen": [
+    "2026-12-27"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 1.4
   }
  },
  "strategies": {
@@ -5303,8 +5412,8 @@
   },
   "pewniaki": {
    "a": 1.0,
-   "b": 1.0,
-   "n": 0
+   "b": 2.0,
+   "n": 1
   }
  },
  "assigned": [
@@ -5352,7 +5461,9 @@
    "phrase": "budżet domowy krok po kroku",
    "strategy": "pewniaki",
    "ebook": "budzet",
-   "target": "post"
+   "target": "post",
+   "result": "post 0.6× przeciętnego",
+   "reward": 0.0
   },
   {
    "date": "2026-12-24",
@@ -5361,6 +5472,14 @@
    "ebook": "budzet",
    "target": "pin",
    "link": "https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-24-1"
+  },
+  {
+   "date": "2026-12-26",
+   "phrase": "wyzwanie oszczędzanie",
+   "strategy": "luka",
+   "ebook": "oszczedzanie",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-26-1"
   }
  ],
  "scouted": {
@@ -5390,7 +5509,10 @@
   "gdzie uciekają pieniądze": "2026-12-25",
   "jak zacząć oszczędzać od zera": "2026-12-26",
   "jak napisać cv": "2026-12-26",
-  "cv bez doświadczenia": "2026-12-26"
+  "cv bez doświadczenia": "2026-12-26",
+  "podsumowanie zawodowe w cv przykłady": "2026-12-27",
+  "jak opisać doświadczenie w cv": "2026-12-27",
+  "osiągnięcia w cv przykłady": "2026-12-27"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -5419,7 +5541,10 @@
   "gdzie uciekają pieniądze": "2026-12-25",
   "jak zacząć oszczędzać od zera": "2026-12-26",
   "jak napisać cv": "2026-12-26",
-  "cv bez doświadczenia": "2026-12-26"
+  "cv bez doświadczenia": "2026-12-26",
+  "podsumowanie zawodowe w cv przykłady": "2026-12-27",
+  "jak opisać doświadczenie w cv": "2026-12-27",
+  "osiągnięcia w cv przykłady": "2026-12-27"
  },
  "log": [
   {
@@ -5474,6 +5599,12 @@
    "date": "2026-12-26",
    "scouted": 3,
    "phrases": 333,
+   "blog": null
+  },
+  {
+   "date": "2026-12-27",
+   "scouted": 3,
+   "phrases": 340,
    "blog": null
   }
  ]

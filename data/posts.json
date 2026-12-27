@@ -227,8 +227,8 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
-    "final": false,
+    "fetched": "2026-12-27",
+    "final": true,
     "points": [
       "Nazwij to w myślach: to tylko pętla.",
       "Zapytaj: czy to prowadzi do działania?",
@@ -260,7 +260,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false,
     "points": [
       "Lepiej wyślij 3 dopasowane zgłoszenia niż 30 identycznych.",
@@ -281,20 +281,20 @@
     "instagram": "18244838461319065",
     "facebook": "1492737597254837_122105264661575797",
     "ig": {
-      "reach": 4,
+      "reach": 5,
       "saved": 0,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "total_interactions": 1,
-      "views": 8
+      "views": 13
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false,
     "points": [
       "Wypisz opłaty płacone rzadziej niż co miesiąc",
@@ -327,7 +327,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false,
     "points": [
       "Przeczytaj fragment",
@@ -361,7 +361,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false,
     "points": [
       "Odczekaj dobę przy zakupie ponad 150 zł",
@@ -400,7 +400,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -440,7 +440,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -481,7 +481,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -521,7 +521,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -562,7 +562,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -598,7 +598,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -639,7 +639,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -674,7 +674,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -715,7 +715,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-26",
+    "fetched": "2026-12-27",
     "final": false
   },
   {
@@ -741,6 +741,22 @@
     "recykling": null,
     "published_at": "2026-12-26 12:20",
     "instagram": "17971537238980774",
-    "facebook": "1492737597254837_122111621661575797"
+    "facebook": "1492737597254837_122111621661575797",
+    "ig": {
+      "reach": 2,
+      "saved": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 7
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-27",
+    "final": false
   }
 ]

@@ -5,7 +5,7 @@
     "nauka": 3,
     "bieganie": 2,
     "oszczedzanie": 4,
-    "stewardessa": 2,
+    "stewardessa": 3,
     "przemysliwanie": 2,
     "gotowanie": 1,
     "rozmowa": 1
@@ -195,6 +195,13 @@
       "ebook": "nauka",
       "hook": "Zmieniaj notatki w gotowy zestaw powtórek",
       "style": "makieta-ai|cover|circles|straight"
+    },
+    {
+      "date": "2026-12-27",
+      "format": "post",
+      "ebook": "stewardessa",
+      "hook": "Jak zdać zadania grupowe na stewardessę?",
+      "style": "split|light|circles|tablet"
     }
   ],
   "chunk_index": {
@@ -203,7 +210,7 @@
     "nauka": 3,
     "bieganie": 2,
     "oszczedzanie": 4,
-    "stewardessa": 2,
+    "stewardessa": 3,
     "przemysliwanie": 2,
     "gotowanie": 1,
     "rozmowa": 1
@@ -238,7 +245,8 @@
     ],
     "stewardessa": [
       "Jak nie przegapić naboru na stewardessę?",
-      "Myślisz, że brak lotów skreśla Twoje CV?"
+      "Myślisz, że brak lotów skreśla Twoje CV?",
+      "Jak zdać zadania grupowe na stewardessę?"
     ],
     "przemysliwanie": [
       "Gonitwa myśli przed rozmową o pracę?",
@@ -281,7 +289,8 @@
     ],
     "stewardessa": [
       "quote|light|dots|tilt",
-      "split|gradient|none|straight"
+      "split|gradient|none|straight",
+      "split|light|circles|tablet"
     ],
     "przemysliwanie": [
       "top|accent|circles|stack",

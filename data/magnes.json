@@ -668,6 +668,81 @@
     "#budżetdomowy",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-27",
+   "n": 1,
+   "dest": "lista:budzet",
+   "kind": "lista",
+   "ebook": "budzet",
+   "phrase": "budżet domowy",
+   "phrase_source": "temat",
+   "title": "Budżet domowy w 7 krokach: pobierz darmową checklistę PDF",
+   "description": "Budżet domowy w Twoim domu może powstać w 7 dni. Odbierz darmową checklistę PDF do wydruku po zapisie na e-mail „Pierwszy tydzień z budżetem”. W 7 krokach zrobisz mapę swoich pieniędzy, wypiszesz wydatki stałe i zrobisz przegląd subskrypcji. Sprawdź, jak łatwy jest cotygodniowy przegląd. Zapisz pina na później.",
+   "hook": "Jak w 7 dni zrobić prostą mapę swoich pieniędzy?",
+   "ai": true,
+   "img": "magnes/2026-12-27/1.jpg",
+   "style": "top|cover|dots|tablet",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-27-1&utm_term=budzet",
+   "dest_title": "Pierwszy tydzień z budżetem",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "n": 2,
+   "dest": "narzedzie:plan-oszczedzania",
+   "kind": "narzedzie",
+   "ebook": "oszczedzanie",
+   "phrase": "wyzwanie na oszczedzanie",
+   "phrase_source": "biuro:pewniaki",
+   "title": "Wyzwanie na oszczędzanie: darmowy generator tabeli 52 tygodni do druku na Twoją kwotę",
+   "description": "Rozpocznij wyzwanie na oszczędzanie dopasowane do Twojego budżetu! Darmowy generator planu oszczędzania pozwala stworzyć własne wyzwanie 52 tygodni na dowolną kwotę. Wpisz, ile chcesz uzbierać, a narzędzie przeliczy wpłaty i wygeneruje gotowy plan z datami. Dostaniesz tabelę do druku A4 lub plik PDF do odhaczania kolejnych pól. Bez logowania i za darmo. Zapisz pina na później.",
+   "hook": "Wygeneruj własną tabelę 52 tygodni do druku!",
+   "ai": true,
+   "img": "magnes/2026-12-27/2.jpg",
+   "style": "quote|accent|none|straight",
+   "link": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-27-2",
+   "dest_title": "Wyzwanie 52 tygodni na Twoją kwotę – tabela do druku",
+   "url": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+   "hashtags": [
+    "#kalkulator",
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "n": 3,
+   "dest": "narzedzie:pytania-na-rozmowie-kwalifikacyjnej",
+   "kind": "narzedzie",
+   "ebook": "rozmowa",
+   "phrase": "pytania na rozmowie kwalifikacyjnej i odpowiedzi",
+   "phrase_source": "google",
+   "title": "Pytania na rozmowie kwalifikacyjnej i odpowiedzi dopasowane do ogłoszenia bez logowania",
+   "description": "Szukasz sprawdzonego sposobu na pytania na rozmowie kwalifikacyjnej i odpowiedzi? Wypróbuj darmowe narzędzie bez logowania! Wklej treść ogłoszenia o pracę, a zobaczysz pytania dopasowane do wymagań oraz dowiesz się, co sprawdza rekruter. Ułożysz odpowiedzi metodą STAR, przećwiczysz je z zegarem i wydrukujesz gotową ściągę. Zapisz pina na później.",
+   "hook": "Wklej ogłoszenie i zobacz, o co zapyta rekruter!",
+   "ai": true,
+   "img": "magnes/2026-12-27/3.jpg",
+   "style": "quote|light|dots|straight",
+   "link": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-27-3",
+   "dest_title": "Pytania na rozmowie kwalifikacyjnej – dopasowane do Twojego ogłoszenia",
+   "url": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+   "hashtags": [
+    "#kalkulator",
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
   }
  ]
 }
