@@ -227,6 +227,18 @@
    "action": "zgłoszenie do Ciebie",
    "status": "czeka na Ciebie",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/52375135092"
+  },
+  {
+   "key": "job:162483315547:Tworzenie posta",
+   "date": "2026-12-29",
+   "time": "13:58",
+   "workflow": "Codzienny post",
+   "bot": "Tworzenie posta",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/52518949544"
   }
  ],
  "seen": [
@@ -245,7 +257,8 @@
   "job:160580230394",
   "job:161094868214",
   "run:52136222766:1",
-  "run:52375135092:1"
+  "run:52375135092:1",
+  "job:162483315547"
  ],
  "asked": {
   "kod:wydawca.yml:ValueError: invalid literal for int() with base 10: '_______": "2026-12-25"
@@ -253,15 +266,15 @@
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
-   "until": "2027-01-02",
-   "why": "Tworzenie posta: brak AI (limit modelu) 2026-12-26"
+   "until": "2027-01-05",
+   "why": "Tworzenie posta: brak AI (limit modelu) 2026-12-29"
   }
  },
  "site": {
   "ok": "2026-12-29"
  },
  "date": "2026-12-29",
- "checked_at": "2026-12-29T04:57+00:00",
- "checked_runs": 11,
+ "checked_at": "2026-12-29T13:58+00:00",
+ "checked_runs": 13,
  "last_ask": "2026-12-25"
 }
