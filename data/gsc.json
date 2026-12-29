@@ -1,6 +1,7 @@
 {
  "improved": {
-  "wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie": "2026-12-22"
+  "wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie": "2026-12-22",
+  "bieganie-dla-poczatkujacych-plan-na-skuteczny-start": "2026-12-29"
  },
  "history": [
   {
@@ -17,14 +18,43 @@
     "Czy wyzwanie oszczędzanie sprawdza się przy niskich zarobkach?",
     "Jakie wyzwanie oszczędzanie wybrać na początek?"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "slug": "bieganie-dla-poczatkujacych-plan-na-skuteczny-start",
+   "title": "Bieganie dla początkujących plan na skuteczny start",
+   "queries": [
+    "początki biegania",
+    "początki biegania jak zacząć"
+   ],
+   "added": [
+    "Początki biegania: jak zacząć pierwszy trening krok po kroku",
+    "Początki biegania jak zacząć przy zerowej kondycji?",
+    "Gdzie najlepiej biegać na początku?",
+    "Czy przed pierwszym bieganiem trzeba się rozciągać?"
+   ]
   }
  ],
  "last": {
-  "date": "2026-12-22",
-  "clicks": 5,
-  "impressions": 61,
-  "position": 7.9,
+  "date": "2026-12-29",
+  "clicks": 6,
+  "impressions": 95,
+  "position": 11.6,
   "top": [
+   {
+    "query": "scenariusz rozmowy kwalifikacyjnej",
+    "page": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "clicks": 0,
+    "impressions": 7,
+    "position": 2
+   },
+   {
+    "query": "wyzwanie oszczędzanie",
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "clicks": 0,
+    "impressions": 4,
+    "position": 15
+   },
    {
     "query": "początki biegania",
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
@@ -38,13 +68,6 @@
     "clicks": 0,
     "impressions": 2,
     "position": 11
-   },
-   {
-    "query": "wyzwanie oszczędzanie",
-    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
-    "clicks": 0,
-    "impressions": 2,
-    "position": 14
    },
    {
     "query": "złote studio",
@@ -73,10 +96,66 @@
     "clicks": 0,
     "impressions": 1,
     "position": 8
+   },
+   {
+    "query": "oszczędzanie to wyzwanie",
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 59
+   },
+   {
+    "query": "planer budżetu domowego",
+    "page": "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 97
+   },
+   {
+    "query": "plan oszczędzania",
+    "page": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 15
+   },
+   {
+    "query": "metoda star interviu",
+    "page": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 89
+   },
+   {
+    "query": "metoda star przykładowe pytania",
+    "page": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 89
+   },
+   {
+    "query": "rozmowa kwalifikacyjna przykład",
+    "page": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 7
    }
   ],
   "queries": [
    {
+    "query": "scenariusz rozmowy kwalifikacyjnej",
+    "page": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "clicks": 0,
+    "impressions": 7,
+    "position": 2
+   },
+   {
+    "query": "wyzwanie oszczędzanie",
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "clicks": 0,
+    "impressions": 4,
+    "position": 15
+   },
+   {
     "query": "początki biegania",
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
     "clicks": 0,
@@ -89,13 +168,6 @@
     "clicks": 0,
     "impressions": 2,
     "position": 11
-   },
-   {
-    "query": "wyzwanie oszczędzanie",
-    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
-    "clicks": 0,
-    "impressions": 2,
-    "position": 14
    },
    {
     "query": "złote studio",
@@ -124,6 +196,48 @@
     "clicks": 0,
     "impressions": 1,
     "position": 8
+   },
+   {
+    "query": "oszczędzanie to wyzwanie",
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 59
+   },
+   {
+    "query": "planer budżetu domowego",
+    "page": "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 97
+   },
+   {
+    "query": "plan oszczędzania",
+    "page": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 15
+   },
+   {
+    "query": "metoda star interviu",
+    "page": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 89
+   },
+   {
+    "query": "metoda star przykładowe pytania",
+    "page": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 89
+   },
+   {
+    "query": "rozmowa kwalifikacyjna przykład",
+    "page": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "clicks": 0,
+    "impressions": 1,
+    "position": 7
    }
   ],
   "pages": {
@@ -138,20 +252,56 @@
     "position": 20.5
    },
    "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/": {
+    "impressions": 5,
+    "clicks": 0,
+    "position": 23.8
+   },
+   "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 97.0
+   },
+   "https://zlotestudio.pl/narzedzia/plan-oszczedzania/": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 15.0
+   },
+   "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/": {
     "impressions": 2,
     "clicks": 0,
-    "position": 14.0
+    "position": 89.0
+   },
+   "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/": {
+    "impressions": 8,
+    "clicks": 0,
+    "position": 2.6
    }
   },
   "tools": {
-   "impressions": 0,
+   "impressions": 3,
    "clicks": 0,
-   "top": []
+   "top": [
+    {
+     "query": "plan oszczędzania",
+     "impressions": 1,
+     "position": 15
+    },
+    {
+     "query": "metoda star interviu",
+     "impressions": 1,
+     "position": 89
+    },
+    {
+     "query": "metoda star przykładowe pytania",
+     "impressions": 1,
+     "position": 89
+    }
+   ]
   }
  },
  "titles": {},
  "index": {
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "pages": [
    {
     "url": "https://zlotestudio.pl/",
@@ -177,9 +327,9 @@
    {
     "url": "https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/",
     "indexed": false,
-    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "coverage": "Adres URL jest Google nieznany",
     "last_crawl": "",
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/",
@@ -197,24 +347,24 @@
    },
    {
     "url": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
-    "indexed": false,
-    "coverage": "Adres URL jest Google nieznany",
-    "last_crawl": "",
-    "checked": "2026-12-22"
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-24",
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/narzedzia/",
     "indexed": false,
     "coverage": "Strona wykryta – obecnie niezindeksowana",
     "last_crawl": "",
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/blog/",
     "indexed": false,
-    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "coverage": "Adres URL jest Google nieznany",
     "last_crawl": "",
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
@@ -252,6 +402,27 @@
     "checked": "2026-12-22"
    },
    {
+    "url": "https://zlotestudio.pl/blog/jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-25",
+    "checked": "2026-12-29"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-25",
+    "checked": "2026-12-29"
+   },
+   {
+    "url": "https://zlotestudio.pl/blog/poczatki-biegania-jak-zaczac-bez-zadyszki-i-kontuzji/",
+    "indexed": false,
+    "coverage": "Adres URL jest Google nieznany",
+    "last_crawl": "",
+    "checked": "2026-12-29"
+   },
+   {
     "url": "https://zlotestudio.pl/checklisty/",
     "indexed": true,
     "coverage": "Strona przesłana i zindeksowana",
@@ -263,7 +434,7 @@
     "indexed": false,
     "coverage": "Strona wykryta – obecnie niezindeksowana",
     "last_crawl": "",
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/praca-i-cv/",
@@ -291,7 +462,7 @@
     "indexed": false,
     "coverage": "Strona wykluczona za pomocą tagu „noindex”",
     "last_crawl": "2026-12-10",
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/poradnik/budzet-domowy-ktory-dziala/",
@@ -324,9 +495,9 @@
    {
     "url": "https://zlotestudio.pl/poradnik/jak-przejsc-rekrutacje-na-stewardese-i-stewarda/",
     "indexed": false,
-    "coverage": "Strona wykryta – obecnie niezindeksowana",
+    "coverage": "Adres URL jest Google nieznany",
     "last_crawl": "",
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/",
@@ -372,10 +543,17 @@
    },
    {
     "url": "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/",
-    "indexed": false,
-    "coverage": "Adres URL jest Google nieznany",
-    "last_crawl": "",
-    "checked": "2026-12-22"
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-22",
+    "checked": "2026-12-29"
+   },
+   {
+    "url": "https://zlotestudio.pl/do-druku/plan-biegowy-dla-poczatkujacych-do-druku/",
+    "indexed": true,
+    "coverage": "Strona przesłana i zindeksowana",
+    "last_crawl": "2026-12-25",
+    "checked": "2026-12-29"
    },
    {
     "url": "https://zlotestudio.pl/pakiet-domowe-finanse/",
@@ -403,34 +581,6 @@
     "indexed": true,
     "coverage": "Strona przesłana i zindeksowana",
     "last_crawl": "2026-12-21",
-    "checked": "2026-12-22"
-   },
-   {
-    "url": "https://zlotestudio.pl/en/",
-    "indexed": true,
-    "coverage": "Strona przesłana i zindeksowana",
-    "last_crawl": "2026-12-20",
-    "checked": "2026-12-22"
-   },
-   {
-    "url": "https://zlotestudio.pl/p/2026-12-01/",
-    "indexed": true,
-    "coverage": "Strona przesłana i zindeksowana",
-    "last_crawl": "2026-12-10",
-    "checked": "2026-12-22"
-   },
-   {
-    "url": "https://zlotestudio.pl/p/2026-12-02/",
-    "indexed": false,
-    "coverage": "Adres URL jest Google nieznany",
-    "last_crawl": "",
-    "checked": "2026-12-22"
-   },
-   {
-    "url": "https://zlotestudio.pl/p/2026-12-03/",
-    "indexed": false,
-    "coverage": "Strona wykryta – obecnie niezindeksowana",
-    "last_crawl": "",
     "checked": "2026-12-22"
    }
   ]

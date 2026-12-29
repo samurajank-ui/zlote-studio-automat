@@ -19,10 +19,50 @@
           "position": 14.0
         }
       }
+    },
+    {
+      "date": "2026-12-29",
+      "pages": {
+        "https://zlotestudio.pl/": {
+          "impressions": 1,
+          "clicks": 1,
+          "position": 2.0
+        },
+        "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/": {
+          "impressions": 8,
+          "clicks": 0,
+          "position": 20.5
+        },
+        "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/": {
+          "impressions": 5,
+          "clicks": 0,
+          "position": 23.8
+        },
+        "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/": {
+          "impressions": 1,
+          "clicks": 0,
+          "position": 97.0
+        },
+        "https://zlotestudio.pl/narzedzia/plan-oszczedzania/": {
+          "impressions": 1,
+          "clicks": 0,
+          "position": 15.0
+        },
+        "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/": {
+          "impressions": 2,
+          "clicks": 0,
+          "position": 89.0
+        },
+        "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/": {
+          "impressions": 8,
+          "clicks": 0,
+          "position": 2.6
+        }
+      }
     }
   ],
   "done": {},
   "history": [],
   "queue": [],
-  "checked": "2026-12-28"
+  "checked": "2026-12-29"
 }

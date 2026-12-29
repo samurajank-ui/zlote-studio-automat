@@ -7,7 +7,7 @@
     "oszczedzanie": 4,
     "stewardessa": 3,
     "przemysliwanie": 2,
-    "gotowanie": 1,
+    "gotowanie": 2,
     "rozmowa": 1
   },
   "history": [
@@ -202,6 +202,13 @@
       "ebook": "stewardessa",
       "hook": "Jak zdać zadania grupowe na stewardessę?",
       "style": "split|light|circles|tablet"
+    },
+    {
+      "date": "2026-12-29",
+      "format": "offer",
+      "ebook": "gotowanie",
+      "hook": "Jeden składnik, trzy dania",
+      "style": "makieta-ai|gradient|circles|tablet"
     }
   ],
   "chunk_index": {
@@ -212,7 +219,7 @@
     "oszczedzanie": 4,
     "stewardessa": 3,
     "przemysliwanie": 2,
-    "gotowanie": 1,
+    "gotowanie": 2,
     "rozmowa": 1
   },
   "hooks": {
@@ -253,7 +260,8 @@
       "To realny problem czy „co jeśli”?"
     ],
     "gotowanie": [
-      "Kupujesz warzywa i lądują w koszu?"
+      "Kupujesz warzywa i lądują w koszu?",
+      "Jeden składnik, trzy dania"
     ],
     "rozmowa": [
       "Nie masz 100% wymagań z ogłoszenia?"
@@ -297,7 +305,8 @@
       "bottom|cover|circles|stack"
     ],
     "gotowanie": [
-      "split|gradient|stripes|stack"
+      "split|gradient|stripes|stack",
+      "quote|gradient|circles|tablet"
     ],
     "rozmowa": [
       "split|gradient|dots|stack"

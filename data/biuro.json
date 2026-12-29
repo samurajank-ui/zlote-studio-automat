@@ -834,7 +834,7 @@
     "clicks": 0,
     "position": 26,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-22"
+    "date": "2026-12-29"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -855,7 +855,7 @@
     "clicks": 0,
     "position": 11,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-22"
+    "date": "2026-12-29"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -879,7 +879,7 @@
     "clicks": 0,
     "position": 11,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-22"
+    "date": "2026-12-29"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -900,7 +900,7 @@
     "clicks": 0,
     "position": 45,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-22"
+    "date": "2026-12-29"
    },
    "rel": 1.0,
    "intent": "narzędzie",
@@ -922,7 +922,7 @@
     "clicks": 0,
     "position": 8,
     "page": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
-    "date": "2026-12-22"
+    "date": "2026-12-29"
    },
    "rel": 0.67,
    "intent": "temat",
@@ -1319,11 +1319,11 @@
     "2026-12-22"
    ],
    "gsc": {
-    "impressions": 2,
+    "impressions": 4,
     "clicks": 0,
-    "position": 14,
+    "position": 15,
     "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
-    "date": "2026-12-22"
+    "date": "2026-12-29"
    },
    "rel": 1.0,
    "intent": "temat",
@@ -1331,7 +1331,7 @@
     "luka"
    ],
    "covered": true,
-   "score": 1.094
+   "score": 1.26
   },
   "wyzwanie oszczędzanie do druku za darmo": {
    "ebook": "oszczedzanie",
@@ -1453,15 +1453,16 @@
    "ebook": "oszczedzanie",
    "first": "2026-12-22",
    "seed": "wyzwanie oszczędzanie",
-   "demand": 0.143,
+   "demand": 0.5,
    "seen": [
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-29"
    ],
    "rel": 1.0,
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.424
+   "score": 0.483
   },
   "wyzwanie oszczędzanie konkurs": {
    "ebook": "oszczedzanie",
@@ -5382,6 +5383,394 @@
    ],
    "covered": false,
    "score": 1.4
+  },
+  "scenariusz rozmowy kwalifikacyjnej wzór": {
+   "ebook": "rozmowa",
+   "first": "2026-12-29",
+   "seed": "scenariusz rozmowy kwalifikacyjnej",
+   "demand": 2.0,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.367
+  },
+  "scenariusz rozmowy kwalifikacyjnej": {
+   "ebook": "rozmowa",
+   "first": "2026-12-29",
+   "seed": "scenariusz rozmowy kwalifikacyjnej",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-29"
+   ],
+   "gsc": {
+    "impressions": 7,
+    "clicks": 0,
+    "position": 2,
+    "page": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "date": "2026-12-29"
+   },
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.669
+  },
+  "oszczędzanie to wyzwanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-29"
+   ],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 59,
+    "page": "https://zlotestudio.pl/blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie/",
+    "date": "2026-12-29"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.74
+  },
+  "oszczędzanie to wyzwanie.pl": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.483
+  },
+  "oszczędzanie to wyzwanie pl sklep": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 1.75,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.461
+  },
+  "oszczędzanie to wyzwanie segregator": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 1.2,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.4
+  },
+  "oszczędzanie to wyzwanie do druku": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 1.167,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.396
+  },
+  "notes oszczedzanie to wyzwanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 1.143,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.67,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.394
+  },
+  "oszczędzanie to wyzwanie pl": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.483
+  },
+  "www oszczędzanie to wyzwanie": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "oszczędzanie to wyzwanie",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.567
+  },
+  "planer budżetu domowego": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-29"
+   ],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 97,
+    "page": "https://zlotestudio.pl/do-druku/domowy-budzet-planer-finansowy-do-druku-za-darmo/",
+    "date": "2026-12-29"
+   },
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.493
+  },
+  "planer budżetu domowego online": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 1.333,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.311
+  },
+  "planer budżetu domowego do druku": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 1.25,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.304
+  },
+  "planer budżetu domowego za darmo": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 1.7,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.342
+  },
+  "planer budżetu domowego w arkuszach google": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 2.0,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.6,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.44
+  },
+  "planer budżetu domowego aplikacja": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 1.143,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.75,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.443
+  },
+  "planer budżetu domowego google sheets": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 2.111,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.4,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe",
+    "pewniaki"
+   ],
+   "covered": false,
+   "score": 0.301
+  },
+  "planer budżetu domowego po polsku": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 0.6,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.5,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.25
+  },
+  "planer budżetu domowego excel za darmo": {
+   "ebook": "budzet",
+   "first": "2026-12-29",
+   "seed": "planer budżetu domowego",
+   "demand": 0.833,
+   "seen": [
+    "2026-12-29"
+   ],
+   "rel": 0.4,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.216
+  },
+  "plan oszczędzania": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-29",
+   "seed": "plan oszczędzania",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 15,
+    "page": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+    "date": "2026-12-29"
+   },
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": true,
+   "score": 0.573
+  },
+  "metoda star interviu": {
+   "ebook": "rozmowa",
+   "first": "2026-12-29",
+   "seed": "metoda star interviu",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 89,
+    "page": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "date": "2026-12-29"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.573
+  },
+  "metoda star przykładowe pytania": {
+   "ebook": "rozmowa",
+   "first": "2026-12-29",
+   "seed": "metoda star przykładowe pytania",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 89,
+    "page": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+    "date": "2026-12-29"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.573
+  },
+  "rozmowa kwalifikacyjna przykład": {
+   "ebook": "rozmowa",
+   "first": "2026-12-29",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.0,
+   "seen": [],
+   "gsc": {
+    "impressions": 1,
+    "clicks": 0,
+    "position": 7,
+    "page": "https://zlotestudio.pl/poradnik/rozmowa-kwalifikacyjna-po-ktorej-dzwonia/",
+    "date": "2026-12-29"
+   },
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.573
   }
  },
  "strategies": {
@@ -5480,6 +5869,14 @@
    "ebook": "oszczedzanie",
    "target": "pin",
    "link": "https://zlotestudio.pl/poradnik/rok-oszczedzania-2027-od-poduszki-finansowej-do-pierwszego-konta-oki/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-26-1"
+  },
+  {
+   "date": "2026-12-27",
+   "phrase": "wyzwanie na oszczedzanie",
+   "strategy": "pewniaki",
+   "ebook": "oszczedzanie",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-27-2"
   }
  ],
  "scouted": {
@@ -5512,7 +5909,10 @@
   "cv bez doświadczenia": "2026-12-26",
   "podsumowanie zawodowe w cv przykłady": "2026-12-27",
   "jak opisać doświadczenie w cv": "2026-12-27",
-  "osiągnięcia w cv przykłady": "2026-12-27"
+  "osiągnięcia w cv przykłady": "2026-12-27",
+  "scenariusz rozmowy kwalifikacyjnej": "2026-12-29",
+  "oszczędzanie to wyzwanie": "2026-12-29",
+  "planer budżetu domowego": "2026-12-29"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -5544,7 +5944,10 @@
   "cv bez doświadczenia": "2026-12-26",
   "podsumowanie zawodowe w cv przykłady": "2026-12-27",
   "jak opisać doświadczenie w cv": "2026-12-27",
-  "osiągnięcia w cv przykłady": "2026-12-27"
+  "osiągnięcia w cv przykłady": "2026-12-27",
+  "scenariusz rozmowy kwalifikacyjnej": "2026-12-29",
+  "oszczędzanie to wyzwanie": "2026-12-29",
+  "planer budżetu domowego": "2026-12-29"
  },
  "log": [
   {
@@ -5605,6 +6008,12 @@
    "date": "2026-12-27",
    "scouted": 3,
    "phrases": 340,
+   "blog": null
+  },
+  {
+   "date": "2026-12-29",
+   "scouted": 3,
+   "phrases": 363,
    "blog": null
   }
  ]

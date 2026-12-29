@@ -35,7 +35,8 @@
         "description": "Zdecydowanie nie, marsz pozwala bezpiecznie wydłużyć czas spędzony w ruchu bez przeciążania stawów. Dzięki temu dajesz swoim mięśniom i kościom czas na niezbędną adaptację do nowego wysiłku. Pełny poradnik krok po kroku: Bieganie dla początkujących plan na skuteczny start.",
         "img": "pin-3.jpg"
       }
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   {
     "date": "2026-12-07",
@@ -319,5 +320,45 @@
       }
     ],
     "fb": "1492737597254837_122111342679575797"
+  },
+  {
+    "date": "2026-12-29",
+    "ebook": "bieganie",
+    "keyword": "plan biegowy dla początkujących",
+    "seed": "plan biegowy dla początkujących",
+    "slug": "prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze",
+    "score": 10,
+    "title": "Prosty plan biegowy dla początkujących: zacznij mądrze",
+    "source": "biuro",
+    "description": "Szukasz zrównoważonego planu biegowego dla początkujących? Poznaj metodę marszobiegu, dopasuj buty i zacznij biegać bez zadyszki oraz kontuzji!",
+    "pin_title": "Plan biegowy dla początkujących - jak zacząć bez kontuzji",
+    "pin_description": "Plan biegowy dla początkujących to klucz do zbudowania nawyku bez bolesnego zniechęcenia. Poznaj skuteczny marszobieg dla początkujących, dowiedz się, jak dobrać buty do biegania i opanować tempo rozmowy. Rozpocznij swój trening biegowy od zera w bezpieczny sposób. Zapisz na później i zacznij biegać z głową!",
+    "hashtags": [
+      "#bieganie",
+      "#biegamy",
+      "#bieganiedlapoczątkujących",
+      "#marszobieg",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2027-01-01",
+        "title": "Ile razy w tygodniu powinien trenować początkujący biegacz?",
+        "description": "Optymalny plan to 3 treningi w tygodniu z zachowaniem przynajmniej jednego dnia przerwy między nimi. Taki układ daje mięśniom i stawom niezbędny czas na regenerację oraz stopniową adaptację. Pełny poradnik krok po kroku: Prosty plan biegowy dla początkujących: zacznij mądrze.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2027-01-06",
+        "title": "Czy marszobieg naprawdę buduje formę?",
+        "description": "Tak, marszobieg pozwala bezpiecznie spędzić w ruchu 30 minut bez ryzyka przeciążenia stawiów. Z upływem tygodni odcinki marszu są stopniowo zastępowane biegiem, co płynnie doprowadzi Cię do ciągłego biegania. Pełny poradnik krok po kroku: Prosty plan biegowy dla początkujących: zacznij mądrze.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2027-01-12",
+        "title": "Jak prawidłowo dobrać buty do biegania?",
+        "description": "Buty do biegania powinny być wygodne od pierwszego założenia i mieć zapas miejsca z przodu na szerokość kciuka. Najlepiej przymierzać je wieczorem w skarpetach biegowych i wybierać modele z amortyzacją. Pełny poradnik krok po kroku: Prosty plan biegowy dla początkujących: zacznij mądrze.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]

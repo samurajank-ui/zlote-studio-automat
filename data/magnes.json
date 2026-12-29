@@ -743,6 +743,80 @@
     "#praca",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "n": 1,
+   "dest": "narzedzie:poduszka-finansowa",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "poduszka finansowa",
+   "phrase_source": "google",
+   "title": "Poduszka finansowa: darmowy kalkulator dopasowany do Twojej sytuacji",
+   "description": "Zastanawiasz się, ile powinna wynosić Twoja poduszka finansowa? Skorzystaj z darmowego kalkulatora online bez logowania. W 2 minuty sprawdzisz kwotę dopasowaną do Twojej umowy i sytuacji. Zobaczysz, na ile miesięcy wystarczą Twoje oszczędności na niezbędne wydatki oraz kiedy odłożysz planowane pieniądze na czarną godzinę. Zapisz pina na później.",
+   "hook": "Na ile miesięcy wystarczą Twoje oszczędności?",
+   "ai": true,
+   "img": "magnes/2026-12-29/1.jpg",
+   "style": "bottom|accent|stripes|tablet",
+   "link": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-29-1",
+   "dest_title": "Ile powinna wynosić Twoja poduszka finansowa? Policz w 2 minuty",
+   "url": "https://zlotestudio.pl/narzedzia/poduszka-finansowa/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "n": 2,
+   "dest": "lista:oszczedzanie",
+   "kind": "lista",
+   "ebook": "oszczedzanie",
+   "phrase": "oszczędzanie to wyzwanie",
+   "phrase_source": "biuro:pewniaki",
+   "title": "Oszczędzanie to wyzwanie? Pobierz checklistę Start oszczędzania w 7 dni",
+   "description": "Wiesz, że oszczędzanie to wyzwanie, z którym można sobie poradzić krok po kroku? Odbierz materiał: darmowa checklista PDF do wydruku „Start oszczędzania w 7 dni”. To praktyczna checklista na pierwszy tydzień oszczędzania. Pomoże Ci wyliczyć margines, wybrać kwotę startową i zaplanować cele oraz stałe przelewy na subkonto. Zapisz pina na później.",
+   "hook": "Jak ogarnąć oszczędności w pierwszy tydzień?",
+   "ai": true,
+   "img": "magnes/2026-12-29/2.jpg",
+   "style": "bottom|gradient|dots|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-29-2&utm_term=oszczedzanie",
+   "dest_title": "Start oszczędzania w 7 dni",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "n": 3,
+   "dest": "poradnik:przemysliwanie",
+   "kind": "poradnik",
+   "ebook": "przemysliwanie",
+   "phrase": "jak przestać myśleć",
+   "phrase_source": "google",
+   "title": "Jak przestać myśleć w kółko i zatrzymać gonitwę myśli? Poznaj praktyczne techniki",
+   "description": "Zastanawiasz się, jak przestać myśleć o wszystkim w kółko i uspokoić gonitwę myśli przed snem? Przestań przemyśliwać i martwić się na zapas. Kliknij i zajrzyj do środka poradnika PDF: czeka na Ciebie ponad 46 stron, 10 rozdziałów, szablony do wydruku oraz proste techniki, które pomogą Ci zauważyć pętlę myśli i wrócić do działania. Zapisz pina na później.",
+   "hook": "Gonitwa myśli przed snem? Zatrzymaj pętlę w 60 sekund",
+   "ai": true,
+   "img": "magnes/2026-12-29/3.jpg",
+   "style": "quote|cover|circles|straight",
+   "link": "https://zlotestudio.pl/poradnik/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-29-3",
+   "dest_title": "Przestań przemyśliwać",
+   "url": "https://zlotestudio.pl/poradnik/przestan-przemysliwac-jak-wyciszyc-gonitwe-mysli-i-podejmowac-decyzje-spokojniej/",
+   "hashtags": [
+    "#przemyśliwanie",
+    "#gonitwamyśli",
+    "#spokój",
+    "#złotestudio"
+   ]
   }
  ]
 }

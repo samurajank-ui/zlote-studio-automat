@@ -57,6 +57,24 @@
     "due": "2026-12-24",
     "reason": "Biuro · Narzędzia i do pobrania: „plan biegowy dla początkujących” – treść poradnika pokrywa hasło w 100%, Google pokazał nas 1× (pozycja 45), wysoko w podpowiedziach",
     "phrase": "plan biegowy dla początkujących",
-    "validated": true
+    "validated": true,
+    "done": "2026-12-29",
+    "slug": "prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze"
+  },
+  {
+    "ebook": "rozmowa",
+    "keyword": "scenariusz rozmowy kwalifikacyjnej",
+    "source": "google",
+    "added": "2026-12-29",
+    "due": "2026-12-29",
+    "reason": "Google pokazał stronę na to hasło 7× (pozycja 2), a nie mamy o tym artykułu"
+  },
+  {
+    "ebook": "rozmowa",
+    "keyword": "rozmowa kwalifikacyjna przykład",
+    "source": "google",
+    "added": "2026-12-29",
+    "due": "2026-12-29",
+    "reason": "Google pokazał stronę na to hasło 1× (pozycja 7), a nie mamy o tym artykułu"
   }
 ]
