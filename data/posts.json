@@ -799,5 +799,25 @@
     },
     "fetched": "2026-12-29",
     "final": false
+  },
+  {
+    "date": "2026-12-29",
+    "format": "offer",
+    "ebook": "gotowanie",
+    "title": "Tanie gotowanie na cały tydzień",
+    "hook": "Jeden składnik, trzy dania",
+    "style": "makieta-ai|gradient|circles|tablet",
+    "hour": 13,
+    "source": "zapas",
+    "points": [
+      "Rosół → pomidorowa → ryż smażony z mięsem",
+      "Kapusta → leniwe gołąbki → surówka",
+      "Twaróg → pierogi leniwe → twarożek"
+    ],
+    "review": null,
+    "recykling": null,
+    "published_at": "2026-12-29 13:41",
+    "instagram": "18108120395382901",
+    "facebook": "1492737597254837_122112501771575797"
   }
 ]
