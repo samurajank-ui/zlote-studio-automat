@@ -817,6 +817,81 @@
     "#spokój",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "n": 1,
+   "dest": "lista:gotowanie",
+   "kind": "lista",
+   "ebook": "gotowanie",
+   "phrase": "tanie obiady",
+   "phrase_source": "temat",
+   "title": "Tanie obiady – darmowa checklista PDF",
+   "description": "Tanie obiady? Pobierz darmową checklistę „Tydzień taniego gotowania” – krótka lista do wydruku i odhaczania, wyślemy ją na Twój e-mail. Zapisz pina na później.",
+   "hook": "Tydzień taniego gotowania",
+   "ai": false,
+   "img": "magnes/2026-12-30/1.jpg",
+   "style": "top|accent|none|tilt",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-30-1&utm_term=gotowanie",
+   "dest_title": "Tydzień taniego gotowania",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "n": 2,
+   "dest": "narzedzie:ile-godzin-pracy",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "ile godzin pracy w 2027",
+   "phrase_source": "google",
+   "title": "Ile godzin pracy w 2027 – darmowy kalkulator",
+   "description": "Ile godzin pracy w 2027? Policz to w darmowym kalkulatorze Złote Studio: Ile godzin pracy kosztuje nowy telefon? Policz swoje. Bez logowania, wynik od razu, z tabelą do wydruku. Zapisz pina na później.",
+   "hook": "Ile godzin pracy kosztuje nowy telefon? Policz swoje",
+   "ai": false,
+   "img": "magnes/2026-12-30/2.jpg",
+   "style": "top|cover|dots|straight",
+   "link": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-30-2",
+   "dest_title": "Ile godzin pracy kosztuje nowy telefon? Policz swoje",
+   "url": "https://zlotestudio.pl/narzedzia/ile-godzin-pracy/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "n": 3,
+   "dest": "lista:cv",
+   "kind": "lista",
+   "ebook": "cv",
+   "phrase": "cv bez doświadczenia",
+   "phrase_source": "biuro:pewniaki",
+   "title": "CV bez doświadczenia – dopasuj je do ogłoszenia w 20 minut dzięki darmowej checklistzie",
+   "description": "Szykujesz cv bez doświadczenia i nie wiesz, jak się wyróżnić? Odbierz darmową checklistę PDF do wydruku po zapisie na e-mail: „Dopasuj CV do ogłoszenia w 20 minut”. Sprawdź, jak uporządkować umiejętności i użyć języka ogłoszenia bez dopisywania fałszywych informacji. Zapisz pina na później.",
+   "hook": "Jak w 20 minut dopasować swoje CV do ogłoszenia?",
+   "ai": true,
+   "img": "magnes/2026-12-30/3.jpg",
+   "style": "top|gradient|stripes|stack",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-30-3&utm_term=cv",
+   "dest_title": "Dopasuj CV do ogłoszenia w 20 minut",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#cv",
+    "#szukaniepracy",
+    "#praca",
+    "#złotestudio"
+   ]
   }
  ]
 }

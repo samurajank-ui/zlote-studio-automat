@@ -327,8 +327,8 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
-    "final": false,
+    "fetched": "2026-12-30",
+    "final": true,
     "points": [
       "Przeczytaj fragment",
       "Zamknij książkę",
@@ -361,7 +361,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false,
     "points": [
       "Odczekaj dobę przy zakupie ponad 150 zł",
@@ -400,7 +400,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -440,7 +440,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -481,7 +481,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -521,7 +521,7 @@
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -549,20 +549,20 @@
     "instagram": "18050213165841091",
     "facebook": "1492737597254837_122109931257575797",
     "ig": {
-      "reach": 5,
+      "reach": 6,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 9
+      "views": 10
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -585,20 +585,20 @@
     "instagram": "18135658528889254",
     "facebook": "1492737597254837_122110304991575797",
     "ig": {
-      "reach": 5,
+      "reach": 7,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 8
+      "views": 11
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -626,20 +626,20 @@
     "instagram": "18022245518967350",
     "facebook": "1492737597254837_122110643277575797",
     "ig": {
-      "reach": 6,
+      "reach": 7,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 18
+      "views": 19
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -662,19 +662,19 @@
     "instagram": "18011281589794273",
     "facebook": "1880960089821006",
     "ig": {
-      "reach": 131,
+      "reach": 132,
       "saved": 0,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "total_interactions": 1,
-      "views": 142
+      "views": 143
     },
     "fb": {
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -702,20 +702,20 @@
     "instagram": "18140181613669911",
     "facebook": "1492737597254837_122111342487575797",
     "ig": {
-      "reach": 3,
+      "reach": 5,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 14
+      "views": 16
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -743,20 +743,20 @@
     "instagram": "17971537238980774",
     "facebook": "1492737597254837_122111621661575797",
     "ig": {
-      "reach": 2,
+      "reach": 4,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 7
+      "views": 10
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -784,20 +784,20 @@
     "instagram": "17919455544475259",
     "facebook": "1492737597254837_122111905161575797",
     "ig": {
-      "reach": 5,
+      "reach": 7,
       "saved": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "total_interactions": 0,
-      "views": 9
+      "views": 11
     },
     "fb": {
       "shares": 0,
       "reactions": 0,
       "comments": 0
     },
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-30",
     "final": false
   },
   {
@@ -818,6 +818,22 @@
     "recykling": null,
     "published_at": "2026-12-29 13:41",
     "instagram": "18108120395382901",
-    "facebook": "1492737597254837_122112501771575797"
+    "facebook": "1492737597254837_122112501771575797",
+    "ig": {
+      "reach": 3,
+      "saved": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 3
+    },
+    "fb": {
+      "shares": 0,
+      "reactions": 0,
+      "comments": 0
+    },
+    "fetched": "2026-12-30",
+    "final": false
   }
 ]

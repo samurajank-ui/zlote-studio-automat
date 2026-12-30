@@ -3,7 +3,7 @@
     "cv": 9,
     "budzet": 3,
     "nauka": 3,
-    "bieganie": 2,
+    "bieganie": 3,
     "oszczedzanie": 4,
     "stewardessa": 3,
     "przemysliwanie": 2,
@@ -209,13 +209,20 @@
       "ebook": "gotowanie",
       "hook": "Jeden składnik, trzy dania",
       "style": "makieta-ai|gradient|circles|tablet"
+    },
+    {
+      "date": "2026-12-30",
+      "format": "reel",
+      "ebook": "bieganie",
+      "hook": "Zgadnij, co skrócić przy braku czasu?",
+      "style": "bottom|gradient|none|stack"
     }
   ],
   "chunk_index": {
     "cv": 5,
     "budzet": 3,
     "nauka": 3,
-    "bieganie": 2,
+    "bieganie": 3,
     "oszczedzanie": 4,
     "stewardessa": 3,
     "przemysliwanie": 2,
@@ -242,7 +249,8 @@
     ],
     "bieganie": [
       "Jak wybrać pierwsze buty do biegania?",
-      "Siedzisz 8h przy biurku i padasz w biegu?"
+      "Siedzisz 8h przy biurku i padasz w biegu?",
+      "Zgadnij, co skrócić przy braku czasu?"
     ],
     "oszczedzanie": [
       "Nowy rok, nowe oszczędności? Zrób to tak!",
@@ -287,7 +295,8 @@
     ],
     "bieganie": [
       "top|light|stripes|straight",
-      "split|cover|circles|tablet"
+      "split|cover|circles|tablet",
+      "bottom|gradient|none|stack"
     ],
     "oszczedzanie": [
       "quote|accent|none|tablet",

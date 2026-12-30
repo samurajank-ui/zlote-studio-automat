@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "checks": [
   {
    "id": "posty",
@@ -19,14 +19,14 @@
    "id": "blog",
    "name": "Blog",
    "status": "ok",
-   "msg": "Ostatni artykuł 4 dni temu.",
+   "msg": "Ostatni artykuł 1 dni temu.",
    "how": ""
   },
   {
    "id": "biuro",
    "name": "Biuro słów kluczowych",
    "status": "ok",
-   "msg": "340 haseł w banku.",
+   "msg": "363 haseł w banku.",
    "how": ""
   },
   {
@@ -54,7 +54,7 @@
    "id": "gsc",
    "name": "Dane z Google",
    "status": "ok",
-   "msg": "Ostatnie dane z Google 7 dni temu.",
+   "msg": "Ostatnie dane z Google 1 dni temu.",
    "how": ""
   },
   {
@@ -75,7 +75,7 @@
    "id": "u_druk",
    "name": "Warsztat (do druku)",
    "status": "ok",
-   "msg": "3 materiałów, ostatni 5 dni temu.",
+   "msg": "3 materiałów, ostatni 6 dni temu.",
    "how": ""
   },
   {
@@ -90,21 +90,6 @@
  "flags": {},
  "tries": {},
  "plan_seen": [
-  {
-   "date": "2026-12-23",
-   "next": {
-    "f:carousel": "2026-12-23",
-    "e:cv": "2026-12-23",
-    "f:reel": "2026-12-24",
-    "e:oszczedzanie": "2026-12-24",
-    "f:offer": "2026-12-25",
-    "e:budzet": "2026-12-25",
-    "e:stewardessa": "2026-12-26",
-    "f:post": "2026-12-27",
-    "e:gotowanie": "2026-12-27",
-    "e:rozmowa": "2026-12-28"
-   }
-  },
   {
    "date": "2026-12-24",
    "next": {
@@ -174,6 +159,21 @@
     "e:oszczedzanie": "2026-12-31",
     "e:cv": "2027-01-01",
     "e:budzet": "2027-01-02"
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "next": {
+    "f:reel": "2026-12-30",
+    "e:bieganie": "2026-12-30",
+    "f:carousel": "2026-12-31",
+    "e:oszczedzanie": "2026-12-31",
+    "f:offer": "2027-01-01",
+    "e:rozmowa": "2027-01-01",
+    "f:post": "2027-01-02",
+    "e:cv": "2027-01-02",
+    "e:budzet": "2027-01-03",
+    "e:stewardessa": "2027-01-04"
    }
   }
  ],

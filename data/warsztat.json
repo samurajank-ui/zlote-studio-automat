@@ -5,7 +5,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tabela"
   },
   "plan budżetu na pierwsze 30 dni": {
@@ -13,7 +13,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "plan"
   },
   "lista wydatków nieregularnych": {
@@ -21,7 +21,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "lista"
   },
   "tracker oszczędzania do druku": {
@@ -29,7 +29,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tracker"
   },
   "tabela celów oszczędnościowych": {
@@ -37,7 +37,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tabela"
   },
   "lista pytań na rozmowę kwalifikacyjną": {
@@ -45,7 +45,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "lista"
   },
   "tabela aplikacji o pracę do druku": {
@@ -53,7 +53,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tabela"
   },
   "szablon podsumowania zawodowego w cv": {
@@ -61,7 +61,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "karta"
   },
   "plan nauki do egzaminu do druku": {
@@ -69,7 +69,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "plan"
   },
   "tabela powtórek do druku": {
@@ -77,7 +77,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tabela"
   },
   "tracker nauki na miesiąc": {
@@ -85,7 +85,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tracker"
   },
   "plan biegowy dla początkujących do druku": {
@@ -93,7 +93,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "plan"
   },
   "dziennik treningowy do druku": {
@@ -101,7 +101,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tracker"
   },
   "plan przygotowań do rekrutacji na stewardessę": {
@@ -109,7 +109,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "plan"
   },
   "lista rzeczy na assessment day": {
@@ -117,7 +117,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "lista"
   },
   "pytania na rozmowę metoda star": {
@@ -125,7 +125,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "karta"
   },
   "notes zmartwień do druku": {
@@ -133,7 +133,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "karta"
   },
   "tracker spokojnego wieczoru": {
@@ -141,7 +141,7 @@
    "src": "seed",
    "first": "2026-12-18",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tracker"
   },
   "oszczędzanie do druku": {
@@ -164,10 +164,10 @@
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 10,
-   "last": "2026-12-29",
+   "seen": 11,
+   "last": "2026-12-30",
    "rank": 2,
-   "demand": 0.359
+   "demand": 0.346
   },
   "oszczędzanie kopertowe do druku": {
    "ebook": "oszczedzanie",
@@ -342,41 +342,41 @@
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 11,
-   "last": "2026-12-29",
-   "demand": 0.483
+   "seen": 12,
+   "last": "2026-12-30",
+   "demand": 0.471
   },
   "jak zaplanować wydatki domowe": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 11,
-   "last": "2026-12-29",
-   "demand": 0.378
+   "seen": 12,
+   "last": "2026-12-30",
+   "demand": 0.362
   },
   "jak zaplanować wydatki na jedzenie": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 11,
-   "last": "2026-12-29",
-   "demand": 0.567
+   "seen": 12,
+   "last": "2026-12-30",
+   "demand": 0.543
   },
   "jak zaplanować wydatki miesięczne": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-18",
-   "seen": 11,
-   "last": "2026-12-29",
-   "demand": 0.567
+   "seen": 12,
+   "last": "2026-12-30",
+   "demand": 0.543
   },
   "plan biegowy dla początkujących": {
    "ebook": "bieganie",
    "src": "gsc",
    "first": "2026-12-18",
-   "seen": 18,
-   "last": "2026-12-29",
-   "demand": 1.24,
+   "seen": 20,
+   "last": "2026-12-30",
+   "demand": 1.145,
    "impressions": 1,
    "done": "2026-12-24"
   },
@@ -385,7 +385,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "karta"
   },
   "dziennik rekrutacji do druku": {
@@ -393,7 +393,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tabela"
   },
   "plan obiadów na tydzień do druku": {
@@ -401,7 +401,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "plan"
   },
   "lista zakupów na tydzień do druku": {
@@ -409,7 +409,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "lista"
   },
   "spis zamrażarki do druku": {
@@ -417,7 +417,7 @@
    "src": "seed",
    "first": "2026-12-19",
    "seen": 0,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "fmt": "tabela"
   },
   "rozmowa kwalifikacyjna pdf": {
@@ -528,25 +528,25 @@
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-19",
-   "seen": 10,
-   "last": "2026-12-29",
-   "demand": 0.415
+   "seen": 11,
+   "last": "2026-12-30",
+   "demand": 0.394
   },
   "bieganie dla początkujących plan": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-19",
-   "seen": 10,
-   "last": "2026-12-29",
-   "demand": 0.433
+   "seen": 11,
+   "last": "2026-12-30",
+   "demand": 0.429
   },
   "bieganie dla początkujących plan 6 tygodniowy": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-19",
-   "seen": 10,
-   "last": "2026-12-29",
-   "demand": 0.424
+   "seen": 11,
+   "last": "2026-12-30",
+   "demand": 0.42
   },
   "lista zakupów szablon": {
    "ebook": "gotowanie",
@@ -584,8 +584,8 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 0
   },
   "budżet domowy planowanie": {
@@ -600,34 +600,34 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
-   "rank": 3
+   "seen": 4,
+   "last": "2026-12-30",
+   "rank": 2
   },
   "domowy budżet planer wydatków pdf": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
-   "rank": 4
+   "seen": 4,
+   "last": "2026-12-30",
+   "rank": 3
   },
   "domowy budżet planer finansowy do druku za darmo": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
-   "rank": 5,
+   "seen": 4,
+   "last": "2026-12-30",
+   "rank": 4,
    "done": "2026-12-21"
   },
   "planer budżet domowy szablon do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 4,
-   "last": "2026-12-29",
-   "rank": 6
+   "seen": 5,
+   "last": "2026-12-30",
+   "rank": 5
   },
   "plan budżet domowy": {
    "ebook": "budzet",
@@ -641,48 +641,48 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 0
   },
   "budżet domowy szablon do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 1
   },
   "budżet domowy szablon darmowy": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 2
   },
   "budżet domowy szablon google sheets": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 3
   },
   "budżet domowy szablon pdf": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 4
   },
   "pdf budżet domowy szablon do druku": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 8
   },
   "wydatki tabela": {
@@ -721,8 +721,8 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 0
   },
   "wydatki plan": {
@@ -769,9 +769,9 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
-   "rank": 6
+   "seen": 4,
+   "last": "2026-12-30",
+   "rank": 1
   },
   "jak planować wydatki": {
    "ebook": "budzet",
@@ -785,24 +785,24 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 0
   },
   "wydatki weselne lista": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 1
   },
   "wydatki slubne lista": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 2
   },
   "kpo wydatki lista": {
@@ -817,8 +817,8 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 0
   },
   "szablon wydatki domowe": {
@@ -833,121 +833,121 @@
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-20",
-   "seen": 3,
-   "last": "2026-12-29",
+   "seen": 4,
+   "last": "2026-12-30",
    "rank": 3
   },
   "plan treningowy biegowy dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 9,
-   "last": "2026-12-29",
-   "demand": 0.483
+   "seen": 10,
+   "last": "2026-12-30",
+   "demand": 0.471
   },
   "plan biegowy na 10 km dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 9,
-   "last": "2026-12-29",
-   "demand": 0.789
+   "seen": 10,
+   "last": "2026-12-30",
+   "demand": 0.733
   },
   "plan biegowy na 5 km dla początkujących": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 9,
-   "last": "2026-12-29",
-   "demand": 0.608
+   "seen": 10,
+   "last": "2026-12-30",
+   "demand": 0.579
   },
   "plan biegowy dla początkującego": {
    "ebook": "bieganie",
    "src": "biuro",
    "first": "2026-12-20",
-   "seen": 9,
-   "last": "2026-12-29",
-   "demand": 0.567
+   "seen": 10,
+   "last": "2026-12-30",
+   "demand": 0.543
   },
   "przejrzysty budżet domowy szablon arkusza google sheets": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-29",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 8
   },
   "wydatki kpo lista": {
    "ebook": "budzet",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-29",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 3
   },
   "list motywacyjny szablon": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 0
   },
   "list motywacyjny szablon za darmo": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 1
   },
   "list motywacyjny szablon do pobrania": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 3
   },
   "list motywacyjny szablony": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 4
   },
   "list motywacyjny szablon pracuj pl": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
-   "rank": 5
+   "seen": 3,
+   "last": "2026-12-30",
+   "rank": 4
   },
   "list motywacyjny szablon doc": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 7
   },
   "list motywacyjny szablon pdf": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
+   "seen": 3,
+   "last": "2026-12-30",
    "rank": 8
   },
   "list motywacyjny szablon do pobrania za darmo": {
    "ebook": "cv",
    "src": "google",
    "first": "2026-12-21",
-   "seen": 2,
-   "last": "2026-12-22",
-   "rank": 9
+   "seen": 3,
+   "last": "2026-12-30",
+   "rank": 6
   },
   "plan nauki szablon": {
    "ebook": "nauka",
@@ -961,17 +961,17 @@
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-22",
-   "seen": 7,
-   "last": "2026-12-29",
-   "demand": 0.322
+   "seen": 8,
+   "last": "2026-12-30",
+   "demand": 0.314
   },
   "jak zaplanować budżet domowy krok po kroku": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-22",
-   "seen": 7,
-   "last": "2026-12-29",
-   "demand": 0.72
+   "seen": 8,
+   "last": "2026-12-30",
+   "demand": 0.663
   },
   "plan nauki do druku": {
    "ebook": "nauka",
@@ -985,290 +985,386 @@
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.52
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.491
   },
   "jak napisać cv do pracy gotowy wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.539
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.519
   },
   "jak napisać cv wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.6
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.571
   },
   "jak napisac cv po angielsku wzory": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.283
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.28
   },
   "jak napisać cv cv wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.428
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.424
   },
   "jak napisać cv do pracy wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.433
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.429
   },
   "jak napisać cv do pracy gotowy wzór bez zdjęcia": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.424
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.42
   },
   "jak napisać cv gotowy wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.428
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.424
   },
   "jak napisać cv grafika": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.424
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.42
   },
   "jak napisac cv jako licealista": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.283
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.28
   },
   "jak napisać cv o pracę wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.442
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.436
   },
   "jak napisać cv szablon": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.483
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.471
   },
   "jak napisać cv sprzedawca wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.419
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.416
   },
   "jak napisać cv wzór za darmo": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.294
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.29
   },
   "jak napisać cv wzory": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.424
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.42
   },
   "cv bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.65
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.614
   },
   "cv bez doświadczenia wzór do pobrania": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.419
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.397
   },
   "cv bez doświadczenia i wykształcenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.295
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.291
   },
   "cv absolwenta bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.588
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.561
   },
   "jak napisać cv bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.452
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.444
   },
   "cv osoby bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.456
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.448
   },
   "wzór cv osoby bez doświadczenia zawodowego": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.417
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.414
   },
   "pierwsze cv bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.472
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.462
   },
   "cv bez doświadczenia szablon": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.567
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.543
   },
   "cv studenta bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.307
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.302
   },
   "szablon cv bez doświadczenia zawodowego": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.428
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.424
   },
   "cv licealisty bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.289
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.286
   },
   "cv po liceum bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.279
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.277
   },
   "cv dla ucznia bez doświadczenia wzór": {
    "ebook": "cv",
    "src": "biuro",
    "first": "2026-12-26",
-   "seen": 3,
-   "last": "2026-12-29",
-   "demand": 0.278
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.276
   },
   "oszczędzanie to wyzwanie do druku": {
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-29",
-   "seen": 1,
-   "last": "2026-12-29",
-   "demand": 0.396
+   "seen": 2,
+   "last": "2026-12-30",
+   "demand": 0.378
   },
   "notes oszczedzanie to wyzwanie": {
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-29",
-   "seen": 1,
-   "last": "2026-12-29",
-   "demand": 0.394
+   "seen": 2,
+   "last": "2026-12-30",
+   "demand": 0.376
   },
   "planer budżetu domowego": {
    "ebook": "budzet",
    "src": "gsc",
    "first": "2026-12-29",
-   "seen": 2,
-   "last": "2026-12-29",
-   "demand": 0.493,
+   "seen": 4,
+   "last": "2026-12-30",
+   "demand": 0.477,
    "impressions": 1
   },
   "planer budżetu domowego w arkuszach google": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-29",
-   "seen": 1,
-   "last": "2026-12-29",
-   "demand": 0.44
+   "seen": 2,
+   "last": "2026-12-30",
+   "demand": 0.411
   },
   "planer budżetu domowego aplikacja": {
    "ebook": "budzet",
    "src": "biuro",
    "first": "2026-12-29",
-   "seen": 1,
-   "last": "2026-12-29",
-   "demand": 0.443
+   "seen": 2,
+   "last": "2026-12-30",
+   "demand": 0.422
   },
   "plan oszczędzania": {
    "ebook": "oszczedzanie",
    "src": "biuro",
    "first": "2026-12-29",
-   "seen": 1,
-   "last": "2026-12-29",
-   "demand": 0.573
+   "seen": 2,
+   "last": "2026-12-30",
+   "demand": 0.716
   },
   "metoda star przykładowe pytania": {
    "ebook": "rozmowa",
    "src": "biuro",
    "first": "2026-12-29",
+   "seen": 2,
+   "last": "2026-12-30",
+   "demand": 1.573
+  },
+  "plan oszczędzania pieniędzy": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
    "seen": 1,
-   "last": "2026-12-29",
-   "demand": 0.573
+   "last": "2026-12-30",
+   "demand": 0.519
+  },
+  "plan oszczędzania pl": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.483
+  },
+  "plan oszczędzania na emeryturę": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.571
+  },
+  "plan oszczędzania do druku": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.378
+  },
+  "plan oszczędzania 5000": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.418
+  },
+  "plan regularnego oszczędzania zabezpiecz przyszłość": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.584
+  },
+  "plan systematycznego oszczędzania": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.371
+  },
+  "plan systematycznego oszczędzania dla dziecka": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.407
+  },
+  "piekny plan oszczędzania": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.283
+  },
+  "plan regularnego oszczędzania zabezpiecz przyszłość jak odzyskać pieniądze": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.402
+  },
+  "plan regularnego oszczędzania zabezpiecz przyszłość owu": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.411
+  },
+  "plan regularnego.oszczędzania": {
+   "ebook": "oszczedzanie",
+   "src": "biuro",
+   "first": "2026-12-30",
+   "seen": 1,
+   "last": "2026-12-30",
+   "demand": 0.436
   }
  },
  "items": [
@@ -1449,63 +1545,23 @@
    "biuro": 51,
    "gsc": 2,
    "made": null
+  },
+  {
+   "date": "2026-12-30",
+   "asked": 16,
+   "ideas": 170,
+   "biuro": 64,
+   "gsc": 2,
+   "made": null
   }
  ],
  "queue": [
   {
-   "phrase": "pierwsze cv bez doświadczenia wzór",
+   "phrase": "jak napisać cv sprzedawca wzór",
    "ebook": "cv",
    "fmt": "karta",
    "src": "biuro",
-   "score": 1.427,
-   "fit": 1.0
-  },
-  {
-   "phrase": "wyzwanie oszczędzanie do druku",
-   "ebook": "oszczedzanie",
-   "fmt": "tracker",
-   "src": "biuro",
-   "score": 1.355,
-   "fit": 1.0
-  },
-  {
-   "phrase": "cv bez doświadczenia wzór do pobrania",
-   "ebook": "cv",
-   "fmt": "karta",
-   "src": "biuro",
-   "score": 1.143,
-   "fit": 1.0
-  },
-  {
-   "phrase": "jak napisać cv bez doświadczenia wzór",
-   "ebook": "cv",
-   "fmt": "karta",
-   "src": "biuro",
-   "score": 1.139,
-   "fit": 1.0
-  },
-  {
-   "phrase": "jak napisać cv wzór za darmo",
-   "ebook": "cv",
-   "fmt": "karta",
-   "src": "biuro",
-   "score": 1.119,
-   "fit": 1.0
-  },
-  {
-   "phrase": "list motywacyjny szablon",
-   "ebook": "cv",
-   "fmt": "karta",
-   "src": "google",
-   "score": 1.104,
-   "fit": 1.0
-  },
-  {
-   "phrase": "jak napisać cv grafika",
-   "ebook": "cv",
-   "fmt": "plan",
-   "src": "biuro",
-   "score": 1.097,
+   "score": 1.438,
    "fit": 1.0
   },
   {
@@ -1513,31 +1569,7 @@
    "ebook": "cv",
    "fmt": "karta",
    "src": "biuro",
-   "score": 1.093,
-   "fit": 1.0
-  },
-  {
-   "phrase": "plan nauki do druku",
-   "ebook": "nauka",
-   "fmt": "plan",
-   "src": "google",
-   "score": 1.083,
-   "fit": 1.0
-  },
-  {
-   "phrase": "tabela lista zakupów",
-   "ebook": "gotowanie",
-   "fmt": "tabela",
-   "src": "google",
-   "score": 1.071,
-   "fit": 1.0
-  },
-  {
-   "phrase": "cv bez doświadczenia wzór",
-   "ebook": "cv",
-   "fmt": "karta",
-   "src": "biuro",
-   "score": 1.071,
+   "score": 1.402,
    "fit": 1.0
   },
   {
@@ -1545,7 +1577,79 @@
    "ebook": "cv",
    "fmt": "karta",
    "src": "biuro",
-   "score": 1.044,
+   "score": 1.388,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie do druku",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 1.354,
+   "fit": 1.0
+  },
+  {
+   "phrase": "list motywacyjny szablon do pobrania",
+   "ebook": "cv",
+   "fmt": "karta",
+   "src": "google",
+   "score": 1.336,
+   "fit": 1.0
+  },
+  {
+   "phrase": "wyzwanie oszczędzanie do druku",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "biuro",
+   "score": 1.275,
+   "fit": 1.0
+  },
+  {
+   "phrase": "jak napisać cv szablon",
+   "ebook": "cv",
+   "fmt": "karta",
+   "src": "biuro",
+   "score": 1.177,
+   "fit": 1.0
+  },
+  {
+   "phrase": "cv bez doświadczenia szablon",
+   "ebook": "cv",
+   "fmt": "karta",
+   "src": "biuro",
+   "score": 1.109,
+   "fit": 1.0
+  },
+  {
+   "phrase": "jak napisać cv do pracy gotowy wzór za darmo",
+   "ebook": "cv",
+   "fmt": "karta",
+   "src": "biuro",
+   "score": 1.099,
+   "fit": 1.0
+  },
+  {
+   "phrase": "pdf wyzwanie oszczędzanie do druku za darmo",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 1.073,
+   "fit": 1.0
+  },
+  {
+   "phrase": "wyzwanie oszczędzanie do druku za darmo",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 1.071,
+   "fit": 1.0
+  },
+  {
+   "phrase": "oszczędzanie pieniędzy do druku",
+   "ebook": "oszczedzanie",
+   "fmt": "tracker",
+   "src": "google",
+   "score": 1.037,
    "fit": 1.0
   }
  ]

@@ -16,7 +16,7 @@
     "pewniaki"
    ],
    "covered": true,
-   "score": 0.9
+   "score": 0.829
   },
   "jak zacząć oszczędzać pieniądze zapytaj": {
    "ebook": "oszczedzanie",
@@ -33,7 +33,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.733
+   "score": 0.686
   },
   "jak oszczędzać pieniądze blog": {
    "ebook": "oszczedzanie",
@@ -51,7 +51,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.378
+   "score": 0.362
   },
   "jak oszczedzac pieniadze budzet": {
    "ebook": "oszczedzanie",
@@ -69,7 +69,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.322
+   "score": 0.314
   },
   "jak oszczędzać pieniądze budżet domowy": {
    "ebook": "oszczedzanie",
@@ -87,7 +87,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.342
+   "score": 0.336
   },
   "jak oszczedzac pieniadze blog budżet domowy": {
    "ebook": "oszczedzanie",
@@ -105,7 +105,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.26
+   "score": 0.257
   },
   "jak oszczędzać pieniądze budżet domowy excel": {
    "ebook": "oszczedzanie",
@@ -123,7 +123,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.254
+   "score": 0.252
   },
   "jak oszczędzać pieniądze dla dziecka": {
    "ebook": "oszczedzanie",
@@ -141,7 +141,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak oszczędzać pieniądze dla wnuka": {
    "ebook": "oszczedzanie",
@@ -159,7 +159,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.322
+   "score": 0.314
   },
   "jak oszczędzać pieniądze jako nastolatek": {
    "ebook": "oszczedzanie",
@@ -177,7 +177,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.425
+   "score": 0.407
   },
   "jak oszczedzac pieniadze kalkulator kredytowy": {
    "ebook": "oszczedzanie",
@@ -195,7 +195,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.413
+   "score": 0.396
   },
   "jak oszczędzać pieniądze kalkulator kredytu hipotecznego": {
    "ebook": "oszczedzanie",
@@ -213,7 +213,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.453
+   "score": 0.434
   },
   "jak oszczędzać pieniądze kalkulator": {
    "ebook": "oszczedzanie",
@@ -231,7 +231,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.3
+   "score": 0.295
   },
   "jak oszczędzać pieniądze książka": {
    "ebook": "oszczedzanie",
@@ -249,7 +249,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak oszczędzać pieniądze kiedy podróżujesz po angielsku": {
    "ebook": "oszczedzanie",
@@ -267,7 +267,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.26
+   "score": 0.257
   },
   "jak oszczędzać pieniądze konta oszczędnościowe": {
    "ebook": "oszczedzanie",
@@ -285,7 +285,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.425
+   "score": 0.421
   },
   "jak oszczędzać pieniądze kredyt hipoteczny": {
    "ebook": "oszczedzanie",
@@ -303,7 +303,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "jak oszczedzac pieniadze kalkulator kredytu": {
    "ebook": "oszczedzanie",
@@ -321,7 +321,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.314
+   "score": 0.312
   },
   "jak oszczedzac pieniadze kalkulator kredyt hipoteczny": {
    "ebook": "oszczedzanie",
@@ -339,7 +339,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.337
+   "score": 0.334
   },
   "jak oszczedzac pieniadze kalkulator nadpłaty": {
    "ebook": "oszczedzanie",
@@ -357,7 +357,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.208
+   "score": 0.207
   },
   "jak oszczędzać pieniądze michał szafrański": {
    "ebook": "oszczedzanie",
@@ -375,7 +375,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.271
   },
   "jak oszczędzać pieniądze metoda 10 20 50": {
    "ebook": "oszczedzanie",
@@ -393,7 +393,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.322
+   "score": 0.314
   },
   "jak oszczędzać pieniądze na emeryturę": {
    "ebook": "oszczedzanie",
@@ -411,7 +411,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak oszczędzić pieniadze na jedzeniu": {
    "ebook": "oszczedzanie",
@@ -429,7 +429,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "jak oszczędzać pieniądze na zakupach": {
    "ebook": "oszczedzanie",
@@ -447,7 +447,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "jak oszczędzać pieniądze na koncie": {
    "ebook": "oszczedzanie",
@@ -465,7 +465,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "jak oszczędzać pieniądze na mieszkanie": {
    "ebook": "oszczedzanie",
@@ -483,7 +483,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.429
   },
   "jak oszczędzać pieniądze nadpłata kredytu": {
    "ebook": "oszczedzanie",
@@ -501,7 +501,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.321
+   "score": 0.318
   },
   "jak oszczędzać pieniądze na co dzień": {
    "ebook": "oszczedzanie",
@@ -518,7 +518,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak oszczędzać pieniądze na przyszłość dziecka": {
    "ebook": "oszczedzanie",
@@ -536,7 +536,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak oszczędzać pieniądze przy małych zarobkach": {
    "ebook": "oszczedzanie",
@@ -554,7 +554,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.453
+   "score": 0.434
   },
   "jak oszczędzać pieniądze ppk": {
    "ebook": "oszczedzanie",
@@ -572,7 +572,7 @@
     "sezon"
    ],
    "covered": true,
-   "score": 0.483
+   "score": 0.471
   },
   "jak oszczędzać pieniądze podcast": {
    "ebook": "oszczedzanie",
@@ -590,7 +590,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.292
+   "score": 0.288
   },
   "jak oszczedzac pieniadze pstryk": {
    "ebook": "oszczedzanie",
@@ -608,7 +608,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak oszczędzać pieniądze po angielsku": {
    "ebook": "oszczedzanie",
@@ -626,7 +626,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.285
+   "score": 0.283
   },
   "jak oszczędzać pieniądze plakat": {
    "ebook": "oszczedzanie",
@@ -643,7 +643,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.28
   },
   "jak oszczędzać pieniądze ranking lokat": {
    "ebook": "oszczedzanie",
@@ -661,7 +661,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.425
+   "score": 0.407
   },
   "jak oszczędzać pieniądze ranking kont oszczędnościowych": {
    "ebook": "oszczedzanie",
@@ -679,7 +679,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.362
+   "score": 0.354
   },
   "jak oszczedzac pieniadze ranking": {
    "ebook": "oszczedzanie",
@@ -697,7 +697,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.3
+   "score": 0.295
   },
   "jak oszczedzac pieniadze ranking kont": {
    "ebook": "oszczedzanie",
@@ -715,7 +715,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.342
+   "score": 0.336
   },
   "jak oszczędzać pieniądze szafrański": {
    "ebook": "oszczedzanie",
@@ -733,7 +733,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.378
+   "score": 0.362
   },
   "jak oszczędzać pieniądze szablon": {
    "ebook": "oszczedzanie",
@@ -751,7 +751,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "jak oszczedzac pieniadze sposoby": {
    "ebook": "oszczedzanie",
@@ -768,7 +768,7 @@
     "sezon"
    ],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "jak zaplanować wydatki domowe": {
    "ebook": "budzet",
@@ -785,7 +785,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.378
+   "score": 0.362
   },
   "jak zaplanować wydatki na jedzenie": {
    "ebook": "budzet",
@@ -802,7 +802,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak zaplanować wydatki miesięczne": {
    "ebook": "budzet",
@@ -819,7 +819,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "początki biegania": {
    "ebook": "bieganie",
@@ -840,7 +840,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.83
+   "score": 0.818
   },
   "początki biegania jak zacząć": {
    "ebook": "bieganie",
@@ -864,7 +864,7 @@
     "pewniaki"
    ],
    "covered": true,
-   "score": 1.744
+   "score": 1.62
   },
   "bieganie początkujący": {
    "ebook": "bieganie",
@@ -885,7 +885,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.657
+   "score": 0.645
   },
   "plan biegowy dla początkujących": {
    "ebook": "bieganie",
@@ -908,8 +908,8 @@
     "narzedziowe",
     "pewniaki"
    ],
-   "covered": false,
-   "score": 1.24
+   "covered": true,
+   "score": 1.145
   },
   "trening biegacza poczatkujacy": {
    "ebook": "bieganie",
@@ -942,7 +942,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.269
+   "score": 0.26
   },
   "początki biegania jaki dystans": {
    "ebook": "bieganie",
@@ -956,7 +956,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.664
+   "score": 0.626
   },
   "początki biegania na bieżni": {
    "ebook": "bieganie",
@@ -970,7 +970,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.683
+   "score": 0.643
   },
   "poczatki biegania wysokie tętno": {
    "ebook": "bieganie",
@@ -984,7 +984,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.297
+   "score": 0.283
   },
   "poczatki biegania bol kolan": {
    "ebook": "bieganie",
@@ -996,11 +996,9 @@
    ],
    "rel": 0.67,
    "intent": "temat",
-   "strategies": [
-    "pewniaki"
-   ],
+   "strategies": [],
    "covered": false,
-   "score": 0.503
+   "score": 0.469
   },
   "bieganie początkujący tempo": {
    "ebook": "bieganie",
@@ -1014,7 +1012,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "bieganie poczatkujacy plan": {
    "ebook": "bieganie",
@@ -1030,7 +1028,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.415
+   "score": 0.394
   },
   "bieganie dla początkujących": {
    "ebook": "bieganie",
@@ -1044,7 +1042,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.442
+   "score": 0.436
   },
   "bieganie dla początkujących plan": {
    "ebook": "bieganie",
@@ -1060,7 +1058,7 @@
     "narzedziowe"
    ],
    "covered": true,
-   "score": 0.433
+   "score": 0.429
   },
   "bieganie dla początkujących aplikacja": {
    "ebook": "bieganie",
@@ -1074,7 +1072,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "bieganie dla początkujących plan 6 tygodniowy": {
    "ebook": "bieganie",
@@ -1090,7 +1088,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "bieganie dla początkujących książka": {
    "ebook": "bieganie",
@@ -1104,7 +1102,7 @@
    "intent": "zakup",
    "strategies": [],
    "covered": false,
-   "score": 0.281
+   "score": 0.279
   },
   "bieganie dla początkujących i zaawansowanych": {
    "ebook": "bieganie",
@@ -1118,7 +1116,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.279
+   "score": 0.277
   },
   "bieganie dla początkujących otyłych": {
    "ebook": "bieganie",
@@ -1132,7 +1130,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "plan treningowy biegowy dla początkujących": {
    "ebook": "bieganie",
@@ -1148,7 +1146,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "plan biegowy na 10 km dla początkujących": {
    "ebook": "bieganie",
@@ -1163,8 +1161,8 @@
    "strategies": [
     "narzedziowe"
    ],
-   "covered": false,
-   "score": 0.789
+   "covered": true,
+   "score": 0.733
   },
   "plan biegowy na 5 km dla początkujących": {
    "ebook": "bieganie",
@@ -1179,8 +1177,8 @@
    "strategies": [
     "narzedziowe"
    ],
-   "covered": false,
-   "score": 0.608
+   "covered": true,
+   "score": 0.579
   },
   "plan biegowy dla początkującego": {
    "ebook": "bieganie",
@@ -1195,8 +1193,8 @@
    "strategies": [
     "narzedziowe"
    ],
-   "covered": false,
-   "score": 0.567
+   "covered": true,
+   "score": 0.543
   },
   "plan biegowy dla srednio zaawansowanych": {
    "ebook": "bieganie",
@@ -1212,7 +1210,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.271
   },
   "trening biegacza początkujący": {
    "ebook": "bieganie",
@@ -1226,7 +1224,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "poduszka finansowa ile powinna wynosić": {
    "ebook": "budzet",
@@ -1242,7 +1240,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 1.233
+   "score": 1.114
   },
   "jak zbudować poduszkę finansową": {
    "ebook": "budzet",
@@ -1259,7 +1257,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 0.9
+   "score": 0.829
   },
   "jak szybko zbudowac poduszke finansowa": {
    "ebook": "budzet",
@@ -1275,7 +1273,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.488
+   "score": 0.461
   },
   "jak zrobić budżet domowy": {
    "ebook": "budzet",
@@ -1292,7 +1290,7 @@
     "pewniaki"
    ],
    "covered": true,
-   "score": 0.983
+   "score": 0.9
   },
   "jak zrobić budżet domowy w excelu": {
    "ebook": "budzet",
@@ -1308,7 +1306,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 1.05
+   "score": 0.943
   },
   "wyzwanie oszczędzanie": {
    "ebook": "oszczedzanie",
@@ -1331,7 +1329,7 @@
     "luka"
    ],
    "covered": true,
-   "score": 1.26
+   "score": 1.229
   },
   "wyzwanie oszczędzanie do druku za darmo": {
    "ebook": "oszczedzanie",
@@ -1347,7 +1345,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.367
+   "score": 0.343
   },
   "wyzwanie oszczędzanie do druku": {
    "ebook": "oszczedzanie",
@@ -1363,7 +1361,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.359
+   "score": 0.346
   },
   "wyzwanie oszczędzanie karty": {
    "ebook": "oszczedzanie",
@@ -1377,7 +1375,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.6
+   "score": 0.571
   },
   "wyzwanie oszczędzanie 5000": {
    "ebook": "oszczedzanie",
@@ -1391,7 +1389,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.424
+   "score": 0.42
   },
   "wyzwanie oszczędzanie skarbonka": {
    "ebook": "oszczedzanie",
@@ -1405,7 +1403,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.588
+   "score": 0.561
   },
   "wyzwanie oszczędzanie 10000": {
    "ebook": "oszczedzanie",
@@ -1419,7 +1417,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.417
+   "score": 0.414
   },
   "wyzwanie oszczędzanie dla dzieci": {
    "ebook": "oszczedzanie",
@@ -1433,7 +1431,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "wyzwanie oszczędzanie 100 dni": {
    "ebook": "oszczedzanie",
@@ -1447,7 +1445,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.433
+   "score": 0.429
   },
   "oszczędzanie do wyzwanie": {
    "ebook": "oszczedzanie",
@@ -1462,7 +1460,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.483
+   "score": 0.471
   },
   "wyzwanie oszczędzanie konkurs": {
    "ebook": "oszczedzanie",
@@ -1476,7 +1474,7 @@
    "intent": "zakup",
    "strategies": [],
    "covered": false,
-   "score": 0.322
+   "score": 0.314
   },
   "wyzwanie oszczędzanie 100 kopert": {
    "ebook": "oszczedzanie",
@@ -1490,7 +1488,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "kartki wyzwanie oszczędzanie": {
    "ebook": "oszczedzanie",
@@ -1504,7 +1502,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.294
+   "score": 0.29
   },
   "wyzwanie na oszczedzanie": {
    "ebook": "oszczedzanie",
@@ -1518,7 +1516,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.567
+   "score": 0.543
   },
   "notes wyzwanie oszczedzanie": {
    "ebook": "oszczedzanie",
@@ -1532,7 +1530,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.322
+   "score": 0.314
   },
   "wyzwanie oszczędzanie pinterest": {
    "ebook": "oszczedzanie",
@@ -1546,7 +1544,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "wyzwanie oszczedzanie skarbonka wykreślanka": {
    "ebook": "oszczedzanie",
@@ -1560,7 +1558,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.488
+   "score": 0.461
   },
   "wyzwanie oszczędzanie segregator": {
    "ebook": "oszczedzanie",
@@ -1574,7 +1572,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "budżet domowy krok po kroku": {
    "ebook": "budzet",
@@ -1590,7 +1588,7 @@
     "pewniaki"
    ],
    "covered": true,
-   "score": 1.4
+   "score": 1.257
   },
   "domowy budżet krok po kroku praktyczny przewodnik finansowy": {
    "ebook": "budzet",
@@ -1604,7 +1602,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.821
+   "score": 0.745
   },
   "jak zaplanować budżet domowy krok po kroku": {
    "ebook": "budzet",
@@ -1620,7 +1618,7 @@
     "narzedziowe"
    ],
    "covered": true,
-   "score": 0.72
+   "score": 0.663
   },
   "jak kontrolować wydatki": {
    "ebook": "budzet",
@@ -1634,7 +1632,7 @@
    "intent": "pytanie",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak kontrolować wydatki domowe": {
    "ebook": "budzet",
@@ -1650,7 +1648,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.614
   },
   "jak kontrolować wydatki excel": {
    "ebook": "budzet",
@@ -1666,7 +1664,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak kontrolować swoje wydatki": {
    "ebook": "budzet",
@@ -1682,7 +1680,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.608
+   "score": 0.579
   },
   "jak zacząć kontrolować wydatki": {
    "ebook": "budzet",
@@ -1698,7 +1696,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.6
+   "score": 0.571
   },
   "jak oszczędzać przy niskich zarobkach": {
    "ebook": "budzet",
@@ -1715,7 +1713,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 1.4
+   "score": 1.257
   },
   "wspólny budżet w związku": {
    "ebook": "budzet",
@@ -1731,7 +1729,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 1.067
+   "score": 0.971
   },
   "jak napisać cv": {
    "ebook": "cv",
@@ -1745,7 +1743,7 @@
    "intent": "pytanie",
    "strategies": [],
    "covered": true,
-   "score": 0.567
+   "score": 0.543
   },
   "jak napisać cv do pracy gotowy wzór za darmo": {
    "ebook": "cv",
@@ -1761,7 +1759,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.52
+   "score": 0.491
   },
   "jak napisać cv do pracy gotowy wzór": {
    "ebook": "cv",
@@ -1777,7 +1775,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.539
+   "score": 0.519
   },
   "jak napisać cv do pracy": {
    "ebook": "cv",
@@ -1793,7 +1791,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.497
+   "score": 0.483
   },
   "jak napisać cv wzór": {
    "ebook": "cv",
@@ -1809,7 +1807,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.6
+   "score": 0.571
   },
   "jak napisać cv ręcznie": {
    "ebook": "cv",
@@ -1825,7 +1823,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.297
+   "score": 0.283
   },
   "jak napisać cv na telefonie": {
    "ebook": "cv",
@@ -1841,7 +1839,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.591
+   "score": 0.563
   },
   "jak napisać cv na kartce": {
    "ebook": "cv",
@@ -1857,7 +1855,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.252
+   "score": 0.245
   },
   "jak napisać cv za darmo": {
    "ebook": "cv",
@@ -1873,7 +1871,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.293
+   "score": 0.279
   },
   "jak napisać cv bez doświadczenia": {
    "ebook": "cv",
@@ -1889,7 +1887,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.733
+   "score": 0.686
   },
   "jak napisać cv ai": {
    "ebook": "cv",
@@ -1905,7 +1903,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.567
+   "score": 0.543
   },
   "jak napisać cv ania kubica": {
    "ebook": "cv",
@@ -1921,7 +1919,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.161
+   "score": 0.157
   },
   "jak napisać cv absolwenta liceum": {
    "ebook": "cv",
@@ -1937,7 +1935,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak napisać atrakcyjne cv": {
    "ebook": "cv",
@@ -1953,7 +1951,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać aktualne cv": {
    "ebook": "cv",
@@ -1969,7 +1967,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.429
   },
   "jak napisać cv po angielsku": {
    "ebook": "cv",
@@ -1985,7 +1983,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.595
+   "score": 0.567
   },
   "jak napisac cv po angielsku wzory": {
    "ebook": "cv",
@@ -2001,7 +1999,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.28
   },
   "jak napisać cv pod ats": {
    "ebook": "cv",
@@ -2017,7 +2015,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.476
+   "score": 0.465
   },
   "jak napisać cv z ai": {
    "ebook": "cv",
@@ -2033,7 +2031,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.502
+   "score": 0.487
   },
   "jak napisac cv przez ai": {
    "ebook": "cv",
@@ -2049,7 +2047,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.417
+   "score": 0.414
   },
   "jak napisać cv bez doświadczenia i wykształcenia": {
    "ebook": "cv",
@@ -2065,7 +2063,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.595
+   "score": 0.567
   },
   "jak napisać cv bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -2081,7 +2079,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.523
+   "score": 0.505
   },
   "jak napisać cv bez doświadczenia po liceum": {
    "ebook": "cv",
@@ -2097,7 +2095,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.376
+   "score": 0.36
   },
   "jak napisac cv bez zadnego doswiadczenia": {
    "ebook": "cv",
@@ -2113,7 +2111,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.143
+   "score": 0.142
   },
   "jak napisać cv biznes i zarządzanie": {
    "ebook": "cv",
@@ -2129,7 +2127,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.143
+   "score": 0.141
   },
   "jak napisać cv bez wykształcenia": {
    "ebook": "cv",
@@ -2145,7 +2143,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv bez zdjęcia": {
    "ebook": "cv",
@@ -2161,7 +2159,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "jak napisać cv bez worda": {
    "ebook": "cv",
@@ -2177,7 +2175,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisać cv bedac uczniem bez doświadczenia": {
    "ebook": "cv",
@@ -2193,7 +2191,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.208
+   "score": 0.207
   },
   "jak napisać cv canva": {
    "ebook": "cv",
@@ -2209,7 +2207,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.271
   },
   "jak napisać cv chatgpt": {
    "ebook": "cv",
@@ -2225,7 +2223,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "jak napisać cv co powinno zawierać": {
    "ebook": "cv",
@@ -2241,7 +2239,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.511
+   "score": 0.495
   },
   "jak napisać ciekawe cv": {
    "ebook": "cv",
@@ -2257,7 +2255,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać cv z chatem gpt": {
    "ebook": "cv",
@@ -2273,7 +2271,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.244
+   "score": 0.238
   },
   "jak napisać cv cv wzór": {
    "ebook": "cv",
@@ -2289,7 +2287,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "jak napisać cv cv": {
    "ebook": "cv",
@@ -2305,7 +2303,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać w cv praca do chwili obecnej": {
    "ebook": "cv",
@@ -2321,7 +2319,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.316
+   "score": 0.313
   },
   "jak napisac w cv ze lubie czytac ksiazki": {
    "ebook": "cv",
@@ -2337,7 +2335,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisać cos do cv": {
    "ebook": "cv",
@@ -2353,7 +2351,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.417
+   "score": 0.414
   },
   "jak napisać cv do pierwszej pracy": {
    "ebook": "cv",
@@ -2369,7 +2367,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "jak napisać cv do pracy wzór": {
    "ebook": "cv",
@@ -2385,7 +2383,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.429
   },
   "jak napisać cv do pracy w sklepie": {
    "ebook": "cv",
@@ -2401,7 +2399,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "jak napisać cv do pracy gotowy wzór bez zdjęcia": {
    "ebook": "cv",
@@ -2417,7 +2415,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv do wojska": {
    "ebook": "cv",
@@ -2433,7 +2431,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.21
+   "score": 0.209
   },
   "jak napisać cv doradztwo zawodowe": {
    "ebook": "cv",
@@ -2449,7 +2447,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.419
+   "score": 0.416
   },
   "jak napisać cv do nowej pracy": {
    "ebook": "cv",
@@ -2465,7 +2463,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.417
+   "score": 0.414
   },
   "jak napisać cv gdy nie ma się doświadczenia": {
    "ebook": "cv",
@@ -2481,7 +2479,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak napisać cv genially": {
    "ebook": "cv",
@@ -2497,7 +2495,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "jak napisać cv gdy nigdy nie pracowałam": {
    "ebook": "cv",
@@ -2513,7 +2511,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak napisać cv gotowe wzory za darmo": {
    "ebook": "cv",
@@ -2529,7 +2527,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać cv gdy nadal sie pracuje": {
    "ebook": "cv",
@@ -2545,7 +2543,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.289
+   "score": 0.286
   },
   "jak napisać cv gotowy wzór": {
    "ebook": "cv",
@@ -2561,7 +2559,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "jak napisać cv grafika": {
    "ebook": "cv",
@@ -2577,7 +2575,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisac cv i gdzie": {
    "ebook": "cv",
@@ -2593,7 +2591,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "jak napisac cv do gastronomii": {
    "ebook": "cv",
@@ -2609,7 +2607,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisac cv w google docs": {
    "ebook": "cv",
@@ -2625,7 +2623,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.139
+   "score": 0.138
   },
   "jak napisać cv jako student": {
    "ebook": "cv",
@@ -2641,7 +2639,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.378
+   "score": 0.362
   },
   "jak napisać cv jeśli nie mam doświadczenia zawodowego": {
    "ebook": "cv",
@@ -2657,7 +2655,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "jak napisać cv jako uczeń": {
    "ebook": "cv",
@@ -2673,7 +2671,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak napisac cv jako osoba niepelnoletnia": {
    "ebook": "cv",
@@ -2689,7 +2687,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisac cv jesli nigdzie nie pracowałem": {
    "ebook": "cv",
@@ -2705,7 +2703,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.217
+   "score": 0.214
   },
   "jak napisac cv jako nastolatek": {
    "ebook": "cv",
@@ -2721,7 +2719,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.285
+   "score": 0.283
   },
   "jak napisac cv jako licealista": {
    "ebook": "cv",
@@ -2737,7 +2735,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.28
   },
   "jak napisać cv jako pomoc do przedszkola": {
    "ebook": "cv",
@@ -2753,7 +2751,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "jak napisac cv jako osoba bez doswiadczenia": {
    "ebook": "cv",
@@ -2769,7 +2767,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisać cv jako uczeń liceum": {
    "ebook": "cv",
@@ -2785,7 +2783,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.208
+   "score": 0.207
   },
   "jak napisać cv krok po kroku": {
    "ebook": "cv",
@@ -2801,7 +2799,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.189
+   "score": 0.181
   },
   "jak napisać cv klasa 8": {
    "ebook": "cv",
@@ -2817,7 +2815,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "jak napisać cv klasa 8 genially": {
    "ebook": "cv",
@@ -2833,7 +2831,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.152
+   "score": 0.149
   },
   "jak napisać cv kiedy nie ma się doświadczenia zawodowego": {
    "ebook": "cv",
@@ -2849,7 +2847,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.608
+   "score": 0.579
   },
   "jak napisać cv kasjer sprzedawca": {
    "ebook": "cv",
@@ -2865,7 +2863,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.289
+   "score": 0.286
   },
   "jak napisać cv kreator": {
    "ebook": "cv",
@@ -2881,7 +2879,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "jak napisać cv kierowcy": {
    "ebook": "cv",
@@ -2897,7 +2895,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv kierowca tira": {
    "ebook": "cv",
@@ -2913,7 +2911,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.281
+   "score": 0.279
   },
   "jak napisac cv kucharz": {
    "ebook": "cv",
@@ -2929,7 +2927,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisać cv klauzula": {
    "ebook": "cv",
@@ -2945,7 +2943,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.417
+   "score": 0.414
   },
   "jak napisać cv mając 16 lat": {
    "ebook": "cv",
@@ -2961,7 +2959,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.283
+   "score": 0.271
   },
   "jak napisac cv majac 17 lat": {
    "ebook": "cv",
@@ -2977,7 +2975,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "jak napisać cv mechanik samochodowy": {
    "ebook": "cv",
@@ -2993,7 +2991,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.152
+   "score": 0.149
   },
   "jak napisac cv magazyniera": {
    "ebook": "cv",
@@ -3009,7 +3007,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "jak napisać cv mailem": {
    "ebook": "cv",
@@ -3025,7 +3023,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.429
   },
   "jak napisać cv maturzysty": {
    "ebook": "cv",
@@ -3041,7 +3039,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.214
+   "score": 0.212
   },
   "jak napisać maila cv": {
    "ebook": "cv",
@@ -3057,7 +3055,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.212
+   "score": 0.21
   },
   "jak napisac mocne cv": {
    "ebook": "cv",
@@ -3073,7 +3071,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "jak napisać cv nie mając doświadczenia": {
    "ebook": "cv",
@@ -3089,7 +3087,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.279
+   "score": 0.277
   },
   "jak napisać cv opiekun medyczny": {
    "ebook": "cv",
@@ -3105,7 +3103,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "jak napisać cv na telefonie za darmo": {
    "ebook": "cv",
@@ -3121,7 +3119,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak napisać cv na komputerze": {
    "ebook": "cv",
@@ -3137,7 +3135,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "jak napisać cv na laptopie": {
    "ebook": "cv",
@@ -3153,7 +3151,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.217
+   "score": 0.214
   },
   "jak napisać cv na maila": {
    "ebook": "cv",
@@ -3169,7 +3167,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.214
+   "score": 0.212
   },
   "jak napisać cv o pracę": {
    "ebook": "cv",
@@ -3185,7 +3183,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak napisać cv odręcznie": {
    "ebook": "cv",
@@ -3201,7 +3199,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "jak napisać cv o przyjęcie do pracy": {
    "ebook": "cv",
@@ -3217,7 +3215,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "jak napisać cv o pracę wzór": {
    "ebook": "cv",
@@ -3233,7 +3231,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "jak napisać cv online za darmo": {
    "ebook": "cv",
@@ -3249,7 +3247,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.144
+   "score": 0.143
   },
   "jak napisać cv osoby która nigdy nie pracowała": {
    "ebook": "cv",
@@ -3265,7 +3263,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.342
+   "score": 0.339
   },
   "jak napisać cv opiekunka osób starszych": {
    "ebook": "cv",
@@ -3281,7 +3279,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.318
+   "score": 0.315
   },
   "jak napisać cv osoby niepełnoletniej": {
    "ebook": "cv",
@@ -3297,7 +3295,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.281
+   "score": 0.279
   },
   "jak napisać cv online": {
    "ebook": "cv",
@@ -3313,7 +3311,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisać cv osoby uczącej się": {
    "ebook": "cv",
@@ -3329,7 +3327,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "jak napisać cv przykład": {
    "ebook": "cv",
@@ -3345,7 +3343,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "jak napisać cv po polsku": {
    "ebook": "cv",
@@ -3361,7 +3359,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać cv po niemiecku": {
    "ebook": "cv",
@@ -3377,7 +3375,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.217
+   "score": 0.214
   },
   "jak napisać cv po szkole średniej": {
    "ebook": "cv",
@@ -3393,7 +3391,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "jak napisać cv pod ai": {
    "ebook": "cv",
@@ -3409,7 +3407,7 @@
     "pytania"
    ],
    "covered": true,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv po szkole branżowej": {
    "ebook": "cv",
@@ -3425,7 +3423,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.419
+   "score": 0.416
   },
   "jak napisać cv po długiej przerwie": {
    "ebook": "cv",
@@ -3441,7 +3439,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "jak napisac cv recznie wzor": {
    "ebook": "cv",
@@ -3457,7 +3455,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.161
+   "score": 0.157
   },
   "jak napisać cv rejestratorka medyczna": {
    "ebook": "cv",
@@ -3473,7 +3471,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.152
+   "score": 0.149
   },
   "jak napisać cv reddit": {
    "ebook": "cv",
@@ -3489,7 +3487,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać cv rodo": {
    "ebook": "cv",
@@ -3505,7 +3503,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.217
+   "score": 0.214
   },
   "jak napisać cv do rossmanna": {
    "ebook": "cv",
@@ -3521,7 +3519,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.214
+   "score": 0.212
   },
   "jak napisać cv pierwszy raz": {
    "ebook": "cv",
@@ -3537,7 +3535,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv do rekrutacji wewnętrznej": {
    "ebook": "cv",
@@ -3553,7 +3551,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.281
+   "score": 0.279
   },
   "jak napisać cv od razu po szkole": {
    "ebook": "cv",
@@ -3569,7 +3567,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.419
+   "score": 0.416
   },
   "jak napisac cv do restauracji": {
    "ebook": "cv",
@@ -3585,7 +3583,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.208
+   "score": 0.207
   },
   "jak napisać cv scenariusz lekcji": {
    "ebook": "cv",
@@ -3601,7 +3599,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.189
+   "score": 0.181
   },
   "jak napisać cv szablon": {
    "ebook": "cv",
@@ -3617,7 +3615,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "jak napisać cv sprzedawca kasjer": {
    "ebook": "cv",
@@ -3633,7 +3631,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "jak napisać cv student": {
    "ebook": "cv",
@@ -3649,7 +3647,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać cv szkoła podstawowa": {
    "ebook": "cv",
@@ -3665,7 +3663,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.289
+   "score": 0.286
   },
   "jak napisać cv sprzątaczka": {
    "ebook": "cv",
@@ -3681,7 +3679,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.214
+   "score": 0.212
   },
   "jak napisać cv studia w trakcie": {
    "ebook": "cv",
@@ -3697,7 +3695,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv sztuczna inteligencja": {
    "ebook": "cv",
@@ -3713,7 +3711,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.281
+   "score": 0.279
   },
   "jak napisać cv sprzedawca wzór": {
    "ebook": "cv",
@@ -3729,7 +3727,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.419
+   "score": 0.416
   },
   "jak napisać cv sciaga": {
    "ebook": "cv",
@@ -3745,7 +3743,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.208
+   "score": 0.207
   },
   "jak napisać cv wzór za darmo": {
    "ebook": "cv",
@@ -3761,7 +3759,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.294
+   "score": 0.29
   },
   "jak napisać cv w telefonie za darmo": {
    "ebook": "cv",
@@ -3777,7 +3775,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.285
+   "score": 0.283
   },
   "jak napisać cv wzory": {
    "ebook": "cv",
@@ -3793,7 +3791,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv w telefonie": {
    "ebook": "cv",
@@ -3809,7 +3807,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "jak napisać cv w canva": {
    "ebook": "cv",
@@ -3825,7 +3823,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "jak napisac cv z chatgpt": {
    "ebook": "cv",
@@ -3841,7 +3839,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "jak napisać cv ze zdjęciem": {
    "ebook": "cv",
@@ -3857,7 +3855,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.433
+   "score": 0.429
   },
   "jak napisać cv z małym doświadczeniem": {
    "ebook": "cv",
@@ -3873,7 +3871,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.285
+   "score": 0.283
   },
   "jak napisać cv za pomocą ai": {
    "ebook": "cv",
@@ -3889,7 +3887,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak napisać cv z wykształceniem podstawowym": {
    "ebook": "cv",
@@ -3905,7 +3903,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "jak napisać cv z orzeczeniem o niepełnosprawności": {
    "ebook": "cv",
@@ -3921,7 +3919,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.14
+   "score": 0.139
   },
   "jak napisać cv zaraz po szkole": {
    "ebook": "cv",
@@ -3937,7 +3935,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "czy mozna napisac cv na telefonie": {
    "ebook": "cv",
@@ -3953,7 +3951,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.378
+   "score": 0.362
   },
   "czy można napisać cv ręcznie": {
    "ebook": "cv",
@@ -3969,7 +3967,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.161
+   "score": 0.157
   },
   "czy można napisać cv odręcznie": {
    "ebook": "cv",
@@ -3985,7 +3983,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.152
+   "score": 0.149
   },
   "czy mozna napisac cv w wordzie": {
    "ebook": "cv",
@@ -4001,7 +3999,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.147
+   "score": 0.145
   },
   "co napisać cv": {
    "ebook": "cv",
@@ -4015,7 +4013,7 @@
    "intent": "pytanie",
    "strategies": [],
    "covered": true,
-   "score": 0.567
+   "score": 0.543
   },
   "co napisac jak wysylam cv": {
    "ebook": "cv",
@@ -4031,7 +4029,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "co napisac jak wysyla sie cv": {
    "ebook": "cv",
@@ -4047,7 +4045,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "cv bez doświadczenia": {
    "ebook": "cv",
@@ -4061,7 +4059,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "cv bez doświadczenia wzór": {
    "ebook": "cv",
@@ -4077,7 +4075,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.614
   },
   "cv bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -4091,7 +4089,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.622
+   "score": 0.59
   },
   "cv bez doświadczenia przykład": {
    "ebook": "cv",
@@ -4105,7 +4103,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.608
+   "score": 0.579
   },
   "cv bez doświadczenia wzór do pobrania": {
    "ebook": "cv",
@@ -4121,7 +4119,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.419
+   "score": 0.397
   },
   "cv bez doświadczenia za darmo": {
    "ebook": "cv",
@@ -4135,7 +4133,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.283
+   "score": 0.271
   },
   "cv bez doświadczenia po liceum": {
    "ebook": "cv",
@@ -4149,7 +4147,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.24
+   "score": 0.234
   },
   "cv bez doświadczenia po technikum": {
    "ebook": "cv",
@@ -4163,7 +4161,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.463
+   "score": 0.454
   },
   "cv bez doświadczenia i wykształcenia wzór": {
    "ebook": "cv",
@@ -4179,7 +4177,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.295
+   "score": 0.291
   },
   "cv bez doświadczenia kreator": {
    "ebook": "cv",
@@ -4193,7 +4191,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.583
+   "score": 0.557
   },
   "cv absolwenta bez doświadczenia wzór": {
    "ebook": "cv",
@@ -4209,7 +4207,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.588
+   "score": 0.561
   },
   "cv asystentka stomatologiczna bez doświadczenia": {
    "ebook": "cv",
@@ -4223,7 +4221,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.167
+   "score": 0.162
   },
   "cv absolwenta liceum bez doświadczenia": {
    "ebook": "cv",
@@ -4237,7 +4235,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.304
+   "score": 0.298
   },
   "cv agent nieruchomości bez doświadczenia": {
    "ebook": "cv",
@@ -4251,7 +4249,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.153
+   "score": 0.15
   },
   "cv pracownik biurowy bez doświadczenia": {
    "ebook": "cv",
@@ -4265,7 +4263,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "cv do banku bez doświadczenia": {
    "ebook": "cv",
@@ -4279,7 +4277,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "canva cv bez doswiadczenia": {
    "ebook": "cv",
@@ -4309,7 +4307,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.614
   },
   "cel zawodowy w cv bez doświadczenia": {
    "ebook": "cv",
@@ -4323,7 +4321,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "co umieścić w cv bez doświadczenia": {
    "ebook": "cv",
@@ -4339,7 +4337,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.525
+   "score": 0.507
   },
   "cv bez doświadczenia do sklepu": {
    "ebook": "cv",
@@ -4353,7 +4351,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.65
+   "score": 0.614
   },
   "dobre cv bez doświadczenia": {
    "ebook": "cv",
@@ -4367,7 +4365,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "kreator cv bez doświadczenia za darmo": {
    "ebook": "cv",
@@ -4381,7 +4379,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.326
+   "score": 0.317
   },
   "cv dla ucznia bez doświadczenia": {
    "ebook": "cv",
@@ -4395,7 +4393,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.214
+   "score": 0.212
   },
   "cv dla osoby bez doświadczenia": {
    "ebook": "cv",
@@ -4409,7 +4407,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "cv dla nastolatka bez doświadczenia": {
    "ebook": "cv",
@@ -4423,7 +4421,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.224
+   "score": 0.221
   },
   "cv dla studenta bez doświadczenia": {
    "ebook": "cv",
@@ -4437,7 +4435,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "cv do gastronomii bez doświadczenia": {
    "ebook": "cv",
@@ -4451,7 +4449,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.25
+   "score": 0.243
   },
   "generator cv bez doświadczenia": {
    "ebook": "cv",
@@ -4467,7 +4465,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jakie cv bez doświadczenia": {
    "ebook": "cv",
@@ -4483,7 +4481,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "jak wygląda cv bez doświadczenia": {
    "ebook": "cv",
@@ -4499,7 +4497,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.461
+   "score": 0.452
   },
   "jak napisać cv bez doświadczenia wzór": {
    "ebook": "cv",
@@ -4515,7 +4513,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.452
+   "score": 0.444
   },
   "jak napisać cv bez doświadczenia po technikum": {
    "ebook": "cv",
@@ -4531,7 +4529,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.469
+   "score": 0.459
   },
   "jak napisać pierwsze cv bez doświadczenia": {
    "ebook": "cv",
@@ -4547,7 +4545,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.439
+   "score": 0.434
   },
   "jak napisać dobre cv bez doświadczenia": {
    "ebook": "cv",
@@ -4563,7 +4561,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.435
+   "score": 0.43
   },
   "cv kelnerka bez doświadczenia": {
    "ebook": "cv",
@@ -4577,7 +4575,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "cv księgowa bez doświadczenia": {
    "ebook": "cv",
@@ -4591,7 +4589,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "cv kosmetyczka bez doświadczenia": {
    "ebook": "cv",
@@ -4605,7 +4603,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "kreator cv bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -4619,7 +4617,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.467
+   "score": 0.457
   },
   "cv kelner bez doświadczenia": {
    "ebook": "cv",
@@ -4633,7 +4631,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.212
+   "score": 0.21
   },
   "cv kasjer sprzedawca bez doświadczenia": {
    "ebook": "cv",
@@ -4647,7 +4645,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.294
+   "score": 0.29
   },
   "cv do kawiarni bez doświadczenia": {
    "ebook": "cv",
@@ -4661,7 +4659,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "cv pomoc kuchenna bez doświadczenia": {
    "ebook": "cv",
@@ -4675,7 +4673,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "cv magazynier bez doświadczenia": {
    "ebook": "cv",
@@ -4689,7 +4687,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "cv maker bez doswiadczenia": {
    "ebook": "cv",
@@ -4717,7 +4715,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.331
+   "score": 0.322
   },
   "cv rejestratorka medyczna bez doświadczenia": {
    "ebook": "cv",
@@ -4731,7 +4729,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.331
+   "score": 0.322
   },
   "cv dla maturzysty bez doświadczenia": {
    "ebook": "cv",
@@ -4745,7 +4743,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.217
+   "score": 0.214
   },
   "moje pierwsze cv bez doświadczenia": {
    "ebook": "cv",
@@ -4759,7 +4757,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "cv o mnie bez doświadczenia": {
    "ebook": "cv",
@@ -4773,7 +4771,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.452
+   "score": 0.444
   },
   "mail z cv bez doświadczenia": {
    "ebook": "cv",
@@ -4787,7 +4785,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "cv nauczyciela bez doświadczenia": {
    "ebook": "cv",
@@ -4801,7 +4799,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "cv pomoc nauczyciela bez doświadczenia": {
    "ebook": "cv",
@@ -4815,7 +4813,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.294
+   "score": 0.29
   },
   "cv na staż bez doświadczenia": {
    "ebook": "cv",
@@ -4829,7 +4827,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.21
+   "score": 0.209
   },
   "cv na kelnera bez doświadczenia": {
    "ebook": "cv",
@@ -4843,7 +4841,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "cv osoby bez doświadczenia": {
    "ebook": "cv",
@@ -4857,7 +4855,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "cv osoby bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -4871,7 +4869,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.483
+   "score": 0.471
   },
   "cv osoby bez doświadczenia wzór": {
    "ebook": "cv",
@@ -4887,7 +4885,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "profil osobisty cv bez doświadczenia": {
    "ebook": "cv",
@@ -4901,7 +4899,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.433
+   "score": 0.429
   },
   "opis w cv bez doświadczenia": {
    "ebook": "cv",
@@ -4915,7 +4913,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "przykładowe cv osoby bez doświadczenia": {
    "ebook": "cv",
@@ -4929,7 +4927,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "cv do sklepu odzieżowego bez doświadczenia": {
    "ebook": "cv",
@@ -4943,7 +4941,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.279
+   "score": 0.277
   },
   "wzór cv osoby bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -4959,7 +4957,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.417
+   "score": 0.414
   },
   "cv bez doswiadczenia przykłady": {
    "ebook": "cv",
@@ -4973,7 +4971,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "pierwsze cv bez doświadczenia": {
    "ebook": "cv",
@@ -4987,7 +4985,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.421
+   "score": 0.418
   },
   "podsumowanie cv bez doświadczenia przykłady": {
    "ebook": "cv",
@@ -5001,7 +4999,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.419
+   "score": 0.416
   },
   "pierwsze cv bez doświadczenia wzór": {
    "ebook": "cv",
@@ -5017,7 +5015,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.472
+   "score": 0.462
   },
   "cv bez doświadczenia reddit": {
    "ebook": "cv",
@@ -5031,7 +5029,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.283
+   "score": 0.271
   },
   "cv recepcjonistka bez doświadczenia": {
    "ebook": "cv",
@@ -5045,7 +5043,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.242
+   "score": 0.236
   },
   "cv bez doświadczenia szablon": {
    "ebook": "cv",
@@ -5061,7 +5059,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "cv studenta bez doświadczenia": {
    "ebook": "cv",
@@ -5075,7 +5073,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.228
+   "score": 0.224
   },
   "cv sprzątaczka bez doświadczenia": {
    "ebook": "cv",
@@ -5089,7 +5087,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.221
+   "score": 0.218
   },
   "cv studenta bez doświadczenia wzór": {
    "ebook": "cv",
@@ -5105,7 +5103,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.307
+   "score": 0.302
   },
   "szablon cv bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -5121,7 +5119,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.428
+   "score": 0.424
   },
   "cv sprzedawca bez doświadczenia": {
    "ebook": "cv",
@@ -5135,7 +5133,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.424
+   "score": 0.42
   },
   "jak stworzyć cv bez doświadczenia": {
    "ebook": "cv",
@@ -5151,7 +5149,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.209
+   "score": 0.208
   },
   "cv bez doswiadczenia zawodowego wzor": {
    "ebook": "cv",
@@ -5167,7 +5165,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.166
+   "score": 0.161
   },
   "cv licealisty bez doświadczenia wzór": {
    "ebook": "cv",
@@ -5183,7 +5181,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.289
+   "score": 0.286
   },
   "cv po liceum bez doświadczenia wzór": {
    "ebook": "cv",
@@ -5199,7 +5197,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.279
+   "score": 0.277
   },
   "cv dla ucznia bez doświadczenia wzór": {
    "ebook": "cv",
@@ -5215,7 +5213,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.278
+   "score": 0.276
   },
   "przykładowe cv bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -5229,7 +5227,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.442
+   "score": 0.436
   },
   "cv dla ucznia bez doświadczenia za darmo": {
    "ebook": "cv",
@@ -5243,7 +5241,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.14
+   "score": 0.139
   },
   "cv dla ucznia bez doświadczenia zawodowego": {
    "ebook": "cv",
@@ -5257,7 +5255,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.279
+   "score": 0.277
   },
   "co napisać w podsumowaniu cv bez doświadczenia": {
    "ebook": "cv",
@@ -5273,7 +5271,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.456
+   "score": 0.448
   },
   "podsumowanie zawodowe do cv przykłady": {
    "ebook": "cv",
@@ -5287,7 +5285,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.733
+   "score": 0.686
   },
   "podsumowanie zawodowe w cv przykłady": {
    "ebook": "cv",
@@ -5303,7 +5301,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 1.4
+   "score": 1.257
   },
   "jak opisać doświadczenie w cv": {
    "ebook": "cv",
@@ -5320,7 +5318,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 0.9
+   "score": 0.829
   },
   "jak opisać doświadczenie zawodowe w cv": {
    "ebook": "cv",
@@ -5336,7 +5334,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.65
+   "score": 0.614
   },
   "jak opisać swoje doświadczenie w cv": {
    "ebook": "cv",
@@ -5352,7 +5350,7 @@
     "pytania"
    ],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "osiągnięcia cv przykłady": {
    "ebook": "cv",
@@ -5366,7 +5364,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.567
+   "score": 0.543
   },
   "osiągnięcia w cv przykłady": {
    "ebook": "cv",
@@ -5382,7 +5380,7 @@
     "pewniaki"
    ],
    "covered": false,
-   "score": 1.4
+   "score": 1.257
   },
   "scenariusz rozmowy kwalifikacyjnej wzór": {
    "ebook": "rozmowa",
@@ -5398,7 +5396,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.367
+   "score": 0.343
   },
   "scenariusz rozmowy kwalifikacyjnej": {
    "ebook": "rozmowa",
@@ -5419,7 +5417,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.669
+   "score": 0.661
   },
   "oszczędzanie to wyzwanie": {
    "ebook": "oszczedzanie",
@@ -5440,7 +5438,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.74
+   "score": 0.716
   },
   "oszczędzanie to wyzwanie.pl": {
    "ebook": "oszczedzanie",
@@ -5454,7 +5452,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.483
+   "score": 0.471
   },
   "oszczędzanie to wyzwanie pl sklep": {
    "ebook": "oszczedzanie",
@@ -5468,7 +5466,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.461
+   "score": 0.433
   },
   "oszczędzanie to wyzwanie segregator": {
    "ebook": "oszczedzanie",
@@ -5482,7 +5480,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.4
+   "score": 0.381
   },
   "oszczędzanie to wyzwanie do druku": {
    "ebook": "oszczedzanie",
@@ -5498,7 +5496,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.396
+   "score": 0.378
   },
   "notes oszczedzanie to wyzwanie": {
    "ebook": "oszczedzanie",
@@ -5512,7 +5510,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.394
+   "score": 0.376
   },
   "oszczędzanie to wyzwanie pl": {
    "ebook": "oszczedzanie",
@@ -5526,7 +5524,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.483
+   "score": 0.471
   },
   "www oszczędzanie to wyzwanie": {
    "ebook": "oszczedzanie",
@@ -5540,7 +5538,7 @@
    "intent": "temat",
    "strategies": [],
    "covered": true,
-   "score": 0.567
+   "score": 0.543
   },
   "planer budżetu domowego": {
    "ebook": "budzet",
@@ -5563,7 +5561,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.493
+   "score": 0.477
   },
   "planer budżetu domowego online": {
    "ebook": "budzet",
@@ -5579,7 +5577,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.311
+   "score": 0.295
   },
   "planer budżetu domowego do druku": {
    "ebook": "budzet",
@@ -5595,7 +5593,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.304
+   "score": 0.289
   },
   "planer budżetu domowego za darmo": {
    "ebook": "budzet",
@@ -5611,7 +5609,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.342
+   "score": 0.321
   },
   "planer budżetu domowego w arkuszach google": {
    "ebook": "budzet",
@@ -5627,7 +5625,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.44
+   "score": 0.411
   },
   "planer budżetu domowego aplikacja": {
    "ebook": "budzet",
@@ -5643,7 +5641,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.443
+   "score": 0.422
   },
   "planer budżetu domowego google sheets": {
    "ebook": "budzet",
@@ -5656,11 +5654,10 @@
    "rel": 0.4,
    "intent": "narzędzie",
    "strategies": [
-    "narzedziowe",
-    "pewniaki"
+    "narzedziowe"
    ],
    "covered": false,
-   "score": 0.301
+   "score": 0.281
   },
   "planer budżetu domowego po polsku": {
    "ebook": "budzet",
@@ -5676,7 +5673,7 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.25
+   "score": 0.243
   },
   "planer budżetu domowego excel za darmo": {
    "ebook": "budzet",
@@ -5692,14 +5689,16 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.216
+   "score": 0.208
   },
   "plan oszczędzania": {
    "ebook": "oszczedzanie",
    "first": "2026-12-29",
    "seed": "plan oszczędzania",
-   "demand": 0.0,
-   "seen": [],
+   "demand": 1.0,
+   "seen": [
+    "2026-12-30"
+   ],
    "gsc": {
     "impressions": 1,
     "clicks": 0,
@@ -5713,14 +5712,16 @@
     "narzedziowe"
    ],
    "covered": true,
-   "score": 0.573
+   "score": 0.716
   },
   "metoda star interviu": {
    "ebook": "rozmowa",
    "first": "2026-12-29",
    "seed": "metoda star interviu",
-   "demand": 0.0,
-   "seen": [],
+   "demand": 1.0,
+   "seen": [
+    "2026-12-30"
+   ],
    "gsc": {
     "impressions": 1,
     "clicks": 0,
@@ -5732,14 +5733,16 @@
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.573
+   "score": 0.716
   },
   "metoda star przykładowe pytania": {
    "ebook": "rozmowa",
    "first": "2026-12-29",
    "seed": "metoda star przykładowe pytania",
-   "demand": 0.0,
-   "seen": [],
+   "demand": 7.0,
+   "seen": [
+    "2026-12-30"
+   ],
    "gsc": {
     "impressions": 1,
     "clicks": 0,
@@ -5749,9 +5752,11 @@
    },
    "rel": 1.0,
    "intent": "temat",
-   "strategies": [],
+   "strategies": [
+    "pewniaki"
+   ],
    "covered": false,
-   "score": 0.573
+   "score": 1.573
   },
   "rozmowa kwalifikacyjna przykład": {
    "ebook": "rozmowa",
@@ -5771,6 +5776,230 @@
    "strategies": [],
    "covered": false,
    "score": 0.573
+  },
+  "plan oszczędzania pieniędzy": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.833,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.519
+  },
+  "plan oszczędzania pl": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.583,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": true,
+   "score": 0.483
+  },
+  "plan oszczędzania na emeryturę": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 1.2,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.571
+  },
+  "plan oszczędzania do druku": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 1.167,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.378
+  },
+  "plan oszczędzania excel": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.28
+  },
+  "plan oszczędzania 5000": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": true,
+   "score": 0.418
+  },
+  "plan regularnego oszczędzania zabezpiecz przyszłość": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 2.311,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.8,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.584
+  },
+  "plan systematycznego oszczędzania": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 1.1,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.371
+  },
+  "plan systematycznego oszczędzania dla dziecka": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.75,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.407
+  },
+  "piekny plan oszczędzania": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.167,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.67,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.283
+  },
+  "plan regularnego oszczędzania zabezpiecz przyszłość jak odzyskać pieniądze": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 1.143,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.71,
+   "intent": "narzędzie",
+   "strategies": [
+    "sezon",
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.402
+  },
+  "plan regularnego oszczędzania zabezpiecz przyszłość owu": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.792,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 0.8,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.411
+  },
+  "plan regularnego.oszczędzania": {
+   "ebook": "oszczedzanie",
+   "first": "2026-12-30",
+   "seed": "plan oszczędzania",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 1.0,
+   "intent": "narzędzie",
+   "strategies": [
+    "narzedziowe"
+   ],
+   "covered": false,
+   "score": 0.436
+  },
+  "metoda star interview": {
+   "ebook": "rozmowa",
+   "first": "2026-12-30",
+   "seed": "metoda star interviu",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-30"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.471
   }
  },
  "strategies": {
@@ -5843,7 +6072,8 @@
    "phrase": "plan biegowy dla początkujących",
    "strategy": "narzedziowe",
    "ebook": "bieganie",
-   "target": "blog"
+   "target": "blog",
+   "slug": "prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze"
   },
   {
    "date": "2026-12-25",
@@ -5877,6 +6107,21 @@
    "ebook": "oszczedzanie",
    "target": "pin",
    "link": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-27-2"
+  },
+  {
+   "date": "2026-12-30",
+   "phrase": "początki biegania jak zacząć",
+   "strategy": "luka",
+   "ebook": "bieganie",
+   "target": "post"
+  },
+  {
+   "date": "2026-12-29",
+   "phrase": "oszczędzanie to wyzwanie",
+   "strategy": "pewniaki",
+   "ebook": "oszczedzanie",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-29-2&utm_term=oszczedzanie"
   }
  ],
  "scouted": {
@@ -5912,7 +6157,10 @@
   "osiągnięcia w cv przykłady": "2026-12-27",
   "scenariusz rozmowy kwalifikacyjnej": "2026-12-29",
   "oszczędzanie to wyzwanie": "2026-12-29",
-  "planer budżetu domowego": "2026-12-29"
+  "planer budżetu domowego": "2026-12-29",
+  "plan oszczędzania": "2026-12-30",
+  "metoda star interviu": "2026-12-30",
+  "metoda star przykładowe pytania": "2026-12-30"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -5947,7 +6195,10 @@
   "osiągnięcia w cv przykłady": "2026-12-27",
   "scenariusz rozmowy kwalifikacyjnej": "2026-12-29",
   "oszczędzanie to wyzwanie": "2026-12-29",
-  "planer budżetu domowego": "2026-12-29"
+  "planer budżetu domowego": "2026-12-29",
+  "plan oszczędzania": "2026-12-30",
+  "metoda star interviu": "2026-12-30",
+  "metoda star przykładowe pytania": "2026-12-30"
  },
  "log": [
   {
@@ -6014,6 +6265,12 @@
    "date": "2026-12-29",
    "scouted": 3,
    "phrases": 363,
+   "blog": null
+  },
+  {
+   "date": "2026-12-30",
+   "scouted": 3,
+   "phrases": 377,
    "blog": null
   }
  ]

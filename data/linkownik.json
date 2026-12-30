@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "pages": {
     "blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start": [
       "h:bieganie",
@@ -9,6 +9,9 @@
       "t:poduszka-finansowa",
       "h:budzet",
       "b:jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027"
+    ],
+    "blog/jak-napisac-cv-ktore-zachwyci-rekrutera-poradnik-krok-po-kroku": [
+      "b:scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi"
     ],
     "blog/wyzwanie-oszczedzanie-52-tygodnie-plan-na-oszczedzanie": [
       "t:poduszka-finansowa",
@@ -29,6 +32,9 @@
     "blog/poczatki-biegania-jak-zaczac-bez-zadyszki-i-kontuzji": [
       "b:prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze"
     ],
+    "blog/scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi": [
+      "h:rozmowa"
+    ],
     "narzedzia/poduszka-finansowa": [
       "b:jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly",
       "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
@@ -48,18 +54,23 @@
       "b:jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly",
       "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
       "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku"
+    ],
+    "narzedzia/pytania-na-rozmowie-kwalifikacyjnej": [
+      "b:scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi"
     ]
   },
-  "total": 26,
+  "total": 29,
   "inbound": {
     "h:bieganie": 1,
     "b:poczatki-biegania-jak-zaczac-bez-zadyszki-i-kontuzji": 1,
     "t:poduszka-finansowa": 5,
     "h:budzet": 3,
     "b:jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027": 3,
+    "b:scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi": 2,
     "t:obiady-na-tydzien": 1,
     "t:plan-splaty-dlugow": 1,
     "b:prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze": 1,
+    "h:rozmowa": 1,
     "b:jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly": 4,
     "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli": 4,
     "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku": 2
