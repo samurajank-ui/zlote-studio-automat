@@ -25,7 +25,10 @@
     "thumb": "media/2026-12-30/reel_cover.jpg",
     "pin": "media/2026-12-30/pin.jpg"
   },
-  "published": {},
+  "published": {
+    "instagram": "17975964969198538",
+    "facebook": "1127053543654575"
+  },
   "zlotek": {
     "tool": null,
     "series": "zgadnij",

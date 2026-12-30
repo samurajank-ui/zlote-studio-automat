@@ -835,5 +835,25 @@
     },
     "fetched": "2026-12-30",
     "final": false
+  },
+  {
+    "date": "2026-12-30",
+    "format": "reel",
+    "ebook": "bieganie",
+    "title": "Zacznij biegać",
+    "hook": "Zgadnij, co skrócić przy braku czasu?",
+    "style": "bottom|gradient|none|stack",
+    "hour": 20,
+    "source": "ai",
+    "points": [
+      "Skróć część główną, nie rozgrzewkę!",
+      "Pięć minut marszu przygotuje ciało.",
+      "Zacznij wolno i stopniowo przyspieszaj."
+    ],
+    "review": null,
+    "recykling": null,
+    "published_at": "2026-12-30 20:11",
+    "instagram": "17975964969198538",
+    "facebook": "1127053543654575"
   }
 ]
