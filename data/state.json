@@ -4,7 +4,7 @@
     "budzet": 3,
     "nauka": 3,
     "bieganie": 3,
-    "oszczedzanie": 4,
+    "oszczedzanie": 5,
     "stewardessa": 3,
     "przemysliwanie": 2,
     "gotowanie": 2,
@@ -216,6 +216,13 @@
       "ebook": "bieganie",
       "hook": "Zgadnij, co skrócić przy braku czasu?",
       "style": "bottom|gradient|none|stack"
+    },
+    {
+      "date": "2026-12-31",
+      "format": "carousel",
+      "ebook": "oszczedzanie",
+      "hook": "Wyzwanie 52 tygodni czy stały przelew?",
+      "style": "split|cover|stripes|tablet"
     }
   ],
   "chunk_index": {
@@ -223,7 +230,7 @@
     "budzet": 3,
     "nauka": 3,
     "bieganie": 3,
-    "oszczedzanie": 4,
+    "oszczedzanie": 5,
     "stewardessa": 3,
     "przemysliwanie": 2,
     "gotowanie": 2,
@@ -256,7 +263,8 @@
       "Nowy rok, nowe oszczędności? Zrób to tak!",
       "Kupujesz pod wpływem impulsu? Sprawdź to!",
       "Noworoczne postanowienie: gdzie odkładać?",
-      "OKI od 2027: w skrócie"
+      "OKI od 2027: w skrócie",
+      "Wyzwanie 52 tygodni czy stały przelew?"
     ],
     "stewardessa": [
       "Jak nie przegapić naboru na stewardessę?",
@@ -302,7 +310,8 @@
       "quote|accent|none|tablet",
       "split|light|stripes|stack",
       "bottom|light|none|tilt",
-      "split|cover|circles|tablet"
+      "split|cover|circles|tablet",
+      "split|cover|stripes|tablet"
     ],
     "stewardessa": [
       "quote|light|dots|tilt",

@@ -892,6 +892,80 @@
     "#praca",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "n": 1,
+   "dest": "artykul:bieganie-dla-poczatkujacych-plan-na-skuteczny-start",
+   "kind": "artykul",
+   "ebook": "bieganie",
+   "phrase": "początki biegania jak zacząć",
+   "phrase_source": "biuro:luka",
+   "title": "Początki biegania: jak zacząć mądrze i uniknąć kontuzji",
+   "description": "Początki biegania – jak zacząć bez zniechęcenia po pierwszym tygodniu? W artykule znajdziesz prosty harmonogram treningów na trzy dni w tygodniu oraz dowiesz się, dlaczego przeplatanie biegu z marszem daje najlepsze efekty. Sprawdź, jak wybrać odpowiednie buty i wykorzystać ubrania z własnej szafy. Poznaj skuteczny plan na bieganie dla początkujących. Zapisz pina na później.",
+   "hook": "Jak zacząć biegać i nie odpuścić po tygodniu?",
+   "ai": true,
+   "img": "magnes/2026-12-31/1.jpg",
+   "style": "quote|accent|circles|tilt",
+   "link": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-31-1",
+   "dest_title": "Bieganie dla początkujących plan na skuteczny start",
+   "url": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/",
+   "hashtags": [
+    "#bieganie",
+    "#biegamy",
+    "#bieganiedlapoczątkujących",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "n": 2,
+   "dest": "lista:stewardessa",
+   "kind": "lista",
+   "ebook": "stewardessa",
+   "phrase": "rekrutacja na stewardessę",
+   "phrase_source": "temat",
+   "title": "Rekrutacja na stewardessę: darmowa checklista z angielskiego na 3 tygodnie",
+   "description": "Czeka Cię rekrutacja na stewardessę? Pobierz darmową checklistę PDF do wydruku „Angielski na rekrutację do linii lotniczych”. To plan przygotowania na 3 tygodnie (30–45 minut dziennie). Dowiesz się, jak wykonać test poziomujący online, powtórzyć kluczowe czasy, ćwiczyć zwroty obsługi i rozwiązywać próbne testy na czas. Zapisz pina na później.",
+   "hook": "Jak opanować angielski przed rozmową w liniach?",
+   "ai": true,
+   "img": "magnes/2026-12-31/2.jpg",
+   "style": "split|cover|none|stack",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-31-2&utm_term=stewardessa",
+   "dest_title": "Angielski na rekrutację do linii lotniczych",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#stewardessa",
+    "#steward",
+    "#cabincrew",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "n": 3,
+   "dest": "lista:rozmowa",
+   "kind": "lista",
+   "ebook": "rozmowa",
+   "phrase": "rozmowa kwalifikacyjna czy rekrutacyjna",
+   "phrase_source": "google",
+   "title": "Rozmowa kwalifikacyjna czy rekrutacyjna: odbierz checklistę PDF z planem na 48 godzin",
+   "description": "Niezależnie od tego, czy czeka Cię rozmowa kwalifikacyjna czy rekrutacyjna, warto mieć pod ręką sprawdzony plan. Zapisz się na e-mail i odbierz darmową checklistę PDF do wydruku. Ta checklista przed rozmową o pracę ułatwi Ci przygotowanie odpowiedzi o sobie do 90 sekund, 3 historii i pytań do rekrutera. Zapisz pina na później.",
+   "hook": "Plan na 48 godzin: co ogarnąć przed rozmową?",
+   "ai": true,
+   "img": "magnes/2026-12-31/3.jpg",
+   "style": "top|cover|stripes|tablet",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-31-3&utm_term=rozmowa",
+   "dest_title": "Rozmowa kwalifikacyjna: plan na 48 godzin",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
   }
  ]
 }

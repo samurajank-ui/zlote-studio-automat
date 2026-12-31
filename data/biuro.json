@@ -5416,7 +5416,7 @@
    "rel": 0.67,
    "intent": "temat",
    "strategies": [],
-   "covered": false,
+   "covered": true,
    "score": 0.661
   },
   "oszczędzanie to wyzwanie": {
@@ -5762,8 +5762,10 @@
    "ebook": "rozmowa",
    "first": "2026-12-29",
    "seed": "rozmowa kwalifikacyjna przykład",
-   "demand": 0.0,
-   "seen": [],
+   "demand": 1.0,
+   "seen": [
+    "2026-12-31"
+   ],
    "gsc": {
     "impressions": 1,
     "clicks": 0,
@@ -5774,8 +5776,8 @@
    "rel": 1.0,
    "intent": "temat",
    "strategies": [],
-   "covered": false,
-   "score": 0.573
+   "covered": true,
+   "score": 0.716
   },
   "plan oszczędzania pieniędzy": {
    "ebook": "oszczedzanie",
@@ -6000,6 +6002,146 @@
    "strategies": [],
    "covered": false,
    "score": 0.471
+  },
+  "rozmowa kwalifikacyjna przykłady": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.5,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.471
+  },
+  "rozmowa kwalifikacyjna przykładowe pytania": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.333,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.448
+  },
+  "rozmowa kwalifikacyjna przykładowe odpowiedzi": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.25,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": true,
+   "score": 0.436
+  },
+  "wady rozmowa kwalifikacyjna przykłady": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.2,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 0.75,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.321
+  },
+  "autoprezentacja rozmowa kwalifikacyjna przykład": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 1.167,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 0.75,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.425
+  },
+  "słabe strony rozmowa kwalifikacyjna przykłady": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.143,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.42
+  },
+  "rozmowa kwalifikacyjna po angielsku przykłady": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.125,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 0.75,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.313
+  },
+  "rozmowa kwalifikacyjna po niemiecku przykład": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 1.111,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 0.75,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.419
+  },
+  "rozmowa kwalifikacyjna mocne strony przykłady": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 0.1,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.414
+  },
+  "rozmowa kwalifikacyjna coś o sobie przykład": {
+   "ebook": "rozmowa",
+   "first": "2026-12-31",
+   "seed": "rozmowa kwalifikacyjna przykład",
+   "demand": 1.0,
+   "seen": [
+    "2026-12-31"
+   ],
+   "rel": 1.0,
+   "intent": "temat",
+   "strategies": [],
+   "covered": false,
+   "score": 0.543
   }
  },
  "strategies": {
@@ -6122,6 +6264,28 @@
    "ebook": "oszczedzanie",
    "target": "pin",
    "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-29-2&utm_term=oszczedzanie"
+  },
+  {
+   "date": "2026-12-31",
+   "phrase": "wyzwanie oszczędzanie",
+   "strategy": "luka",
+   "ebook": "oszczedzanie",
+   "target": "post"
+  },
+  {
+   "date": "2026-12-30",
+   "phrase": "cv bez doświadczenia",
+   "strategy": "pewniaki",
+   "ebook": "cv",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-30-3&utm_term=cv"
+  },
+  {
+   "date": "2026-12-31",
+   "phrase": "metoda star przykładowe pytania",
+   "strategy": "pewniaki",
+   "ebook": "rozmowa",
+   "target": "blog"
   }
  ],
  "scouted": {
@@ -6160,7 +6324,10 @@
   "planer budżetu domowego": "2026-12-29",
   "plan oszczędzania": "2026-12-30",
   "metoda star interviu": "2026-12-30",
-  "metoda star przykładowe pytania": "2026-12-30"
+  "metoda star przykładowe pytania": "2026-12-30",
+  "jak dopasować cv do ogłoszenia": "2026-12-31",
+  "rozmowa kwalifikacyjna przykład": "2026-12-31",
+  "dopasowanie cv do ogłoszenia": "2026-12-31"
  },
  "first_scout": {
   "jak zacząć oszczędzać pieniądze": "2026-12-18",
@@ -6198,7 +6365,10 @@
   "planer budżetu domowego": "2026-12-29",
   "plan oszczędzania": "2026-12-30",
   "metoda star interviu": "2026-12-30",
-  "metoda star przykładowe pytania": "2026-12-30"
+  "metoda star przykładowe pytania": "2026-12-30",
+  "jak dopasować cv do ogłoszenia": "2026-12-31",
+  "rozmowa kwalifikacyjna przykład": "2026-12-31",
+  "dopasowanie cv do ogłoszenia": "2026-12-31"
  },
  "log": [
   {
@@ -6272,6 +6442,12 @@
    "scouted": 3,
    "phrases": 377,
    "blog": null
+  },
+  {
+   "date": "2026-12-31",
+   "scouted": 3,
+   "phrases": 387,
+   "blog": "metoda star przykładowe pytania"
   }
  ]
 }
