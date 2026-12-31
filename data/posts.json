@@ -870,5 +870,30 @@
     },
     "fetched": "2026-12-31",
     "final": false
+  },
+  {
+    "date": "2026-12-31",
+    "format": "carousel",
+    "ebook": "oszczedzanie",
+    "title": "Rok oszczędzania 2027",
+    "hook": "Wyzwanie 52 tygodni czy stały przelew?",
+    "style": "split|cover|stripes|tablet",
+    "hour": 21,
+    "source": "ai",
+    "points": [
+      "Wariant klasyczny: od 1 zł do 52 zł.",
+      "Wariant odwrócony: zacznij od dołu.",
+      "Stały przelew to baza, wyzwanie motywuje."
+    ],
+    "review": {
+      "score": 5,
+      "hook": 5,
+      "value": 5,
+      "rewritten": true
+    },
+    "recykling": null,
+    "published_at": "2026-12-31 21:10",
+    "instagram": "18148457251616203",
+    "facebook": "1492737597254837_122113184709575797"
   }
 ]

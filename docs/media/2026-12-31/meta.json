@@ -35,7 +35,10 @@
     ],
     "pin": "media/2026-12-31/pin.jpg"
   },
-  "published": {},
+  "published": {
+    "instagram": "18148457251616203",
+    "facebook": "1492737597254837_122113184709575797"
+  },
   "zlotek": {
     "tool": null
   },
