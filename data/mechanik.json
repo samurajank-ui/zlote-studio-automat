@@ -263,6 +263,42 @@
    "action": "zgłoszenie do Ciebie",
    "status": "czeka na Ciebie",
    "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/52798284545"
+  },
+  {
+   "key": "job:163489770677:Tworzenie posta",
+   "date": "2026-12-31",
+   "time": "00:01",
+   "workflow": "Codzienny post",
+   "bot": "Tworzenie posta",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/52816052980"
+  },
+  {
+   "key": "job:163489770677:Magnes ruchu",
+   "date": "2026-12-31",
+   "time": "00:01",
+   "workflow": "Codzienny post",
+   "bot": "Magnes ruchu",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/52816052980"
+  },
+  {
+   "key": "job:163489770677:Blog i strona",
+   "date": "2026-12-31",
+   "time": "00:01",
+   "workflow": "Codzienny post",
+   "bot": "Blog i strona",
+   "kind": "ai",
+   "msg": "Gemini niedostępne, używam treści zapasowej",
+   "action": "tekst zapasowy; Wydawca zwalnia",
+   "status": "obserwuję",
+   "run": "https://github.com/samurajank-ui/zlote-studio-automat/actions/runs/52816052980"
   }
  ],
  "seen": [
@@ -284,7 +320,8 @@
   "run:52375135092:1",
   "job:162483315547",
   "run:52573408429:1",
-  "run:52798284545:1"
+  "run:52798284545:1",
+  "job:163489770677"
  ],
  "asked": {
   "kod:wydawca.yml:ValueError: invalid literal for int() with base 10: '_______": "2026-12-25"
@@ -292,15 +329,15 @@
  "flags": {
   "wydawca_rozdzialy": {
    "val": 2,
-   "until": "2027-01-05",
-   "why": "Tworzenie posta: brak AI (limit modelu) 2026-12-29"
+   "until": "2027-01-07",
+   "why": "Blog i strona: brak AI (limit modelu) 2026-12-31"
   }
  },
  "site": {
-  "ok": "2026-12-30"
+  "ok": "2026-12-31"
  },
- "date": "2026-12-30",
- "checked_at": "2026-12-30T18:01+00:00",
- "checked_runs": 13,
+ "date": "2026-12-31",
+ "checked_at": "2026-12-31T00:01+00:00",
+ "checked_runs": 12,
  "last_ask": "2026-12-25"
 }
