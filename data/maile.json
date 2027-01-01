@@ -155,6 +155,19 @@
           "type": "embedded"
         }
       }
+    },
+    "2027-01-01": {
+      "total": 4,
+      "groups": {
+        "checklisty": 3
+      },
+      "forms": {
+        "Checklisty": {
+          "opens": 372,
+          "signups": 4,
+          "type": "embedded"
+        }
+      }
     }
   },
   "errors": [],
@@ -181,11 +194,23 @@
       ],
       "status": "Brak adresu nadawcy (zmienna MAILER_FROM) – mail czeka tutaj do skopiowania.",
       "url": "https://zlotestudio.pl/maile/tydzien-2026-52/"
+    },
+    {
+      "date": "2027-01-01",
+      "campaign": "tydzien-2026-53",
+      "subject": "Nowy poradnik: Prosty plan biegowy dla początkujących: zacznij mądrze",
+      "articles": [
+        "prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze",
+        "scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi",
+        "bieganie-dla-poczatkujacych-plan-na-skuteczny-start"
+      ],
+      "status": "Brak adresu nadawcy (zmienna MAILER_FROM) – mail czeka tutaj do skopiowania.",
+      "url": "https://zlotestudio.pl/maile/tydzien-2026-53/"
     }
   ],
   "key": true,
   "welcome": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "mails": 5,
     "url": "https://zlotestudio.pl/maile/powitanie/"
   }

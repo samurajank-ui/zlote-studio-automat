@@ -966,6 +966,80 @@
     "#praca",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "n": 1,
+   "dest": "artykul:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku",
+   "kind": "artykul",
+   "ebook": "budzet",
+   "phrase": "jak zrobić budżet domowy",
+   "phrase_source": "biuro:pytania",
+   "title": "Jak zrobić budżet domowy? Prosty plan w 4 krokach na WOS i na co dzień",
+   "description": "Zastanawiasz się, jak zrobić budżet domowy na WOS lub do własnego domu? W poradniku czeka na Ciebie sprawdzona metoda budżetu zerowego i prosty 4-etapowy plan finansowy. Dowiesz się, jak prowadzić śledzenie wydatków oraz dlaczego wystarczy maksymalnie 12 kategorii. Zapisz pina na później.",
+   "hook": "Gdzie znikają pieniądze przed końcem miesiąca?",
+   "ai": true,
+   "img": "magnes/2027-01-01/1.jpg",
+   "style": "bottom|light|circles|stack",
+   "link": "https://zlotestudio.pl/blog/jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-01-1",
+   "dest_title": "Jak zrobić budżet domowy na WOS? Prosty plan krok po kroku",
+   "url": "https://zlotestudio.pl/blog/jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku/",
+   "hashtags": [
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "n": 2,
+   "dest": "lista:nauka",
+   "kind": "lista",
+   "ebook": "nauka",
+   "phrase": "sesja nauki, która działa",
+   "phrase_source": "temat",
+   "title": "Sesja nauki, która działa: pobierz darmową checklistę PDF do wydruku",
+   "description": "Sesja nauki, która działa, jest w Twoim zasięgu. Pobierz darmową checklistę PDF do wydruku – to praktyczna lista kontrolna na każdą sesję nauki. Przekonaj się, dlaczego przypominanie z pamięci i powtórki rozłożone w czasie działają lepiej niż wielokrotne czytanie. Zapisz pina na później.",
+   "hook": "Co działa lepiej niż wielokrotne czytanie?",
+   "ai": true,
+   "img": "magnes/2027-01-01/2.jpg",
+   "style": "quote|gradient|stripes|tablet",
+   "link": "https://zlotestudio.pl/checklisty/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-01-2&utm_term=nauka",
+   "dest_title": "Sesja nauki, która działa",
+   "url": "https://zlotestudio.pl/checklisty/",
+   "hashtags": [
+    "#darmowepdf",
+    "#nauka",
+    "#jaksięuczyć",
+    "#matura",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "n": 3,
+   "dest": "narzedzie:plan-oszczedzania",
+   "kind": "narzedzie",
+   "ebook": "oszczedzanie",
+   "phrase": "plan oszczędzania",
+   "phrase_source": "biuro:narzedziowe",
+   "title": "Plan oszczędzania na Twoją kwotę: darmowy generator i tabela 52 tygodni do druku",
+   "description": "Ten darmowy plan oszczędzania pomoże Ci uzbierać dowolną kwotę. Wypróbuj generator planu oszczędzania i przygotuj wyzwanie 52 tygodni dopasowane do Twojego celu. Wpisujesz kwotę, wybierasz rozłożenie wpłat (rosnąco, malejąco lub równe kwoty), a narzędzie wyliczy plan z datami. Otrzymasz gotową tabelę do druku A4 do odhaczania. Całkowicie za darmo i bez logowania. Zapisz pina na później.",
+   "hook": "Stwórz własne wyzwanie 52 tygodni do druku",
+   "ai": true,
+   "img": "magnes/2027-01-01/3.jpg",
+   "style": "bottom|light|dots|tilt",
+   "link": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-01-3",
+   "dest_title": "Wyzwanie 52 tygodni na Twoją kwotę – tabela do druku",
+   "url": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/",
+   "hashtags": [
+    "#kalkulator",
+    "#oszczędzanie",
+    "#oszczędzaniepieniędzy",
+    "#poduszkafinansowa",
+    "#złotestudio"
+   ]
   }
  ]
 }

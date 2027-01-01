@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-31",
-  "rated_posts": 23,
+  "updated": "2027-01-01",
+  "rated_posts": 24,
   "days": {
-    "2026-12-31": {
-      "format": "carousel",
-      "ebook": "oszczedzanie",
-      "hour": 15,
-      "note": "test godziny, na czasie",
-      "moment": "koniec roku i postanowienia: jak zaplanować oszczędzanie na nowy rok, np. wyzwanie 52 tygodni od stycznia"
-    },
     "2027-01-01": {
       "format": "reel",
       "ebook": "rozmowa",
@@ -22,58 +15,66 @@
       "note": ""
     },
     "2027-01-03": {
-      "format": "post",
-      "ebook": "przemysliwanie",
+      "format": "carousel",
+      "ebook": "stewardessa",
       "hour": 12,
-      "note": ""
+      "note": "recykling hitu z 11.12",
+      "recykling": "2026-12-11"
     },
     "2027-01-04": {
       "format": "reel",
       "ebook": "budzet",
-      "hour": 13,
-      "note": ""
+      "hour": 15,
+      "note": "test godziny"
     },
     "2027-01-05": {
-      "format": "reel",
+      "format": "carousel",
       "ebook": "stewardessa",
       "hour": 13,
       "note": ""
     },
     "2027-01-06": {
       "format": "offer",
-      "ebook": "gotowanie",
+      "ebook": "oszczedzanie",
       "hour": 13,
       "note": ""
+    },
+    "2027-01-07": {
+      "format": "reel",
+      "ebook": "oszczedzanie",
+      "hour": 13,
+      "note": "na czasie",
+      "moment": "start nowego roku: pierwszy tydzień oszczędzania i wytrwanie w postanowieniu"
     }
   },
   "stats": {
     "format": {
       "carousel": {
-        "mean": 0.954673721340388,
+        "mean": 0.970546737213404,
         "n": 7,
-        "raw": 0.9274376417233561
+        "raw": 0.9478458049886621
       },
       "reel": {
-        "mean": 2.0747619047619046,
-        "n": 8,
-        "raw": 2.318452380952381
+        "mean": 2.3406926406926405,
+        "n": 9,
+        "raw": 2.6164021164021163
       },
       "post": {
-        "mean": 1.0105820105820105,
+        "mean": 1.0343915343915344,
         "n": 4,
-        "raw": 1.0158730158730158
+        "raw": 1.0515873015873016
       },
       "offer": {
-        "mean": 0.8571428571428571,
+        "mean": 0.9047619047619048,
         "n": 4,
-        "raw": 0.7857142857142857
+        "raw": 0.8571428571428571
       }
     },
     "ebook": {
       "budzet": {
-        "mean": 0.9428571428571428,
+        "mean": 0.9714285714285715,
         "n": 3,
-        "raw": 0.9047619047619048
+        "raw": 0.9523809523809524
       },
       "cv": {
         "mean": 1.3305555555555555,
@@ -86,14 +87,14 @@
         "raw": 1.1607142857142856
       },
       "bieganie": {
-        "mean": 0.873015873015873,
-        "n": 2,
-        "raw": 0.746031746031746
+        "mean": 1.6984126984126984,
+        "n": 3,
+        "raw": 2.164021164021164
       },
       "stewardessa": {
-        "mean": 1.053968253968254,
+        "mean": 1.0825396825396827,
         "n": 3,
-        "raw": 1.08994708994709
+        "raw": 1.1375661375661377
       },
       "oszczedzanie": {
         "mean": 1.6772486772486772,
@@ -111,9 +112,9 @@
         "raw": 1.0
       },
       "gotowanie": {
-        "mean": 1.8928571428571428,
+        "mean": 1.9642857142857142,
         "n": 2,
-        "raw": 2.7857142857142856
+        "raw": 2.9285714285714284
       }
     },
     "hour": {
@@ -129,9 +130,9 @@
           "raw": 0.8518518518518519
         },
         "13": {
-          "mean": 1.4784580498866213,
+          "mean": 1.5396825396825398,
           "n": 5,
-          "raw": 1.66984126984127
+          "raw": 1.7555555555555555
         },
         "15": {
           "mean": 0.9285714285714286,
@@ -151,9 +152,9 @@
           "raw": null
         },
         "12": {
-          "mean": 1.6530257936507937,
+          "mean": 1.6708829365079365,
           "n": 6,
-          "raw": 1.8707010582010581
+          "raw": 1.8945105820105819
         }
       }
     }

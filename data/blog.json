@@ -402,5 +402,45 @@
       }
     ],
     "fb": "1492737597254837_122112883233575797"
+  },
+  {
+    "date": "2027-01-01",
+    "ebook": "gotowanie",
+    "keyword": "tanie obiady przepisy",
+    "seed": "tanie obiady",
+    "slug": "tanie-obiady-przepisy-na-caly-tydzien-i-oszczedne-planowanie",
+    "score": 7,
+    "title": "Tanie obiady – przepisy na cały tydzień i oszczędne planowanie",
+    "source": "rotacja",
+    "description": "Poznaj tanie obiady i przepisy na smaczne posiłki dla całej rodziny. Dowiedz się, jak planować menu, oszczędzać na zakupach i gotować bez marnowania!",
+    "pin_title": "Tanie obiady przepisy i prosty plan gotowania na cały tydzień",
+    "pin_description": "Tanie obiady przepisy i sprawdzony plan menu dla całej rodziny! Sprawdź, jak z prostych składników ze spiżarni ugotować smaczne posiłki na kilka dni. Poznaj zasadę jeden składnik – trzy dania, stwórz listę zakupów i dowiedz się, co zrobić na obiad z resztek. Szukasz pomysłu na tani obiad dla rodziny lub szybkie i tanie obiady na co dzień? Zapisz na później ten poradnik i zacznij oszczędzać!",
+    "hashtags": [
+      "#taniegotowanie",
+      "#oszczędzanie",
+      "#budżetdomowy",
+      "#planposiłków",
+      "#złotestudio"
+    ],
+    "pins": [
+      {
+        "date": "2027-01-04",
+        "title": "Jakie tanie obiady przepisy można przygotować w mniej niż 20 minut?",
+        "description": "W kilkanaście minut przygotujesz makaron z szybkim sosem pomidorowym i ziołami, ryż smażony z jajkiem i mrożonym groszkiem czy warzywny omlet. Świetnym i szybkim wyborem są też placki ziemniaczane lub naleśniki ze słodkim albo wytrawnym nadzieniem. Pełny poradnik krok po kroku: Tanie obiady – przepisy na cały tydzień i oszczędne planowanie.",
+        "img": "pin-1.jpg"
+      },
+      {
+        "date": "2027-01-09",
+        "title": "Jak ułożyć pomysł na tani obiad bez mięsa dla całej rodziny?",
+        "description": "Wykorzystaj nasiona roślin strączkowych, takie jak czerwona soczewica, fasola czy ciecierzyca, które doskonale zastępują mięso w sosach i gulaszach. Pożywny tani obiad bezmięsny to również gęsta zupa z soczewicy, pierogi leniwe, kopytka lub zapiekanka makaronowa z warzywami. Pełny poradnik krok po kroku: Tanie obiady – przepisy na cały tydzień i oszczędne planowanie.",
+        "img": "pin-2.jpg"
+      },
+      {
+        "date": "2027-01-15",
+        "title": "Jak ograniczyć wydatki na zakupy spożywcze w skali tygodnia?",
+        "description": "Planuj posiłki na podstawie posiadanych w domu zapasów i twórz precyzyjną listę ułożoną według działów sklepu. Rób jedne duże zakupy raz w tygodniu, co zapobiega impulsywnemu kupowaniu niepotrzebnych produktów przy przypadkowych wizytach w markecie. Pełny poradnik krok po kroku: Tanie obiady – przepisy na cały tydzień i oszczędne planowanie.",
+        "img": "pin-3.jpg"
+      }
+    ]
   }
 ]

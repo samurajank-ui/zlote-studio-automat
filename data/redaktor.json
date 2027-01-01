@@ -1,24 +1,19 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "n": 8,
   "need": 8,
   "corr": {
-    "score": -0.32,
-    "hook": -0.57,
-    "value": -0.77
+    "score": -0.16,
+    "hook": -0.43,
+    "value": -0.8
   },
   "focus": null,
-  "rel_hi": 0.71,
-  "rel_lo": 1.6,
-  "rel_rewritten": 1.79,
+  "rel_hi": 0.79,
+  "rel_lo": 1.62,
+  "rel_rewritten": 1.82,
   "flops": [
     {
       "hook": "Myślisz, że brak lotów skreśla Twoje CV?",
-      "score": 8,
-      "rel": 0.71
-    },
-    {
-      "hook": "Kupujesz w emocjach, a rata zostaje na rok?",
       "score": 8,
       "rel": 0.71
     }
@@ -31,5 +26,5 @@
     }
   ],
   "status": "nietrafny",
-  "note": "KALIBRACJA (na 8 naszych postach z prawdziwymi wynikami): Twoje dotychczasowe oceny prawie wcale nie przewidywały wyniki (korelacja -0.32).\nTe haki oceniłeś wysoko, a przepadły – nie nagradzaj podobnych: „Myślisz, że brak lotów skreśla Twoje CV?” | „Kupujesz w emocjach, a rata zostaje na rok?”\nTe haki oceniłeś nisko, a zadziałały świetnie – doceniaj podobne: „Kupujesz warzywa i lądują w koszu?”"
+  "note": "KALIBRACJA (na 8 naszych postach z prawdziwymi wynikami): Twoje dotychczasowe oceny prawie wcale nie przewidywały wyniki (korelacja -0.16).\nTe haki oceniłeś wysoko, a przepadły – nie nagradzaj podobnych: „Myślisz, że brak lotów skreśla Twoje CV?”\nTe haki oceniłeś nisko, a zadziałały świetnie – doceniaj podobne: „Kupujesz warzywa i lądują w koszu?”"
 }

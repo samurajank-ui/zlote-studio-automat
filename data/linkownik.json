@@ -35,6 +35,9 @@
     "blog/scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi": [
       "h:rozmowa"
     ],
+    "blog/tanie-obiady-przepisy-na-caly-tydzien-i-oszczedne-planowanie": [
+      "t:obiady-na-tydzien"
+    ],
     "narzedzia/poduszka-finansowa": [
       "b:jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly",
       "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
@@ -55,11 +58,14 @@
       "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli",
       "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku"
     ],
+    "narzedzia/obiady-na-tydzien": [
+      "b:tanie-obiady-przepisy-na-caly-tydzien-i-oszczedne-planowanie"
+    ],
     "narzedzia/pytania-na-rozmowie-kwalifikacyjnej": [
       "b:scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi"
     ]
   },
-  "total": 29,
+  "total": 31,
   "inbound": {
     "h:bieganie": 1,
     "b:poczatki-biegania-jak-zaczac-bez-zadyszki-i-kontuzji": 1,
@@ -67,13 +73,14 @@
     "h:budzet": 3,
     "b:jak-zaczac-oszczedzac-pieniadze-poduszka-i-oki-w-2027": 3,
     "b:scenariusz-rozmowy-kwalifikacyjnej-przyklady-i-plan-odpowiedzi": 2,
-    "t:obiady-na-tydzien": 1,
+    "t:obiady-na-tydzien": 2,
     "t:plan-splaty-dlugow": 1,
     "b:prosty-plan-biegowy-dla-poczatkujacych-zacznij-madrze": 1,
     "h:rozmowa": 1,
     "b:jak-zaplanowac-wydatki-na-ferie-by-pieniadze-nie-znikaly": 4,
     "b:jak-przetrwac-do-wyplaty-5-krokow-do-odzyskania-kontroli": 4,
-    "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku": 2
+    "b:jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku": 2,
+    "b:tanie-obiady-przepisy-na-caly-tydzien-i-oszczedne-planowanie": 1
   },
   "orphans": [
     "bieganie-dla-poczatkujacych-plan-na-skuteczny-start",

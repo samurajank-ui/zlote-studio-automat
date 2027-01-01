@@ -8,7 +8,7 @@
     "stewardessa": 3,
     "przemysliwanie": 2,
     "gotowanie": 2,
-    "rozmowa": 1
+    "rozmowa": 2
   },
   "history": [
     {
@@ -223,6 +223,13 @@
       "ebook": "oszczedzanie",
       "hook": "Wyzwanie 52 tygodni czy stały przelew?",
       "style": "split|cover|stripes|tablet"
+    },
+    {
+      "date": "2027-01-01",
+      "format": "reel",
+      "ebook": "rozmowa",
+      "hook": "Mówisz „my” zamiast „ja” na rozmowie?",
+      "style": "top|accent|stripes|straight"
     }
   ],
   "chunk_index": {
@@ -234,7 +241,7 @@
     "stewardessa": 3,
     "przemysliwanie": 2,
     "gotowanie": 2,
-    "rozmowa": 1
+    "rozmowa": 2
   },
   "hooks": {
     "cv": [
@@ -280,7 +287,8 @@
       "Jeden składnik, trzy dania"
     ],
     "rozmowa": [
-      "Nie masz 100% wymagań z ogłoszenia?"
+      "Nie masz 100% wymagań z ogłoszenia?",
+      "Mówisz „my” zamiast „ja” na rozmowie?"
     ]
   },
   "styles": {
@@ -327,7 +335,8 @@
       "quote|gradient|circles|tablet"
     ],
     "rozmowa": [
-      "split|gradient|dots|stack"
+      "split|gradient|dots|stack",
+      "top|accent|stripes|straight"
     ]
   }
 }
