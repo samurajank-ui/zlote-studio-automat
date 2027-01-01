@@ -30,7 +30,10 @@
     "thumb": "media/2027-01-01/reel_cover.jpg",
     "pin": "media/2027-01-01/pin.jpg"
   },
-  "published": {},
+  "published": {
+    "instagram": "18134735311862502",
+    "facebook": "1654213966454756"
+  },
   "zlotek": {
     "tool": "Przygotowanie do rozmowy kwalifikacyjnej",
     "series": "blad",

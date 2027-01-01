@@ -911,5 +911,30 @@
     },
     "fetched": "2027-01-01",
     "final": false
+  },
+  {
+    "date": "2027-01-01",
+    "format": "reel",
+    "ebook": "rozmowa",
+    "title": "Rozmowa kwalifikacyjna, po której dzwonią",
+    "hook": "Mówisz „my” zamiast „ja” na rozmowie?",
+    "style": "top|accent|stripes|straight",
+    "hour": 21,
+    "source": "ai",
+    "points": [
+      "Mówisz o zespole, ukrywając swój wkład",
+      "Poświęć 40–60 s na własne działanie",
+      "Zakończ mierzalnym rezultatem i liczbą"
+    ],
+    "review": {
+      "score": 8,
+      "hook": 8,
+      "value": 8,
+      "rewritten": true
+    },
+    "recykling": null,
+    "published_at": "2027-01-01 21:55",
+    "instagram": "18134735311862502",
+    "facebook": "1654213966454756"
   }
 ]
