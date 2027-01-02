@@ -1,6 +1,6 @@
 {
   "tip_index": {
-    "cv": 9,
+    "cv": 10,
     "budzet": 3,
     "nauka": 3,
     "bieganie": 3,
@@ -230,10 +230,17 @@
       "ebook": "rozmowa",
       "hook": "Mówisz „my” zamiast „ja” na rozmowie?",
       "style": "top|accent|stripes|straight"
+    },
+    {
+      "date": "2027-01-02",
+      "format": "offer",
+      "ebook": "cv",
+      "hook": "Nie dopisuj nieprawdy w CV",
+      "style": "makieta-ai|cover|dots|tilt"
     }
   ],
   "chunk_index": {
-    "cv": 5,
+    "cv": 6,
     "budzet": 3,
     "nauka": 3,
     "bieganie": 3,
@@ -249,7 +256,8 @@
       "Co wpisać na samej górze CV?",
       "Czy system rekrutacyjny odczyta Twoje CV?",
       "Wysyłasz 30 identycznych CV bez efektu?",
-      "Jak odpowiadać na trudne pytania?"
+      "Jak odpowiadać na trudne pytania?",
+      "Nie dopisuj nieprawdy w CV"
     ],
     "budzet": [
       "Na co poszła cała wypłata?",
@@ -297,7 +305,8 @@
       "bottom|accent|circles|tilt",
       "bottom|gradient|none|stack",
       "split|gradient|circles|tablet",
-      "quote|accent|circles|stack"
+      "quote|accent|circles|stack",
+      "bottom|cover|dots|tilt"
     ],
     "budzet": [
       "top|cover|dots|straight",

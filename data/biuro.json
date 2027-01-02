@@ -13,7 +13,6 @@
    "intent": "pytanie",
    "strategies": [
     "pytania",
-    "sezon",
     "pewniaki"
    ],
    "covered": true,
@@ -31,8 +30,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.686
@@ -50,8 +48,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.362
@@ -69,8 +66,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.314
@@ -88,8 +84,7 @@
    "rel": 0.75,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.336
@@ -107,8 +102,7 @@
    "rel": 0.6,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.257
@@ -126,7 +120,6 @@
    "rel": 0.6,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -145,8 +138,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.543
@@ -164,8 +156,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.314
@@ -183,8 +174,7 @@
    "rel": 0.75,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.407
@@ -202,7 +192,6 @@
    "rel": 0.75,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -221,7 +210,6 @@
    "rel": 0.8,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -240,7 +228,6 @@
    "rel": 0.67,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -259,8 +246,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.298
@@ -278,8 +264,7 @@
    "rel": 0.6,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.257
@@ -297,8 +282,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.42
@@ -316,8 +300,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.424
@@ -335,7 +318,6 @@
    "rel": 0.75,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -354,7 +336,6 @@
    "rel": 0.8,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -373,7 +354,6 @@
    "rel": 0.5,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -392,8 +372,7 @@
    "rel": 0.5,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.271
@@ -411,8 +390,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.314
@@ -430,8 +408,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.543
@@ -449,8 +426,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.471
@@ -468,8 +444,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.448
@@ -487,8 +462,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.436
@@ -506,8 +480,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.429
@@ -525,8 +498,7 @@
    "rel": 0.75,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.318
@@ -543,8 +515,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.418
@@ -562,8 +533,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.42
@@ -581,8 +551,7 @@
    "rel": 0.8,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.434
@@ -600,8 +569,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": true,
    "score": 0.471
@@ -619,8 +587,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.286
@@ -638,8 +605,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.298
@@ -657,8 +623,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.283
@@ -674,8 +639,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.28
@@ -693,8 +657,7 @@
    "rel": 0.75,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.407
@@ -712,8 +675,7 @@
    "rel": 0.75,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.354
@@ -731,8 +693,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.292
@@ -750,8 +711,7 @@
    "rel": 0.75,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.336
@@ -769,8 +729,7 @@
    "rel": 0.67,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.362
@@ -788,7 +747,6 @@
    "rel": 1.0,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -805,8 +763,7 @@
    "rel": 1.0,
    "intent": "pytanie",
    "strategies": [
-    "pytania",
-    "sezon"
+    "pytania"
    ],
    "covered": false,
    "score": 0.448
@@ -871,7 +828,8 @@
    "seed": "początki biegania",
    "demand": 0.5,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "gsc": {
     "impressions": 3,
@@ -892,7 +850,8 @@
    "seed": "początki biegania jak zacząć",
    "demand": 4.0,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "gsc": {
     "impressions": 2,
@@ -916,7 +875,8 @@
    "seed": "bieganie początkujący",
    "demand": 0.5,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "gsc": {
     "impressions": 1,
@@ -980,7 +940,8 @@
    "seed": "początki biegania",
    "demand": 0.833,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 0.5,
    "intent": "temat",
@@ -994,7 +955,8 @@
    "seed": "początki biegania",
    "demand": 1.583,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "temat",
@@ -1008,7 +970,8 @@
    "seed": "początki biegania",
    "demand": 1.7,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "temat",
@@ -1022,7 +985,8 @@
    "seed": "początki biegania",
    "demand": 1.167,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 0.5,
    "intent": "temat",
@@ -1034,15 +998,16 @@
    "ebook": "bieganie",
    "first": "2026-12-19",
    "seed": "początki biegania",
-   "demand": 2.125,
+   "demand": 2.143,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 0.67,
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.469
+   "score": 0.471
   },
   "bieganie początkujący tempo": {
    "ebook": "bieganie",
@@ -1050,7 +1015,8 @@
    "seed": "bieganie początkujący",
    "demand": 1.0,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "temat",
@@ -1064,7 +1030,8 @@
    "seed": "bieganie początkujący",
    "demand": 1.333,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 0.67,
    "intent": "narzędzie",
@@ -1080,7 +1047,8 @@
    "seed": "bieganie początkujący",
    "demand": 0.25,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "temat",
@@ -1094,7 +1062,8 @@
    "seed": "bieganie początkujący",
    "demand": 0.2,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "narzędzie",
@@ -1110,7 +1079,8 @@
    "seed": "bieganie początkujący",
    "demand": 0.167,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "temat",
@@ -1122,9 +1092,10 @@
    "ebook": "bieganie",
    "first": "2026-12-19",
    "seed": "bieganie początkujący",
-   "demand": 0.143,
+   "demand": 0.129,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 1.0,
    "intent": "narzędzie",
@@ -1132,35 +1103,37 @@
     "narzedziowe"
    ],
    "covered": false,
-   "score": 0.42
+   "score": 0.418
   },
   "bieganie dla początkujących książka": {
    "ebook": "bieganie",
    "first": "2026-12-19",
    "seed": "bieganie początkujący",
-   "demand": 0.125,
+   "demand": 0.143,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 0.67,
    "intent": "zakup",
    "strategies": [],
    "covered": false,
-   "score": 0.279
+   "score": 0.28
   },
   "bieganie dla początkujących i zaawansowanych": {
    "ebook": "bieganie",
    "first": "2026-12-19",
    "seed": "bieganie początkujący",
-   "demand": 0.111,
+   "demand": 0.1,
    "seen": [
-    "2026-12-19"
+    "2026-12-19",
+    "2027-01-02"
    ],
    "rel": 0.67,
    "intent": "temat",
    "strategies": [],
    "covered": false,
-   "score": 0.277
+   "score": 0.276
   },
   "bieganie dla początkujących otyłych": {
    "ebook": "bieganie",
@@ -5834,7 +5807,6 @@
    "rel": 1.0,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -5995,7 +5967,6 @@
    "rel": 0.71,
    "intent": "narzędzie",
    "strategies": [
-    "sezon",
     "narzedziowe"
    ],
    "covered": false,
@@ -6186,6 +6157,22 @@
    "strategies": [],
    "covered": false,
    "score": 0.543
+  },
+  "bieganie dla początkujących i zaawansowanych grzegorz rogóż": {
+   "ebook": "bieganie",
+   "first": "2027-01-02",
+   "seed": "bieganie początkujący",
+   "demand": 0.111,
+   "seen": [
+    "2027-01-02"
+   ],
+   "rel": 0.4,
+   "intent": "temat",
+   "strategies": [
+    "rosnace"
+   ],
+   "covered": false,
+   "score": 0.166
   }
  },
  "strategies": {
@@ -6196,8 +6183,8 @@
   },
   "luka": {
    "a": 2.0,
-   "b": 1.0,
-   "n": 1
+   "b": 2.0,
+   "n": 2
   },
   "rosnace": {
    "a": 1.0,
@@ -6316,7 +6303,9 @@
    "phrase": "wyzwanie oszczędzanie",
    "strategy": "luka",
    "ebook": "oszczedzanie",
-   "target": "post"
+   "target": "post",
+   "result": "post 0.2× przeciętnego",
+   "reward": 0.0
   },
   {
    "date": "2026-12-30",
@@ -6347,15 +6336,31 @@
    "ebook": "bieganie",
    "target": "pin",
    "link": "https://zlotestudio.pl/blog/bieganie-dla-poczatkujacych-plan-na-skuteczny-start/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2026-12-31-1"
+  },
+  {
+   "date": "2027-01-01",
+   "phrase": "jak zrobić budżet domowy",
+   "strategy": "pytania",
+   "ebook": "budzet",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/blog/jak-zrobic-budzet-domowy-na-wos-prosty-plan-krok-po-kroku/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-01-1"
+  },
+  {
+   "date": "2027-01-01",
+   "phrase": "plan oszczędzania",
+   "strategy": "narzedziowe",
+   "ebook": "oszczedzanie",
+   "target": "pin",
+   "link": "https://zlotestudio.pl/narzedzia/plan-oszczedzania/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-01-3"
   }
  ],
  "scouted": {
   "jak zacząć oszczędzać pieniądze": "2027-01-01",
   "jak przetrwać do wypłaty": "2027-01-01",
   "jak zaplanować wydatki na ferie": "2027-01-01",
-  "początki biegania": "2026-12-19",
-  "początki biegania jak zacząć": "2026-12-19",
-  "bieganie początkujący": "2026-12-19",
+  "początki biegania": "2027-01-02",
+  "początki biegania jak zacząć": "2027-01-02",
+  "bieganie początkujący": "2027-01-02",
   "plan biegowy dla początkujących": "2026-12-20",
   "trening biegacza poczatkujacy": "2026-12-20",
   "poduszka finansowa ile powinna wynosić": "2026-12-20",
@@ -6514,6 +6519,12 @@
    "date": "2027-01-01",
    "scouted": 3,
    "phrases": 387,
+   "blog": null
+  },
+  {
+   "date": "2027-01-02",
+   "scouted": 3,
+   "phrases": 388,
    "blog": null
   }
  ]

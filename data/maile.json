@@ -168,6 +168,19 @@
           "type": "embedded"
         }
       }
+    },
+    "2027-01-02": {
+      "total": 4,
+      "groups": {
+        "checklisty": 3
+      },
+      "forms": {
+        "Checklisty": {
+          "opens": 377,
+          "signups": 4,
+          "type": "embedded"
+        }
+      }
     }
   },
   "errors": [],
@@ -210,7 +223,7 @@
   ],
   "key": true,
   "welcome": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "mails": 5,
     "url": "https://zlotestudio.pl/maile/powitanie/"
   }

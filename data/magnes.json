@@ -1040,6 +1040,81 @@
     "#poduszkafinansowa",
     "#złotestudio"
    ]
+  },
+  {
+   "date": "2027-01-02",
+   "n": 1,
+   "dest": "narzedzie:plan-splaty-dlugow",
+   "kind": "narzedzie",
+   "ebook": "budzet",
+   "phrase": "plan spłaty długów: lawina czy kula śnieżna? darmowy kalkulator",
+   "phrase_source": "temat",
+   "title": "Plan spłaty długów: lawina czy kula śnieżna? Darmowy kalkulator – sprawdź datę spłaty",
+   "description": "Szukasz odpowiedzi na pytanie: plan spłaty długów: lawina czy kula śnieżna? Darmowy kalkulator pomoże Ci wybrać najlepszą metodę. Wpisz swoje kredyty, karty i pożyczki, aby zobaczyć kolejność spłaty, datę wolności od długów oraz ile zaoszczędzisz na odsetkach. Narzędzie porównuje metodę kuli śnieżnej i metodę lawiny oraz generuje tabelę do druku. Wszystko za darmo i bez logowania. Zapisz pina na później.",
+   "hook": "Którą metodą szybciej spłacisz swoje długi?",
+   "ai": true,
+   "img": "magnes/2027-01-02/1.jpg",
+   "style": "bottom|accent|circles|tilt",
+   "link": "https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-02-1",
+   "dest_title": "Plan spłaty długów: lawina czy kula śnieżna? Darmowy kalkulator",
+   "url": "https://zlotestudio.pl/narzedzia/plan-splaty-dlugow/",
+   "hashtags": [
+    "#kalkulator",
+    "#budżetdomowy",
+    "#finanseosobiste",
+    "#oszczędzanie",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "n": 2,
+   "dest": "narzedzie:obiady-na-tydzien",
+   "kind": "narzedzie",
+   "ebook": "gotowanie",
+   "phrase": "obiady na cały tydzień przepisy",
+   "phrase_source": "google",
+   "title": "Obiady na cały tydzień – przepisy i darmowy planer z listą zakupów",
+   "description": "Jeśli interesują Cię sprawdzone obiady na cały tydzień, przepisy i gotowy plan znajdziesz w darmowym planerze online! Wybierz liczbę osób oraz to, czego nie jecie, a planer tanich obiadów rozpisze menu na 7 dni. Dostaniesz też gotową listę zakupów według działów sklepu z dokładnymi ilościami. Wszystko bez logowania i za darmo. Zapisz pina na później.",
+   "hook": "Gotuj raz, jedz dwa razy! Darmowy plan na 7 dni",
+   "ai": true,
+   "img": "magnes/2027-01-02/2.jpg",
+   "style": "split|cover|dots|tablet",
+   "link": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-02-2",
+   "dest_title": "Tanie obiady na cały tydzień + lista zakupów – darmowy planer",
+   "url": "https://zlotestudio.pl/narzedzia/obiady-na-tydzien/",
+   "hashtags": [
+    "#kalkulator",
+    "#taniegotowanie",
+    "#oszczędzanie",
+    "#budżetdomowy",
+    "#złotestudio"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "n": 3,
+   "dest": "narzedzie:pytania-na-rozmowie-kwalifikacyjnej",
+   "kind": "narzedzie",
+   "ebook": "rozmowa",
+   "phrase": "metoda star przykładowe pytania",
+   "phrase_source": "biuro:pewniaki",
+   "title": "Metoda STAR – przykładowe pytania z ogłoszenia i darmowa ściąga do druku",
+   "description": "Sprawdź, jak działa metoda STAR: przykładowe pytania dopasujesz do wybranego ogłoszenia. W darmowym narzędziu bez logowania przygotujesz się na rozmowę kwalifikacyjną i dowiesz się, co sprawdza rekruter. Ułożysz odpowiedzi na pytania o sytuacje z pracy, przećwiczysz je z zegarem i wydrukujesz ściągę. Zapisz pina na później.",
+   "hook": "Wklej ogłoszenie i sprawdź, o co zapyta rekruter",
+   "ai": true,
+   "img": "magnes/2027-01-02/3.jpg",
+   "style": "bottom|cover|stripes|straight",
+   "link": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/?utm_source=pinterest&utm_medium=pin&utm_campaign=magnes&utm_content=2027-01-02-3",
+   "dest_title": "Pytania na rozmowie kwalifikacyjnej – dopasowane do Twojego ogłoszenia",
+   "url": "https://zlotestudio.pl/narzedzia/pytania-na-rozmowie-kwalifikacyjnej/",
+   "hashtags": [
+    "#kalkulator",
+    "#rozmowakwalifikacyjna",
+    "#rekrutacja",
+    "#praca",
+    "#złotestudio"
+   ]
   }
  ]
 }
