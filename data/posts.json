@@ -951,5 +951,25 @@
     },
     "fetched": "2027-01-02",
     "final": false
+  },
+  {
+    "date": "2027-01-02",
+    "format": "offer",
+    "ebook": "cv",
+    "title": "CV, które dostaje odpowiedź",
+    "hook": "Nie dopisuj nieprawdy w CV",
+    "style": "makieta-ai|cover|dots|tilt",
+    "hour": 12,
+    "source": "zapas",
+    "points": [
+      "Pokaż dobrze to, co prawdziwe",
+      "Liczby, które potrafisz potwierdzić",
+      "Nieprawda wychodzi na rozmowie"
+    ],
+    "review": null,
+    "recykling": null,
+    "published_at": "2027-01-02 12:30",
+    "instagram": "17984334156149426",
+    "facebook": "1492737597254837_122113661103575797"
   }
 ]
